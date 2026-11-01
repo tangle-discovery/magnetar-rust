@@ -1,0 +1,2028 @@
+{
+  "source_commit": "cd451888b4ebd3cf8645ccba5bea90da22f24f8e",
+  "host": "e0611c5d4063",
+  "argv": [
+    "artifacts/verify-growth/guests-a/native-scenarios.py"
+  ],
+  "rows": [
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 7038,
+        "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "7038"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 7038,
+        "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "7037"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 7037,
+        "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 7038,
+        "output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "7038"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 7038,
+        "output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "7037"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 7037,
+        "output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 7038,
+        "output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "7038"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 7038,
+        "output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "7037"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 7037,
+        "output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 7038,
+        "output": "dcd8afffae9bb89d8a6594291b36af496b815b451fbd461d55f651b8a55eba9b17a2cec67a3b3d8900accde358f1991913305a6ee6761053c140649835965003dc6a998e84f3b56cb12ece746bcee0ef642650a464a916097c2c718092045671f311f5c97cc234158b798f08115e872e0643381554121a71a53c58b4369630b1b3d8953d9736ceab72a0a0192da4a792d2dc19e785840e2032e616b50897869d4dd06cb2330e0e021943790bcb30b7910bbfc8c46709d6a35f94468e5bb3bfbcc685067fd1676314"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "7038"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 7038,
+        "output": "dcd8afffae9bb89d8a6594291b36af496b815b451fbd461d55f651b8a55eba9b17a2cec67a3b3d8900accde358f1991913305a6ee6761053c140649835965003dc6a998e84f3b56cb12ece746bcee0ef642650a464a916097c2c718092045671f311f5c97cc234158b798f08115e872e0643381554121a71a53c58b4369630b1b3d8953d9736ceab72a0a0192da4a792d2dc19e785840e2032e616b50897869d4dd06cb2330e0e021943790bcb30b7910bbfc8c46709d6a35f94468e5bb3bfbcc685067fd1676314"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "7037"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 7037,
+        "output": "dcd8afffae9bb89d8a6594291b36af496b815b451fbd461d55f651b8a55eba9b17a2cec67a3b3d8900accde358f1991913305a6ee6761053c140649835965003dc6a998e84f3b56cb12ece746bcee0ef642650a464a916097c2c718092045671f311f5c97cc234158b798f08115e872e0643381554121a71a53c58b4369630b1b3d8953d9736ceab72a0a0192da4a792d2dc19e785840e2032e616b50897869d4dd06cb2330e0e021943790bcb30b7910bbfc8c46709d6a35f94468e5bb3bfbcc685067fd1676314"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 7038,
+        "output": "234c55e895eb1c5068d7b67ea0d5040aa1379a2a6971664b2dd4d14cd18a17d1b91991e69857902b155d8bfb572c5bdb34cb95a8832d5ff4d83435c64eb7b257c591901784c44175230dc7e1a3531b443d75a101b9163bfbeeb1f5d98586904ed3df79a7a9a9595bcece58fe5597e10f890f6e7c005c6a6327a738a69b2d78b36a78f143e8b9f94b5e54a72a4b99be2441abdb3ca92ff4168b8684f69ad5826ca237a4caded2c9ad4ec96e7c39635ee1beabaea8d3dcd672cfda5ef6cd3c8fe9db206055b533c8b7"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "7038"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 7038,
+        "output": "234c55e895eb1c5068d7b67ea0d5040aa1379a2a6971664b2dd4d14cd18a17d1b91991e69857902b155d8bfb572c5bdb34cb95a8832d5ff4d83435c64eb7b257c591901784c44175230dc7e1a3531b443d75a101b9163bfbeeb1f5d98586904ed3df79a7a9a9595bcece58fe5597e10f890f6e7c005c6a6327a738a69b2d78b36a78f143e8b9f94b5e54a72a4b99be2441abdb3ca92ff4168b8684f69ad5826ca237a4caded2c9ad4ec96e7c39635ee1beabaea8d3dcd672cfda5ef6cd3c8fe9db206055b533c8b7"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "7037"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 7037,
+        "output": "234c55e895eb1c5068d7b67ea0d5040aa1379a2a6971664b2dd4d14cd18a17d1b91991e69857902b155d8bfb572c5bdb34cb95a8832d5ff4d83435c64eb7b257c591901784c44175230dc7e1a3531b443d75a101b9163bfbeeb1f5d98586904ed3df79a7a9a9595bcece58fe5597e10f890f6e7c005c6a6327a738a69b2d78b36a78f143e8b9f94b5e54a72a4b99be2441abdb3ca92ff4168b8684f69ad5826ca237a4caded2c9ad4ec96e7c39635ee1beabaea8d3dcd672cfda5ef6cd3c8fe9db206055b533c8b7"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 7038,
+        "output": "608b3330c1ef170c57e7e2ca26c2cd9996b49590b1a9f3f5ef262b70b835d4ac48affb1c5ef16f325e2883f7955b779113661d8da76a25aa87247f73865ed5acab0343be382ec0cd07a331bfae239ca0c1da8cc965597fbe5d6cc5353a28bd915465a047a7dede99c2306d07241fc838efcf124ef3d49a626db70e11e30c4761c669674aaa3b84a9319f60c63764afe567e815c31e395576cb189e0dedd54369fc81a8986a62b54157b9cd0ab05c87d7e93a3ccec6b62e18118f709f60261750e2f25099e8552bdb"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "7038"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 7038,
+        "output": "608b3330c1ef170c57e7e2ca26c2cd9996b49590b1a9f3f5ef262b70b835d4ac48affb1c5ef16f325e2883f7955b779113661d8da76a25aa87247f73865ed5acab0343be382ec0cd07a331bfae239ca0c1da8cc965597fbe5d6cc5353a28bd915465a047a7dede99c2306d07241fc838efcf124ef3d49a626db70e11e30c4761c669674aaa3b84a9319f60c63764afe567e815c31e395576cb189e0dedd54369fc81a8986a62b54157b9cd0ab05c87d7e93a3ccec6b62e18118f709f60261750e2f25099e8552bdb"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "7037"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 7037,
+        "output": "608b3330c1ef170c57e7e2ca26c2cd9996b49590b1a9f3f5ef262b70b835d4ac48affb1c5ef16f325e2883f7955b779113661d8da76a25aa87247f73865ed5acab0343be382ec0cd07a331bfae239ca0c1da8cc965597fbe5d6cc5353a28bd915465a047a7dede99c2306d07241fc838efcf124ef3d49a626db70e11e30c4761c669674aaa3b84a9319f60c63764afe567e815c31e395576cb189e0dedd54369fc81a8986a62b54157b9cd0ab05c87d7e93a3ccec6b62e18118f709f60261750e2f25099e8552bdb"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 7038,
+        "output": "576294f0b0ac70900ef25d9cd7be114f9d9f935c6649de7f90fa90abe1b0dafd709117450549dfc926f8e0bc17028723098c39225dd65ed87ab20681ee4ceb5b58fae1ecb9378ac4f4300934df5e1a396acbfa00d2860d93487f32392a9e1e5e89d4e7ba6ad7ebb19a36d4ffc2d4996cc0b1a36367c5de5cf2e3509201a423bba9869b1be4a4e30016419248d442584b428e39e86820a12e4885de83344579517fa0b8497d152712d02da5068961f7cc8f15274398965b0610a58b25dae2f2cd5d2955dc73a21845"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "7038"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 7038,
+        "output": "576294f0b0ac70900ef25d9cd7be114f9d9f935c6649de7f90fa90abe1b0dafd709117450549dfc926f8e0bc17028723098c39225dd65ed87ab20681ee4ceb5b58fae1ecb9378ac4f4300934df5e1a396acbfa00d2860d93487f32392a9e1e5e89d4e7ba6ad7ebb19a36d4ffc2d4996cc0b1a36367c5de5cf2e3509201a423bba9869b1be4a4e30016419248d442584b428e39e86820a12e4885de83344579517fa0b8497d152712d02da5068961f7cc8f15274398965b0610a58b25dae2f2cd5d2955dc73a21845"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "7037"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 7037,
+        "output": "576294f0b0ac70900ef25d9cd7be114f9d9f935c6649de7f90fa90abe1b0dafd709117450549dfc926f8e0bc17028723098c39225dd65ed87ab20681ee4ceb5b58fae1ecb9378ac4f4300934df5e1a396acbfa00d2860d93487f32392a9e1e5e89d4e7ba6ad7ebb19a36d4ffc2d4996cc0b1a36367c5de5cf2e3509201a423bba9869b1be4a4e30016419248d442584b428e39e86820a12e4885de83344579517fa0b8497d152712d02da5068961f7cc8f15274398965b0610a58b25dae2f2cd5d2955dc73a21845"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "elf_sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/keccak-f1600.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "5535"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "5534"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 5534,
+        "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "5535"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "5534"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 5534,
+        "output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "5535"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "5534"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 5534,
+        "output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "dcd8afffae9bb89d8a6594291b36af496b815b451fbd461d55f651b8a55eba9b17a2cec67a3b3d8900accde358f1991913305a6ee6761053c140649835965003dc6a998e84f3b56cb12ece746bcee0ef642650a464a916097c2c718092045671f311f5c97cc234158b798f08115e872e0643381554121a71a53c58b4369630b1b3d8953d9736ceab72a0a0192da4a792d2dc19e785840e2032e616b50897869d4dd06cb2330e0e021943790bcb30b7910bbfc8c46709d6a35f94468e5bb3bfbcc685067fd1676314"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "5535"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "dcd8afffae9bb89d8a6594291b36af496b815b451fbd461d55f651b8a55eba9b17a2cec67a3b3d8900accde358f1991913305a6ee6761053c140649835965003dc6a998e84f3b56cb12ece746bcee0ef642650a464a916097c2c718092045671f311f5c97cc234158b798f08115e872e0643381554121a71a53c58b4369630b1b3d8953d9736ceab72a0a0192da4a792d2dc19e785840e2032e616b50897869d4dd06cb2330e0e021943790bcb30b7910bbfc8c46709d6a35f94468e5bb3bfbcc685067fd1676314"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "5534"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 5534,
+        "output": "dcd8afffae9bb89d8a6594291b36af496b815b451fbd461d55f651b8a55eba9b17a2cec67a3b3d8900accde358f1991913305a6ee6761053c140649835965003dc6a998e84f3b56cb12ece746bcee0ef642650a464a916097c2c718092045671f311f5c97cc234158b798f08115e872e0643381554121a71a53c58b4369630b1b3d8953d9736ceab72a0a0192da4a792d2dc19e785840e2032e616b50897869d4dd06cb2330e0e021943790bcb30b7910bbfc8c46709d6a35f94468e5bb3bfbcc685067fd1676314"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "234c55e895eb1c5068d7b67ea0d5040aa1379a2a6971664b2dd4d14cd18a17d1b91991e69857902b155d8bfb572c5bdb34cb95a8832d5ff4d83435c64eb7b257c591901784c44175230dc7e1a3531b443d75a101b9163bfbeeb1f5d98586904ed3df79a7a9a9595bcece58fe5597e10f890f6e7c005c6a6327a738a69b2d78b36a78f143e8b9f94b5e54a72a4b99be2441abdb3ca92ff4168b8684f69ad5826ca237a4caded2c9ad4ec96e7c39635ee1beabaea8d3dcd672cfda5ef6cd3c8fe9db206055b533c8b7"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "5535"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "234c55e895eb1c5068d7b67ea0d5040aa1379a2a6971664b2dd4d14cd18a17d1b91991e69857902b155d8bfb572c5bdb34cb95a8832d5ff4d83435c64eb7b257c591901784c44175230dc7e1a3531b443d75a101b9163bfbeeb1f5d98586904ed3df79a7a9a9595bcece58fe5597e10f890f6e7c005c6a6327a738a69b2d78b36a78f143e8b9f94b5e54a72a4b99be2441abdb3ca92ff4168b8684f69ad5826ca237a4caded2c9ad4ec96e7c39635ee1beabaea8d3dcd672cfda5ef6cd3c8fe9db206055b533c8b7"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "5534"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 5534,
+        "output": "234c55e895eb1c5068d7b67ea0d5040aa1379a2a6971664b2dd4d14cd18a17d1b91991e69857902b155d8bfb572c5bdb34cb95a8832d5ff4d83435c64eb7b257c591901784c44175230dc7e1a3531b443d75a101b9163bfbeeb1f5d98586904ed3df79a7a9a9595bcece58fe5597e10f890f6e7c005c6a6327a738a69b2d78b36a78f143e8b9f94b5e54a72a4b99be2441abdb3ca92ff4168b8684f69ad5826ca237a4caded2c9ad4ec96e7c39635ee1beabaea8d3dcd672cfda5ef6cd3c8fe9db206055b533c8b7"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "608b3330c1ef170c57e7e2ca26c2cd9996b49590b1a9f3f5ef262b70b835d4ac48affb1c5ef16f325e2883f7955b779113661d8da76a25aa87247f73865ed5acab0343be382ec0cd07a331bfae239ca0c1da8cc965597fbe5d6cc5353a28bd915465a047a7dede99c2306d07241fc838efcf124ef3d49a626db70e11e30c4761c669674aaa3b84a9319f60c63764afe567e815c31e395576cb189e0dedd54369fc81a8986a62b54157b9cd0ab05c87d7e93a3ccec6b62e18118f709f60261750e2f25099e8552bdb"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "5535"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "608b3330c1ef170c57e7e2ca26c2cd9996b49590b1a9f3f5ef262b70b835d4ac48affb1c5ef16f325e2883f7955b779113661d8da76a25aa87247f73865ed5acab0343be382ec0cd07a331bfae239ca0c1da8cc965597fbe5d6cc5353a28bd915465a047a7dede99c2306d07241fc838efcf124ef3d49a626db70e11e30c4761c669674aaa3b84a9319f60c63764afe567e815c31e395576cb189e0dedd54369fc81a8986a62b54157b9cd0ab05c87d7e93a3ccec6b62e18118f709f60261750e2f25099e8552bdb"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "5534"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 5534,
+        "output": "608b3330c1ef170c57e7e2ca26c2cd9996b49590b1a9f3f5ef262b70b835d4ac48affb1c5ef16f325e2883f7955b779113661d8da76a25aa87247f73865ed5acab0343be382ec0cd07a331bfae239ca0c1da8cc965597fbe5d6cc5353a28bd915465a047a7dede99c2306d07241fc838efcf124ef3d49a626db70e11e30c4761c669674aaa3b84a9319f60c63764afe567e815c31e395576cb189e0dedd54369fc81a8986a62b54157b9cd0ab05c87d7e93a3ccec6b62e18118f709f60261750e2f25099e8552bdb"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "576294f0b0ac70900ef25d9cd7be114f9d9f935c6649de7f90fa90abe1b0dafd709117450549dfc926f8e0bc17028723098c39225dd65ed87ab20681ee4ceb5b58fae1ecb9378ac4f4300934df5e1a396acbfa00d2860d93487f32392a9e1e5e89d4e7ba6ad7ebb19a36d4ffc2d4996cc0b1a36367c5de5cf2e3509201a423bba9869b1be4a4e30016419248d442584b428e39e86820a12e4885de83344579517fa0b8497d152712d02da5068961f7cc8f15274398965b0610a58b25dae2f2cd5d2955dc73a21845"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "5535"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "576294f0b0ac70900ef25d9cd7be114f9d9f935c6649de7f90fa90abe1b0dafd709117450549dfc926f8e0bc17028723098c39225dd65ed87ab20681ee4ceb5b58fae1ecb9378ac4f4300934df5e1a396acbfa00d2860d93487f32392a9e1e5e89d4e7ba6ad7ebb19a36d4ffc2d4996cc0b1a36367c5de5cf2e3509201a423bba9869b1be4a4e30016419248d442584b428e39e86820a12e4885de83344579517fa0b8497d152712d02da5068961f7cc8f15274398965b0610a58b25dae2f2cd5d2955dc73a21845"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "5534"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 5534,
+        "output": "576294f0b0ac70900ef25d9cd7be114f9d9f935c6649de7f90fa90abe1b0dafd709117450549dfc926f8e0bc17028723098c39225dd65ed87ab20681ee4ceb5b58fae1ecb9378ac4f4300934df5e1a396acbfa00d2860d93487f32392a9e1e5e89d4e7ba6ad7ebb19a36d4ffc2d4996cc0b1a36367c5de5cf2e3509201a423bba9869b1be4a4e30016419248d442584b428e39e86820a12e4885de83344579517fa0b8497d152712d02da5068961f7cc8f15274398965b0610a58b25dae2f2cd5d2955dc73a21845"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "keccak-f1600",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "elf_sha256": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 32651,
+        "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "32651"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 32651,
+        "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "32650"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 32650,
+        "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 32653,
+        "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "32653"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 32653,
+        "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "32652"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 32652,
+        "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 32651,
+        "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "32651"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 32651,
+        "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "32650"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 32650,
+        "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 32651,
+        "output": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "32651"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 32651,
+        "output": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "32650"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 32650,
+        "output": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 32653,
+        "output": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "32653"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 32653,
+        "output": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "32652"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 32652,
+        "output": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 32651,
+        "output": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "32651"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 32651,
+        "output": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "32650"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 32650,
+        "output": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 32653,
+        "output": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "32653"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 32653,
+        "output": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "32652"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 32652,
+        "output": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0"
+      }
+    },
+    {
+      "version": "baseline",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/baseline/sha256-merkle-path.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 23417,
+        "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "23417"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 23417,
+        "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "23416"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 23416,
+        "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 23415,
+        "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "23415"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 23415,
+        "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "23414"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 23414,
+        "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 23417,
+        "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "23417"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 23417,
+        "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "23416"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 23416,
+        "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 23417,
+        "output": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "23417"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 23417,
+        "output": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "23416"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 23416,
+        "output": "c574f759835cae7b1b8431778a1b3397ee3b8c4cb7c00cb4324f0a55940054bf"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-0",
+      "seed_hex": "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "9ca5a3f577003742091562817e90a73e7604f075b78cbcb82b0e107f5d30b7fd",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 23416,
+        "output": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "23416"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 23416,
+        "output": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "23415"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 23415,
+        "output": "7fd2cff9c8389e4d1bdc7468079258994931030b017b3a127278d15ee5e25bb4"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-1",
+      "seed_hex": "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "4d3777ca66dc23f412dd8d590398cfbc37b603f0b069bfbd2ef5844371a3fcc9",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 23416,
+        "output": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "23416"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 23416,
+        "output": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "23415"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 23415,
+        "output": "109b5b65b94a42652bdaaa43746716d6288b2375fa9bda4613d9ed981d0a9ec9"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-2",
+      "seed_hex": "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "5a95606edf9afcd5403d969ee6c6db22802536c0d5d38f62b4c678f2165385dd",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "1048576"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 23415,
+        "output": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "23415"
+      ],
+      "result": {
+        "halted": true,
+        "retired": 23415,
+        "output": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "23414"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 23414,
+        "output": "c209213b51d2c9a6fba5aa0f59bc4b013bbfa051f7316d5b66cf131263722fa0"
+      }
+    },
+    {
+      "version": "candidate",
+      "guest": "sha256-merkle-path",
+      "seed_label": "fresh-order-3",
+      "seed_hex": "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+      "elf_sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+      "argv": [
+        "/home/agent/workspace/repo/target/guests-a-native-run",
+        "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+        "63f6662f8974876537ac4e79dd24df8f64c6506f6132b911cbf17ad9f65e521e",
+        "4096"
+      ],
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      }
+    }
+  ],
+  "runner_sha256": "c2dfbf6c055877767a2597bfd580d6a393ce52692f8dcb3ec506ac7d687b1dd3",
+  "library_sha256": "7e2b2ed5436e4885e830d66b961ca6b91526befdc0544bd42fd55def18f4c971",
+  "scope": "halt boundary and guest output only; no proof soundness conclusion"
+}

@@ -1,0 +1,44 @@
+warning: function `push_complement` is never used
+   --> crates/mvm/src/virt.rs:617:4
+    |
+617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    |    ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `mvm` (lib) generated 1 warning
+warning: unnecessary parentheses around function argument
+   --> guests/tools/normalize/src/rvc.rs:353:21
+    |
+353 |                     ((((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32),
+    |                     ^                                                        ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+353 -                     ((((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32),
+353 +                     (((c >> 12) & 1) << 17 | ((c >> 2) & 0x1f) << 12) as u32,
+    |
+
+warning: `normalize` (lib) generated 1 warning (run `cargo fix --lib -p normalize` to apply 1 suggestion)
+   Compiling mvm v0.1.0 (/home/agent/workspace/repo/crates/mvm)
+   Compiling normalize v0.1.0 (/home/agent/workspace/repo/guests/tools/normalize)
+warning: `mvm` (lib) generated 1 warning (1 duplicate)
+warning: `normalize` (lib) generated 1 warning (1 duplicate)
+    Finished `release` profile [optimized] target(s) in 4.42s
+     Running tests/workloads.rs (target/release/deps/workloads-ddda4061629b9323)
+
+running 2 tests
+test workload_cycle_counts_mvm ... ok
+test workloads_via_mvm ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/interp_workloads.rs (target/release/deps/interp_workloads-c2260858216177b4)
+
+running 2 tests
+test workload_cycle_counts ... ok
+test workloads_via_reference_interpreter ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

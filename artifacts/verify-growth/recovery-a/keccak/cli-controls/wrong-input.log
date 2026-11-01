@@ -1,0 +1,18 @@
+{
+  "label": "wrong-input",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/candidate.vk",
+    "--cycles",
+    "8192",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/honest.proof",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/wrong-input.json"
+  ],
+  "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/verify-cwd",
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 18.87 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+}

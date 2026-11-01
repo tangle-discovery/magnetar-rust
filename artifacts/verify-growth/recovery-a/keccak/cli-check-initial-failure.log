@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-check.py", line 29, in <module>
+    mod=pub.copy();v=bytearray.fromhex(mod[key]);v[0]^=1;mod[key]=v.hex();path=D/(label+'.json');path.write_text(json.dumps(mod)+'\n');verify(label,path,D/'honest.proof')
+                                       ~~~^^^^^
+KeyError: 'input_digest'

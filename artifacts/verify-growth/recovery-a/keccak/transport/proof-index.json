@@ -1,0 +1,29 @@
+{
+  "format": "gzip+base64-parts",
+  "artifact": "artifacts/verify-growth/recovery-a/keccak/cli-controls/honest.proof",
+  "bytes": 1060328,
+  "sha256": "4652239999e94a91f3475885d7d0a83f5c596fe348226517fbf6a5f143be74e5",
+  "parts": [
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part000",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part001",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part002",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part003",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part004",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part005",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part006",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part007",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part008",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part009",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part010",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part011",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part012",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part013",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part014",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part015",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part016",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part017",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part018",
+    "artifacts/verify-growth/recovery-a/keccak/transport/honest.proof.gz.b64.part019"
+  ],
+  "decode": "Concatenate parts after stripping whitespace; base64-decode then gzip-decompress. This is the exact native proof, not a replacement computation."
+}

@@ -1,0 +1,2470 @@
+{
+  "utc": "2026-11-01T03:23:44.576482+00:00",
+  "argv": [
+    "repo/artifacts/verify-growth/recovery-a/keccak/measure.py",
+    "dual-native",
+    "incumbent",
+    "based-mapped-complement"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "host": "51de355798ef",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-11\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      12\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.79\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               384 KiB (12 instances)\nL1i cache:                               384 KiB (12 instances)\nL2 cache:                                12 MiB (12 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "cgroup": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-11"
+  },
+  "native_session": {
+    "id": "retained-session-89ea9e26a4004d9a3311c6fbcc4fa499c8e8da8d2af716e71f730274540cbb1e",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T03:16:14.222Z",
+    "lastAccessedAt": "2026-11-01T03:16:15.012Z",
+    "providerSessionId": "01a1951b-92a5-7751-b095-9ac1914bb6e3",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/e98c2c91f38362756b7f91ea21887264ec271fff13408db0789e0a483a5ff2f4"
+  },
+  "source_commit": "e51a5baa3c3d2774850cd75bdf978d1aaeb553ce",
+  "source_status": " M guests/bin/keccak-f1600.elf\n M guests/keccak-f1600.elf\n M guests/src/keccak-f1600/main.rs\n?? artifacts/verify-growth/recovery-a/\n?? work/verify-growth/\n",
+  "counts": {
+    "incumbent": [
+      5535,
+      5535,
+      5535,
+      5535,
+      5535,
+      5535,
+      5535,
+      5535
+    ],
+    "based-mapped-complement": [
+      5081,
+      5081,
+      5081,
+      5081,
+      5081,
+      5081,
+      5081,
+      5081
+    ]
+  },
+  "hashes": {
+    "artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+    "artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf": "1bca5e6e9e82dde8980ec538787622972a6a6dc52285e8cca73661a66721d9c0",
+    "artifacts/verify-growth/recovery-a/keccak/measure.py": "0d43c0368f882e58cdf0c9599e67e93c83e65a94b1cc45d0673c19abba5f9c47",
+    "artifacts/verify-growth/recovery-a/keccak/fresh-seeds.json": "3bc4569650fab774dd73784d93ed422688361595967f732948df75df5fc4a86f",
+    "artifacts/verify-growth/recovery-a/keccak/native-run.rs": "d06e73896279c618a903f44afb7114235ad1c89e9e6b875f4383f3c7e3f579a7",
+    "artifacts/verify-growth/recovery-a/keccak/native-normalize-run.rs": "4c769523139bb596ba4eb1ff14434cfd7f421d212bbc64e76fee863cd0d9f784",
+    "target/recovery-a-keccak-normalize-native": "a2a1c1b57a64dd13d4520bb1da3a3ba530add7c9181ca21c334d3c2e6a13f92b",
+    "target/release/libnormalize.rlib": "746f40105727af0a76280cbf30dc3bed579632da4a3bb58441e22569504c11ec",
+    "target/release/libmvm.rlib": "7e2b2ed5436e4885e830d66b961ca6b91526befdc0544bd42fd55def18f4c971",
+    "target/recovery-a-keccak-native": "6fbb3f8710ebeed4e48ff9eda781ea80a0340597707ca9f6b42a16d23c36f1e4",
+    "artifacts/reference-rv64i/frozen/models.py": "b0790e4331eebd366bdd52dea2467f163f37e291a90ee7401ebbc2dd0e9ac546",
+    "crates/mvm/src/interp.rs": "fceade8289d879c8f58d3bc5ed22954dcfca8f64b49ba80ec1949c1d6b65f937",
+    "crates/mvm/src/elf.rs": "6babe82be734ee823b6d208931de4f225b8b47c5d40a9010cbe5f7493335d764",
+    "guests/tools/normalize/src/lib.rs": "9f5ba002feae29a4d0bb67bba49a7e5ec68903ac0923a749d690692e18a665a1"
+  },
+  "rows": [
+    {
+      "arm": "incumbent",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scenario": "full",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+      },
+      "expected_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scenario": "N",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "5535"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+      },
+      "expected_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "5535"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scenario": "N-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "5534"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":5534,\"output\":\"e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 5534,
+        "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+      },
+      "expected_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "5534"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":5534,\"output\":\"e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scenario": "4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "4096"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      },
+      "expected_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "4096"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scenario": "0",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 0,
+        "output": ""
+      },
+      "expected_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "0"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "scenario": "full",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8"
+      },
+      "expected_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "scenario": "N",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "5535"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8"
+      },
+      "expected_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "5535"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "scenario": "N-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "5534"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":5534,\"output\":\"c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 5534,
+        "output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8"
+      },
+      "expected_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "5534"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":5534,\"output\":\"c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "scenario": "4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "4096"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      },
+      "expected_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "4096"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "scenario": "0",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 0,
+        "output": ""
+      },
+      "expected_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "0"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "scenario": "full",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+      },
+      "expected_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "scenario": "N",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "5535"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+      },
+      "expected_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "5535"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "scenario": "N-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "5534"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":5534,\"output\":\"e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 5534,
+        "output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+      },
+      "expected_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "5534"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":5534,\"output\":\"e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "scenario": "4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "4096"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      },
+      "expected_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "4096"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "scenario": "0",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 0,
+        "output": ""
+      },
+      "expected_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "0"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-0",
+      "seed_hex": "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+      "scenario": "full",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "1048576"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2"
+      },
+      "expected_output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "1048576"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-0",
+      "seed_hex": "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+      "scenario": "N",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "5535"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2"
+      },
+      "expected_output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "5535"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-0",
+      "seed_hex": "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+      "scenario": "N-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "5534"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":5534,\"output\":\"28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 5534,
+        "output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2"
+      },
+      "expected_output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "5534"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":5534,\"output\":\"28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-0",
+      "seed_hex": "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+      "scenario": "4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "4096"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      },
+      "expected_output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "4096"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-0",
+      "seed_hex": "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+      "scenario": "0",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 0,
+        "output": ""
+      },
+      "expected_output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "0"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-1",
+      "seed_hex": "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+      "scenario": "full",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "1048576"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065"
+      },
+      "expected_output": "c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "1048576"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-1",
+      "seed_hex": "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+      "scenario": "N",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "5535"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065"
+      },
+      "expected_output": "c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "5535"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-1",
+      "seed_hex": "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+      "scenario": "N-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "5534"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":5534,\"output\":\"c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 5534,
+        "output": "c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065"
+      },
+      "expected_output": "c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "5534"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":5534,\"output\":\"c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-1",
+      "seed_hex": "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+      "scenario": "4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "4096"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      },
+      "expected_output": "c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "4096"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-1",
+      "seed_hex": "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+      "scenario": "0",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 0,
+        "output": ""
+      },
+      "expected_output": "c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "0"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-2",
+      "seed_hex": "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+      "scenario": "full",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "1048576"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f"
+      },
+      "expected_output": "d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "1048576"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-2",
+      "seed_hex": "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+      "scenario": "N",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "5535"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f"
+      },
+      "expected_output": "d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "5535"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-2",
+      "seed_hex": "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+      "scenario": "N-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "5534"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":5534,\"output\":\"d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 5534,
+        "output": "d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f"
+      },
+      "expected_output": "d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "5534"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":5534,\"output\":\"d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-2",
+      "seed_hex": "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+      "scenario": "4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "4096"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      },
+      "expected_output": "d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "4096"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-2",
+      "seed_hex": "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+      "scenario": "0",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 0,
+        "output": ""
+      },
+      "expected_output": "d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "0"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-3",
+      "seed_hex": "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+      "scenario": "full",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "1048576"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a"
+      },
+      "expected_output": "6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "1048576"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-3",
+      "seed_hex": "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+      "scenario": "N",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "5535"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a"
+      },
+      "expected_output": "6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "5535"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-3",
+      "seed_hex": "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+      "scenario": "N-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "5534"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":5534,\"output\":\"6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 5534,
+        "output": "6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a"
+      },
+      "expected_output": "6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "5534"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":5534,\"output\":\"6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-3",
+      "seed_hex": "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+      "scenario": "4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "4096"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      },
+      "expected_output": "6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "4096"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-3",
+      "seed_hex": "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+      "scenario": "0",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 0,
+        "output": ""
+      },
+      "expected_output": "6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "0"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-4",
+      "seed_hex": "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+      "scenario": "full",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "1048576"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f"
+      },
+      "expected_output": "8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "1048576"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-4",
+      "seed_hex": "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+      "scenario": "N",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "5535"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5535,
+        "output": "8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f"
+      },
+      "expected_output": "8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "5535"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5535,\"output\":\"8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-4",
+      "seed_hex": "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+      "scenario": "N-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "5534"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":5534,\"output\":\"8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 5534,
+        "output": "8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f"
+      },
+      "expected_output": "8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "5534"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":5534,\"output\":\"8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-4",
+      "seed_hex": "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+      "scenario": "4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "4096"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      },
+      "expected_output": "8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "4096"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "incumbent",
+      "seed_label": "fresh-4",
+      "seed_hex": "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+      "scenario": "0",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 0,
+        "output": ""
+      },
+      "expected_output": "8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "0"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scenario": "full",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5081,
+        "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+      },
+      "expected_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scenario": "N",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "5081"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5081,
+        "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+      },
+      "expected_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "5081"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scenario": "N-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "5080"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":5080,\"output\":\"e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 5080,
+        "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+      },
+      "expected_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "5080"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":5080,\"output\":\"e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scenario": "4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "4096"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      },
+      "expected_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "4096"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scenario": "0",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 0,
+        "output": ""
+      },
+      "expected_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "0"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "scenario": "full",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5081,
+        "output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8"
+      },
+      "expected_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "1048576"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "scenario": "N",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "5081"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5081,
+        "output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8"
+      },
+      "expected_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "5081"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "scenario": "N-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "5080"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":5080,\"output\":\"c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 5080,
+        "output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8"
+      },
+      "expected_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "5080"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":5080,\"output\":\"c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "scenario": "4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "4096"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      },
+      "expected_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "4096"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "scenario": "0",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 0,
+        "output": ""
+      },
+      "expected_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "0"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "scenario": "full",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5081,
+        "output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+      },
+      "expected_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "1048576"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "scenario": "N",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "5081"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5081,
+        "output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+      },
+      "expected_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "5081"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "scenario": "N-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "5080"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":5080,\"output\":\"e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 5080,
+        "output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+      },
+      "expected_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "5080"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":5080,\"output\":\"e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "scenario": "4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "4096"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      },
+      "expected_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "4096"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "scenario": "0",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 0,
+        "output": ""
+      },
+      "expected_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "0"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-0",
+      "seed_hex": "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+      "scenario": "full",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "1048576"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5081,
+        "output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2"
+      },
+      "expected_output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "1048576"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-0",
+      "seed_hex": "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+      "scenario": "N",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "5081"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5081,
+        "output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2"
+      },
+      "expected_output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "5081"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-0",
+      "seed_hex": "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+      "scenario": "N-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "5080"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":5080,\"output\":\"28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 5080,
+        "output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2"
+      },
+      "expected_output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "5080"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":5080,\"output\":\"28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-0",
+      "seed_hex": "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+      "scenario": "4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "4096"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      },
+      "expected_output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "4096"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-0",
+      "seed_hex": "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+      "scenario": "0",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 0,
+        "output": ""
+      },
+      "expected_output": "28208f4daef782c1e2d93ef09a0ce22669cec03a1043fffcbac45f0ca0ce99d5f4fdeaeccf0ef99f511df7882cdcfd20d7d226c7cd47260139f6816b90ced6fceb9c657d138bf2ef0f15617350ff167b0d7948111a3feb963f0cc236465cab5405d566406a2ac1b53f2bda345d18d2115bc98db57fd6c30f483ad0757dd499b5199cfd6c80cf8896964eed1a5c9edb2ee8f974138df8fb538988db140e400d2a88fc87cdecc0ef43493bb27318397245306d26596181f16530cec290a98fb376b5f45b6216f542a2",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+        "0"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-1",
+      "seed_hex": "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+      "scenario": "full",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "1048576"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5081,
+        "output": "c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065"
+      },
+      "expected_output": "c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "1048576"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-1",
+      "seed_hex": "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+      "scenario": "N",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "5081"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5081,
+        "output": "c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065"
+      },
+      "expected_output": "c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "5081"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-1",
+      "seed_hex": "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+      "scenario": "N-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "5080"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":5080,\"output\":\"c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 5080,
+        "output": "c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065"
+      },
+      "expected_output": "c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "5080"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":5080,\"output\":\"c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-1",
+      "seed_hex": "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+      "scenario": "4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "4096"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      },
+      "expected_output": "c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "4096"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-1",
+      "seed_hex": "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+      "scenario": "0",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 0,
+        "output": ""
+      },
+      "expected_output": "c8c886b8dab61bb8253a916495e0a39b0ac6291e6f0f201379e226e4e981f8e688bbb66fdf7a682abf3b7afc3a3c8a2d1c220c8dded1decbcff4002405047544ac460a9dac1ef4e1547268298ab6735e3eb160aa691433a1d0d07b29ba020325b3ba419f0629fd902973cf9a02d6e81bd209960dd7065a24cc06cd414d16cb38244552bae3f764e48b9683454525e602e5434fd6272c12deec9b89d8ad360b1fde0a42b966dfa1f8f7565c58e91691db164ec5498819f5e1dac59526e0d2958d936a875fe76ef065",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "1c0baddf95cfb619d55b796c76587a79e87b5ee6493ad700d5b8b912d63ba30c",
+        "0"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-2",
+      "seed_hex": "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+      "scenario": "full",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "1048576"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5081,
+        "output": "d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f"
+      },
+      "expected_output": "d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "1048576"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-2",
+      "seed_hex": "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+      "scenario": "N",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "5081"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5081,
+        "output": "d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f"
+      },
+      "expected_output": "d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "5081"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-2",
+      "seed_hex": "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+      "scenario": "N-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "5080"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":5080,\"output\":\"d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 5080,
+        "output": "d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f"
+      },
+      "expected_output": "d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "5080"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":5080,\"output\":\"d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-2",
+      "seed_hex": "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+      "scenario": "4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "4096"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      },
+      "expected_output": "d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "4096"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-2",
+      "seed_hex": "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+      "scenario": "0",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 0,
+        "output": ""
+      },
+      "expected_output": "d006a6965148ba42f8ec29ddadebc0c5ec3754abdc738e88a6b8bc25b2fd37d5d4f34127a3ac7fd501b271a4cfc4f2862df86c5302c9e67ee50fbb331d89d83b55e6021581744604a48f6872870ef9bc9417aeaad4ab512463028d35b3a6b3b28332fc9572eba8b08d920d9626f5e5a9efe32e2ab04ea0f6a52e8579bb4bf33b8fbffae3cd9ae2ec009bf2ae54f197abf8d2a4802646a5f86e89c8dc702b03a1a6bf5a139e74b9ede99e0bf3eafc9969397eca06ea0b87bd1ebb69da9501c8e5387da5e10492c08f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "5faf3cf6ce2364504245a5de5553109c129f06adb57ce4446a6b54e828a129b7",
+        "0"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-3",
+      "seed_hex": "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+      "scenario": "full",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "1048576"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5081,
+        "output": "6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a"
+      },
+      "expected_output": "6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "1048576"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-3",
+      "seed_hex": "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+      "scenario": "N",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "5081"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5081,
+        "output": "6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a"
+      },
+      "expected_output": "6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "5081"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-3",
+      "seed_hex": "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+      "scenario": "N-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "5080"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":5080,\"output\":\"6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 5080,
+        "output": "6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a"
+      },
+      "expected_output": "6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "5080"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":5080,\"output\":\"6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-3",
+      "seed_hex": "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+      "scenario": "4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "4096"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      },
+      "expected_output": "6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "4096"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-3",
+      "seed_hex": "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+      "scenario": "0",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 0,
+        "output": ""
+      },
+      "expected_output": "6ff0e551d3e2bca16022c3ef40fe743efca91f5fb4b54d3e2db6227601c672f0d8573be6c5ce50305619d37f594583797f56c092b753c1e4079ea86f6277b6039d3796e762fc8bbe4b3d200114b8314d685166e5c61dde0de8e8e0b038ea6cfa96ac8e60adcdc468511d09308e9d97eb34a239d827c7702881fd13bdb7b4c39365722b4e2e0a1215643ca5cef79d721b8fa86e1025cd335501ad043d604d2616bf9458b43c4dd2ea251c8a80ad7854882bbbed4c2b1cae369b227e21c37a8c0454f46fe072cf360a",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "e00adfaf859930bb9ed52738b665c0d5df3c77209588c5855caa8cad0768bbf1",
+        "0"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-4",
+      "seed_hex": "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+      "scenario": "full",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "1048576"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5081,
+        "output": "8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f"
+      },
+      "expected_output": "8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "1048576"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-4",
+      "seed_hex": "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+      "scenario": "N",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "5081"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": true,
+        "retired": 5081,
+        "output": "8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f"
+      },
+      "expected_output": "8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "5081"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":true,\"retired\":5081,\"output\":\"8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-4",
+      "seed_hex": "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+      "scenario": "N-1",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "5080"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":5080,\"output\":\"8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 5080,
+        "output": "8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f"
+      },
+      "expected_output": "8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "5080"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":5080,\"output\":\"8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-4",
+      "seed_hex": "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+      "scenario": "4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "4096"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 4096,
+        "output": ""
+      },
+      "expected_output": "8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "4096"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    },
+    {
+      "arm": "based-mapped-complement",
+      "seed_label": "fresh-4",
+      "seed_hex": "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+      "scenario": "0",
+      "argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "stderr": "",
+      "result": {
+        "halted": false,
+        "retired": 0,
+        "output": ""
+      },
+      "expected_output": "8514b05248232631eec69d6888fd8391f036a566a0739990ba6edafdf18d74255a1d0c8dfddc28c52f700774bc5b4459981ed655e3b1b68fa932b4b0df3213424e073d2aad9eaa4cf38784ca0c5e81a71b065b36a99e6e2989b789c4d97d3e521ed5ad36a3ce7d8f05cbf3431f18561bde617ff81bccb046da8e4f950cc14f42fc82bc2cdc8b002694e194d4211345e91f250eca116bedace3084515cea9177dbe483e7dbffc543032420c9ae2e0bcc6ffb9a85f4a53e729e9698a7c0d26ccc01e5d24a2ee38bd4f",
+      "normalize_argv": [
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf",
+        "ff42b779ef4019464054559c7c297d432865e86f4ea9b223cf4eb78a6a498b6d",
+        "0"
+      ],
+      "normalize_returncode": 0,
+      "normalize_stdout": "{\"halted\":false,\"retired\":0,\"output\":\"\"}\n",
+      "normalize_stderr": ""
+    }
+  ],
+  "output_canaries": "truncated and last-byte-flipped observations refused per full run",
+  "scope": "native interpreter correctness and diagnostic count only; security and official QEMU/FIPS outside verdicts open"
+}
