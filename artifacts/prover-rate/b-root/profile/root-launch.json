@@ -1,0 +1,6 @@
+{
+  "pid": 224149,
+  "source": "52c15195e372abcd736577d2a987f2ce7631dbd6",
+  "script": "/home/agent/workspace/profile-root/artifacts/prover-rate/b-root/profile/pipeline.py",
+  "retention": "root-owned detached native process; auto-archives completion to restricted disco ref"
+}
