@@ -1,0 +1,199 @@
+// ORIGINAL crates/mprove/src/memshape256.rs:97..99 file_sha256=ffb7af81ca1ef353c98ad97b2f029836fc76ee04a6fd6efab6366f628633a2e3
+fn challenge_fld(tr: &mut Transcript, d: u32) -> K {
+    tr.challenge_field256(d)
+}
+
+// ORIGINAL crates/mprove/src/memshape256.rs:166..182 file_sha256=ffb7af81ca1ef353c98ad97b2f029836fc76ee04a6fd6efab6366f628633a2e3
+fn round_degree(inst: &SumcheckInstance, v: usize) -> usize {
+    let mut d = 0;
+    for p in &inst.products {
+        let mut deg = 0;
+        for f in &p.factors {
+            match f {
+                Factor::Table(t) => deg += t.vars.contains(&v) as usize,
+                Factor::Eq { tau, first_var } => {
+                    deg += (*first_var..first_var + tau.len()).contains(&v) as usize
+                }
+                Factor::Const(_) => {}
+            }
+        }
+        d = d.max(deg);
+    }
+    d
+}
+
+// ORIGINAL crates/mprove/src/memshape256.rs:357..419 file_sha256=ffb7af81ca1ef353c98ad97b2f029836fc76ee04a6fd6efab6366f628633a2e3
+pub fn sc_verify_bound(
+    tr: &mut Transcript,
+    d: u32,
+    inst: &SumcheckInstance,
+    proof: &SumcheckProof,
+) -> Result<Vec<K>, String> {
+    if proof.rounds.len() != inst.num_vars {
+        return Err("round count mismatch".into());
+    }
+    let mut expected = inst.claim;
+    let mut rho = Vec::with_capacity(inst.num_vars);
+    for (v, msg) in proof.rounds.iter().enumerate() {
+        let deg = round_degree(inst, v);
+        if msg.0.is_empty() || msg.0.len() > deg + 1 {
+            return Err(format!("round {v} degree out of bounds"));
+        }
+        absorb_flds(tr, d, &msg.0);
+        let p0 = msg.0[0];
+        let p1 = eval_poly(&msg.0, K::ONE);
+        if add(p0, p1) != expected {
+            return Err(format!("round {v} does not telescope"));
+        }
+        let r = challenge_fld(tr, d);
+        rho.push(r);
+        expected = eval_poly(&msg.0, r);
+    }
+    let required: std::collections::BTreeSet<_> = inst
+        .products
+        .iter()
+        .flat_map(|p| p.factors.iter())
+        .filter_map(|f| {
+            if let Factor::Table(t) = f {
+                Some(t.id)
+            } else {
+                None
+            }
+        })
+        .collect();
+    let ids: Vec<_> = proof.claims.iter().map(|c| c.id).collect();
+    if ids != required.iter().copied().collect::<Vec<_>>() {
+        return Err("terminal claim inventory/order".into());
+    }
+    let claim_map: std::collections::HashMap<usize, K> =
+        proof.claims.iter().map(|c| (c.id, c.value)).collect();
+    let mut total: K = K::ZERO;
+    for p in &inst.products {
+        let mut acc: K = K::ONE;
+        for f in &p.factors {
+            let val = match f {
+                Factor::Table(t) => *claim_map.get(&t.id).ok_or("missing table claim")?,
+                Factor::Eq { tau, first_var } => eq(tau, &rho[*first_var..first_var + tau.len()]),
+                Factor::Const(c) => *c,
+            };
+            acc = mul(acc, val);
+        }
+        total = add(total, acc);
+    }
+    if total != expected {
+        return Err("final product does not match the carried sum".into());
+    }
+    absorb_claims(tr, d, &proof.claims);
+    Ok(rho)
+}
+
+// ORIGINAL crates/mprove/src/memshape256.rs:433..490 file_sha256=ffb7af81ca1ef353c98ad97b2f029836fc76ee04a6fd6efab6366f628633a2e3
+pub fn onehot_verify(
+    tr: &mut Transcript,
+    comp_w: usize,
+    n: usize,
+    proof: &OnehotSc,
+) -> Result<(), String> {
+    let params = delta_params(tr, comp_w);
+    if params.r != proof.r || params.r_prime != proof.r_prime || params.big_c != proof.big_c {
+        return Err("∆⋆ params mismatch".into());
+    }
+    let rho = challenge_vec(tr, dom::TWIST, n);
+    // Structure-only placeholders: sc_verify_bound reads ids/vars and the
+    // CLAIM VALUES, never table contents — the old vec![K::ZERO; 1<<n] zero
+    // tables (a per-T allocation per component per sequence) are pure
+    // cost. The checked equations are unchanged.
+    let ph0 = TableFactor {
+        id: 0,
+        vars: (0..n).collect(),
+        vals: Vec::new(),
+    };
+    let ph1 = TableFactor {
+        id: 1,
+        vars: (0..n).collect(),
+        vals: Vec::new(),
+    };
+    let inst = SumcheckInstance {
+        num_vars: n,
+        claim: K::ZERO,
+        products: vec![
+            Product {
+                factors: vec![
+                    Factor::Eq {
+                        tau: rho.clone(),
+                        first_var: 0,
+                    },
+                    Factor::Table(ph0.clone()),
+                    Factor::Table(ph0.clone()),
+                    Factor::Table(ph0),
+                ],
+            },
+            Product {
+                factors: vec![
+                    Factor::Eq {
+                        tau: rho,
+                        first_var: 0,
+                    },
+                    Factor::Const(proof.big_c),
+                    Factor::Table(ph1),
+                ],
+            },
+        ],
+    };
+    let got = sc_verify_bound(tr, dom::TWIST, &inst, &proof.sc.sc)?;
+    if got != proof.sc.rho {
+        return Err("∆⋆ ρ* mismatch".into());
+    }
+    Ok(())
+}
+
+// ORIGINAL crates/mprove/src/memshape256.rs:494..524 file_sha256=ffb7af81ca1ef353c98ad97b2f029836fc76ee04a6fd6efab6366f628633a2e3
+pub fn nonempty_verify(
+    tr: &mut Transcript,
+    w: usize,
+    n: usize,
+    proof: &BoundSc,
+) -> Result<(), String> {
+    let rho = challenge_vec(tr, dom::TWIST, n);
+    // Structure-only (see onehot_verify): no table values enter the check.
+    let inst = SumcheckInstance {
+        num_vars: w + n,
+        claim: K::ONE,
+        products: vec![Product {
+            factors: vec![
+                Factor::Eq {
+                    tau: rho,
+                    first_var: w,
+                },
+                Factor::Table(TableFactor {
+                    id: 0,
+                    vars: (0..w + n).collect(),
+                    vals: Vec::new(),
+                }),
+            ],
+        }],
+    };
+    let got = sc_verify_bound(tr, dom::TWIST, &inst, &proof.sc)?;
+    if got != proof.rho {
+        return Err("nonempty ρ* mismatch".into());
+    }
+    Ok(())
+}
+
+// ORIGINAL crates/mprove/src/memshape256.rs:702..717 file_sha256=ffb7af81ca1ef353c98ad97b2f029836fc76ee04a6fd6efab6366f628633a2e3
+fn delta_params(tr: &mut Transcript, w: usize) -> DeltaParams {
+    loop {
+        let r = challenge_vec(tr, dom::TWIST, w);
+        let c: Vec<K> = r.iter().map(|&x| K::ONE.add(x).add(x.square())).collect();
+        if c.iter().any(|x| x.is_zero()) {
+            continue;
+        }
+        let r_prime = r
+            .iter()
+            .zip(&c)
+            .map(|(&x, &d)| x.square().mul(x).mul(d.inv()))
+            .collect();
+        let big_c = c.iter().fold(K::ONE, |a, &x| a.mul(x));
+        return DeltaParams { r, r_prime, big_c };
+    }
+}

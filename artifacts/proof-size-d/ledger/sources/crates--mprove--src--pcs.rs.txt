@@ -1,0 +1,168 @@
+// ORIGINAL crates/mprove/src/pcs.rs:44..82 file_sha256=1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969
+pub fn mosaic_layout_for(
+    a_rom: u32,
+    log_t: u32,
+    extra: &[(u32, usize)], // (component code, log_len) after segments
+) -> Result<(MosaicLayout, Vec<u32>, usize), String> {
+    let layout = marith::layout::Layout::new(a_rom, 30, log_t);
+    let base_l = log_t as usize + layout.log_total_cols() as usize;
+    let scs = layout.seg_subcubes();
+    let mut comp_lens: Vec<usize> = scs
+        .iter()
+        .map(|sc| log_t as usize + sc.log_len as usize)
+        .collect();
+    let mut codes: Vec<u32> = scs.iter().map(|sc| sc.id.unwrap().code()).collect();
+    for (code, len) in extra {
+        comp_lens.push(*len);
+        codes.push(*code);
+    }
+    let mut l = base_l;
+    // Fresh-ELF battery: the AUX_OHF component is lt + a_rom wide, which can
+    // EXCEED base_l (log_t + log_total_cols) for a_rom past the manifest
+    // workloads (a_rom=15, log_t=6: OHF 21 > base 19) — start the search at
+    // the largest component so the first feasible l is found (the layout
+    // stays a deterministic function of (a_rom, log_t, extra)).
+    if let Some(&mx) = comp_lens.iter().max() {
+        l = l.max(mx);
+    }
+    let l0 = l;
+    loop {
+        if let Ok(ml) = MosaicLayout::with_log_len(&comp_lens, l) {
+            return Ok((ml, codes, l));
+        }
+        if l >= l0 + 2 || l >= 62 {
+            return Err(format!(
+                "mosaic layout does not close for a_rom={a_rom} log_t={log_t} at l={l}"
+            ));
+        }
+        l += 1;
+    }
+}
+
+// ORIGINAL crates/mprove/src/pcs.rs:1366..1420 file_sha256=1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969
+pub fn open_bit_table_claims(
+    bits: &[u8],
+    claims: &[(Vec<F256>, F256)], // (point over the BIT cube, value)
+    params_log_len: u32,
+    ts: &mut Transcript,
+) -> Result<(BitTableOpening, [u8; 32]), String> {
+    let log_len = bits.len().trailing_zeros() as usize;
+    if bits.len() != 1usize << log_len {
+        return Err("bit table not a power-of-two length".into());
+    }
+    if log_len < PACK_VARS + 1 {
+        return Err("bit table too small for the ring switch".into());
+    }
+    let layout = MosaicLayout::with_log_len(&[log_len], log_len)
+        .map_err(|e| format!("bit-table layout: {e}"))?;
+    // Tiny-program geometry: the committed table is zero-padded to the mpcs
+    // minimum (2^13 bits) while the stage emits claims over the LOGICAL cube
+    // (e.g. ROM: a_rom + width vars, 11-12 wide at a_rom 3-4). The padding
+    // is a zero-extension in the HIGH variables, so the MLE of the padded
+    // table at (r, 0...0) equals the claim — pad the points, batch at the
+    // table's own width. Full-width claims (every a_rom >= 5 ROM, all RAM0)
+    // are unaffected: the pad is a no-op there.
+    let mclaims: Vec<(usize, Vec<F256>, F256)> = claims
+        .iter()
+        .map(|(p, v)| {
+            if p.len() > log_len {
+                return Err(format!(
+                    "bit-table claim point {} vars exceeds table 2^{log_len}",
+                    p.len()
+                ));
+            }
+            let mut pt = p.clone();
+            pt.resize(log_len, F256::ZERO);
+            Ok((0, pt, *v))
+        })
+        .collect::<Result<_, String>>()?;
+    let packed = mpcs::ringswitch::pack_bits(bits);
+    // [route A] bit-table commitments (ROM/RAM0 openings against the
+    // preprocess vk roots) stay on the subspace-Lagrange encoder: their
+    // roots are in the vk, which must not move across the tensor landing.
+    let lig_params = params_for_log_len_lagrange((log_len - PACK_VARS) as u32);
+    let (cm, matrix) = mpcs::commit::commit(&packed, &lig_params);
+    ts.absorb_bytes(dom::PCS, &cm);
+    for (p, v) in claims {
+        for &r in p.iter() {
+            ts.absorb_field256(dom::MOSAIC, r);
+        }
+        ts.absorb_field256(dom::MOSAIC, *v);
+    }
+    let batch = mosaic_prove_batch(ts, &layout, bits, &mclaims);
+    let (rs, r_eval, v_eval) = prove_ringswitch_with_eval(ts, bits, &batch.r_G, batch.v_G);
+    let mut prover = LigeritoProver::with_matrix(lig_params, packed, matrix);
+    let lig = prover.open(ts, &r_eval, v_eval);
+    Ok((BitTableOpening { batch, rs, lig }, cm))
+}
+
+// ORIGINAL crates/mprove/src/pcs.rs:1422..1490 file_sha256=1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969
+pub fn verify_bit_table_claims(
+    claims: &[(Vec<F256>, F256)],
+    cm: &[u8; 32],
+    opening: &BitTableOpening,
+    params_log_len: u32,
+    ts: &mut Transcript,
+) -> Result<(), String> {
+    let n = claims.len();
+    if n == 0 {
+        return Err("no claims".into());
+    }
+    // The committed table's log-len is pinned by the preprocess params
+    // (params cover 2^log_len bits packed 128/K), NOT by the claims: at
+    // tiny shapes the table is zero-padded past the claims' logical cube
+    // and the batch runs at the TABLE width (see open_bit_table_claims).
+    let log_len = params_log_len as usize + PACK_VARS;
+    for (p, _) in claims {
+        if p.len() > log_len {
+            return Err(format!(
+                "bit-table claim point {} vars exceeds table 2^{log_len}",
+                p.len()
+            ));
+        }
+    }
+    let layout = MosaicLayout::with_log_len(&[log_len], log_len)
+        .map_err(|e| format!("bit-table layout: {e}"))?;
+    check_derived_security(&params_for_log_len(params_log_len))?;
+    let mclaims: Vec<(usize, Vec<F256>, F256)> = claims
+        .iter()
+        .map(|(p, v)| {
+            let mut pt = p.clone();
+            pt.resize(log_len, F256::ZERO);
+            (0, pt, *v)
+        })
+        .collect();
+    ts.absorb_bytes(dom::PCS, cm);
+    for (p, v) in claims {
+        for &r in p.iter() {
+            ts.absorb_field256(dom::MOSAIC, r);
+        }
+        ts.absorb_field256(dom::MOSAIC, *v);
+    }
+    let r_g_derived = mosaic_verify_batch(
+        ts,
+        &layout,
+        &mclaims,
+        &opening.batch.round_msgs,
+        opening.batch.v_G,
+    )
+    .map_err(|e| format!("bit-table batch: {e}"))?;
+    if r_g_derived != opening.batch.r_G {
+        return Err("bit-table: echoed r_G != redrawn round challenges".into());
+    }
+    let (r_eval, v_eval) = check_ringswitch(ts, &opening.batch.r_G, opening.batch.v_G, &opening.rs)
+        .map_err(|e| format!("bit-table ring switch: {e}"))?;
+    let ok = lig_verify(
+        &params_for_log_len_lagrange(params_log_len),
+        cm,
+        &r_eval,
+        v_eval,
+        &opening.lig,
+        ts,
+    );
+    if ok {
+        Ok(())
+    } else {
+        Err("bit-table Ligerito argument rejected".into())
+    }
+}

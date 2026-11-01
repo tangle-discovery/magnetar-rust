@@ -1,0 +1,37 @@
+// ORIGINAL crates/mprove/src/state_continuity.rs:67..79 file_sha256=85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1
+fn points(ts: &mut Transcript, log_t: u32, width: u32, initial: u128)
+    -> Result<(Vec<F256>, Vec<F256>, Vec<F256>), String>
+{
+    let (_, column_vars) = shape(log_t, width, initial)?;
+    ts.absorb_bytes(dom::TWIST, b"Magnetar/StateContinuity/v1");
+    ts.absorb_u32(dom::TWIST, log_t);
+    ts.absorb_u32(dom::TWIST, width);
+    ts.absorb_field256(dom::TWIST, F256::from_k(K(initial)));
+    let column: Vec<_> = (0..column_vars).map(|_| ts.challenge_field256(dom::TWIST)).collect();
+    let row: Vec<_> = (0..log_t).map(|_| ts.challenge_field256(dom::TWIST)).collect();
+    let weights = mpoly::eq_table256(&column);
+    Ok((column, row, weights))
+}
+
+// ORIGINAL crates/mprove/src/state_continuity.rs:150..170 file_sha256=85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1
+pub fn verify(ts: &mut Transcript, log_t: u32, width: u32, initial: u128,
+              proof: &StateContinuityProof) -> Result<Vec<ComponentClaim>, String> {
+    shape(log_t, width, initial)?;
+    if proof.rounds.len() != log_t as usize { return Err("state continuity round count".into()); }
+    let (column, row, cw) = points(ts, log_t, width, initial)?;
+    let at_zero = row.iter().fold(F256::ONE, |v, &r| v.mul(F256::ONE.add(r)));
+    let expected = proof.input_value.add(at_zero.mul(fold_word(initial, &cw)));
+    ts.absorb_field256(dom::TWIST, proof.input_value);
+    let mut check = SumcheckVerifier::new(expected, log_t as usize);
+    let mut output_point = Vec::with_capacity(log_t as usize);
+    for (i, coeff) in proof.rounds.iter().enumerate() {
+        check.verify_sum(coeff, 2).map_err(|e| e.to_string())?;
+        let r = round_challenge(ts, i, coeff);
+        check.fold(coeff, r);
+        output_point.push(r);
+    }
+    check.final_check(proof.output_value.mul(successor_eq_eval(&row, &output_point)?))
+        .map_err(|e| e.to_string())?;
+    ts.absorb_field256(dom::TWIST, proof.output_value);
+    Ok(claims(&column, &row, &output_point, proof.input_value, proof.output_value))
+}

@@ -1,0 +1,211 @@
+// ORIGINAL crates/mprove/src/memwire_stages256.rs:88..94 file_sha256=bf94c2591a7cfd93b4fdfdf31a4c02a1eb2e4d1943050ea67837e012c07b7d5c
+fn ph(id: usize, vars: Vec<usize>) -> Factor {
+    Factor::Table(TableFactor {
+        id,
+        vars,
+        vals: Vec::new(),
+    })
+}
+
+// ORIGINAL crates/mprove/src/memwire_stages256.rs:219..255 file_sha256=bf94c2591a7cfd93b4fdfdf31a4c02a1eb2e4d1943050ea67837e012c07b7d5c
+pub fn state_stage_verify(
+    tr: &mut Transcript,
+    retired: u32,
+    nw: usize,
+    n: usize,
+    proof: &StateStageProof,
+) -> Result<(Vec<K>, Vec<(u32, K)>), String> {
+    tr.absorb_bytes(dom::TWIST, b"Magnetar/StateFinal/F256/v2");
+    if proof.rounds.len() != n || proof.bits.len() != nw {
+        return Err("state shape mismatch".into());
+    }
+    let claim: K = field(1u128 | ((retired as u128) << 1));
+    let mut expected = claim;
+    let mut rho = Vec::with_capacity(n);
+    for (v, r) in proof.rounds.iter().enumerate() {
+        // p(x) = c0 + x·c1: telescope p(0)+p(1) = c1, carry p(ch) = c0+ch·c1.
+        if add(r[0], add(r[0], r[1])) != expected {
+            return Err(format!("state round {v} does not telescope"));
+        }
+        absorb_flds(tr, dom::TWIST, &[r[0], r[1]]);
+        let ch = challenge_fld(tr, dom::TWIST);
+        rho.push(ch);
+        expected = add(r[0], mul(ch, r[1]));
+    }
+    absorb_flds(tr, dom::TWIST, &proof.bits);
+    let mut acc: K = K::ZERO;
+    for (k, &b) in proof.bits.iter().enumerate() {
+        acc = add(acc, mul(1u128 << k, b));
+    }
+    if acc != expected {
+        return Err("state packed identity failed".into());
+    }
+    Ok((
+        rho,
+        (0..nw as u32).zip(proof.bits.iter().copied()).collect(),
+    ))
+}
+
+// ORIGINAL crates/mprove/src/memwire_stages256.rs:1010..1083 file_sha256=bf94c2591a7cfd93b4fdfdf31a4c02a1eb2e4d1943050ea67837e012c07b7d5c
+pub fn shift_stage_verify(
+    tr: &mut Transcript,
+    n: usize,
+    proof: &ShiftStageProof,
+) -> Result<ShiftChecks, String> {
+    tr.absorb_bytes(dom::ROUTER, b"Magnetar/RouterShift/F256/v2");
+    let r_o = challenge_vec(tr, dom::ROUTER, 6);
+    let r_j = challenge_vec(tr, dom::ROUTER, n);
+    absorb_fld(tr, dom::ROUTER, proof.y_claim);
+    let jj = 21;
+    let inst = SumcheckInstance {
+        num_vars: jj + n,
+        claim: proof.y_claim,
+        products: vec![Product {
+            factors: vec![
+                ph(0, (8..15).chain(jj..jj + n).collect()),
+                ph(1, (0..4).chain(jj..jj + n).collect()),
+                ph(2, (4..8).chain(jj..jj + n).collect()),
+                ph(3, (0..21).collect()),
+                Factor::Eq {
+                    tau: r_o.clone(),
+                    first_var: 15,
+                },
+                Factor::Eq {
+                    tau: r_j.clone(),
+                    first_var: jj,
+                },
+            ],
+        }],
+    };
+    let rho = sc_verify_bound(tr, dom::ROUTER, &inst, &proof.sc.sc)?;
+    if rho != proof.sc.rho {
+        return Err("shift rho* mismatch".into());
+    }
+    let x_claim = proof.sc.claim(0)?;
+    let qlo_claim = proof.sc.claim(1)?;
+    let qhi_claim = proof.sc.claim(2)?;
+    let r_claim = proof.sc.claim(3)?;
+    if r_claim != wired_rsh_mle(&rho[..21]) {
+        return Err("shift R claim != public Rsh".into());
+    }
+    absorb_fld(tr, dom::ROUTER, proof.rs1v_claim);
+    if x_claim != mul(add(1, rho[14]), proof.rs1v_claim) {
+        return Err("shift X claim does not match Rs1v".into());
+    }
+    absorb_flds(tr, dom::ROUTER, &proof.hlo_lanes);
+    absorb_flds(tr, dom::ROUTER, &proof.hhi_lanes);
+    if proof.hlo_lanes.len() != 16 || proof.hhi_lanes.len() != 16 {
+        return Err("shift lane claim count".into());
+    }
+    let mut cl: K = K::ZERO;
+    for l in 0..16 {
+        cl = add(cl, mul(eq4(&rho[0..4], l), proof.hlo_lanes[l]));
+    }
+    if cl != qlo_claim {
+        return Err("Qlo claim vs hlo lanes".into());
+    }
+    let mut ch: K = K::ZERO;
+    for l in 0..16 {
+        ch = add(ch, mul(eq4(&rho[4..8], l), proof.hhi_lanes[l]));
+    }
+    if ch != qhi_claim {
+        return Err("Qhi claim vs hhi lanes".into());
+    }
+    Ok(ShiftChecks {
+        rho,
+        r_o,
+        r_j,
+        y_claim: proof.y_claim,
+        rs1v_claim: proof.rs1v_claim,
+        hlo_lanes: proof.hlo_lanes.clone(),
+        hhi_lanes: proof.hhi_lanes.clone(),
+    })
+}
+
+// ORIGINAL crates/mprove/src/memwire_stages256.rs:1632..1717 file_sha256=bf94c2591a7cfd93b4fdfdf31a4c02a1eb2e4d1943050ea67837e012c07b7d5c
+pub fn store_stage_verify(
+    tr: &mut Transcript,
+    fq: &[K],
+    fj: &[K],
+    claim: K,
+    n: usize,
+    proof: &StoreStageProof,
+) -> Result<StoreChecks, String> {
+    tr.absorb_bytes(dom::ROUTER, b"Magnetar/RouterStore/F256/v2");
+    if fq.len() != 6 || fj.len() != n || proof.lb.len() != 5 {
+        return Err("store statement/column dimensions".into());
+    }
+    let jj = 12;
+    let inst = SumcheckInstance {
+        num_vars: jj + n,
+        claim,
+        products: vec![Product {
+            factors: vec![
+                ph(0, (2..9).chain(jj..jj + n).collect()),
+                ph(1, (jj..jj + n).collect()),
+                ph(2, {
+                    let mut v = vec![0usize];
+                    v.extend(jj..jj + n);
+                    v
+                }),
+                ph(3, {
+                    let mut v = vec![1usize];
+                    v.extend(jj..jj + n);
+                    v
+                }),
+                ph(4, {
+                    let mut v = vec![9usize];
+                    v.extend(jj..jj + n);
+                    v
+                }),
+                ph(5, {
+                    let mut v = vec![10usize];
+                    v.extend(jj..jj + n);
+                    v
+                }),
+                ph(6, {
+                    let mut v = vec![11usize];
+                    v.extend(jj..jj + n);
+                    v
+                }),
+                ph(7, (0..12).collect()),
+                Factor::Eq {
+                    tau: fj.to_vec(),
+                    first_var: jj,
+                },
+            ],
+        }],
+    };
+    let rho = sc_verify_bound(tr, dom::ROUTER, &inst, &proof.sc.sc)?;
+    if rho != proof.sc.rho {
+        return Err("store rho* mismatch".into());
+    }
+    if proof.lb.len() != 5 {
+        return Err("store lowbits claim count".into());
+    }
+    if proof.sc.claim(7)? != rc_mle(fq, &rho[0..12]) {
+        return Err("store Rc claim != public".into());
+    }
+    absorb_flds(tr, dom::ROUTER, &proof.lb);
+    if proof.sc.claim(2)? != add(add(1, rho[0]), proof.lb[3]) {
+        return Err("Wb0 vs lowbits".into());
+    }
+    if proof.sc.claim(3)? != add(add(1, rho[1]), proof.lb[4]) {
+        return Err("Wb1 vs lowbits".into());
+    }
+    if proof.sc.claim(4)? != add(add(1, rho[9]), proof.lb[0]) {
+        return Err("Ab0 vs lowbits".into());
+    }
+    if proof.sc.claim(5)? != add(add(1, rho[10]), proof.lb[1]) {
+        return Err("Ab1 vs lowbits".into());
+    }
+    if proof.sc.claim(6)? != add(add(1, rho[11]), proof.lb[2]) {
+        return Err("Ab2 vs lowbits".into());
+    }
+    Ok(StoreChecks {
+        rho,
+        g_claim: proof.sc.claim(1)?,
+        x_claim: proof.sc.claim(0)?,
+        lb: proof.lb.clone(),
+    })
+}

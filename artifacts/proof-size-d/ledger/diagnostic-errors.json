@@ -1,0 +1,56 @@
+[
+  {
+    "argv": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "exit": 127,
+    "stderr": "/bin/bash: line 1: cargo: command not found",
+    "next_route": "install Rust1.90.0 user-scoped via rustup; succeeded"
+  },
+  {
+    "argv": [
+      "/home/agent/.cargo/bin/cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "exit": 101,
+    "stderr": "could not execute process sccache ... rustc -vV; No such file or directory",
+    "next_route": "RUSTC_WRAPPER=; locked offline build succeeded"
+  },
+  {
+    "argv": [
+      "python3",
+      "artifacts/proof-size-d/ledger/collect-native.py"
+    ],
+    "error": "missing wire imports and panic=abort in diagnostic wrapper",
+    "evidence": [
+      "native-first-error.log",
+      "native-panic-error.log"
+    ],
+    "next_route": "wrapper imports wire API and matches release panic strategy; eight-case native probe succeeds"
+  },
+  {
+    "argv": [
+      "python3",
+      "artifacts/proof-size-d/ledger/capture-input.py"
+    ],
+    "error": "generic Rust function name unsupported by initial extractor regex",
+    "next_route": "parse optional generic parameter list;69functions captured"
+  },
+  {
+    "argv": [
+      "python3",
+      "scripts/security-ledger-d.py",
+      "--repo",
+      "."
+    ],
+    "error": "both arguments should be Rational instances",
+    "next_route": "convert serialized numerator/denominator strings to int; audit succeeds"
+  }
+]

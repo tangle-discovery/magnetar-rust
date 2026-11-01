@@ -1,0 +1,45 @@
+error[E0425]: cannot find function `put_u32` in this scope
+    --> /home/agent/workspace/repo/artifacts/proof-size-d/ledger/shape-probe.rs:1438:5
+     |
+1438 |     put_u32(&mut b, p.scs.len() as u32);
+     |     ^^^^^^^ not found in this scope
+     |
+help: consider importing this function
+     |
+ 887 + use mprove::wire::put_u32;
+     |
+
+error[E0425]: cannot find function `put_u32` in this scope
+    --> /home/agent/workspace/repo/artifacts/proof-size-d/ledger/shape-probe.rs:1441:9
+     |
+1441 |         put_u32(&mut b, sub.len() as u32);
+     |         ^^^^^^^ not found in this scope
+     |
+help: consider importing this function
+     |
+ 887 + use mprove::wire::put_u32;
+     |
+
+error[E0433]: failed to resolve: use of undeclared type `SectionReader`
+    --> /home/agent/workspace/repo/artifacts/proof-size-d/ledger/shape-probe.rs:1447:18
+     |
+1447 |     let mut sr = SectionReader::new(bytes);
+     |                  ^^^^^^^^^^^^^ use of undeclared type `SectionReader`
+     |
+help: consider importing this struct
+     |
+ 887 + use mprove::wire::SectionReader;
+     |
+
+error: aborting due to 3 previous errors
+
+Some errors have detailed explanations: E0425, E0433.
+For more information about an error, try `rustc --explain E0425`.
+Traceback (most recent call last):
+  File "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/collect-native.py", line 148, in <module>
+    subprocess.run(command, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/agent/.cargo/bin/rustc', '--edition=2021', '-O', '-Awarnings', '/home/agent/workspace/repo/artifacts/proof-size-d/ledger/shape-probe.rs', '-L', 'dependency=/home/agent/workspace/repo/target/release/deps', '-o', '/home/agent/workspace/repo/artifacts/proof-size-d/ledger/shape-probe', '--extern', 'mprove=/home/agent/workspace/repo/target/release/deps/libmprove-aa22e30e403cd44a.rlib', '--extern', 'mfield=/home/agent/workspace/repo/target/release/deps/libmfield-f7c92ff9c4969fec.rlib', '--extern', 'mhash=/home/agent/workspace/repo/target/release/deps/libmhash-ad046c072c81bc49.rlib', '--extern', 'msumcheck=/home/agent/workspace/repo/target/release/deps/libmsumcheck-19313e9f45c54198.rlib', '--extern', 'mpoly=/home/agent/workspace/repo/target/release/deps/libmpoly-0111543d2c556284.rlib', '--extern', 'marith=/home/agent/workspace/repo/target/release/deps/libmarith-b0cfdddfbad0d095.rlib', '--extern', 'mvm=/home/agent/workspace/repo/target/release/deps/libmvm-8e3e8785e0f923d0.rlib', '--extern', 'mpcs=/home/agent/workspace/repo/target/release/deps/libmpcs-f767d63fb4af71b7.rlib', '--extern', 'mspartan=/home/agent/workspace/repo/target/release/deps/libmspartan-96df263b05f7dc99.rlib']' returned non-zero exit status 1.

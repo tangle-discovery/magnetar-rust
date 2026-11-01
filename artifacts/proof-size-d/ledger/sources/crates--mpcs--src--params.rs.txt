@@ -1,0 +1,104 @@
+// ORIGINAL crates/mpcs/src/params.rs:194..199 file_sha256=9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f
+pub fn partial_levels(p: &LigeritoParams) -> usize {
+    p.dims
+        .iter()
+        .filter(|&&(mu, _)| (p.queries as u64) < (1u64 << (mu + p.log_inv_rate)))
+        .count()
+}
+
+// ORIGINAL crates/mpcs/src/params.rs:220..234 file_sha256=9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f
+pub fn modeled_bytes_per_opening(p: &LigeritoParams) -> u64 {
+    let s = p.queries as u64;
+    let mut bytes: u64 = 0;
+    for (i, &(mu, nu)) in p.dims.iter().enumerate() {
+        let cols = if i == 0 { 1u64 << nu } else { 1u64 << (nu + 1) };
+        bytes += s * cols * 16; // opened rows
+        bytes += s * (mu as u64 + p.log_inv_rate as u64) * 32; // Merkle paths of length log2(2^{log_inv_rate} * 2^{mu_i})
+    }
+    let mu0 = p.dims[0].0 as u64;
+    let r = p.r() as u64;
+    bytes += 3 * 32 * mu0; // round messages: 3 F256 coefficients x mu0 rounds
+    bytes += 32 * r; // deeper-level roots absorbed during open
+    bytes += 32; // final w (F256)
+    bytes
+}
+
+// ORIGINAL crates/mpcs/src/params.rs:242..267 file_sha256=9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f
+fn admissible_schedules(n: u32) -> Vec<Vec<(u32, u32)>> {
+    let mut out = Vec::new();
+    for nu0 in 6..=8u32 {
+        if nu0 > n {
+            continue;
+        }
+        let mu0 = n - nu0;
+        let mut sched = vec![(mu0, nu0)];
+        if mu0 <= 12 {
+            out.push(sched);
+            continue;
+        }
+        extend_schedule(&mut sched, &mut out);
+    }
+    // Proven-window filter (envelope extension s9, 2026-10-21; see
+    // docs/SOUNDNESS.md "ENVELOPE EXTENSION TO n <= 36"): R <= 2 at
+    // n <= 33 — FROZEN for byte-identity of every landed shape (a global
+    // R <= 3 window would flip the chosen schedule at n = 30..33); R <= 3
+    // admitted only for 34 <= n <= 36, where the family FORCES R >= 3
+    // (mu0 >= 26 cannot bottom out at mu <= 15 in two chops of at most 5).
+    // The row-15 union at S = 149 budgets MAX_PARTIAL_LEVELS = 10 partial
+    // levels per proof (G 4 + ROM 3 + RAM0 3; 200.9 units = 2^-120.36).
+    let max_levels = if n >= 34 { 4 } else { 3 };
+    out.retain(|dims| dims.len() <= max_levels);
+    out
+}
+
+// ORIGINAL crates/mpcs/src/params.rs:272..284 file_sha256=9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f
+fn extend_schedule(sched: &mut Vec<(u32, u32)>, out: &mut Vec<Vec<(u32, u32)>>) {
+    let prev_mu = sched.last().map(|&(mu, _)| mu).unwrap_or(0);
+    for nu in 3..=5u32 {
+        let mu = prev_mu - nu;
+        sched.push((mu, nu));
+        if mu <= 15 {
+            out.push(sched.clone());
+        } else {
+            extend_schedule(sched, out);
+        }
+        sched.pop();
+    }
+}
+
+// ORIGINAL crates/mpcs/src/params.rs:289..323 file_sha256=9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f
+pub fn params_for_log_len(n: u32) -> LigeritoParams {
+    assert!(
+        n >= 6,
+        "tables shorter than 2^6 K-elements are not supported"
+    );
+    assert!(
+        n <= MAX_LOG_LEN,
+        "n = {n} outside the proven envelope: R <= 3 covers n <= {MAX_LOG_LEN} (row-15 union at S = {QUERIES} over <= {MAX_PARTIAL_LEVELS} partial levels = 2^-120.36; docs/SOUNDNESS.md ENVELOPE EXTENSION)"
+    );
+    let schedules = admissible_schedules(n);
+    let mut best: Option<(Vec<(u32, u32)>, u64)> = None;
+    for dims in schedules {
+        let candidate = LigeritoParams {
+            dims: dims.clone(),
+            queries: QUERIES,
+            log_inv_rate: LOG_INV_RATE,
+            basis: crate::rs::PcsBasis::Tensor,
+        };
+        let bytes = modeled_bytes_per_opening(&candidate);
+        let better = match &best {
+            None => true,
+            Some((b, bbytes)) => bytes < *bbytes || (bytes == *bbytes && dims < *b),
+        };
+        if better {
+            best = Some((dims, bytes));
+        }
+    }
+    let (dims, _) = best.expect("at least one admissible schedule exists for n >= 6");
+    LigeritoParams {
+        dims,
+        queries: QUERIES,
+        log_inv_rate: LOG_INV_RATE,
+        basis: crate::rs::PcsBasis::Tensor,
+    }
+}

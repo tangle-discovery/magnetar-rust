@@ -1,0 +1,246 @@
+// ORIGINAL crates/mpcs/src/evalarg.rs:70..84 file_sha256=208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d
+fn sample_queries(tr: &mut Transcript, n: usize, s: usize) -> Vec<usize> {
+    assert!(s <= n, "cannot draw {s} distinct queries from {n} rows");
+    let mut set = std::collections::BTreeSet::new();
+    while set.len() < s {
+        // Keep the established stream for all formerly working domains.
+        // n=2^32 and above must not truncate to zero (advertised n35/36).
+        let q = if let Ok(n32) = u32::try_from(n) {
+            tr.challenge_u32(dom::PCS, n32) as usize
+        } else {
+            tr.challenge_u64(dom::PCS, n as u64) as usize
+        };
+        set.insert(q);
+    }
+    set.into_iter().collect()
+}
+
+// ORIGINAL crates/mpcs/src/evalarg.rs:111..122 file_sha256=208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d
+fn round_eval(s: &[F256; 3], c: F256) -> F256 {
+    // S given by values at X = 0, 1, 2 (F256 elements 0, 1, 2 = embedded K
+    // values). Coefficients: c2 = (d2 + 2*d1) / 6, c1 = d1 + c2 with
+    // d1 = s1+s0, d2 = s2+s0.
+    let d1 = s[1].add(s[0]);
+    let d2 = s[2].add(s[0]);
+    let two = F256::from_k(K(2u128));
+    let six = F256::from_k(K(2u128).mul(K(3u128)));
+    let c2 = d2.add(d1.mul(two)).mul(six.inv());
+    let c1 = d1.add(c2);
+    s[0].add(c1.mul(c)).add(c2.mul(c).mul(c))
+}
+
+// ORIGINAL crates/mpcs/src/evalarg.rs:126..139 file_sha256=208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d
+fn enforced_from_rows(rows: &[Vec<K>], eqf: &[F256], alpha: F256) -> F256 {
+    let mut apow = F256::ONE;
+    let mut acc = F256::ZERO;
+    for row in rows {
+        assert_eq!(row.len(), eqf.len());
+        let mut dot = F256::ZERO;
+        for (a, b) in row.iter().zip(eqf.iter()) {
+            dot = dot.add(F256::from_k(*a).mul(*b));
+        }
+        acc = acc.add(apow.mul(dot));
+        apow = apow.mul(alpha);
+    }
+    acc
+}
+
+// ORIGINAL crates/mpcs/src/evalarg.rs:145..162 file_sha256=208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d
+fn enforced_from_rows_paired(rows: &[Vec<K>], eqf: &[F256], alpha: F256) -> F256 {
+    let mut apow = F256::ONE;
+    let mut acc = F256::ZERO;
+    for row in rows {
+        assert_eq!(row.len(), 2 * eqf.len());
+        let mut dot = F256::ZERO;
+        for (c, w) in eqf.iter().enumerate() {
+            let pair = F256 {
+                lo: row[2 * c],
+                hi: row[2 * c + 1],
+            };
+            dot = dot.add(w.mul(pair));
+        }
+        acc = acc.add(apow.mul(dot));
+        apow = apow.mul(alpha);
+    }
+    acc
+}
+
+// ORIGINAL crates/mpcs/src/evalarg.rs:507..676 file_sha256=208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d
+pub fn verify(
+    params: &LigeritoParams,
+    cm: &[u8; 32],
+    r: &[F256],
+    v: F256,
+    proof: &LigeritoProof,
+    tr: &mut Transcript,
+) -> bool {
+    if params.validate().is_err() {
+        return false;
+    }
+    let dims = &params.dims;
+    let (mu0, nu0) = dims[0];
+    let n = (mu0 + nu0) as usize;
+    if r.len() != n {
+        return false;
+    }
+    let rr = params.r_levels();
+    if proof.roots.len() != rr
+        || proof.rows.len() != rr + 1
+        || proof.paths.len() != rr + 1
+        || proof.rounds.len() != mu0 as usize
+    {
+        return false;
+    }
+
+    // Level 0.
+    if rr >= 1 {
+        tr.absorb_bytes(dom::PCS, &proof.roots[0]);
+    }
+    let s0 = query_count(params, 0);
+    let q0 = match sample_queries_capped(tr, codeword_rows(params, 0), s0) {
+        Some(q) => q,
+        None => return false,
+    };
+    crate::prof::mark(&format!("lig0:queries s={s0}"));
+    if proof.rows[0].len() != s0 || proof.paths[0].len() != s0 {
+        return false;
+    }
+    for (t, &q) in q0.iter().enumerate() {
+        let rb = rows_to_bytes(&proof.rows[0][t]);
+        if rb.len() != matrix_cols(params, 0) * 16 {
+            return false;
+        }
+        tr.absorb_bytes(dom::PCS, &rb);
+        if !verify_row(cm, q, &rb, &proof.paths[0][t]) {
+            return false;
+        }
+    }
+    crate::prof::mark("lig0:absorb+merkle");
+    let alpha0 = tr.challenge_field256(dom::PCS);
+    let lambda = tr.challenge_field256(dom::PCS);
+
+    // The verifier's g-table is held IMPLICITLY: the eq part folds in
+    // closed form (eq_points256 at the challenge point) and each level's
+    // Lagrange addition is a sum of at most `queries` rational rows
+    // g(k,x)*w^{-1}/(x+p_b) combined into ONE numerator/denominator pair of
+    // degree <= S and evaluated on the level's subspace by the additive
+    // FFT (see `lag_level_sum`). The materialized reference (O(S*2^mu)
+    // tables) is `g_terminal_materialized`, pinned equal by
+    // `g_closed_form_matches_materialized`.
+    let mut lag_levels: Vec<LagLevel> = Vec::with_capacity(rr + 1);
+    let xs0: Vec<K> = q0
+        .iter()
+        .map(|&q| tower::point(mu0 + params.log_inv_rate, q as u64))
+        .collect();
+    lag_levels.push(LagLevel {
+        k: mu0 as usize,
+        m: 0,
+        alpha: alpha0,
+        weight: F256::ONE,
+        xs: xs0,
+        qs: q0.iter().map(|&q| q as u64).collect(),
+        basis: params.basis,
+    });
+    let eqfold = eq_table256(&r[..nu0 as usize]);
+    let enforced0 = enforced_from_rows(&proof.rows[0], &eqfold, alpha0);
+    let mut claim = lambda.mul(v).add(enforced0);
+    crate::prof::mark("lig0:enforced+eqfold");
+
+    let mut round_idx = 0usize;
+    let mut challenges: Vec<F256> = Vec::new();
+    for i in 1..=rr {
+        let (mui, nui) = dims[i];
+        for _ in 0..nui {
+            let rp = proof.rounds[round_idx];
+            round_idx += 1;
+            if rp[0].add(rp[1]) != claim {
+                return false;
+            }
+            absorb_f256s(tr, dom::PCS, &rp);
+            let c = tr.challenge_field256(dom::PCS);
+            challenges.push(c);
+            claim = round_eval(&rp, c);
+        }
+
+        if i < rr {
+            tr.absorb_bytes(dom::PCS, &proof.roots[i]);
+        }
+        let em_rows = codeword_rows(params, i);
+        let si = query_count(params, i);
+        let qi = match sample_queries_capped(tr, em_rows, si) {
+            Some(q) => q,
+            None => return false,
+        };
+        if proof.rows[i].len() != si
+            || proof.paths[i].len() != si
+            || proof.rows[i]
+                .iter()
+                .any(|row| row.len() != matrix_cols(params, i))
+        {
+            return false;
+        }
+        // E_i's root: level 1 opened against cm_1 = proof.roots[0]; level i
+        // against proof.roots[i-1].
+        let root = &proof.roots[i - 1];
+        crate::prof::mark(&format!("lig{i}:rounds+queries s={si}"));
+        for (t, &q) in qi.iter().enumerate() {
+            let rb = rows_to_bytes(&proof.rows[i][t]);
+            tr.absorb_bytes(dom::PCS, &rb);
+            if !verify_row(root, q, &rb, &proof.paths[i][t]) {
+                return false;
+            }
+        }
+        crate::prof::mark(&format!("lig{i}:absorb+merkle"));
+        let alpha = tr.challenge_field256(dom::PCS);
+        let beta = tr.challenge_field256(dom::PCS);
+        let rsi = eq_table256(&challenges[challenges.len() - nui as usize..]);
+        let enforced = enforced_from_rows_paired(&proof.rows[i], &rsi, alpha);
+        crate::prof::mark(&format!("lig{i}:enforced+eqfold"));
+        let xs: Vec<K> = qi
+            .iter()
+            .map(|&q| tower::point(mui + params.log_inv_rate, q as u64))
+            .collect();
+        // This level's Lagrange rows attach to the table AFTER this level's
+        // nu_i binds: k = mu_i remaining variables, m = binds consumed.
+        lag_levels.push(LagLevel {
+            k: mui as usize,
+            m: challenges.len(),
+            alpha,
+            weight: beta,
+            xs,
+            qs: qi.iter().map(|&q| q as u64).collect(),
+            basis: params.basis,
+        });
+        claim = claim.add(beta.mul(enforced));
+    }
+
+    // Final rounds.
+    while round_idx < proof.rounds.len() {
+        let rp = proof.rounds[round_idx];
+        round_idx += 1;
+        if rp[0].add(rp[1]) != claim {
+            return false;
+        }
+        absorb_f256s(tr, dom::PCS, &rp);
+        let c = tr.challenge_field256(dom::PCS);
+        challenges.push(c);
+        claim = round_eval(&rp, c);
+    }
+    // Terminal: w * g == last round value at the last challenge, with the
+    // verifier's g evaluated in closed form (no materialized 2^mu0 table).
+    crate::prof::mark("lig:finalrounds");
+    let mut g_final = lambda.mul(eq_points256(&r[nu0 as usize..], &challenges));
+    for lvl in &lag_levels {
+        g_final = g_final.add(lag_level_sum(lvl, &challenges[lvl.m..]));
+        crate::prof::mark(&format!("lig:lag_sum k={}", lvl.k));
+    }
+    proof.w.mul(g_final) == claim
+}
+
+// ORIGINAL crates/mpcs/src/evalarg.rs:1329..1334 file_sha256=208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d
+fn sample_queries_capped(tr: &mut Transcript, n: usize, s: usize) -> Option<Vec<usize>> {
+    if s > n {
+        return None;
+    }
+    Some(sample_queries(tr, n, s))
+}

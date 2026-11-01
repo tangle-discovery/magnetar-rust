@@ -1,0 +1,116 @@
+// ORIGINAL crates/mprove/src/c3.rs:64..143 file_sha256=3abd276a47537413dcee89af0d428d1a1d00f945264bc6fbf3540f753693a4e9
+pub fn bind_c3_statement(
+    ts: &mut Transcript,
+    vk: &Vk,
+    input: &[u8; 32],
+    output: &[u8],
+    log_t: u32,
+    retired: u32,
+    requested_cycles: u32,
+    cm_g: &[u8; 32],
+) -> Result<(), String> {
+    crate::budget::CycleBudget::new(requested_cycles as u64)?.check_retired(retired)?;
+    vk.check_c3()?;
+    if vk.flags != 1 || log_t > 24 || (retired as u64) > (1u64 << log_t) {
+        return Err("unsupported Construction 3 statement header".into());
+    }
+    let log_l2 = output_log_l2(output)?;
+    let extra = stage_extra_lens(log_t, log_l2, vk.log_rows_rom);
+    let (ml, codes, l) = crate::pcs::mosaic_layout_for(vk.log_rows_rom, log_t, &extra)?;
+    let rom_log = (vk.log_rows_rom + vk.cols_rom.next_power_of_two().trailing_zeros()).max(13);
+    let packed_g_log = l
+        .checked_sub(mpcs::ringswitch::PACK_VARS)
+        .ok_or("G too small for ring switching")? as u32;
+    let params_logs = [packed_g_log, rom_log - 7, vk.log_words_ram - 1];
+    if params_logs
+        .iter()
+        .any(|&n| !(6..=mpcs::params::MAX_LOG_LEN).contains(&n))
+    {
+        return Err("statement PCS geometry outside the supported envelope".into());
+    }
+    let params = [
+        mpcs::params::params_for_log_len(params_logs[0]),
+        mpcs::params::params_for_log_len_lagrange(params_logs[1]),
+        mpcs::params::params_for_log_len_lagrange(params_logs[2]),
+    ];
+    check_derived_proof_union(&[&params[0], &params[1], &params[2]])
+        .map_err(|e| format!("row-15 union: {e}"))?;
+
+    ts.absorb_bytes(dom::PROOF_INIT, &vk.to_bytes());
+    // Vk155 does not serialize these engine constants. Bind their actual
+    // values and every derived schedule/basis, rather than a manifest claim.
+    ts.absorb_u32(dom::PROOF_INIT, mpcs::params::QUERIES as u32);
+    ts.absorb_u32(dom::PROOF_INIT, mpcs::params::LOG_INV_RATE);
+    ts.absorb_u32(dom::PROOF_INIT, mpcs::ringswitch::PACK_VARS as u32);
+    let mut geometry = Vec::new();
+    put_u32(&mut geometry, l as u32);
+    put_u32(&mut geometry, ml.n_components() as u32);
+    for (i, &code) in codes.iter().enumerate() {
+        put_u32(&mut geometry, code);
+        put_u32(&mut geometry, ml.log_len(i) as u32);
+        put_u32(&mut geometry, ml.suffix_len(i) as u32);
+        crate::wire::put_u64(&mut geometry, ml.suffix(i));
+    }
+    for (n, p) in params_logs.iter().zip(&params) {
+        put_u32(&mut geometry, *n);
+        put_u32(&mut geometry, p.queries as u32);
+        put_u32(&mut geometry, p.log_inv_rate);
+        put_u32(
+            &mut geometry,
+            match p.basis {
+                mpcs::rs::PcsBasis::Tensor => 0,
+                mpcs::rs::PcsBasis::Lagrange => 1,
+            },
+        );
+        put_u32(&mut geometry, p.dims.len() as u32);
+        for &(mu, nu) in &p.dims {
+            put_u32(&mut geometry, mu);
+            put_u32(&mut geometry, nu);
+        }
+    }
+    ts.absorb_bytes(dom::PROOF_INIT, &geometry);
+    ts.absorb_bytes(dom::PROOF_INIT, input);
+    ts.absorb_bytes(dom::PROOF_INIT, output);
+    // Exact requested RV64I ceiling is distinct from padded virtual geometry.
+    ts.absorb_u32(dom::PROOF_INIT, requested_cycles);
+    // Exactly the canonical on-wire magic/version/logT/retired header.
+    ts.absorb_bytes(dom::PROOF_INIT, &ProofWriter::new(log_t, retired).finish());
+    ts.absorb_u32(dom::PROOF_INIT, log_l2);
+    ts.absorb_bytes(dom::PCS, cm_g);
+    Ok(())
+}
+
+// ORIGINAL crates/mprove/src/c3.rs:1190..1222 file_sha256=3abd276a47537413dcee89af0d428d1a1d00f945264bc6fbf3540f753693a4e9
+pub fn stage_extra_lens(log_t: u32, log_l2: u32, a_rom: u32) -> Vec<(u32, usize)> {
+    let lt = log_t as usize;
+    let mut out = crate::memstages::tape_component_lens(log_t, log_l2);
+    out.push((crate::memstages::AUX_OHF, lt + a_rom as usize));
+    // regs comps: (p+1) seqs x d chunks of width REGS_A/REGS_D = 3.
+    for s in 0..3 {
+        for i in 0..memwire::REGS_D {
+            out.push((
+                memwire::AUX_OH_RS1 + (s * memwire::REGS_D + i) as u32,
+                lt + 3,
+            ));
+        }
+    }
+    out.push((memwire::AUX_INC_REGS, lt + 6));
+    // ram comps: 2 seqs x d chunks of width RAM_A/RAM_D = 9.
+    for s in 0..2 {
+        for i in 0..memwire::RAM_D {
+            out.push((
+                memwire::AUX_OH_RAMR + (s * memwire::RAM_D + i) as u32,
+                lt + 9,
+            ));
+        }
+    }
+    out.push((memwire::AUX_INC_RAM, lt + 6));
+    // tape-scan instance: (p+1)=2 comps of w=a/d=1 bit (codes from
+    // aux_code_base(regs=false) = AUX_OH_RAMR.. — lens lt+1 differ from the
+    // RAM comps' lt+9, so the (code, log_len) mapping disambiguates), plus
+    // its own increment table (shared (6+n) geometry — own code).
+    out.push((memwire::AUX_OH_RAMR, lt + 1));
+    out.push((memwire::AUX_OH_RAMR + 1, lt + 1));
+    out.push((memwire::AUX_INC_SCAN, lt + 6));
+    out
+}

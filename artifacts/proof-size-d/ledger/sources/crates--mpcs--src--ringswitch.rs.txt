@@ -1,0 +1,110 @@
+// ORIGINAL crates/mpcs/src/ringswitch.rs:1163..1177 file_sha256=04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30
+pub fn pair_fold_claim(rho: &[F256], vstar: F256) -> (Vec<F256>, F256) {
+    let mu_inv = mfield::tower256::MU.inv();
+    let c_sel = F256 {
+        lo: K(1),
+        hi: mu_inv,
+    };
+    let alpha_sel = F256 {
+        lo: K(0),
+        hi: mu_inv,
+    };
+    let mut pt = Vec::with_capacity(rho.len() + 1);
+    pt.push(c_sel);
+    pt.extend_from_slice(rho);
+    (pt, alpha_sel.mul(vstar))
+}
+
+// ORIGINAL crates/mpcs/src/ringswitch.rs:1298..1389 file_sha256=04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30
+pub fn check_ringswitch(
+    transcript: &mut Transcript,
+    r: &[F256],
+    v: F256,
+    proof: &RingSwitchProof,
+) -> Result<(Vec<F256>, F256), String> {
+    let l = r.len();
+    if l < F256_PACK_VARS + 1 {
+        return Err(format!("ringswitch: need l >= 9, got {l}"));
+    }
+    let lp = l - F256_PACK_VARS;
+    if proof.s.len() != F256_PACK_SIZE {
+        return Err(format!(
+            "ringswitch: s-vector must have {F256_PACK_SIZE} entries, got {}",
+            proof.s.len()
+        ));
+    }
+    if proof.rounds.len() != lp {
+        return Err(format!(
+            "ringswitch: expected {lp} round messages, got {}",
+            proof.rounds.len()
+        ));
+    }
+
+    // step 2: eq check over the low 8 coordinates
+    let eq_low = eq_table256(&r[..F256_PACK_VARS]);
+    let mut acc = F256::ZERO;
+    for j in 0..F256_PACK_SIZE {
+        acc = acc.add(eq_low[j].mul(proof.s[j]));
+    }
+    if acc != v {
+        return Err("ringswitch: eq check failed (s inconsistent with claimed v)".into());
+    }
+
+    absorb_f256s(transcript, dom::PCS, &proof.s);
+    let mut alpha = vec![F256::ZERO; F256_PACK_SIZE];
+    for u in 0..F256_PACK_SIZE {
+        alpha[u] = transcript.challenge_field256(dom::PCS);
+    }
+
+    // step 3: bit-decompose + transpose -> s_u (row u of the transposed bit
+    // matrix, read as an F256 packing combination)
+    let mut s_bits = BitMatrix256::zero(); // bit v of s_bits.rows[u] = bit u of s_v
+    for vbit in 0..F256_PACK_SIZE {
+        let limbs = [proof.s[vbit].lo.0, proof.s[vbit].hi.0];
+        for (limb, base) in limbs.iter().zip([0usize, 128]) {
+            let mut x = *limb;
+            while x != 0 {
+                let u = base + x.trailing_zeros() as usize;
+                s_bits.rows[u][vbit / 128] |= 1u128 << (vbit % 128);
+                x &= x - 1;
+            }
+        }
+    }
+
+    // sum-check claim: sum_u alpha_u * s_u
+    let mut claim = F256::ZERO;
+    for u in 0..F256_PACK_SIZE {
+        claim = claim.add(alpha[u].mul(F256 {
+            lo: K(s_bits.rows[u][0]),
+            hi: K(s_bits.rows[u][1]),
+        }));
+    }
+    crate::prof::mark("rs:setup+alphas");
+
+    let mut rho = Vec::with_capacity(lp);
+    for (i, cmsg) in proof.rounds.iter().enumerate() {
+        absorb_f256s(transcript, dom::PCS, cmsg);
+        // p(0) + p(1) == running claim (char 2: c1 + c2)
+        if cmsg[1].add(cmsg[2]) != claim {
+            return Err(format!("ringswitch: round {i} sum check failed"));
+        }
+        let ri = transcript.challenge_field256(dom::PCS);
+        rho.push(ri);
+        claim = poly2_eval(cmsg, ri);
+    }
+
+    transcript.absorb_field256(dom::PCS, proof.final_value);
+
+    // step 5: g(rho) via the transposition algorithm; terminal check
+    let a = a_rows_transposition(&rho, &r[F256_PACK_VARS..]);
+    crate::prof::mark("rs:rounds");
+    let mut g_rho = F256::ZERO;
+    for u in 0..F256_PACK_SIZE {
+        g_rho = g_rho.add(alpha[u].mul(a[u]));
+    }
+    if g_rho.mul(proof.final_value) != claim {
+        return Err("ringswitch: final check failed".into());
+    }
+    crate::prof::mark("rs:transpose");
+    Ok(pair_fold_claim(&rho, proof.final_value))
+}
