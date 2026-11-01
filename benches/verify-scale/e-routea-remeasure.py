@@ -5,6 +5,7 @@ Run once all ladder rungs and required Cargo tests finish. Wall and CPU times
 are separate quantities. This script never substitutes CPU for the wall bar.
 """
 import argparse
+from datetime import datetime, timezone
 import importlib.util
 import json
 import os
@@ -33,7 +34,12 @@ def main():
             raise RuntimeError(f"frozen binary changed: {name}")
     env = {k:v for k,v in os.environ.items() if not k.startswith("MAGNETAR_")}
     env["MAGNETAR_THREADS"] = "8"
-    report = {"source_commit":meta["source_commit"], "instrument_commit":routea.shell(["git","rev-parse","HEAD"],cwd=routea.ROOT),
+    processes=routea.shell(["ps","-eo","pid,comm,pcpu,rss"])
+    for line in processes.splitlines()[1:]:
+        fields=line.split()
+        if len(fields)>1 and (fields[1] in ["magnetar-prove","cargo","rustc"] or fields[1].startswith(("mpcs-","mprove-"))):
+            raise RuntimeError("wait for build/proof/test processes before matched timing: "+line)
+    report = {"started_utc":datetime.now(timezone.utc).isoformat(),"container_processes_before":processes,"source_commit":meta["source_commit"], "instrument_commit":routea.shell(["git","rev-parse","HEAD"],cwd=routea.ROOT),
               "cpu":routea.shell(["lscpu"]), "uname":uname, "cpu_max":Path("/sys/fs/cgroup/cpu.max").read_text(),
               "memory_max":Path("/sys/fs/cgroup/memory.max").read_text(), "cpu_stat_before":Path("/sys/fs/cgroup/cpu.stat").read_text(),
               "cpu_pressure_before":Path("/proc/pressure/cpu").read_text(), "rows":[]}
@@ -117,6 +123,8 @@ def main():
     report["cli_wall_growth"]=last["verify_cli_ms"]/first["verify_cli_ms"]
     report["core_time_growth"]=last["verify_core_ms"]/first["verify_core_ms"]
     report["actual_retirement_ratio"]=last["retired"]/first["retired"]
+    report["ended_utc"]=datetime.now(timezone.utc).isoformat()
+    report["container_processes_after"]=routea.shell(["ps","-eo","pid,comm,pcpu,rss"])
     report["cpu_stat_after"]=Path("/sys/fs/cgroup/cpu.stat").read_text()
     report["cpu_pressure_after"]=Path("/proc/pressure/cpu").read_text()
     report["passes_timing_and_retirement_bars"]=max(report["warm_growth"],report["cli_wall_growth"])<=8 and report["actual_retirement_ratio"]>=256
