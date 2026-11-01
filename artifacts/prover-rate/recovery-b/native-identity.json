@@ -1,0 +1,35 @@
+{
+  "kind": "process",
+  "runtimeWorker": "magnetar-rust-sandbox-20261101a:s10",
+  "sandboxId": "sandbox-fcc7308fdb44",
+  "nativeHostname": "e5a5071bf844",
+  "filesystemIncarnationId": "105efea9-57cd-4f1a-8cfa-1468a30471bd",
+  "filesystemIncarnationProvenance": "fresh",
+  "filesystemIncarnationReadiness": "ready",
+  "sandboxStatus": "running",
+  "provider": "Tangle Sandbox",
+  "lookupCommand": [
+    "tangle",
+    "sandbox",
+    "get",
+    "sandbox-fcc7308fdb44",
+    "--json"
+  ],
+  "allocatedResources": {
+    "cpuCores": 8,
+    "memoryMB": 16384,
+    "diskGB": 100
+  },
+  "runtimeModel": {
+    "harness": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "credentialSource": "subscription"
+  },
+  "actualMaterializationOfChildren": "UNKNOWN until native receipts; admissions are not execution",
+  "nativeContinuity": false,
+  "source": "78ae09dd3286bb623dd6389ac119350f58335773",
+  "oldProfileState": "07ebbc0 controller52081 finalstateUNKNOWN",
+  "privacy": "Only allowlisted identity/resource fields retained; credential and secret metadata omitted"
+}

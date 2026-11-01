@@ -1,0 +1,29 @@
+{
+  "skills": {
+    "researchDirector": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+    "beAmbitious": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "profileAuthoring": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+  },
+  "skillsCompared": "Mounted /home/agent/skills and local .codex/skills match byte hashes. Runtime resource receipt matches these hashes.",
+  "profileSource": "mounted inputs/profile-examples/codex.json",
+  "profileChangeReason": "Three independent checkable roles require separate Runtime identity/budget/sandbox and no fleet-monitoring rights. Explicit leaf coordination keys keep root sole monitor.",
+  "reversingEvidence": "A missing required capability or failed direct experiment would justify specific profile revision with refusal retained.",
+  "declaredProfiles": "*-profile.json retain first refused absolute-path forms; effective-profiles.json contains admitted mounted paths.",
+  "candidateRecovery": {
+    "requested": "31042d07af62f4dbea1939ad979e35ae3f09848f",
+    "command": [
+      "git",
+      "-C",
+      "repo",
+      "fetch",
+      "origin",
+      "31042d07af62f4dbea1939ad979e35ae3f09848f"
+    ],
+    "exit": 128,
+    "stderr": "fatal: remote error: upload-pack: not our ref 31042d07af62f4dbea1939ad979e35ae3f09848f",
+    "nextRoute": "canonical02f274e1df31ea12564da80c41e1b078440b2a51 plus published root c3/helper patches and exact file hashes; root publish/recover alloweddisco ref required for exact candidate commit comparison"
+  },
+  "skillRunLog": "command -v skill-run-log exits1; command unavailable; run logged locally as PARTIAL, next /research-director",
+  "queue": "Last admissions acquiring/queued/queued, cause not returned; root monitoring requested. Not counted as three executing boxes.",
+  "knowledgeReadPending": "knowledge_read#1 for current recovery-b page, still running after45000ms; do not duplicate read"
+}

@@ -1,0 +1,9 @@
+{
+  "hostname": "e5a5071bf844",
+  "environment_identity": {},
+  "provider": "Tangle Sandbox; Runtime effective child provider receipt pending",
+  "continuity": "fresh source/state recovery; empty own journal",
+  "source": "78ae09dd3286bb623dd6389ac119350f58335773",
+  "old_profile": "07ebbc0 controller52081 finalstateUNKNOWN; not recovered; no foreign exec or unowned successorOf",
+  "security_bits": 0
+}

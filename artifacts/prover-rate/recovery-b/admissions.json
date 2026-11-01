@@ -1,0 +1,326 @@
+{
+  "profile": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"workerId\":\"magnetar-rust-sandbox-20261101a:s10:s0\",\"assignmentId\":\"key:recovery-b-current78ae-profile-v1\",\"identity\":{\"profileDigest\":\"sha256:a39026e569fd0c7eb256fc621a4b8863487f1938ad9037a8bb934e11c0210ee1\",\"taskDigest\":\"sha256:a3653209b29ccf91a1f69063f5896c2d6e1748990252cd80eaf0d697c46906fb\"},\"continuity\":\"fresh\",\"status\":\"acquiring\",\"live\":1,\"queued\":0,\"freeSlots\":10,\"resourcesFromPath\":[{\"at\":\"skills[0]\",\"path\":\"skills/research-director/SKILL.md\",\"byteLength\":17314,\"sha256\":\"65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3\"},{\"at\":\"skills[1]\",\"path\":\"skills/be-ambitious/SKILL.md\",\"byteLength\":3085,\"sha256\":\"f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34\"},{\"at\":\"skills[2]\",\"path\":\"skills/profile-authoring/SKILL.md\",\"byteLength\":17241,\"sha256\":\"b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9\"},{\"at\":\"files[0].resource\",\"path\":\"inputs/claims.json\",\"byteLength\":17720,\"sha256\":\"777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5\"},{\"at\":\"files[1].resource\",\"path\":\"inputs/commission.md\",\"byteLength\":37640,\"sha256\":\"bc59b09dfe478685501a167bb907c6df7230369ddf204ac202353c75f7310e94\"},{\"at\":\"files[2].resource\",\"path\":\"inputs/previous.md\",\"byteLength\":3303,\"sha256\":\"a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8\"},{\"at\":\"files[3].resource\",\"path\":\"inputs/repository.md\",\"byteLength\":1583,\"sha256\":\"63c670596bf56cfd4c54d3dbdef1e58c5919bffb80ed10d9618a6846616334bb\"},{\"at\":\"files[4].resource\",\"path\":\"inputs/profile-examples/codex.json\",\"byteLength\":1593,\"sha256\":\"a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69\"},{\"at\":\"files[5].resource\",\"path\":\"inputs/sources/gaps.json.md\",\"byteLength\":2955,\"sha256\":\"7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b\"},{\"at\":\"files[6].resource\",\"path\":\"inputs/sources/handoff.md\",\"byteLength\":17921,\"sha256\":\"cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a\"},{\"at\":\"files[7].resource\",\"path\":\"inputs/sources/magnetar-2026-2423.txt\",\"byteLength\":139274,\"sha256\":\"96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07\"},{\"at\":\"files[8].resource\",\"path\":\"inputs/sources/open-blockers.md\",\"byteLength\":1905,\"sha256\":\"8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f\"},{\"at\":\"files[9].resource\",\"path\":\"inputs/sources/provenance.json\",\"byteLength\":1007,\"sha256\":\"0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1\"},{\"at\":\"files[10].resource\",\"path\":\"inputs/sources/v6-battery.md\",\"byteLength\":5265,\"sha256\":\"0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55\"}]}"
+      }
+    ],
+    "structuredContent": {
+      "workerId": "magnetar-rust-sandbox-20261101a:s10:s0",
+      "assignmentId": "key:recovery-b-current78ae-profile-v1",
+      "identity": {
+        "profileDigest": "sha256:a39026e569fd0c7eb256fc621a4b8863487f1938ad9037a8bb934e11c0210ee1",
+        "taskDigest": "sha256:a3653209b29ccf91a1f69063f5896c2d6e1748990252cd80eaf0d697c46906fb"
+      },
+      "continuity": "fresh",
+      "status": "acquiring",
+      "live": 1,
+      "queued": 0,
+      "freeSlots": 10,
+      "resourcesFromPath": [
+        {
+          "at": "skills[0]",
+          "path": "skills/research-director/SKILL.md",
+          "byteLength": 17314,
+          "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+        },
+        {
+          "at": "skills[1]",
+          "path": "skills/be-ambitious/SKILL.md",
+          "byteLength": 3085,
+          "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+        },
+        {
+          "at": "skills[2]",
+          "path": "skills/profile-authoring/SKILL.md",
+          "byteLength": 17241,
+          "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+        },
+        {
+          "at": "files[0].resource",
+          "path": "inputs/claims.json",
+          "byteLength": 17720,
+          "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5"
+        },
+        {
+          "at": "files[1].resource",
+          "path": "inputs/commission.md",
+          "byteLength": 37640,
+          "sha256": "bc59b09dfe478685501a167bb907c6df7230369ddf204ac202353c75f7310e94"
+        },
+        {
+          "at": "files[2].resource",
+          "path": "inputs/previous.md",
+          "byteLength": 3303,
+          "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8"
+        },
+        {
+          "at": "files[3].resource",
+          "path": "inputs/repository.md",
+          "byteLength": 1583,
+          "sha256": "63c670596bf56cfd4c54d3dbdef1e58c5919bffb80ed10d9618a6846616334bb"
+        },
+        {
+          "at": "files[4].resource",
+          "path": "inputs/profile-examples/codex.json",
+          "byteLength": 1593,
+          "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+        },
+        {
+          "at": "files[5].resource",
+          "path": "inputs/sources/gaps.json.md",
+          "byteLength": 2955,
+          "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b"
+        },
+        {
+          "at": "files[6].resource",
+          "path": "inputs/sources/handoff.md",
+          "byteLength": 17921,
+          "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a"
+        },
+        {
+          "at": "files[7].resource",
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "byteLength": 139274,
+          "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+        },
+        {
+          "at": "files[8].resource",
+          "path": "inputs/sources/open-blockers.md",
+          "byteLength": 1905,
+          "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f"
+        },
+        {
+          "at": "files[9].resource",
+          "path": "inputs/sources/provenance.json",
+          "byteLength": 1007,
+          "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1"
+        },
+        {
+          "at": "files[10].resource",
+          "path": "inputs/sources/v6-battery.md",
+          "byteLength": 5265,
+          "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55"
+        }
+      ]
+    },
+    "isError": false
+  },
+  "virtual": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"workerId\":\"magnetar-rust-sandbox-20261101a:s10:s1\",\"assignmentId\":\"key:recovery-b-source-faithful-virtual-v1\",\"identity\":{\"profileDigest\":\"sha256:d357a2b66bd9801d0a5342eee27d7402db88a1b4ad2cd32360217b50a8dfbac4\",\"taskDigest\":\"sha256:d39468e48fa9d513c52a0d3f00e1bcc7072e0edd5ea3bf1618debdbab6dfe73e\"},\"continuity\":\"fresh\",\"status\":\"queued\",\"live\":2,\"queued\":1,\"freeSlots\":10,\"resourcesFromPath\":[{\"at\":\"skills[0]\",\"path\":\"skills/research-director/SKILL.md\",\"byteLength\":17314,\"sha256\":\"65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3\"},{\"at\":\"skills[1]\",\"path\":\"skills/be-ambitious/SKILL.md\",\"byteLength\":3085,\"sha256\":\"f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34\"},{\"at\":\"skills[2]\",\"path\":\"skills/profile-authoring/SKILL.md\",\"byteLength\":17241,\"sha256\":\"b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9\"},{\"at\":\"files[0].resource\",\"path\":\"inputs/claims.json\",\"byteLength\":17720,\"sha256\":\"777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5\"},{\"at\":\"files[1].resource\",\"path\":\"inputs/commission.md\",\"byteLength\":37640,\"sha256\":\"bc59b09dfe478685501a167bb907c6df7230369ddf204ac202353c75f7310e94\"},{\"at\":\"files[2].resource\",\"path\":\"inputs/previous.md\",\"byteLength\":3303,\"sha256\":\"a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8\"},{\"at\":\"files[3].resource\",\"path\":\"inputs/repository.md\",\"byteLength\":1583,\"sha256\":\"63c670596bf56cfd4c54d3dbdef1e58c5919bffb80ed10d9618a6846616334bb\"},{\"at\":\"files[4].resource\",\"path\":\"inputs/profile-examples/codex.json\",\"byteLength\":1593,\"sha256\":\"a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69\"},{\"at\":\"files[5].resource\",\"path\":\"inputs/sources/gaps.json.md\",\"byteLength\":2955,\"sha256\":\"7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b\"},{\"at\":\"files[6].resource\",\"path\":\"inputs/sources/handoff.md\",\"byteLength\":17921,\"sha256\":\"cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a\"},{\"at\":\"files[7].resource\",\"path\":\"inputs/sources/magnetar-2026-2423.txt\",\"byteLength\":139274,\"sha256\":\"96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07\"},{\"at\":\"files[8].resource\",\"path\":\"inputs/sources/open-blockers.md\",\"byteLength\":1905,\"sha256\":\"8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f\"},{\"at\":\"files[9].resource\",\"path\":\"inputs/sources/provenance.json\",\"byteLength\":1007,\"sha256\":\"0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1\"},{\"at\":\"files[10].resource\",\"path\":\"inputs/sources/v6-battery.md\",\"byteLength\":5265,\"sha256\":\"0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55\"}]}"
+      }
+    ],
+    "structuredContent": {
+      "workerId": "magnetar-rust-sandbox-20261101a:s10:s1",
+      "assignmentId": "key:recovery-b-source-faithful-virtual-v1",
+      "identity": {
+        "profileDigest": "sha256:d357a2b66bd9801d0a5342eee27d7402db88a1b4ad2cd32360217b50a8dfbac4",
+        "taskDigest": "sha256:d39468e48fa9d513c52a0d3f00e1bcc7072e0edd5ea3bf1618debdbab6dfe73e"
+      },
+      "continuity": "fresh",
+      "status": "queued",
+      "live": 2,
+      "queued": 1,
+      "freeSlots": 10,
+      "resourcesFromPath": [
+        {
+          "at": "skills[0]",
+          "path": "skills/research-director/SKILL.md",
+          "byteLength": 17314,
+          "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+        },
+        {
+          "at": "skills[1]",
+          "path": "skills/be-ambitious/SKILL.md",
+          "byteLength": 3085,
+          "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+        },
+        {
+          "at": "skills[2]",
+          "path": "skills/profile-authoring/SKILL.md",
+          "byteLength": 17241,
+          "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+        },
+        {
+          "at": "files[0].resource",
+          "path": "inputs/claims.json",
+          "byteLength": 17720,
+          "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5"
+        },
+        {
+          "at": "files[1].resource",
+          "path": "inputs/commission.md",
+          "byteLength": 37640,
+          "sha256": "bc59b09dfe478685501a167bb907c6df7230369ddf204ac202353c75f7310e94"
+        },
+        {
+          "at": "files[2].resource",
+          "path": "inputs/previous.md",
+          "byteLength": 3303,
+          "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8"
+        },
+        {
+          "at": "files[3].resource",
+          "path": "inputs/repository.md",
+          "byteLength": 1583,
+          "sha256": "63c670596bf56cfd4c54d3dbdef1e58c5919bffb80ed10d9618a6846616334bb"
+        },
+        {
+          "at": "files[4].resource",
+          "path": "inputs/profile-examples/codex.json",
+          "byteLength": 1593,
+          "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+        },
+        {
+          "at": "files[5].resource",
+          "path": "inputs/sources/gaps.json.md",
+          "byteLength": 2955,
+          "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b"
+        },
+        {
+          "at": "files[6].resource",
+          "path": "inputs/sources/handoff.md",
+          "byteLength": 17921,
+          "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a"
+        },
+        {
+          "at": "files[7].resource",
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "byteLength": 139274,
+          "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+        },
+        {
+          "at": "files[8].resource",
+          "path": "inputs/sources/open-blockers.md",
+          "byteLength": 1905,
+          "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f"
+        },
+        {
+          "at": "files[9].resource",
+          "path": "inputs/sources/provenance.json",
+          "byteLength": 1007,
+          "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1"
+        },
+        {
+          "at": "files[10].resource",
+          "path": "inputs/sources/v6-battery.md",
+          "byteLength": 5265,
+          "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55"
+        }
+      ]
+    },
+    "isError": false
+  },
+  "joint": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"workerId\":\"magnetar-rust-sandbox-20261101a:s10:s2\",\"assignmentId\":\"key:recovery-b-joint-interactive-review-v1\",\"identity\":{\"profileDigest\":\"sha256:17b79d533c2edcef53661c199e641a3ff8953353c2ca8c748d881f185c59f51c\",\"taskDigest\":\"sha256:e15cf54fbfe975b642238330f7db246d2e21bbde22d6b5ca08b4ac30be0493d1\"},\"continuity\":\"fresh\",\"status\":\"queued\",\"live\":3,\"queued\":2,\"freeSlots\":10,\"resourcesFromPath\":[{\"at\":\"skills[0]\",\"path\":\"skills/research-director/SKILL.md\",\"byteLength\":17314,\"sha256\":\"65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3\"},{\"at\":\"skills[1]\",\"path\":\"skills/be-ambitious/SKILL.md\",\"byteLength\":3085,\"sha256\":\"f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34\"},{\"at\":\"skills[2]\",\"path\":\"skills/profile-authoring/SKILL.md\",\"byteLength\":17241,\"sha256\":\"b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9\"},{\"at\":\"files[0].resource\",\"path\":\"inputs/claims.json\",\"byteLength\":17720,\"sha256\":\"777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5\"},{\"at\":\"files[1].resource\",\"path\":\"inputs/commission.md\",\"byteLength\":37640,\"sha256\":\"bc59b09dfe478685501a167bb907c6df7230369ddf204ac202353c75f7310e94\"},{\"at\":\"files[2].resource\",\"path\":\"inputs/previous.md\",\"byteLength\":3303,\"sha256\":\"a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8\"},{\"at\":\"files[3].resource\",\"path\":\"inputs/repository.md\",\"byteLength\":1583,\"sha256\":\"63c670596bf56cfd4c54d3dbdef1e58c5919bffb80ed10d9618a6846616334bb\"},{\"at\":\"files[4].resource\",\"path\":\"inputs/profile-examples/codex.json\",\"byteLength\":1593,\"sha256\":\"a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69\"},{\"at\":\"files[5].resource\",\"path\":\"inputs/sources/gaps.json.md\",\"byteLength\":2955,\"sha256\":\"7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b\"},{\"at\":\"files[6].resource\",\"path\":\"inputs/sources/handoff.md\",\"byteLength\":17921,\"sha256\":\"cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a\"},{\"at\":\"files[7].resource\",\"path\":\"inputs/sources/magnetar-2026-2423.txt\",\"byteLength\":139274,\"sha256\":\"96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07\"},{\"at\":\"files[8].resource\",\"path\":\"inputs/sources/open-blockers.md\",\"byteLength\":1905,\"sha256\":\"8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f\"},{\"at\":\"files[9].resource\",\"path\":\"inputs/sources/provenance.json\",\"byteLength\":1007,\"sha256\":\"0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1\"},{\"at\":\"files[10].resource\",\"path\":\"inputs/sources/v6-battery.md\",\"byteLength\":5265,\"sha256\":\"0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55\"}]}"
+      }
+    ],
+    "structuredContent": {
+      "workerId": "magnetar-rust-sandbox-20261101a:s10:s2",
+      "assignmentId": "key:recovery-b-joint-interactive-review-v1",
+      "identity": {
+        "profileDigest": "sha256:17b79d533c2edcef53661c199e641a3ff8953353c2ca8c748d881f185c59f51c",
+        "taskDigest": "sha256:e15cf54fbfe975b642238330f7db246d2e21bbde22d6b5ca08b4ac30be0493d1"
+      },
+      "continuity": "fresh",
+      "status": "queued",
+      "live": 3,
+      "queued": 2,
+      "freeSlots": 10,
+      "resourcesFromPath": [
+        {
+          "at": "skills[0]",
+          "path": "skills/research-director/SKILL.md",
+          "byteLength": 17314,
+          "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+        },
+        {
+          "at": "skills[1]",
+          "path": "skills/be-ambitious/SKILL.md",
+          "byteLength": 3085,
+          "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+        },
+        {
+          "at": "skills[2]",
+          "path": "skills/profile-authoring/SKILL.md",
+          "byteLength": 17241,
+          "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+        },
+        {
+          "at": "files[0].resource",
+          "path": "inputs/claims.json",
+          "byteLength": 17720,
+          "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5"
+        },
+        {
+          "at": "files[1].resource",
+          "path": "inputs/commission.md",
+          "byteLength": 37640,
+          "sha256": "bc59b09dfe478685501a167bb907c6df7230369ddf204ac202353c75f7310e94"
+        },
+        {
+          "at": "files[2].resource",
+          "path": "inputs/previous.md",
+          "byteLength": 3303,
+          "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8"
+        },
+        {
+          "at": "files[3].resource",
+          "path": "inputs/repository.md",
+          "byteLength": 1583,
+          "sha256": "63c670596bf56cfd4c54d3dbdef1e58c5919bffb80ed10d9618a6846616334bb"
+        },
+        {
+          "at": "files[4].resource",
+          "path": "inputs/profile-examples/codex.json",
+          "byteLength": 1593,
+          "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+        },
+        {
+          "at": "files[5].resource",
+          "path": "inputs/sources/gaps.json.md",
+          "byteLength": 2955,
+          "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b"
+        },
+        {
+          "at": "files[6].resource",
+          "path": "inputs/sources/handoff.md",
+          "byteLength": 17921,
+          "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a"
+        },
+        {
+          "at": "files[7].resource",
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "byteLength": 139274,
+          "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+        },
+        {
+          "at": "files[8].resource",
+          "path": "inputs/sources/open-blockers.md",
+          "byteLength": 1905,
+          "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f"
+        },
+        {
+          "at": "files[9].resource",
+          "path": "inputs/sources/provenance.json",
+          "byteLength": 1007,
+          "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1"
+        },
+        {
+          "at": "files[10].resource",
+          "path": "inputs/sources/v6-battery.md",
+          "byteLength": 5265,
+          "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55"
+        }
+      ]
+    },
+    "isError": false
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "resourcePaths": [
+    {
+      "attempt": 1,
+      "path": "/home/agent/workspace/.codex/skills/research-director/SKILL.md",
+      "error": "path must be relative to the manager's workspace, not absolute",
+      "outcome": "refused before launch"
+    },
+    {
+      "attempt": 2,
+      "path": ".codex/skills/research-director/SKILL.md",
+      "error": "File not found (read from environment sandbox-fcc7308fdb44)",
+      "outcome": "refused before launch"
+    },
+    {
+      "attempt": 3,
+      "path": "repo/artifacts/prover-rate/pcs/repair-mounts/skills/research-director/SKILL.md",
+      "error": "File not found (read from environment sandbox-fcc7308fdb44)",
+      "outcome": "refused before launch"
+    },
+    {
+      "attempt": 4,
+      "path": "skills/research-director/SKILL.md",
+      "outcome": "admitted; matching canonical mounted sha256"
+    }
+  ],
+  "nativeIdentity": {
+    "runtimeEnvironment": "sandbox-fcc7308fdb44",
+    "nativeHostname": "e5a5071bf844",
+    "selfCliActive": "No active sandbox",
+    "nativeContinuity": false
+  },
+  "sourceRecovery": {
+    "base": "78ae09dd3286bb623dd6389ac119350f58335773",
+    "jointCandidate": "31042d0 missing after configured disco fetch; use root published patch pending object identity",
+    "oldRun": "07ebbc0 controller52081 finalstateUNKNOWN",
+    "oldTerminalChildren": "all3 terminal; null result artifacts; no continuity claimed"
+  },
+  "admissionQueue": {
+    "latest": "s10:s0 acquiring; s10:s1 queued; s10:s2 queued; freeSlots10",
+    "cause": "UNKNOWN from returned receipt; root alone monitors maintained provider acquisition",
+    "budget": "900000 tokens total reserved, 300000 each,120 iterations,40min checkin"
+  }
+}
