@@ -23,6 +23,17 @@
     "Diamond-Gruen tensor proximity theorem within unique radius",
     "separate round-by-round compiler and Merkle/hash emulation still required"
   ],
+  "punctured_prefix_recovery": {
+    "adversary_database_defined_rows_at_commitment_prefix": null,
+    "defined_rows_needed_if_using_full_radius": 4294967296,
+    "full_proximity_sufficient_condition": "observed_bad_rows + u <= floor((N-k)/2)",
+    "monotone_relation": "exists table with <=e discrepancies among defined rows",
+    "n36_message_rows": 536870912,
+    "n36_top_rows": 4294967296,
+    "n36_unique_radius": 1879048192,
+    "unique_recovery_condition": "m >= k+2e; equivalently 2e+u <= N-k",
+    "verifier_rows_queried": 149
+  },
   "scope": "conditional classical full-oracle local PCS arithmetic",
   "worst_three_consumer_axis": {
     "conditional_local_bits": 121.11252689569119,

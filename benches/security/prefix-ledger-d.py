@@ -21,6 +21,7 @@ FILES = {
     'decoder': 'artifacts/noninteractive-b/extractor.rs',
     'instrument': 'crates/mpcs/examples/prefix_recovery_d.rs',
     'params': 'crates/mpcs/src/params.rs',
+    'erasure': 'crates/mpcs/examples/prefix_recovery_d/erasure.rs',
 }
 
 
@@ -175,6 +176,14 @@ def main():
                       + max(canonical(schedules[n])[1] for n in range(6, max_terminal_n+1)))
     max_partial = 3+max_tail_partial
     envelope = max_partial*Fraction((1 << e)+1, 2 << e)**S+Fraction(envelope_field, 1 << 256)
+    # Full-radius error/erasure recovery needs m>=k+2t. For nontrivial
+    # native power-of-two message dimensions k>=2 this is all N positions.
+    # This is a row-information requirement, never an adversary hash-query cap.
+    max_n_schedule = schedules[36]
+    Sx, ex, dx = max_n_schedule
+    kx = 1 << dx[0][0]
+    Nx = kx << ex
+    tx = (Nx-kx)//2
     report = {'scope': 'conditional classical full-oracle local PCS arithmetic',
               'geometries': len(rows), 'negative_controls_rejected': rejected,
               'worst_three_consumer_axis': worst,
@@ -187,6 +196,14 @@ def main():
               'all_local_bounds_le_2_pow_minus_120': all(r['local_bound_le_2_pow_minus_120'] for r in rows),
               'noninteractive_bound': None, 'adversary_queries': 'symbolic; no numeric cap',
               'compiler_finite_constants': None, 'full_certificate': False, 'established_bits': 0,
+              'punctured_prefix_recovery': {
+                  'unique_recovery_condition': 'm >= k+2e; equivalently 2e+u <= N-k',
+                  'full_proximity_sufficient_condition': 'observed_bad_rows + u <= floor((N-k)/2)',
+                  'monotone_relation': 'exists table with <=e discrepancies among defined rows',
+                  'n36_top_rows': Nx, 'n36_message_rows': kx, 'n36_unique_radius': tx,
+                  'defined_rows_needed_if_using_full_radius': kx+2*tx,
+                  'verifier_rows_queried': min(Sx, Nx),
+                  'adversary_database_defined_rows_at_commitment_prefix': None},
               'premises': ['prefix-fixed complete classical oracles and faithful authentication',
                            'full independent E folding coordinates after each applicable root',
                            'fixed pair coordinate handled by its K-linear isomorphism',

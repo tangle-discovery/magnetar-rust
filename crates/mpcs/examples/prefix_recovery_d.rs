@@ -5,6 +5,8 @@
 //! recovery and dense prefix identities are intentionally outside hot paths.
 #[path = "../../../artifacts/noninteractive-b/extractor.rs"]
 mod decoder;
+#[path = "prefix_recovery_d/erasure.rs"]
+mod erasure;
 
 use mfield::{tower256::F256, K};
 use mhash::{dom, merkle_leaf, merkle_node, sha256, Transcript};
@@ -897,7 +899,7 @@ fn hex(x: [u8; 32]) -> String {
 }
 fn source_hashes() {
     println!(
-        "SOURCE evalarg={} total={} transcript={} decoder={} instrument={} params={}",
+        "SOURCE evalarg={} total={} transcript={} decoder={} instrument={} params={} erasure={}",
         hex(sha256(include_bytes!("../src/evalarg.rs"))),
         hex(sha256(include_bytes!("../src/evalarg/total.rs"))),
         hex(sha256(include_bytes!("../../mhash/src/transcript.rs"))),
@@ -905,7 +907,8 @@ fn source_hashes() {
             "../../../artifacts/noninteractive-b/extractor.rs"
         ))),
         hex(sha256(include_bytes!("prefix_recovery_d.rs"))),
-        hex(sha256(include_bytes!("../src/params.rs")))
+        hex(sha256(include_bytes!("../src/params.rs"))),
+        hex(sha256(include_bytes!("prefix_recovery_d/erasure.rs")))
     );
 }
 fn schedule_ledger() {
@@ -1013,7 +1016,8 @@ fn main() {
         }
     }
     let controls = near_and_field_controls();
+    let (partial_recovered, partial_rejected) = erasure::controls();
     let (canonical_cases, canonical_oracles, canonical_prefixes) = recursive_controls();
     source_hashes();
-    println!("PREFIX_RECOVERY cases={cases} canonical_cases={canonical_cases} negative_rejected={} algebra_controls={controls} recovered_oracles={} checked_prefixes={} full_certificate=false established_bits=0 elapsed_ms={}",rejects+2*canonical_cases,total_stats.oracles+canonical_oracles,total_stats.prefixes+canonical_prefixes,now.elapsed().as_millis());
+    println!("PREFIX_RECOVERY cases={cases} canonical_cases={canonical_cases} negative_rejected={} partial_recovered={partial_recovered} partial_negative_rejected={partial_rejected} algebra_controls={controls} recovered_oracles={} checked_prefixes={} full_certificate=false established_bits=0 elapsed_ms={}",rejects+2*canonical_cases,total_stats.oracles+canonical_oracles,total_stats.prefixes+canonical_prefixes,now.elapsed().as_millis());
 }
