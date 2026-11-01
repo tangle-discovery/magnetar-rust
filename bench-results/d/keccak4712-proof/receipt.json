@@ -1,0 +1,136 @@
+{
+  "source": "b7d202cb3be39ad9b749e1339c473fed366a4a2a",
+  "seed_hex": "9cdac52bd4e75cc85333d945434e9225035aa09e3d7076dfaf1ae7cd201711c8",
+  "cycles": 8192,
+  "rejected_budget": 4096,
+  "controls": [
+    {
+      "label": "trace",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "9cdac52bd4e75cc85333d945434e9225035aa09e3d7076dfaf1ae7cd201711c8",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "--vk",
+        "/home/agent/workspace/repo/bench-results/d/keccak4712-proof/vk.bin"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "prove",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/bench-results/d/keccak4712-proof/input.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/bench-results/d/keccak4712-proof/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/bench-results/d/keccak4712-proof/public.json"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "changed-request",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json",
+        "--cycles",
+        "8193"
+      ],
+      "exit": 1
+    },
+    {
+      "label": "modified-proof",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 1
+    },
+    {
+      "label": "changed-output",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "vk.bin",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 1
+    },
+    {
+      "label": "under-budget",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/bench-results/d/keccak4712-proof/input.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/bench-results/d/keccak4712-proof/under.bin",
+        "--public",
+        "/home/agent/workspace/repo/bench-results/d/keccak4712-proof/under.json"
+      ],
+      "exit": 1
+    }
+  ],
+  "hashes": {
+    "guests/keccak-f1600.elf": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+    "bench-results/d/keccak4712-proof/proof.bin": "61a5d1db975cc8e207c1fabcd5b7dfaa6309798133b129d20b4a2593b558eae1",
+    "bench-results/d/keccak4712-proof/vk.bin": "8f167ee3618e44895b401ba0269b7b9df66d57a237c2b002c1623e09e3a42c47",
+    "bench-results/d/keccak4712-proof/public.json": "814d47f5115fc27686f16e4f3cf0f7a1f7cc26db4f779db2ade6e0905879b403",
+    "target/release/rvrun": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+    "target/release/magnetar-prove": "ef66d4cd1132a2986c3c68e5b758c2af443b3a79ec4d2e4ff4af87887fb90271",
+    "target/release/magnetar-verify": "7a21fb09e36554b2536e4e0e6fa8cecc98e524f0949c92bdbbc1b7c54c2d02b2",
+    "target/release/magnetar-preprocess": "c46518569a84d76eb810d868361a9b2b4c22570858107ba6a487a08ee5e2b107"
+  },
+  "proof_bytes": 1004384,
+  "scope": "Native guest proof and statement-binding controls; preserves the strict budget.\n\nThis is a correctness control, not a complete soundness certificate. The verifier\nruns in a directory containing only its inputs; this does not assert OS isolation.\n"
+}

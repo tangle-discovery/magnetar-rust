@@ -1,0 +1,34 @@
+{
+  "status": "FROZEN_RELEASE_PREPARED",
+  "source": "2b2a908759c1c9e8cad31d8b4a48e024160504ca",
+  "archive_sha256": "9d06c4c3e1a239bac6452fa45d9e64cc4ef9b1736119768abc360c90c5e2f012",
+  "executable_hashes": {
+    "magnetar-prove": "13fcf3a19f981d22c12f3964d948ef0624b8e513be8dbc4feb755fecae855e12",
+    "magnetar-verify": "1f078dca00e6445b567244418ea7fa924ece91cff716a84ffbc92fa7c954a695",
+    "magnetar-preprocess": "d7385ddd293247717125423ae41f2ab23745d14bbea664204edef23413ad8b34"
+  },
+  "source_files_verified": 1082,
+  "command": [
+    "/usr/bin/python3",
+    "/home/agent/workspace/profile-source-2b/benches/prover-profile/quick_release.py",
+    "--program",
+    "/home/agent/workspace/profile-source-2b/guests/scale/bin/fibonacci-scale.e20.elf",
+    "--input",
+    "/home/agent/workspace/repo/bench-results/d/packed-release-packet-check-2/input.bin",
+    "--out",
+    "/home/agent/workspace/repo/bench-results/d/packed-release-packet-check-2/run",
+    "--bin-dir",
+    "/home/agent/workspace/repo/bench-results/d/packed-release-packet-check-2/bundle/frozen-bin",
+    "--probe",
+    "/home/agent/workspace/repo/bench-results/d/packed-release-packet-check-2/bundle/frozen-bin/trace-receipt",
+    "--freeze",
+    "/home/agent/workspace/repo/bench-results/d/packed-release-packet-check-2/bundle/freeze.json",
+    "--cycles",
+    "1048576",
+    "--protocol",
+    "totalpcs-v5",
+    "--tape-mode",
+    "contracted"
+  ],
+  "proof_launched": false
+}
