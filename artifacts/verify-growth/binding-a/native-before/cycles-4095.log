@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 5.57 ms REJECT
+magnetar-verify: REJECT — proof requested --cycles 4096; verifier requested 4095
