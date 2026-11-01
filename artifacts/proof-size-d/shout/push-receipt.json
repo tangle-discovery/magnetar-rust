@@ -1,0 +1,18 @@
+{
+  "commit": "ae7014e28e6977ad4ba4f0d2febd326dd08172e2",
+  "branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-fe6434786a4f",
+  "published_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-fe6434786a4f",
+  "argv": [
+    "git",
+    "-C",
+    "repo",
+    "push"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "To https://github.com/tangle-discovery/magnetar-rust.git\n * [new reference]   runs/magnetar-rust-sandbox-20261101d/sandbox-fe6434786a4f -> refs/disco/magnetar-rust-sandbox-20261101d/sandbox-fe6434786a4f\n",
+  "production_source_parent": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "source_edits": "artifact prefix only; no production source changes",
+  "additional_git_setup": "local user.name Magnetar Shout Research; local invalid email; initial commit attempt failed Author identity unknown; retry succeeded",
+  "log_whitespace": "Raw compiler/test/install logs retained byte-for-byte; git diff check excluded *.log because raw logs include blank lines/trailing whitespace. Source diffs passed."
+}

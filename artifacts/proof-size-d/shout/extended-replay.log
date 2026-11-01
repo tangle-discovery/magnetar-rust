@@ -1,0 +1,11 @@
+REPLAY_GATE 0 PASS
+REPLAY_GATE 1 PASS
+REPLAY_GATE 2 PASS
+REPLAY_GATE 3 PASS
+REPLAY_GATE 4 PASS
+REPLAY_GATE 5 PASS
+SHOUT_D_REPLAY_PASS: exact-one, common PCS, endpoint bridge, native gates; full security remains 0 target120
+SHOUT_FINALS_DEFERRED_BINDING_CONFIRMED unchanged_next_draw=true terminal_oracle_rejects=true
+SCOPE structural replay only; no complete proof acceptance or NI security conclusion
+SHOUT_D_BINARY_EVIDENCE_PASS exact_proof_mutant_key_input_ELF=5
+SHOUT_D_EXTENDED_REPLAY_PASS native_gates=6 deferred_final_audit=pass binary_evidence=pass security=0 target=120

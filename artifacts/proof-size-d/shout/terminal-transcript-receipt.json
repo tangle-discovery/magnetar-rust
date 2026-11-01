@@ -1,0 +1,41 @@
+{
+  "source_commit": "ae7014e28e6977ad4ba4f0d2febd326dd08172e2",
+  "commands": [
+    {
+      "argv": [
+        "/opt/cache/cargo/bin/rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "panic=abort",
+        "-L",
+        "dependency=/home/agent/workspace/repo/target/release/deps",
+        "--extern",
+        "mprove=/home/agent/workspace/repo/target/release/libmprove.rlib",
+        "--extern",
+        "mfield=/home/agent/workspace/repo/target/release/libmfield.rlib",
+        "--extern",
+        "mhash=/home/agent/workspace/repo/target/release/libmhash.rlib",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal_transcript.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-transcript"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/proof-size-d/shout/terminal-transcript"
+      ],
+      "exit": 0,
+      "stdout": "SHOUT_FINALS_DEFERRED_BINDING_CONFIRMED unchanged_next_draw=true terminal_oracle_rejects=true\nSCOPE structural replay only; no complete proof acceptance or NI security conclusion\n"
+    }
+  ],
+  "hashes": {
+    "terminal_transcript.rs": "375644af34764091e25c23e65181026cd22b0c05f4674aa7a7367a7738851010",
+    "terminal-transcript": "1a8d08b721496ed29536f33fb37eb02a99c3bb3965bf34ec802be60d73858bbe",
+    "terminal-transcript.log": "92ba203150cb8db1a6022d210833d9d06db423799096bfdc894af0f1bd90b6e7"
+  },
+  "scope": "No full proof accepted; incompatible OHF terminal claims reject at oracle/PCS discharge. Missing immediate terminal absorption is a compiler applicability obligation for root, not a NI attack claim."
+}

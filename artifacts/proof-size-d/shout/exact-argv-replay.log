@@ -1,0 +1,7 @@
+REPLAY_GATE 0 PASS
+REPLAY_GATE 1 PASS
+REPLAY_GATE 2 PASS
+REPLAY_GATE 3 PASS
+REPLAY_GATE 4 PASS
+REPLAY_GATE 5 PASS
+SHOUT_D_REPLAY_PASS: exact-one, common PCS, endpoint bridge, native gates; full security remains 0 target120

@@ -1,5 +1,5 @@
 {
-  "source_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "source_commit": "ae7014e28e6977ad4ba4f0d2febd326dd08172e2",
   "nativeSandboxID": "sandbox-fe6434786a4f",
   "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
   "compiler": "rustc 1.91.1 (ed61e7d7e 2025-11-07)\nbinary: rustc\ncommit-hash: ed61e7d7e242494fb7057f2657300d9e77bb4fcb\ncommit-date: 2025-11-07\nhost: x86_64-unknown-linux-gnu\nrelease: 1.91.1\nLLVM version: 21.1.2\n",
@@ -37,14 +37,14 @@
         "/home/agent/workspace/repo/artifacts/proof-size-d/shout/contract"
       ],
       "exit": 0,
-      "elapsed_s": 3.342604924000625
+      "elapsed_s": 2.8071246139988943
     },
     {
       "argv": [
         "/home/agent/workspace/repo/artifacts/proof-size-d/shout/contract"
       ],
       "exit": 0,
-      "elapsed_s": 0.6978225679995376
+      "elapsed_s": 0.3284344960011367
     }
   ],
   "files": {

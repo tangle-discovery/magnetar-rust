@@ -1,0 +1,6 @@
+{
+  "exit": 2,
+  "status": "unavailable",
+  "stderr": "audit: no Chromium found: set AUDIT_CHROMIUM or pass --chromium PATH",
+  "scope": "render checks unknown; no cold-reader pass claimed"
+}
