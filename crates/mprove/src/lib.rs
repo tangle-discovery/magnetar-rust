@@ -25,6 +25,7 @@ mod public_json;
 pub mod ram_initial;
 pub mod ram_address;
 pub mod ram_bundle;
+pub mod ram_permission;
 pub mod regs;
 pub mod state_continuity;
 pub mod wire;

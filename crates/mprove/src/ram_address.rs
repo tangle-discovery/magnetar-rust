@@ -70,7 +70,7 @@ fn prefix(
 fn eval(cs: &[F], x: F) -> F {
     cs.iter().rev().fold(F::ZERO, |a, &b| a.mul(x).add(b))
 }
-fn source_claims(
+pub(crate) fn source_claims(
     layout: &Layout,
     cols: &[u32],
     point: &[F],
