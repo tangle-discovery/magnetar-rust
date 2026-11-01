@@ -1,0 +1,37 @@
+{
+  "adversary_queries": "symbolic; no numeric cap",
+  "all_local_bounds_le_2_pow_minus_120": true,
+  "all_mixed_size_at_most_three_consumer_envelope": {
+    "bound_le_2_pow_minus_120": true,
+    "conditional_bits": 121.0962122843743,
+    "field_numerator_over_2_pow_256": 78270563309,
+    "partial_groups_at_most": 6,
+    "query_term": "6*((1+2^-3)/2)^149",
+    "terminal_log_len_at_most": 32
+  },
+  "compiler_finite_constants": null,
+  "established_bits": 0,
+  "full_certificate": false,
+  "geometries": 31,
+  "negative_controls_rejected": 5,
+  "noninteractive_bound": null,
+  "premises": [
+    "prefix-fixed complete classical oracles and faithful authentication",
+    "full independent E folding coordinates after each applicable root",
+    "fixed pair coordinate handled by its K-linear isomorphism",
+    "complete verifier-owned consumers and actual schedules",
+    "Diamond-Gruen tensor proximity theorem within unique radius",
+    "separate round-by-round compiler and Merkle/hash emulation still required"
+  ],
+  "scope": "conditional classical full-oracle local PCS arithmetic",
+  "worst_three_consumer_axis": {
+    "conditional_local_bits": 121.11252689569119,
+    "consumers": 3,
+    "field_numerator_over_2_pow_256": 78270563309,
+    "input_log_len": 36,
+    "local_bound_le_2_pow_minus_120": true,
+    "partial_groups": 6,
+    "terminal_log_len": 32
+  }
+}
+PREFIX_LEDGER arithmetic_checked=true full_certificate=false established_bits=0
