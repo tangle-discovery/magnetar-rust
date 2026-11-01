@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/proof-pair-v9/before/vk.bin",
+    "--cycles",
+    "32767",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/proof-pair-v9/before/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/proof-pair-v9/before/public.json"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 2.37 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 32768; verifier requested 32767\n",
+  "wall_s": 0.0046507110018865205,
+  "user_s": 0.003283,
+  "system_s": 0.001094,
+  "peak_rss_kib": 22668
+}

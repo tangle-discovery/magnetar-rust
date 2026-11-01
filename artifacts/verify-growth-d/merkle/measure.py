@@ -30,13 +30,13 @@ def expected(seed):
         h = hashlib.sha256(s+h if (seed[0] >> i)&1 else h+s).digest()
     return h.hex()
 
-def command(argv, cwd=ROOT):
+def command(argv, cwd=ROOT, env=None):
     start = time.perf_counter()
     # Each process is reaped individually: ru_maxrss is this child, not a
     # subtraction of cumulative RUSAGE_CHILDREN high-water marks.
     import tempfile
     with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
-        p = subprocess.Popen(list(map(str,argv)), cwd=cwd, stdout=stdout, stderr=stderr)
+        p = subprocess.Popen(list(map(str,argv)), cwd=cwd, env=env, stdout=stdout, stderr=stderr)
         _, status, usage = os.wait4(p.pid, 0)
         p.returncode = os.waitstatus_to_exitcode(status)
         stdout.seek(0); stderr.seek(0)
@@ -50,8 +50,10 @@ def main():
     ap.add_argument('--elf',type=Path,required=True)
     ap.add_argument('--out',type=Path,required=True)
     ap.add_argument('--seeds',type=Path)
+    ap.add_argument('--source-dir',type=Path,default=ROOT/'artifacts/verify-growth-d/merkle/candidate-src')
     ap.add_argument('--qemu',action='store_true')
     args=ap.parse_args()
+    args.source_dir=args.source_dir.resolve()
     args.out.mkdir(parents=True,exist_ok=False)
     path=args.elf.resolve()
     if args.seeds:
@@ -90,8 +92,11 @@ def main():
         hardware=platform.uname()._asdict(),affinity=sorted(os.sched_getaffinity(0)),
         cpu_max=Path('/sys/fs/cgroup/cpu.max').read_text().strip(),
         memory_max=Path('/sys/fs/cgroup/memory.max').read_text().strip(),
-        qemu=command([engine_path(),'--version']) if args.qemu else None,rows=rows,
-        hashes={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),ROOT/'guests/src/sha256-merkle-path/main.rs',ROOT/'guests/src/sha256-merkle-path/words.rs',ROOT/'guests/src/common/mod.rs']})
+        qemu=command([engine_path(),'--version'],env=engine_env()) if args.qemu else None,rows=rows,
+        qemu_sha256=sha(engine_path()) if args.qemu else None,
+        dirty_state=subprocess.check_output(['git','status','--short'],cwd=ROOT,text=True),
+        source_hash_scope='Current measurement workspace and private candidate source; baseline ELF provenance remains inherited, not a verified compiler correspondence.',
+        hashes={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__),args.source_dir/'main.rs',args.source_dir/'words.rs',ROOT/'guests/src/common/mod.rs']})
     (args.out/'receipt.json').write_text(json.dumps(report,indent=2)+'\n')
     print(f'MERKLE_DIAGNOSTIC_PASS cases={len(rows)} retired_min={min(r["retired"] for r in rows)} retired_max={max(r["retired"] for r in rows)} strict4096fit={all(r["strict4096fit"] for r in rows)}')
 if __name__=='__main__':

@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/v9.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/proof-pair-v9/seed.bin",
+    "--cycles",
+    "32768",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/proof-pair-v9/after/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/proof-pair-v9/after/public.json"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "",
+  "wall_s": 42.341533262002486,
+  "user_s": 100.741801,
+  "system_s": 6.107409,
+  "peak_rss_kib": 1768864
+}

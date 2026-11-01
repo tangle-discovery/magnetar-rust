@@ -1,0 +1,543 @@
+{
+  "source_commit": "caffa3b62d95d7ec548b51a42bb855def7b0ed3b",
+  "source_state": " M artifacts/verify-growth-d/merkle/measure.py\n?? artifacts/verify-growth-d/merkle/baseline-main.rs\n?? artifacts/verify-growth-d/merkle/baseline-rebuild.log\n?? artifacts/verify-growth-d/merkle/baseline-rebuilt.elf\n?? artifacts/verify-growth-d/merkle/baseline-rebuilt.raw.elf\n?? artifacts/verify-growth-d/merkle/before-qemu-zero.jsonl.stderr\n?? artifacts/verify-growth-d/merkle/binding-before/\n?? artifacts/verify-growth-d/merkle/boundary-seeds.json\n?? artifacts/verify-growth-d/merkle/build-v6.sh\n?? artifacts/verify-growth-d/merkle/build.sh\n?? artifacts/verify-growth-d/merkle/candidate-build.log\n?? artifacts/verify-growth-d/merkle/candidate-relocation.json\n?? artifacts/verify-growth-d/merkle/candidate-src/\n?? artifacts/verify-growth-d/merkle/candidate.elf\n?? artifacts/verify-growth-d/merkle/candidate.raw.elf\n?? artifacts/verify-growth-d/merkle/compiler-sweep.json\n?? artifacts/verify-growth-d/merkle/fips-v8-root/\n?? artifacts/verify-growth-d/merkle/generate-v3.py\n?? artifacts/verify-growth-d/merkle/generate-v4.py\n?? artifacts/verify-growth-d/merkle/generate-v6.py\n?? artifacts/verify-growth-d/merkle/generate-v7.py\n?? artifacts/verify-growth-d/merkle/generate-v8.py\n?? artifacts/verify-growth-d/merkle/generate.py\n?? artifacts/verify-growth-d/merkle/link-low.ld\n?? artifacts/verify-growth-d/merkle/main-v8.rs\n?? artifacts/verify-growth-d/merkle/proof-pair-v8.log\n?? artifacts/verify-growth-d/merkle/proof-pair-v8/\n?? artifacts/verify-growth-d/merkle/proof-pair/trace\n?? artifacts/verify-growth-d/merkle/provenance-v8.json\n?? artifacts/verify-growth-d/merkle/qemu-provision.log\n?? artifacts/verify-growth-d/merkle/reproduce-v8.log\n?? artifacts/verify-growth-d/merkle/reproduce-v8/\n?? artifacts/verify-growth-d/merkle/rerun.sh\n?? artifacts/verify-growth-d/merkle/rustup-init.sh\n?? artifacts/verify-growth-d/merkle/selfcheck-v8.log\n?? artifacts/verify-growth-d/merkle/target-install.log\n?? artifacts/verify-growth-d/merkle/toolchain-install.log\n?? artifacts/verify-growth-d/merkle/v1.elf\n?? artifacts/verify-growth-d/merkle/v1/\n?? artifacts/verify-growth-d/merkle/v2-build.log\n?? artifacts/verify-growth-d/merkle/v2.elf\n?? artifacts/verify-growth-d/merkle/v3-build.log\n?? artifacts/verify-growth-d/merkle/v3.elf\n?? artifacts/verify-growth-d/merkle/v3/\n?? artifacts/verify-growth-d/merkle/v4-build.log\n?? artifacts/verify-growth-d/merkle/v4.elf\n?? artifacts/verify-growth-d/merkle/v5-build.log\n?? artifacts/verify-growth-d/merkle/v6-build.log\n?? artifacts/verify-growth-d/merkle/v6-opt2-build.log\n?? artifacts/verify-growth-d/merkle/v6-opt2.elf\n?? artifacts/verify-growth-d/merkle/v6-opt2.raw.elf\n?? artifacts/verify-growth-d/merkle/v6-opts-build.log\n?? artifacts/verify-growth-d/merkle/v6-opts.elf\n?? artifacts/verify-growth-d/merkle/v6-opts.raw.elf\n?? artifacts/verify-growth-d/merkle/v6-optz-build.log\n?? artifacts/verify-growth-d/merkle/v6-optz.elf\n?? artifacts/verify-growth-d/merkle/v6-optz.raw.elf\n?? artifacts/verify-growth-d/merkle/v6.elf\n?? artifacts/verify-growth-d/merkle/v6/\n?? artifacts/verify-growth-d/merkle/v7-build.log\n?? artifacts/verify-growth-d/merkle/v7.elf\n?? artifacts/verify-growth-d/merkle/v7.raw.elf\n?? artifacts/verify-growth-d/merkle/v8-boundary/\n?? artifacts/verify-growth-d/merkle/v8-build.log\n?? artifacts/verify-growth-d/merkle/v8-fips.json\n?? artifacts/verify-growth-d/merkle/v8-fips.log\n?? artifacts/verify-growth-d/merkle/v8-relocated-build.log\n?? artifacts/verify-growth-d/merkle/v8-relocated.elf\n?? artifacts/verify-growth-d/merkle/v8-relocated.raw.elf\n?? artifacts/verify-growth-d/merkle/v8.elf\n?? artifacts/verify-growth-d/merkle/v8.raw.elf\n?? artifacts/verify-growth-d/merkle/v8/\n?? artifacts/verify-growth-d/merkle/words-v1.rs\n?? artifacts/verify-growth-d/merkle/words-v2.rs\n?? artifacts/verify-growth-d/merkle/words-v3.rs\n?? artifacts/verify-growth-d/merkle/words-v4.rs\n?? artifacts/verify-growth-d/merkle/words-v6.rs\n?? artifacts/verify-growth-d/merkle/words-v7.rs\n?? artifacts/verify-growth-d/merkle/words-v8.rs\n",
+  "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "requested_cycles": 32768,
+  "scope": "diagnostic larger-budget proofs; no strict4096 fit claim",
+  "binaries": {
+    "magnetar-preprocess": "5e3e4e5f6eb1e02bbca082f120d23e774eaff75912ff2edeccb3f939241bd9ed",
+    "magnetar-prove": "a434550be8246611d525006c833a2f9c68155226654faa8b7ff38e8f3e9a8bd5",
+    "magnetar-verify": "0285e63d1a790aafd4c95ed987c4119a69d3038f1a25f80bc132b377dc994b6b",
+    "rvrun": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486"
+  },
+  "compile_trace": {
+    "argv": [
+      "rustc",
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "-L",
+      "dependency=/home/agent/workspace/repo/target/release/deps",
+      "--extern",
+      "mprove=/home/agent/workspace/repo/target/release/libmprove.rlib",
+      "--extern",
+      "mvm=/home/agent/workspace/repo/target/release/libmvm.rlib",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/trace.rs",
+      "-o",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/trace"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "",
+    "wall_s": 0.5487093189985899,
+    "user_s": 1.466999,
+    "system_s": 0.630052,
+    "peak_rss_kib": 245664
+  },
+  "rows": {
+    "before": {
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "elf_bytes": 23508,
+      "trace": {
+        "retired": 32651,
+        "micro_rows": 32768,
+        "active_micro_rows": 32668,
+        "halted_rows": 100,
+        "halted_fraction": 0.0030517578125,
+        "a_rom": 13,
+        "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+      },
+      "proof_bytes": 898848,
+      "proof_sha256": "8f1968f18d568dac3ace39076682aedf6482ef8b8738e1f3bd55f98a76dd4b0f",
+      "vk_bytes": 155,
+      "prove": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/before.elf",
+          "--input",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/seed.bin",
+          "--cycles",
+          "32768",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/proof.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/public.json"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "wall_s": 37.022354054999596,
+        "user_s": 140.386661,
+        "system_s": 8.938937,
+        "peak_rss_kib": 1768944
+      },
+      "verify": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/vk.bin",
+          "--cycles",
+          "32768",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/proof.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/public.json"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "[verify-warm] run 1/1 51.25 ms ACCEPT\n",
+        "wall_s": 0.056328327002120204,
+        "user_s": 0.043278,
+        "system_s": 0.01377,
+        "peak_rss_kib": 22576
+      },
+      "commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/trace",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/before.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/seed.bin",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "{\"retired\":32651,\"micro_rows\":32768,\"active_micro_rows\":32668,\"halted_rows\":100,\"halted_fraction\":0.0030517578125,\"a_rom\":13,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+          "stderr": "",
+          "wall_s": 0.018321568000828847,
+          "user_s": 0.010492,
+          "system_s": 0.007344,
+          "peak_rss_kib": 22576
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/before.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/vk.bin"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "wall_s": 0.17157412600136013,
+          "user_s": 0.187588,
+          "system_s": 0.04135,
+          "peak_rss_kib": 22576
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/before.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/seed.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/strict-proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/strict-public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216)\n",
+          "wall_s": 0.15899055499903625,
+          "user_s": 0.174683,
+          "system_s": 0.04367,
+          "peak_rss_kib": 22576
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/before.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/seed.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/public.json"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "wall_s": 37.022354054999596,
+          "user_s": 140.386661,
+          "system_s": 8.938937,
+          "peak_rss_kib": 1768944
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/public.json"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "[verify-warm] run 1/1 51.25 ms ACCEPT\n",
+          "wall_s": 0.056328327002120204,
+          "user_s": 0.043278,
+          "system_s": 0.01377,
+          "peak_rss_kib": 22576
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/changed-public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "[verify-warm] run 1/1 16.54 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+          "wall_s": 0.021860164000827353,
+          "user_s": 0.008733,
+          "system_s": 0.012615,
+          "peak_rss_kib": 22576
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/changed-proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "[verify-warm] run 1/1 25.46 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n",
+          "wall_s": 0.02824388400040334,
+          "user_s": 0.025779,
+          "system_s": 0.001983,
+          "peak_rss_kib": 22576
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/vk.bin",
+            "--cycles",
+            "32767",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "[verify-warm] run 1/1 3.06 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 32768; verifier requested 32767\n",
+          "wall_s": 0.006058979000954423,
+          "user_s": 0.000949,
+          "system_s": 0.004749,
+          "peak_rss_kib": 22576
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/other-vk.bin"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "wall_s": 0.03100849700058461,
+          "user_s": 0.009198,
+          "system_s": 0.029894999999999998,
+          "peak_rss_kib": 22576
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/other-vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/before/public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n",
+          "wall_s": 0.003901128002326004,
+          "user_s": 0.0,
+          "system_s": 0.0034809999999999997,
+          "peak_rss_kib": 22576
+        }
+      ]
+    },
+    "after": {
+      "elf_sha256": "b7c4fef57538f0888ffcf2c18079e79020763447562cfa5845d46b368738718a",
+      "elf_bytes": 35504,
+      "trace": {
+        "retired": 19118,
+        "micro_rows": 32768,
+        "active_micro_rows": 19126,
+        "halted_rows": 13642,
+        "halted_fraction": 0.41632080078125,
+        "a_rom": 13,
+        "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+      },
+      "proof_bytes": 898848,
+      "proof_sha256": "03e1b009e822854bf93f2770df21ac41fffe379817429bed89ddccf2ada3bd54",
+      "vk_bytes": 155,
+      "prove": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-prove",
+          "--program",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/candidate.elf",
+          "--input",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/seed.bin",
+          "--cycles",
+          "32768",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/proof.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/public.json"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "wall_s": 32.44145338999806,
+        "user_s": 109.705191,
+        "system_s": 7.665984,
+        "peak_rss_kib": 1768676
+      },
+      "verify": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/magnetar-verify",
+          "--vk",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/vk.bin",
+          "--cycles",
+          "32768",
+          "--proof",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/proof.bin",
+          "--public",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/public.json"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "[verify-warm] run 1/1 61.69 ms ACCEPT\n",
+        "wall_s": 0.06725539399849367,
+        "user_s": 0.045731,
+        "system_s": 0.021870999999999998,
+        "peak_rss_kib": 22576
+      },
+      "commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/trace",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/candidate.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/seed.bin",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "{\"retired\":19118,\"micro_rows\":32768,\"active_micro_rows\":19126,\"halted_rows\":13642,\"halted_fraction\":0.41632080078125,\"a_rom\":13,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+          "stderr": "",
+          "wall_s": 0.014503919002891053,
+          "user_s": 0.008046,
+          "system_s": 0.006033999999999999,
+          "peak_rss_kib": 22576
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/candidate.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/vk.bin"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "wall_s": 0.1388878180005122,
+          "user_s": 0.140726,
+          "system_s": 0.024298,
+          "peak_rss_kib": 22576
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/candidate.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/seed.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/strict-proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/strict-public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216)\n",
+          "wall_s": 0.1520169299983536,
+          "user_s": 0.159517,
+          "system_s": 0.028335,
+          "peak_rss_kib": 22576
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/candidate.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/seed.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/public.json"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "wall_s": 32.44145338999806,
+          "user_s": 109.705191,
+          "system_s": 7.665984,
+          "peak_rss_kib": 1768676
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/public.json"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "[verify-warm] run 1/1 61.69 ms ACCEPT\n",
+          "wall_s": 0.06725539399849367,
+          "user_s": 0.045731,
+          "system_s": 0.021870999999999998,
+          "peak_rss_kib": 22576
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/changed-public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "[verify-warm] run 1/1 17.38 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+          "wall_s": 0.022669836002023658,
+          "user_s": 0.007787,
+          "system_s": 0.014601,
+          "peak_rss_kib": 22576
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/changed-proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "[verify-warm] run 1/1 43.50 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n",
+          "wall_s": 0.04857011700005387,
+          "user_s": 0.039173,
+          "system_s": 0.009039,
+          "peak_rss_kib": 22576
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/vk.bin",
+            "--cycles",
+            "32767",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "[verify-warm] run 1/1 2.47 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 32768; verifier requested 32767\n",
+          "wall_s": 0.004769112001667963,
+          "user_s": 0.001133,
+          "system_s": 0.0034,
+          "peak_rss_kib": 22576
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/fibonacci.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/other-vk.bin"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "",
+          "wall_s": 0.027356177997717168,
+          "user_s": 0.010308,
+          "system_s": 0.026341999999999997,
+          "peak_rss_kib": 22576
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/other-vk.bin",
+            "--cycles",
+            "32768",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/after/public.json"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n",
+          "wall_s": 0.0039917579997563735,
+          "user_s": 0.001151,
+          "system_s": 0.002302,
+          "peak_rss_kib": 22576
+        }
+      ]
+    }
+  }
+}

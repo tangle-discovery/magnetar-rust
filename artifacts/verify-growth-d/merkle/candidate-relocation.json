@@ -1,0 +1,20 @@
+{
+  "original_sha256": "b7c4fef57538f0888ffcf2c18079e79020763447562cfa5845d46b368738718a",
+  "relocated_sha256": "b7c4fef57538f0888ffcf2c18079e79020763447562cfa5845d46b368738718a",
+  "byte_identical": true,
+  "segments": [
+    {
+      "address": 256,
+      "flags": 6,
+      "file_bytes": 512,
+      "memory_bytes": 512
+    },
+    {
+      "address": 65536,
+      "flags": 5,
+      "file_bytes": 27312,
+      "memory_bytes": 27312
+    }
+  ],
+  "source": "candidate-src matches measured v8 ELF; production guest source and ELF remain inherited"
+}

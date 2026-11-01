@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/trace",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/before.elf",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/reproduce-v8/native/seed.bin",
+    "32768"
+  ],
+  "exit": 0,
+  "stdout": "{\"retired\":32651,\"micro_rows\":32768,\"active_micro_rows\":32668,\"halted_rows\":100,\"halted_fraction\":0.0030517578125,\"a_rom\":13,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+  "stderr": "",
+  "wall_s": 0.018321568000828847,
+  "user_s": 0.010492,
+  "system_s": 0.007344,
+  "peak_rss_kib": 22576
+}

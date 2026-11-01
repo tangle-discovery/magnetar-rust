@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/proof-pair-v8/trace",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/v8.elf",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/proof-pair-v8/seed.bin",
+    "32768"
+  ],
+  "exit": 0,
+  "stdout": "{\"retired\":19118,\"micro_rows\":32768,\"active_micro_rows\":19126,\"halted_rows\":13642,\"halted_fraction\":0.41632080078125,\"a_rom\":13,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+  "stderr": "",
+  "wall_s": 0.017822773999796482,
+  "user_s": 0.010173999999999999,
+  "system_s": 0.007122,
+  "peak_rss_kib": 22676
+}

@@ -1,0 +1,9 @@
+{
+  "rustup_url": "https://sh.rustup.rs",
+  "rustup_sha256": "9502b514362a21096210d498f143b8cdacda365d3dfcf45e8f5541e089ccafc0",
+  "rust_toolchain": "1.90.0",
+  "missing_initial_rustc_wrapper": "sccache",
+  "path": "/opt/cache/cargo/bin",
+  "install_target": "riscv64imac-unknown-none-elf",
+  "qemu_provision": "python3 artifacts/reference-rv64i/provision.py"
+}

@@ -1,0 +1,6 @@
+artifacts/verify-growth-d/merkle/candidate-src/words.rs
+MERKLE_DIAGNOSTIC_PASS cases=8 retired_min=19118 retired_max=19120 strict4096fit=False
+MERKLE_NATIVE_BEFORE_PASS proof_bytes=898848 retired=32651
+MERKLE_NATIVE_AFTER_PASS proof_bytes=898848 retired=19118
+MERKLE_NATIVE_PAIR_PASS strict4096fit=false
+MERKLE_PARTIAL: diagnostics pass; strict4096fit=false; existence of a faithful4096 implementation UNKNOWN
