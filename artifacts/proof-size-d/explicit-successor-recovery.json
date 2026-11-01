@@ -1,0 +1,83 @@
+{
+  "kind": "explicit-successor-recovery",
+  "mechanism": {
+    "continuity": "resume",
+    "successorOf": "stopped Runtime worker ID per route",
+    "semanticKey": "omitted",
+    "profileAndTask": "exact originals; original task JSON digests verified against initial admission",
+    "deadlineMs": 7200000,
+    "checkIn": "durable partial every30min, then continue useful work"
+  },
+  "children": [
+    {
+      "route": "Shout",
+      "workerId": "magnetar-rust-sandbox-20261101d:s2:s3",
+      "successorOf": "magnetar-rust-sandbox-20261101d:s2:s2",
+      "statusAtAdmission": "acquiring",
+      "resumeSequence": 2,
+      "originalProfileDigest": "sha256:427a17955b9292640376d1df7c5cc2de02d8a67d91de97281882aaaf440d8522",
+      "originalTaskDigest": "sha256:4f01b93d6b8411025dbcba62aca3a4f696cae88a06080387d8be82dd677ab303",
+      "predecessorNativeSandboxID": "sandbox-fe6434786a4f",
+      "successorPhysicalReceipt": "pending worker/root confirmation",
+      "savedSHA": "9d1cb9050207811afa97adc128d01c4132b2c537",
+      "prioritySteerDelivered": true,
+      "priority": "independent exact442edfa terminal source inspection/native honest-rejection casecounts"
+    },
+    {
+      "route": "Bytes",
+      "workerId": "magnetar-rust-sandbox-20261101d:s2:s4",
+      "successorOf": "magnetar-rust-sandbox-20261101d:s2:s0",
+      "statusAtAdmission": "acquiring",
+      "resumeSequence": 2,
+      "originalProfileDigest": "sha256:d123ed354caf212e3fddfd3b2368ec5865191209d8c73c559a4b465d00f7f7df",
+      "originalTaskDigest": "sha256:0cd798b18eaa3e06031d29b5804817c022b40d949adcbbdaaedaa0546fb5a1ce",
+      "predecessorNativeSandboxID": "sandbox-b9e7c48ba4d1",
+      "successorPhysicalReceipt": "pending worker/root confirmation",
+      "savedSHA": "1c590ad5e690b4aba93538600bed2119819caccc",
+      "prioritySteerDelivered": true,
+      "priority": "exact matched old/repaired byte partitions; consume root profilec0e6e04 instead of duplicate olde20"
+    },
+    {
+      "route": "Ledger",
+      "workerId": "magnetar-rust-sandbox-20261101d:s2:s5",
+      "successorOf": "magnetar-rust-sandbox-20261101d:s2:s1",
+      "statusAtAdmission": "acquiring",
+      "resumeSequence": 2,
+      "originalProfileDigest": "sha256:efa320a6c57ca98a2f29063b49bfa56d2f29df33a81d37e23acf483501aae4a4",
+      "originalTaskDigest": "sha256:7bb7884e7647e6bc276dab732804980b6be384ac539ecd8e4bb97af344508b6b",
+      "predecessorNativeSandboxID": "sandbox-00f2243fea8c",
+      "successorPhysicalReceipt": "pending worker/root confirmation",
+      "savedSHA": "3373cd26d79e2dca4863ed59ea97d845568a4a6b",
+      "prioritySteerDelivered": true,
+      "priority": "reprice exact442edfa actual supports/clamped queries/schedules and every unresolved premise"
+    }
+  ],
+  "latestAdmissionCounters": {
+    "live": 3,
+    "queued": 0,
+    "freeSlots": 5,
+    "scope": "Runtime admission control, not a physical/model-activity census"
+  },
+  "resolvedFailures": [
+    "continuityresume+key is invalid",
+    "semantic key task/profile must match original; recovered exact original tasks",
+    "same original key + larger budget returned old completed record, not continuation",
+    "explicit continuityresume+successorOf+no key admitted; ledger needed coordinator retry after transient parentSandboxAPIfetch failure"
+  ],
+  "canonicalResources": "All four canonical skills and17 input/reference/plan files reread by Runtime; returned SHA256s match initial admission receipts. gpt-6.1-sol/xhigh/subscription unchanged.",
+  "rootMonitoring": "Root alone; lead handles admissions/steers and settlements. No new live-tree observation.",
+  "knowledgeOutcomes": {
+    "record6": "succeeded;727slockwait+130shold reported",
+    "record10": "succeeded;independent5proof/7canary evidence published",
+    "record4": "failed audit remains preserved in Git; will republish once without duplicating pending calls"
+  },
+  "security": {
+    "established": 0,
+    "target": 120,
+    "dispute": "c309bb08b9af open",
+    "requiredGaps": "preserved",
+    "terminal": "review still conditional; root owns shared repair",
+    "externalCheck": "rc3 NOT SOLVED at strict4096 Keccak"
+  },
+  "next": "Await resumed source/byte/ledger settlements; preserve and integrate only checked steps; no fresh duplicate baselinee20, no codec/performance win until required premises and gates."
+}
