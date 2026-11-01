@@ -1,0 +1,175 @@
+{
+  "s0": {
+    "id": "magnetar-rust-sandbox-20261101c:s0",
+    "status": "running",
+    "assignmentId": "key:prover-rate-c",
+    "identity": {
+      "profileDigest": "sha256:25987e48799d280a86f10af63b917d2a51e69b8060995f863b91be731ce19cca",
+      "taskDigest": "sha256:13c084339d3aef5788917bd69d30ee6da7760eac833e14e34fbd75790c56fe69"
+    },
+    "spent": {
+      "iterations": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "ms": 0
+    },
+    "events": {
+      "status": "unavailable",
+      "reason": "not-captured"
+    },
+    "outRef": null,
+    "output": null,
+    "progress": {
+      "id": "magnetar-rust-sandbox-20261101c:s0",
+      "status": "running",
+      "live": true,
+      "steerable": true,
+      "startedAt": 1793521131491,
+      "lastActivityAt": 1793521282424,
+      "idleMs": 39968,
+      "stalled": false,
+      "stallAfterMs": 180000,
+      "turns": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "pendingMessages": 0,
+      "recentActivity": []
+    }
+  },
+  "s1": {
+    "id": "magnetar-rust-sandbox-20261101c:s1",
+    "status": "running",
+    "assignmentId": "key:communicator-c",
+    "identity": {
+      "profileDigest": "sha256:f686419802cea5ebcfec00605476ee619139f190590bb56739e3e2a565b9d7b4",
+      "taskDigest": "sha256:5c850c75ef117c1b44a6e883c091ec7f6c261e57db8c8122124122236bdbdd68"
+    },
+    "spent": {
+      "iterations": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "ms": 0
+    },
+    "events": {
+      "status": "unavailable",
+      "reason": "not-captured"
+    },
+    "outRef": null,
+    "output": null,
+    "progress": {
+      "id": "magnetar-rust-sandbox-20261101c:s1",
+      "status": "running",
+      "live": true,
+      "steerable": true,
+      "startedAt": 1793521184074,
+      "lastActivityAt": 1793521278008,
+      "idleMs": 44997,
+      "stalled": false,
+      "stallAfterMs": 180000,
+      "turns": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "pendingMessages": 0,
+      "recentActivity": []
+    }
+  },
+  "s2": {
+    "id": "magnetar-rust-sandbox-20261101c:s2",
+    "status": "running",
+    "assignmentId": "key:proof-size-c",
+    "identity": {
+      "profileDigest": "sha256:cb83158033fee88368761aff5e0fe91ed82f8575d3f6a154aa66e7a9d664d7c8",
+      "taskDigest": "sha256:673ca8468849c3c8a4e38d0346c29b0da1cfb00276afee0927e7c22277f49bec"
+    },
+    "spent": {
+      "iterations": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "ms": 0
+    },
+    "events": {
+      "status": "unavailable",
+      "reason": "not-captured"
+    },
+    "outRef": null,
+    "output": null,
+    "progress": {
+      "id": "magnetar-rust-sandbox-20261101c:s2",
+      "status": "running",
+      "live": true,
+      "steerable": true,
+      "startedAt": 1793521242711,
+      "lastActivityAt": 1793521304063,
+      "idleMs": 20131,
+      "stalled": false,
+      "stallAfterMs": 180000,
+      "turns": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "pendingMessages": 0,
+      "recentActivity": []
+    }
+  },
+  "s3": {
+    "id": "magnetar-rust-sandbox-20261101c:s3",
+    "status": "running",
+    "assignmentId": "key:verify-growth-c",
+    "identity": {
+      "profileDigest": "sha256:7da2c9106d8c67013345dc4d6bb6456d636399b7d3f2cf4ea4fca91df2603c67",
+      "taskDigest": "sha256:94ab915233b2718e445a60366afdd50d9fabd34a7e8485dbe569d09821bb3355"
+    },
+    "spent": {
+      "iterations": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "ms": 0
+    },
+    "events": {
+      "status": "unavailable",
+      "reason": "not-captured"
+    },
+    "outRef": null,
+    "output": null,
+    "progress": {
+      "id": "magnetar-rust-sandbox-20261101c:s3",
+      "status": "running",
+      "live": true,
+      "steerable": true,
+      "startedAt": 1793521292756,
+      "lastActivityAt": 1793521315405,
+      "idleMs": 8986,
+      "stalled": false,
+      "stallAfterMs": 180000,
+      "turns": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "pendingMessages": 0,
+      "recentActivity": []
+    }
+  }
+}
+

@@ -38,22 +38,22 @@
       {
         "kind": "inline",
         "name": "be-ambitious",
-        "path": "/home/agent/workspace/skills/be-ambitious/SKILL.md"
+        "path": "skills/be-ambitious/SKILL.md"
       },
       {
         "kind": "inline",
         "name": "research-director",
-        "path": "/home/agent/workspace/skills/research-director/SKILL.md"
+        "path": "skills/research-director/SKILL.md"
       },
       {
         "kind": "inline",
         "name": "profile-authoring",
-        "path": "/home/agent/workspace/skills/profile-authoring/SKILL.md"
+        "path": "skills/profile-authoring/SKILL.md"
       },
       {
         "kind": "inline",
         "name": "reader-quality",
-        "path": "/home/agent/workspace/skills/reader-quality/SKILL.md"
+        "path": "skills/reader-quality/SKILL.md"
       }
     ],
     "files": [
@@ -62,7 +62,7 @@
         "resource": {
           "kind": "inline",
           "name": "inputs/claims.json",
-          "path": "/home/agent/workspace/inputs/claims.json"
+          "path": "inputs/claims.json"
         }
       },
       {
@@ -70,7 +70,7 @@
         "resource": {
           "kind": "inline",
           "name": "inputs/commission.md",
-          "path": "/home/agent/workspace/inputs/commission.md"
+          "path": "inputs/commission.md"
         }
       },
       {
@@ -78,7 +78,7 @@
         "resource": {
           "kind": "inline",
           "name": "inputs/directors/communicator.json",
-          "path": "/home/agent/workspace/inputs/directors/communicator.json"
+          "path": "inputs/directors/communicator.json"
         }
       },
       {
@@ -86,7 +86,7 @@
         "resource": {
           "kind": "inline",
           "name": "inputs/previous.md",
-          "path": "/home/agent/workspace/inputs/previous.md"
+          "path": "inputs/previous.md"
         }
       },
       {
@@ -94,7 +94,7 @@
         "resource": {
           "kind": "inline",
           "name": "inputs/profile-examples/codex.json",
-          "path": "/home/agent/workspace/inputs/profile-examples/codex.json"
+          "path": "inputs/profile-examples/codex.json"
         }
       },
       {
@@ -102,7 +102,7 @@
         "resource": {
           "kind": "inline",
           "name": "inputs/reader-standard.json",
-          "path": "/home/agent/workspace/inputs/reader-standard.json"
+          "path": "inputs/reader-standard.json"
         }
       },
       {
@@ -110,7 +110,7 @@
         "resource": {
           "kind": "inline",
           "name": "inputs/repository.md",
-          "path": "/home/agent/workspace/inputs/repository.md"
+          "path": "inputs/repository.md"
         }
       },
       {
@@ -118,7 +118,7 @@
         "resource": {
           "kind": "inline",
           "name": "inputs/sources/gaps.json.md",
-          "path": "/home/agent/workspace/inputs/sources/gaps.json.md"
+          "path": "inputs/sources/gaps.json.md"
         }
       },
       {
@@ -126,7 +126,7 @@
         "resource": {
           "kind": "inline",
           "name": "inputs/sources/handoff.md",
-          "path": "/home/agent/workspace/inputs/sources/handoff.md"
+          "path": "inputs/sources/handoff.md"
         }
       },
       {
@@ -134,7 +134,7 @@
         "resource": {
           "kind": "inline",
           "name": "inputs/sources/magnetar-2026-2423.txt",
-          "path": "/home/agent/workspace/inputs/sources/magnetar-2026-2423.txt"
+          "path": "inputs/sources/magnetar-2026-2423.txt"
         }
       },
       {
@@ -142,7 +142,7 @@
         "resource": {
           "kind": "inline",
           "name": "inputs/sources/open-blockers.md",
-          "path": "/home/agent/workspace/inputs/sources/open-blockers.md"
+          "path": "inputs/sources/open-blockers.md"
         }
       },
       {
@@ -150,7 +150,7 @@
         "resource": {
           "kind": "inline",
           "name": "inputs/sources/provenance.json",
-          "path": "/home/agent/workspace/inputs/sources/provenance.json"
+          "path": "inputs/sources/provenance.json"
         }
       },
       {
@@ -158,7 +158,7 @@
         "resource": {
           "kind": "inline",
           "name": "inputs/sources/v6-battery.md",
-          "path": "/home/agent/workspace/inputs/sources/v6-battery.md"
+          "path": "inputs/sources/v6-battery.md"
         }
       },
       {
@@ -166,7 +166,7 @@
         "resource": {
           "kind": "inline",
           "name": "plan.md",
-          "path": "/home/agent/workspace/repo/review/plan.md"
+          "path": "workspace/repo/review/plan.md"
         }
       }
     ]

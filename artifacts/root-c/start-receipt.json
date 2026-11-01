@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-01T08:26:22.980374+00:00",
+  "source": "35bdc49",
+  "plan_commit": "e4800ce",
+  "root_sandbox": "sandbox-a8740502089f",
+  "baseline": "artifacts/root-c/baseline/gates-receipt.json",
+  "admitted_roles": [
+    "s0:prover-rate",
+    "s1:communicator",
+    "s2:proof-size",
+    "s3:verify-growth"
+  ],
+  "actual_physical_boxes": "UNKNOWN",
+  "active_teams_with_three_executing_children": "UNKNOWN",
+  "scope": "Native development controls only; whole-system security and withheld acceptance unknown."
+}
