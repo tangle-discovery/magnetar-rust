@@ -1,0 +1,107 @@
+{
+  "artifact_containing_25b_tag": "magnetar-rust-20261025b/rc1",
+  "tag_commit": "15903c122ea2470887e2bf9f04aaa49e5b93c0f7",
+  "original_artifact_commit": "cb5cca07b2fdebcdc13854ce5c2a5d2ccc52426c",
+  "complete_original_generator_source_commit": "UNKNOWN",
+  "declared_source_from_mounted_v6_battery": "main43807c8205e35c3424528254c09850158b895e46 (rc115 fix3a277f0 plus s0 battery lineage2de5f10..fc7536e); per-run binary digest absent",
+  "historical_declared_security_bits": 120,
+  "established_complete_security_bits": 0,
+  "actual_query_count": 149,
+  "actual_rate": 0.125,
+  "field_regime": "VS/PCS F256; active reg/RAM/scan/state/router F128 arithmetic with 32-byte F256 wire slots. Historical declaration of full F256 is superseded by source audit. Tape d4 F128. Full end-to-end bound open.",
+  "proof_format": "MAGP version1,16-byte header,10 length-prefixed sections; no exact requested-budget section",
+  "hardware": {
+    "host": "GTR per mounted previous/handoff context; per-run host identity UNKNOWN",
+    "cpu": "UNKNOWN",
+    "cores": "UNKNOWN",
+    "quota": "UNKNOWN",
+    "memory_limit": "UNKNOWN",
+    "toolchain": "UNKNOWN"
+  },
+  "workload": "fibonacci-scale bench-only ELF; wrapping Fibonacci,146525 build-time iterations; seed words1/2 initialize pair; emits LE64(x)",
+  "requested_cycle_ceiling": 1048576,
+  "header_log_t": 20,
+  "retired_rv64i": 732652,
+  "true_bucket_basis": "retired732652>2^19 and header20; independently rerun canonical07ebbc0 geometry matches but is not old binary tracing",
+  "input_hex": "c760a9e86a9af79306f3344b25c720e0811ec1fd4b8383fa424c2663d44c872e",
+  "command_reconstruction": [
+    "target/release/magnetar-preprocess",
+    "--program",
+    "guests/scale/bin/fibonacci-scale.e20.elf",
+    "--vk",
+    "vk.bin"
+  ],
+  "prove_argv_reconstruction": [
+    "target/release/magnetar-prove",
+    "--program",
+    "guests/scale/bin/fibonacci-scale.e20.elf",
+    "--input",
+    "seed.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "proof.bin",
+    "--public",
+    "public.json"
+  ],
+  "exact_original_shell_command": "UNKNOWN; committed v6-battery.sh reconstructs CLI; original per-run argv not in recovered pr.log",
+  "receipt_metrics": {
+    "wall_ms": 3454265,
+    "peak_rss_bytes": 12698275840,
+    "exit": 0,
+    "proof_bytes": 956804,
+    "Mosaic_bytes": 595112
+  },
+  "files": {
+    "benches/v6/run/fibonacci-scale.e20/proof.bin": {
+      "bytes": 956804,
+      "sha256": "cb761f3639a0b88abce3b84133e006c76bab51429deb6b0a5029ead1ee5df95c",
+      "identical_in_25b_rc1": true
+    },
+    "benches/v6/run/fibonacci-scale.e20/public.json": {
+      "bytes": 187,
+      "sha256": "d3a9f98455e12624ad9d032993cc1718b6e24b36c81d22d7ccca06ea75ad14af",
+      "identical_in_25b_rc1": true
+    },
+    "benches/v6/run/fibonacci-scale.e20/seed.bin": {
+      "bytes": 32,
+      "sha256": "84f19d5fa6f8a87029bc41342ef314e5b529af3e3fd89803a8f148bd4d843478",
+      "identical_in_25b_rc1": true
+    },
+    "benches/v6/run/fibonacci-scale.e20/vk.bin": {
+      "bytes": 155,
+      "sha256": "71d2c3ea8ed4e4d68c85e8663b1e7f922adf727b30bce59a0d4da33fcd679517",
+      "identical_in_25b_rc1": true
+    },
+    "benches/v6/run/fibonacci-scale.e20/pr.log": {
+      "bytes": 50,
+      "sha256": "f6568fc820641a0930bc97bb9d56379de9548ad3b56be57d182384f58a9240c3",
+      "identical_in_25b_rc1": true
+    },
+    "guests/scale/bin/fibonacci-scale.e20.elf": {
+      "bytes": 4228,
+      "sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66",
+      "identical_in_25b_rc1": true
+    },
+    "guests/scale/src/fibonacci-scale/main.rs": {
+      "bytes": 1494,
+      "sha256": "8afba5b60f6b82e415fb62979c56174c60e58f4b3ee2906bbde839aeeea28ca1",
+      "identical_in_25b_rc1": true
+    },
+    "benches/v6/summary.csv": {
+      "bytes": 2447,
+      "sha256": "c1acbe85541f54e678e0ada9b200f79ad9a2b55b4c9b28501a280858b4d3af49",
+      "identical_in_25b_rc1": true
+    },
+    "benches/v6/logs/fibonacci-scale.e20.log": {
+      "bytes": 335,
+      "sha256": "a2f239c0712030744ea62331d38a36368ead66a98466feba9d1cef04beabf5ba",
+      "identical_in_25b_rc1": true
+    },
+    "scripts/v6-battery.sh": {
+      "bytes": 13913,
+      "sha256": "b6b17acf14c7f9f49ec9905e386066ac977c295f7a27d55abe8b2ce6904e1943",
+      "identical_in_25b_rc1": true
+    }
+  }
+}

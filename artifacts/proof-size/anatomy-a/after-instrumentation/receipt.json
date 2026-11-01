@@ -1,0 +1,804 @@
+{
+  "phase": "AFTER_INSTRUMENTATION_CHECKSUM",
+  "host": "745eec56e9e5",
+  "uname": {
+    "system": "Linux",
+    "node": "745eec56e9e5",
+    "release": "6.8.0-147-generic",
+    "version": "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "cpuinfo": "processor\t: 0\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 0\ncpu cores\t: 16\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 1\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 1\ncpu cores\t: 16\napicid\t\t: 1\ninitial apicid\t: 1\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 2\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 2\ncpu cores\t: 16\napicid\t\t: 2\ninitial apicid\t: 2\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 3\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 3\ncpu cores\t: 16\napicid\t\t: 3\ninitial apicid\t: 3\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 4\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 4\ncpu cores\t: 16\napicid\t\t: 4\ninitial apicid\t: 4\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 5\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 5\ncpu cores\t: 16\napicid\t\t: 5\ninitial apicid\t: 5\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 6\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 6\ncpu cores\t: 16\napicid\t\t: 6\ninitial apicid\t: 6\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 7\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 7\ncpu cores\t: 16\napicid\t\t: 7\ninitial apicid\t: 7\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 8\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 8\ncpu cores\t: 16\napicid\t\t: 8\ninitial apicid\t: 8\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 9\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 9\ncpu cores\t: 16\napicid\t\t: 9\ninitial apicid\t: 9\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 10\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 10\ncpu cores\t: 16\napicid\t\t: 10\ninitial apicid\t: 10\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 11\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 11\ncpu cores\t: 16\napicid\t\t: 11\ninitial apicid\t: 11\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 12\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 12\ncpu cores\t: 16\napicid\t\t: 12\ninitial apicid\t: 12\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 13\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 13\ncpu cores\t: 16\napicid\t\t: 13\ninitial apicid\t: 13\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 14\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 14\ncpu cores\t: 16\napicid\t\t: 14\ninitial apicid\t: 14\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\nprocessor\t: 15\nvendor_id\t: AuthenticAMD\ncpu family\t: 25\nmodel\t\t: 17\nmodel name\t: AMD EPYC-Genoa Processor\nstepping\t: 0\nmicrocode\t: 0x1000065\ncpu MHz\t\t: 2396.400\ncache size\t: 1024 KB\nphysical id\t: 0\nsiblings\t: 16\ncore id\t\t: 15\ncpu cores\t: 16\napicid\t\t: 15\ninitial apicid\t: 15\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 13\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nbugs\t\t: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass srso ibpb_no_ret tsa\nbogomips\t: 4792.80\nTLB size\t: 1024 4K pages\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 40 bits physical, 57 bits virtual\npower management:\n\n",
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "cpuset": "0-15",
+  "commit": "f8513ec9097cda77a10db2be7e1982ed34b47734",
+  "manifest": {
+    "security_bits": 0,
+    "security_bits_target": 120,
+    "parameters": {
+      "queries": 149,
+      "rate": 0.125
+    },
+    "security_bits_note": "20261031f audit disclosure: target120 unchanged; no nontrivial complete end-to-end bound currently established. S149/rate1/8 yield123.681174785 bits per PCS level and120.359246690 after a ten-level proximity union, conditional on valid protocol bindings. Independent source audits found late cm_G, missing Spartan/compact message absorption and active F128 reductions despite prior blanket F256 ledger. Required repairs and all known gaps are in gaps.json and docs/SOUNDNESS-CURRENT.md. The existing VK120 field is a legacy parser/format constant, not certification. This temporary0 declaration does not change the target or actual parameters.",
+    "build": [
+      "cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked"
+    ],
+    "preprocess": [
+      "target/release/magnetar-preprocess"
+    ],
+    "prover": [
+      "target/release/magnetar-prove"
+    ],
+    "verifier": [
+      "target/release/magnetar-verify"
+    ],
+    "guests": {
+      "fibonacci": "guests/fibonacci.elf",
+      "hot-cell-increment": "guests/hot-cell-increment.elf",
+      "stream-copy": "guests/stream-copy.elf",
+      "pointer-chase": "guests/pointer-chase.elf",
+      "binary-search": "guests/binary-search.elf",
+      "radix-sort-u64": "guests/radix-sort-u64.elf",
+      "lz4-decode": "guests/lz4-decode.elf",
+      "varint-decode": "guests/varint-decode.elf",
+      "sha256": "guests/sha256.elf",
+      "keccak-f1600": "guests/keccak-f1600.elf",
+      "sha256-merkle-path": "guests/sha256-merkle-path.elf",
+      "erc20-transfer": "guests/erc20-transfer.elf",
+      "erc20-transfer-from": "guests/erc20-transfer-from.elf",
+      "erc20-mixed-block": "guests/erc20-mixed-block.elf",
+      "evm-erc20-transfer": "guests/evm-erc20-transfer.elf"
+    }
+  },
+  "script_sha256": "ed508a9867dc6c0440a3566e4099c2fbc263380456f6ebfe09231a9df81609e4",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--manifest-path",
+        "Cargo.toml",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 0,
+      "wall_seconds": 0.17787839500010705,
+      "cpu_seconds": 0.06053399999999999,
+      "log": "build.log"
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked",
+        "-p",
+        "mprove",
+        "--example",
+        "anatomy_geometry"
+      ],
+      "exit": 0,
+      "wall_seconds": 0.1283903940000073,
+      "cpu_seconds": 0.052849999999999994,
+      "log": "build-geometry.log"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/selfcheck.sh"
+      ],
+      "exit": 0,
+      "wall_seconds": 5.893049178999945,
+      "cpu_seconds": 3.775812,
+      "log": "selfcheck.log"
+    }
+  ],
+  "results": [
+    {
+      "point": 12,
+      "elf": "guests/scale/bin/fibonacci-scale.e12.elf",
+      "elf_sha256": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d",
+      "input_sha256": "84f19d5fa6f8a87029bc41342ef314e5b529af3e3fd89803a8f148bd4d843478",
+      "commands": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin"
+          ],
+          "exit": 0,
+          "wall_seconds": 0.06244144199990842,
+          "cpu_seconds": 0.022504999999999775,
+          "log": "preprocess.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-prove",
+            "--program",
+            "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+            "--input",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/input.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 0,
+          "wall_seconds": 14.902272632000177,
+          "cpu_seconds": 10.584754,
+          "log": "prove.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 0,
+          "wall_seconds": 0.08778146999998171,
+          "cpu_seconds": 0.03898299999999999,
+          "log": "honest.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.009983409000142274,
+          "cpu_seconds": 0.004115000000001423,
+          "log": "flip-00-0.log",
+          "flipped_offset": 0
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.01056213999981992,
+          "cpu_seconds": 0.004665999999999393,
+          "log": "flip-01-20.log",
+          "flipped_offset": 20
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.012052064000044993,
+          "cpu_seconds": 0.006465999999999195,
+          "log": "flip-02-28.log",
+          "flipped_offset": 28
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.011625811000158137,
+          "cpu_seconds": 0.011190999999999729,
+          "log": "flip-03-9708.log",
+          "flipped_offset": 9708
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.028352661999861084,
+          "cpu_seconds": 0.011211000000001192,
+          "log": "flip-04-31638.log",
+          "flipped_offset": 31638
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.06630306499982908,
+          "cpu_seconds": 0.0208579999999996,
+          "log": "flip-05-63276.log",
+          "flipped_offset": 63276
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.03863285900001756,
+          "cpu_seconds": 0.01962800000000131,
+          "log": "flip-06-76932.log",
+          "flipped_offset": 76932
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.04199721400004819,
+          "cpu_seconds": 0.019271999999999068,
+          "log": "flip-07-94914.log",
+          "flipped_offset": 94914
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.04496970900004271,
+          "cpu_seconds": 0.019137000000000626,
+          "log": "flip-08-126552.log",
+          "flipped_offset": 126552
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.04665418500007945,
+          "cpu_seconds": 0.01941399999999982,
+          "log": "flip-09-158190.log",
+          "flipped_offset": 158190
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.05489383900021494,
+          "cpu_seconds": 0.02658399999999972,
+          "log": "flip-10-168456.log",
+          "flipped_offset": 168456
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.055480051999893476,
+          "cpu_seconds": 0.019428000000001333,
+          "log": "flip-11-189828.log",
+          "flipped_offset": 189828
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.09198629000002256,
+          "cpu_seconds": 0.023701999999998336,
+          "log": "flip-12-199256.log",
+          "flipped_offset": 199256
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.04468939700018382,
+          "cpu_seconds": 0.022557999999999634,
+          "log": "flip-13-221466.log",
+          "flipped_offset": 221466
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.02606556000000637,
+          "cpu_seconds": 0.02202499999999885,
+          "log": "flip-14-229964.log",
+          "flipped_offset": 229964
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.0371129509999264,
+          "cpu_seconds": 0.020704000000001166,
+          "log": "flip-15-233032.log",
+          "flipped_offset": 233032
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.026488376999850516,
+          "cpu_seconds": 0.023913999999998214,
+          "log": "flip-16-239408.log",
+          "flipped_offset": 239408
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.024433332999933555,
+          "cpu_seconds": 0.023804000000001047,
+          "log": "flip-17-245348.log",
+          "flipped_offset": 245348
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.008695380000062869,
+          "cpu_seconds": 0.00819100000000006,
+          "log": "flip-18-250844.log",
+          "flipped_offset": 250844
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.02686583500008055,
+          "cpu_seconds": 0.026209999999998956,
+          "log": "flip-19-253104.log",
+          "flipped_offset": 253104
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.04916084900014539,
+          "cpu_seconds": 0.02864900000000148,
+          "log": "flip-20-284742.log",
+          "flipped_offset": 284742
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.0611617249999199,
+          "cpu_seconds": 0.027580999999999634,
+          "log": "flip-21-316380.log",
+          "flipped_offset": 316380
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.07702068000003237,
+          "cpu_seconds": 0.02817000000000114,
+          "log": "flip-22-348018.log",
+          "flipped_offset": 348018
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.07518340299998272,
+          "cpu_seconds": 0.028446999999999,
+          "log": "flip-23-379656.log",
+          "flipped_offset": 379656
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.07095377600012398,
+          "cpu_seconds": 0.028179000000000176,
+          "log": "flip-24-411294.log",
+          "flipped_offset": 411294
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.05665757399992799,
+          "cpu_seconds": 0.027346000000000537,
+          "log": "flip-25-442932.log",
+          "flipped_offset": 442932
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.07122482499994476,
+          "cpu_seconds": 0.02884899999999968,
+          "log": "flip-26-474570.log",
+          "flipped_offset": 474570
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.08445547199994508,
+          "cpu_seconds": 0.04265300000000005,
+          "log": "flip-27-506208.log",
+          "flipped_offset": 506208
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.09375918800014915,
+          "cpu_seconds": 0.037954000000001376,
+          "log": "flip-28-537846.log",
+          "flipped_offset": 537846
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.0746672979998948,
+          "cpu_seconds": 0.038072000000000106,
+          "log": "flip-29-537859.log",
+          "flipped_offset": 537859
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public-modified.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.016583585000034873,
+          "cpu_seconds": 0.008262000000000214,
+          "log": "changed-output.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+            "--program",
+            "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/other-vk.bin"
+          ],
+          "exit": 0,
+          "wall_seconds": 0.03155370099989341,
+          "cpu_seconds": 0.011439000000000199,
+          "log": "other-preprocess.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/other-vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/proof.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.0046578820001741406,
+          "cpu_seconds": 0.0016290000000003246,
+          "log": "cross-key.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.0070204280000325525,
+          "cpu_seconds": 0.0035680000000000156,
+          "log": "truncated.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/magnetar-verify",
+            "--vk",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/vk.bin",
+            "--cycles",
+            "4096",
+            "--proof",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/modified.bin",
+            "--public",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/public.json"
+          ],
+          "exit": 1,
+          "wall_seconds": 0.007728995999968902,
+          "cpu_seconds": 0.0035709999999991027,
+          "log": "appended.log"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/examples/anatomy_geometry",
+            "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+            "/home/agent/workspace/repo/artifacts/proof-size/anatomy-a/after-instrumentation/e12/input.bin",
+            "4096"
+          ],
+          "exit": 0,
+          "wall_seconds": 0.004502547999891249,
+          "cpu_seconds": 0.0018210000000005166,
+          "log": "geometry.log"
+        }
+      ],
+      "anatomy_file": "e12/anatomy.json"
+    }
+  ],
+  "binary_sha256": {
+    "magnetar-preprocess": "4dda9e66ae932d9647838defe26f8a39c33d2057d7f354846805349b3350e141",
+    "magnetar-verify": "44be340e44f8ca769759f406ff5cd28f82e844705f71dbb3d143e7095f052fcf",
+    "magnetar-stage-bench": "1fd0a40636d83b4e420248a57880b6068c851194a12f57fefb1500557cb4b291",
+    "magnetar-prove": "c43059073679e04165f01579979971dc8d5ec4cb3790f49a4b64c9a2539af662"
+  },
+  "note": "diagnostic; open soundness; no timing normalization"
+}

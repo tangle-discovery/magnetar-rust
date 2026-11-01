@@ -1,0 +1,2659 @@
+{
+  "total_bytes": 537860,
+  "Mosaic_bytes": 287016,
+  "proof_sha256": "c814ceea8978fadc031e39bfd3579e969c49a7d37ad163f02dab96bc50176cc0",
+  "proof_version": 1,
+  "codec_regime": "07ebbc0",
+  "requested_cycles": 4096,
+  "actual_log_t": 12,
+  "padded_rows": 4096,
+  "retired_rv64i": 3141,
+  "framing_bytes": 60,
+  "codec_counts": {
+    "u32_bytes": 6648,
+    "u32_count": 1662,
+    "F256_bytes": 279616,
+    "F256_count": 8738,
+    "F128_bytes": 177168,
+    "F128_count": 11073,
+    "top_root_bytes": 32,
+    "top_root_count": 1,
+    "folded_root_bytes": 0,
+    "folded_root_count": 0,
+    "merkle_path_bytes": 74336,
+    "merkle_path_count": 2323
+  },
+  "sections": [
+    {
+      "name": "requested_cycles",
+      "offset": 20,
+      "bytes": 4,
+      "codec_counts": {
+        "u32_bytes": 4,
+        "u32_count": 1
+      },
+      "parts": [],
+      "sumchecks": []
+    },
+    {
+      "name": "VS",
+      "offset": 28,
+      "bytes": 9676,
+      "codec_counts": {
+        "u32_bytes": 268,
+        "u32_count": 67,
+        "F256_bytes": 9408,
+        "F256_count": 294
+      },
+      "parts": [],
+      "sumchecks": [
+        {
+          "label": "VS_outer_0",
+          "offset": 0,
+          "bytes": 3304,
+          "rounds": 25,
+          "coefficients_per_round": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "terminal_claims": 3,
+          "terminal_values_stored_after_both_outers": true
+        },
+        {
+          "label": "VS_outer_1",
+          "offset": 3304,
+          "bytes": 3304,
+          "rounds": 25,
+          "coefficients_per_round": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "terminal_claims": 3,
+          "terminal_values_stored_after_both_outers": true
+        },
+        {
+          "label": "VS_inner",
+          "offset": 6800,
+          "bytes": 1304,
+          "rounds": 13,
+          "coefficients_per_round": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "registers",
+      "offset": 9708,
+      "bytes": 67220,
+      "codec_counts": {
+        "u32_bytes": 1876,
+        "u32_count": 469,
+        "F256_bytes": 65344,
+        "F256_count": 2042
+      },
+      "parts": [
+        {
+          "name": "query_echo_q",
+          "offset": 4,
+          "bytes": 192
+        },
+        {
+          "name": "query_echo_r_j",
+          "offset": 196,
+          "bytes": 388
+        },
+        {
+          "name": "prior_values",
+          "offset": 584,
+          "bytes": 100
+        },
+        {
+          "name": "I2_0",
+          "offset": 688,
+          "bytes": 3456
+        },
+        {
+          "name": "I2_1",
+          "offset": 4144,
+          "bytes": 3456
+        },
+        {
+          "name": "I3",
+          "offset": 7600,
+          "bytes": 3492
+        },
+        {
+          "name": "I1_0",
+          "offset": 11096,
+          "bytes": 3492
+        },
+        {
+          "name": "I1_1",
+          "offset": 14588,
+          "bytes": 3492
+        },
+        {
+          "name": "I1_2",
+          "offset": 18080,
+          "bytes": 3492
+        },
+        {
+          "name": "RAM0_iota",
+          "offset": 21572,
+          "bytes": 4
+        },
+        {
+          "name": "increment_bits_0",
+          "offset": 21580,
+          "bytes": 2052
+        },
+        {
+          "name": "increment_bits_1",
+          "offset": 23632,
+          "bytes": 2052
+        },
+        {
+          "name": "increment_bits_2",
+          "offset": 25684,
+          "bytes": 2052
+        },
+        {
+          "name": "increment_bits_3",
+          "offset": 27736,
+          "bytes": 2052
+        },
+        {
+          "name": "onehot_0_0",
+          "offset": 29800,
+          "bytes": 2664
+        },
+        {
+          "name": "onehot_0_1",
+          "offset": 32464,
+          "bytes": 2664
+        },
+        {
+          "name": "onehot_1_0",
+          "offset": 35132,
+          "bytes": 2664
+        },
+        {
+          "name": "onehot_1_1",
+          "offset": 37796,
+          "bytes": 2664
+        },
+        {
+          "name": "onehot_2_0",
+          "offset": 40464,
+          "bytes": 2664
+        },
+        {
+          "name": "onehot_2_1",
+          "offset": 43128,
+          "bytes": 2664
+        },
+        {
+          "name": "nonempty_0_0",
+          "offset": 45800,
+          "bytes": 1932
+        },
+        {
+          "name": "nonempty_0_1",
+          "offset": 47732,
+          "bytes": 1932
+        },
+        {
+          "name": "nonempty_1_0",
+          "offset": 49668,
+          "bytes": 1932
+        },
+        {
+          "name": "nonempty_1_1",
+          "offset": 51600,
+          "bytes": 1932
+        },
+        {
+          "name": "nonempty_2_0",
+          "offset": 53536,
+          "bytes": 1932
+        },
+        {
+          "name": "nonempty_2_1",
+          "offset": 55468,
+          "bytes": 1932
+        },
+        {
+          "name": "bitbind_0",
+          "offset": 57404,
+          "bytes": 3272
+        },
+        {
+          "name": "bitbind_1",
+          "offset": 60676,
+          "bytes": 3272
+        },
+        {
+          "name": "bitbind_2",
+          "offset": 63948,
+          "bytes": 3272
+        }
+      ],
+      "sumchecks": [
+        {
+          "label": "I2_0",
+          "offset": 688,
+          "bytes": 3456,
+          "rounds": 18,
+          "coefficients_per_round": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 3,
+          "echoed_rho_fields": 18
+        },
+        {
+          "label": "I2_1",
+          "offset": 4144,
+          "bytes": 3456,
+          "rounds": 18,
+          "coefficients_per_round": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 3,
+          "echoed_rho_fields": 18
+        },
+        {
+          "label": "I3",
+          "offset": 7600,
+          "bytes": 3492,
+          "rounds": 18,
+          "coefficients_per_round": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 4,
+          "echoed_rho_fields": 18
+        },
+        {
+          "label": "I1_0",
+          "offset": 11096,
+          "bytes": 3492,
+          "rounds": 18,
+          "coefficients_per_round": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 4,
+          "echoed_rho_fields": 18
+        },
+        {
+          "label": "I1_1",
+          "offset": 14588,
+          "bytes": 3492,
+          "rounds": 18,
+          "coefficients_per_round": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 4,
+          "echoed_rho_fields": 18
+        },
+        {
+          "label": "I1_2",
+          "offset": 18080,
+          "bytes": 3492,
+          "rounds": 18,
+          "coefficients_per_round": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 4,
+          "echoed_rho_fields": 18
+        },
+        {
+          "label": "onehot_0_0",
+          "offset": 30028,
+          "bytes": 2436,
+          "rounds": 12,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 2,
+          "echoed_rho_fields": 12
+        },
+        {
+          "label": "onehot_0_1",
+          "offset": 32692,
+          "bytes": 2436,
+          "rounds": 12,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 2,
+          "echoed_rho_fields": 12
+        },
+        {
+          "label": "onehot_1_0",
+          "offset": 35360,
+          "bytes": 2436,
+          "rounds": 12,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 2,
+          "echoed_rho_fields": 12
+        },
+        {
+          "label": "onehot_1_1",
+          "offset": 38024,
+          "bytes": 2436,
+          "rounds": 12,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 2,
+          "echoed_rho_fields": 12
+        },
+        {
+          "label": "onehot_2_0",
+          "offset": 40692,
+          "bytes": 2436,
+          "rounds": 12,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 2,
+          "echoed_rho_fields": 12
+        },
+        {
+          "label": "onehot_2_1",
+          "offset": 43356,
+          "bytes": 2436,
+          "rounds": 12,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 2,
+          "echoed_rho_fields": 12
+        },
+        {
+          "label": "nonempty_0_0",
+          "offset": 45800,
+          "bytes": 1932,
+          "rounds": 15,
+          "coefficients_per_round": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 1,
+          "echoed_rho_fields": 15
+        },
+        {
+          "label": "nonempty_0_1",
+          "offset": 47732,
+          "bytes": 1932,
+          "rounds": 15,
+          "coefficients_per_round": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 1,
+          "echoed_rho_fields": 15
+        },
+        {
+          "label": "nonempty_1_0",
+          "offset": 49668,
+          "bytes": 1932,
+          "rounds": 15,
+          "coefficients_per_round": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 1,
+          "echoed_rho_fields": 15
+        },
+        {
+          "label": "nonempty_1_1",
+          "offset": 51600,
+          "bytes": 1932,
+          "rounds": 15,
+          "coefficients_per_round": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 1,
+          "echoed_rho_fields": 15
+        },
+        {
+          "label": "nonempty_2_0",
+          "offset": 53536,
+          "bytes": 1932,
+          "rounds": 15,
+          "coefficients_per_round": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 1,
+          "echoed_rho_fields": 15
+        },
+        {
+          "label": "nonempty_2_1",
+          "offset": 55468,
+          "bytes": 1932,
+          "rounds": 15,
+          "coefficients_per_round": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 1,
+          "echoed_rho_fields": 15
+        },
+        {
+          "label": "bitbind_0",
+          "offset": 57796,
+          "bytes": 2880,
+          "rounds": 18,
+          "coefficients_per_round": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "terminal_claims": 3,
+          "echoed_rho_fields": 18
+        },
+        {
+          "label": "bitbind_1",
+          "offset": 61068,
+          "bytes": 2880,
+          "rounds": 18,
+          "coefficients_per_round": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "terminal_claims": 3,
+          "echoed_rho_fields": 18
+        },
+        {
+          "label": "bitbind_2",
+          "offset": 64340,
+          "bytes": 2880,
+          "rounds": 18,
+          "coefficients_per_round": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "terminal_claims": 3,
+          "echoed_rho_fields": 18
+        }
+      ]
+    },
+    {
+      "name": "RAM",
+      "offset": 76932,
+      "bytes": 91520,
+      "codec_counts": {
+        "u32_bytes": 2240,
+        "u32_count": 560,
+        "F256_bytes": 89280,
+        "F256_count": 2790
+      },
+      "parts": [
+        {
+          "name": "query_echo_q",
+          "offset": 4,
+          "bytes": 192
+        },
+        {
+          "name": "query_echo_r_j",
+          "offset": 196,
+          "bytes": 388
+        },
+        {
+          "name": "prior_values",
+          "offset": 584,
+          "bytes": 68
+        },
+        {
+          "name": "I2_0",
+          "offset": 656,
+          "bytes": 8184
+        },
+        {
+          "name": "I3",
+          "offset": 8840,
+          "bytes": 8220
+        },
+        {
+          "name": "I1_0",
+          "offset": 17064,
+          "bytes": 8220
+        },
+        {
+          "name": "I1_1",
+          "offset": 25284,
+          "bytes": 8220
+        },
+        {
+          "name": "RAM0_iota",
+          "offset": 33504,
+          "bytes": 68
+        },
+        {
+          "name": "increment_bits_0",
+          "offset": 33576,
+          "bytes": 2052
+        },
+        {
+          "name": "increment_bits_1",
+          "offset": 35628,
+          "bytes": 2052
+        },
+        {
+          "name": "increment_bits_2",
+          "offset": 37680,
+          "bytes": 2052
+        },
+        {
+          "name": "fresh_increment",
+          "offset": 39736,
+          "bytes": 2660
+        },
+        {
+          "name": "onehot_0_0",
+          "offset": 42404,
+          "bytes": 3048
+        },
+        {
+          "name": "onehot_0_1",
+          "offset": 45452,
+          "bytes": 3048
+        },
+        {
+          "name": "onehot_0_2",
+          "offset": 48500,
+          "bytes": 3048
+        },
+        {
+          "name": "onehot_1_0",
+          "offset": 51552,
+          "bytes": 3048
+        },
+        {
+          "name": "onehot_1_1",
+          "offset": 54600,
+          "bytes": 3048
+        },
+        {
+          "name": "onehot_1_2",
+          "offset": 57648,
+          "bytes": 3048
+        },
+        {
+          "name": "nonempty_0_0",
+          "offset": 60704,
+          "bytes": 2532
+        },
+        {
+          "name": "nonempty_0_1",
+          "offset": 63236,
+          "bytes": 2532
+        },
+        {
+          "name": "nonempty_0_2",
+          "offset": 65768,
+          "bytes": 2532
+        },
+        {
+          "name": "nonempty_1_0",
+          "offset": 68304,
+          "bytes": 2532
+        },
+        {
+          "name": "nonempty_1_1",
+          "offset": 70836,
+          "bytes": 2532
+        },
+        {
+          "name": "nonempty_1_2",
+          "offset": 73368,
+          "bytes": 2532
+        },
+        {
+          "name": "bitbind_0",
+          "offset": 75904,
+          "bytes": 7808
+        },
+        {
+          "name": "bitbind_1",
+          "offset": 83712,
+          "bytes": 7808
+        }
+      ],
+      "sumchecks": [
+        {
+          "label": "I2_0",
+          "offset": 656,
+          "bytes": 8184,
+          "rounds": 39,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "terminal_claims": 4,
+          "echoed_rho_fields": 39
+        },
+        {
+          "label": "I3",
+          "offset": 8840,
+          "bytes": 8220,
+          "rounds": 39,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "terminal_claims": 5,
+          "echoed_rho_fields": 39
+        },
+        {
+          "label": "I1_0",
+          "offset": 17064,
+          "bytes": 8220,
+          "rounds": 39,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "terminal_claims": 5,
+          "echoed_rho_fields": 39
+        },
+        {
+          "label": "I1_1",
+          "offset": 25284,
+          "bytes": 8220,
+          "rounds": 39,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "terminal_claims": 5,
+          "echoed_rho_fields": 39
+        },
+        {
+          "label": "onehot_0_0",
+          "offset": 43016,
+          "bytes": 2436,
+          "rounds": 12,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 2,
+          "echoed_rho_fields": 12
+        },
+        {
+          "label": "onehot_0_1",
+          "offset": 46064,
+          "bytes": 2436,
+          "rounds": 12,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 2,
+          "echoed_rho_fields": 12
+        },
+        {
+          "label": "onehot_0_2",
+          "offset": 49112,
+          "bytes": 2436,
+          "rounds": 12,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 2,
+          "echoed_rho_fields": 12
+        },
+        {
+          "label": "onehot_1_0",
+          "offset": 52164,
+          "bytes": 2436,
+          "rounds": 12,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 2,
+          "echoed_rho_fields": 12
+        },
+        {
+          "label": "onehot_1_1",
+          "offset": 55212,
+          "bytes": 2436,
+          "rounds": 12,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 2,
+          "echoed_rho_fields": 12
+        },
+        {
+          "label": "onehot_1_2",
+          "offset": 58260,
+          "bytes": 2436,
+          "rounds": 12,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 2,
+          "echoed_rho_fields": 12
+        },
+        {
+          "label": "nonempty_0_0",
+          "offset": 60704,
+          "bytes": 2532,
+          "rounds": 21,
+          "coefficients_per_round": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 1,
+          "echoed_rho_fields": 21
+        },
+        {
+          "label": "nonempty_0_1",
+          "offset": 63236,
+          "bytes": 2532,
+          "rounds": 21,
+          "coefficients_per_round": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 1,
+          "echoed_rho_fields": 21
+        },
+        {
+          "label": "nonempty_0_2",
+          "offset": 65768,
+          "bytes": 2532,
+          "rounds": 21,
+          "coefficients_per_round": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 1,
+          "echoed_rho_fields": 21
+        },
+        {
+          "label": "nonempty_1_0",
+          "offset": 68304,
+          "bytes": 2532,
+          "rounds": 21,
+          "coefficients_per_round": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 1,
+          "echoed_rho_fields": 21
+        },
+        {
+          "label": "nonempty_1_1",
+          "offset": 70836,
+          "bytes": 2532,
+          "rounds": 21,
+          "coefficients_per_round": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 1,
+          "echoed_rho_fields": 21
+        },
+        {
+          "label": "nonempty_1_2",
+          "offset": 73368,
+          "bytes": 2532,
+          "rounds": 21,
+          "coefficients_per_round": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 1,
+          "echoed_rho_fields": 21
+        },
+        {
+          "label": "bitbind_0",
+          "offset": 77640,
+          "bytes": 6072,
+          "rounds": 39,
+          "coefficients_per_round": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 4,
+          "echoed_rho_fields": 39
+        },
+        {
+          "label": "bitbind_1",
+          "offset": 85448,
+          "bytes": 6072,
+          "rounds": 39,
+          "coefficients_per_round": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 4,
+          "echoed_rho_fields": 39
+        }
+      ]
+    },
+    {
+      "name": "tape",
+      "offset": 168456,
+      "bytes": 30796,
+      "codec_counts": {
+        "F128_bytes": 16,
+        "F128_count": 1,
+        "u32_bytes": 892,
+        "u32_count": 223,
+        "F256_bytes": 29888,
+        "F256_count": 934
+      },
+      "parts": [
+        {
+          "name": "SC_0",
+          "offset": 24,
+          "bytes": 2092
+        },
+        {
+          "name": "SC_1",
+          "offset": 2120,
+          "bytes": 3776
+        },
+        {
+          "name": "SC_2",
+          "offset": 5900,
+          "bytes": 3080
+        },
+        {
+          "name": "SC_3",
+          "offset": 8984,
+          "bytes": 3456
+        },
+        {
+          "name": "SC_4",
+          "offset": 12444,
+          "bytes": 5100
+        },
+        {
+          "name": "SC_5",
+          "offset": 17548,
+          "bytes": 3420
+        },
+        {
+          "name": "SC_6",
+          "offset": 20972,
+          "bytes": 4172
+        },
+        {
+          "name": "SC_7",
+          "offset": 25148,
+          "bytes": 3196
+        },
+        {
+          "name": "SC_8",
+          "offset": 28348,
+          "bytes": 2448
+        }
+      ],
+      "sumchecks": [
+        {
+          "label": "SC_0",
+          "offset": 24,
+          "bytes": 2092,
+          "rounds": 17,
+          "coefficients_per_round": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 12,
+          "echoed_rho_fields": 0
+        },
+        {
+          "label": "SC_1",
+          "offset": 2120,
+          "bytes": 3776,
+          "rounds": 22,
+          "coefficients_per_round": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "terminal_claims": 22,
+          "echoed_rho_fields": 0
+        },
+        {
+          "label": "SC_2",
+          "offset": 5900,
+          "bytes": 3080,
+          "rounds": 24,
+          "coefficients_per_round": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "terminal_claims": 9,
+          "echoed_rho_fields": 0
+        },
+        {
+          "label": "SC_3",
+          "offset": 8984,
+          "bytes": 3456,
+          "rounds": 22,
+          "coefficients_per_round": [
+            3,
+            3,
+            3,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 9,
+          "echoed_rho_fields": 0
+        },
+        {
+          "label": "SC_4",
+          "offset": 12444,
+          "bytes": 5100,
+          "rounds": 25,
+          "coefficients_per_round": [
+            4,
+            4,
+            4,
+            3,
+            3,
+            3,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 18,
+          "echoed_rho_fields": 0
+        },
+        {
+          "label": "SC_5",
+          "offset": 17548,
+          "bytes": 3420,
+          "rounds": 21,
+          "coefficients_per_round": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "terminal_claims": 36,
+          "echoed_rho_fields": 0
+        },
+        {
+          "label": "SC_6",
+          "offset": 20972,
+          "bytes": 4172,
+          "rounds": 25,
+          "coefficients_per_round": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "terminal_claims": 22,
+          "echoed_rho_fields": 0
+        },
+        {
+          "label": "SC_7",
+          "offset": 25148,
+          "bytes": 3196,
+          "rounds": 21,
+          "coefficients_per_round": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 22,
+          "echoed_rho_fields": 0
+        },
+        {
+          "label": "SC_8",
+          "offset": 28348,
+          "bytes": 2448,
+          "rounds": 18,
+          "coefficients_per_round": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 20,
+          "echoed_rho_fields": 0
+        }
+      ]
+    },
+    {
+      "name": "scan",
+      "offset": 199256,
+      "bytes": 30704,
+      "codec_counts": {
+        "u32_bytes": 816,
+        "u32_count": 204,
+        "F256_bytes": 29888,
+        "F256_count": 934
+      },
+      "parts": [
+        {
+          "name": "query_echo_q",
+          "offset": 4,
+          "bytes": 192
+        },
+        {
+          "name": "query_echo_r_j",
+          "offset": 196,
+          "bytes": 388
+        },
+        {
+          "name": "prior_values",
+          "offset": 584,
+          "bytes": 68
+        },
+        {
+          "name": "I2_0",
+          "offset": 656,
+          "bytes": 2184
+        },
+        {
+          "name": "I3",
+          "offset": 2840,
+          "bytes": 2220
+        },
+        {
+          "name": "I1_0",
+          "offset": 5064,
+          "bytes": 2220
+        },
+        {
+          "name": "I1_1",
+          "offset": 7284,
+          "bytes": 2220
+        },
+        {
+          "name": "RAM0_iota",
+          "offset": 9504,
+          "bytes": 68
+        },
+        {
+          "name": "increment_bits_0",
+          "offset": 9576,
+          "bytes": 2052
+        },
+        {
+          "name": "increment_bits_1",
+          "offset": 11628,
+          "bytes": 2052
+        },
+        {
+          "name": "increment_bits_2",
+          "offset": 13680,
+          "bytes": 2052
+        },
+        {
+          "name": "fresh_increment",
+          "offset": 15736,
+          "bytes": 2660
+        },
+        {
+          "name": "onehot_0_0",
+          "offset": 18404,
+          "bytes": 2536
+        },
+        {
+          "name": "onehot_1_0",
+          "offset": 20944,
+          "bytes": 2536
+        },
+        {
+          "name": "nonempty_0_0",
+          "offset": 23488,
+          "bytes": 1732
+        },
+        {
+          "name": "nonempty_1_0",
+          "offset": 25224,
+          "bytes": 1732
+        },
+        {
+          "name": "bitbind_0",
+          "offset": 26960,
+          "bytes": 1872
+        },
+        {
+          "name": "bitbind_1",
+          "offset": 28832,
+          "bytes": 1872
+        }
+      ],
+      "sumchecks": [
+        {
+          "label": "I2_0",
+          "offset": 656,
+          "bytes": 2184,
+          "rounds": 13,
+          "coefficients_per_round": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "terminal_claims": 2,
+          "echoed_rho_fields": 13
+        },
+        {
+          "label": "I3",
+          "offset": 2840,
+          "bytes": 2220,
+          "rounds": 13,
+          "coefficients_per_round": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "terminal_claims": 3,
+          "echoed_rho_fields": 13
+        },
+        {
+          "label": "I1_0",
+          "offset": 5064,
+          "bytes": 2220,
+          "rounds": 13,
+          "coefficients_per_round": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "terminal_claims": 3,
+          "echoed_rho_fields": 13
+        },
+        {
+          "label": "I1_1",
+          "offset": 7284,
+          "bytes": 2220,
+          "rounds": 13,
+          "coefficients_per_round": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "terminal_claims": 3,
+          "echoed_rho_fields": 13
+        },
+        {
+          "label": "onehot_0_0",
+          "offset": 18504,
+          "bytes": 2436,
+          "rounds": 12,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 2,
+          "echoed_rho_fields": 12
+        },
+        {
+          "label": "onehot_1_0",
+          "offset": 21044,
+          "bytes": 2436,
+          "rounds": 12,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 2,
+          "echoed_rho_fields": 12
+        },
+        {
+          "label": "nonempty_0_0",
+          "offset": 23488,
+          "bytes": 1732,
+          "rounds": 13,
+          "coefficients_per_round": [
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 1,
+          "echoed_rho_fields": 13
+        },
+        {
+          "label": "nonempty_1_0",
+          "offset": 25224,
+          "bytes": 1732,
+          "rounds": 13,
+          "coefficients_per_round": [
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 1,
+          "echoed_rho_fields": 13
+        },
+        {
+          "label": "bitbind_0",
+          "offset": 27032,
+          "bytes": 1800,
+          "rounds": 13,
+          "coefficients_per_round": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 2,
+          "echoed_rho_fields": 13
+        },
+        {
+          "label": "bitbind_1",
+          "offset": 28904,
+          "bytes": 1800,
+          "rounds": 13,
+          "coefficients_per_round": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 2,
+          "echoed_rho_fields": 13
+        }
+      ]
+    },
+    {
+      "name": "state",
+      "offset": 229964,
+      "bytes": 3064,
+      "codec_counts": {
+        "u32_bytes": 24,
+        "u32_count": 6,
+        "F256_bytes": 3040,
+        "F256_count": 95
+      },
+      "parts": [
+        {
+          "name": "final_state",
+          "offset": 8,
+          "bytes": 1836
+        },
+        {
+          "name": "adjacent_state_continuity",
+          "offset": 1848,
+          "bytes": 1216
+        }
+      ],
+      "sumchecks": []
+    },
+    {
+      "name": "shift",
+      "offset": 233032,
+      "bytes": 6372,
+      "codec_counts": {
+        "u32_bytes": 164,
+        "u32_count": 41,
+        "F256_bytes": 6208,
+        "F256_count": 194
+      },
+      "parts": [],
+      "sumchecks": [
+        {
+          "label": "shift",
+          "offset": 36,
+          "bytes": 5280,
+          "rounds": 33,
+          "coefficients_per_round": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 4,
+          "echoed_rho_fields": 33
+        }
+      ]
+    },
+    {
+      "name": "store",
+      "offset": 239408,
+      "bytes": 5936,
+      "codec_counts": {
+        "u32_bytes": 144,
+        "u32_count": 36,
+        "F256_bytes": 5792,
+        "F256_count": 181
+      },
+      "parts": [],
+      "sumchecks": [
+        {
+          "label": "store",
+          "offset": 4,
+          "bytes": 5772,
+          "rounds": 24,
+          "coefficients_per_round": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "terminal_claims": 8,
+          "echoed_rho_fields": 24
+        }
+      ]
+    },
+    {
+      "name": "Shout",
+      "offset": 245348,
+      "bytes": 5492,
+      "codec_counts": {
+        "u32_bytes": 180,
+        "u32_count": 45,
+        "F256_bytes": 5312,
+        "F256_count": 166
+      },
+      "parts": [
+        {
+          "name": "SC_0",
+          "offset": 8,
+          "bytes": 2200
+        },
+        {
+          "name": "SC_1",
+          "offset": 2212,
+          "bytes": 3280
+        }
+      ],
+      "sumchecks": [
+        {
+          "label": "SC_0",
+          "offset": 8,
+          "bytes": 2200,
+          "rounds": 12,
+          "coefficients_per_round": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "terminal_claims": 7,
+          "echoed_rho_fields": 0
+        },
+        {
+          "label": "SC_1",
+          "offset": 2212,
+          "bytes": 3280,
+          "rounds": 26,
+          "coefficients_per_round": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "terminal_claims": 21,
+          "echoed_rho_fields": 0
+        }
+      ]
+    },
+    {
+      "name": "Mosaic",
+      "offset": 250844,
+      "bytes": 287016,
+      "codec_counts": {
+        "top_root_bytes": 32,
+        "top_root_count": 1,
+        "F256_bytes": 35456,
+        "F256_count": 1108,
+        "u32_bytes": 40,
+        "u32_count": 10,
+        "folded_root_bytes": 0,
+        "folded_root_count": 0,
+        "F128_bytes": 177152,
+        "F128_count": 11072,
+        "merkle_path_bytes": 74336,
+        "merkle_path_count": 2323
+      },
+      "parts": [
+        {
+          "name": "G_batch_point_value",
+          "offset": 32,
+          "bytes": 832
+        },
+        {
+          "name": "G_batch_rounds",
+          "offset": 868,
+          "bytes": 2400
+        },
+        {
+          "name": "G_ring_switch",
+          "offset": 3272,
+          "bytes": 9856
+        },
+        {
+          "name": "ROM_batch_point_value",
+          "offset": 238416,
+          "bytes": 480
+        },
+        {
+          "name": "ROM_batch_rounds",
+          "offset": 238900,
+          "bytes": 1344
+        },
+        {
+          "name": "ROM_ring_switch",
+          "offset": 240248,
+          "bytes": 8800
+        },
+        {
+          "name": "RAM0_batch_point_value",
+          "offset": 267612,
+          "bytes": 448
+        },
+        {
+          "name": "RAM0_batch_rounds",
+          "offset": 268064,
+          "bytes": 1248
+        },
+        {
+          "name": "RAM0_ring_switch",
+          "offset": 269316,
+          "bytes": 8704
+        }
+      ],
+      "sumchecks": []
+    }
+  ],
+  "PCS_openings": [
+    {
+      "label": "G",
+      "bytes": 238412,
+      "batch_log_l": 25,
+      "ring_switch_bytes": 9856,
+      "Ligerito": {
+        "label": "G",
+        "bytes": 225280,
+        "packed_log_n": 18,
+        "dims": [
+          [
+            12,
+            6
+          ]
+        ],
+        "folded_roots": 0,
+        "rounds": 12,
+        "levels": [
+          {
+            "level": 0,
+            "mu": 12,
+            "nu": 6,
+            "queries": 149,
+            "columns_F128": 64,
+            "row_bytes": 152576,
+            "path_depth": 15,
+            "path_hashes": 2235,
+            "path_bytes": 71520,
+            "partial": true
+          }
+        ]
+      }
+    },
+    {
+      "label": "ROM",
+      "bytes": 29196,
+      "batch_log_l": 14,
+      "ring_switch_bytes": 8800,
+      "Ligerito": {
+        "label": "ROM",
+        "bytes": 18560,
+        "packed_log_n": 7,
+        "dims": [
+          [
+            1,
+            6
+          ]
+        ],
+        "folded_roots": 0,
+        "rounds": 1,
+        "levels": [
+          {
+            "level": 0,
+            "mu": 1,
+            "nu": 6,
+            "queries": 16,
+            "columns_F128": 64,
+            "row_bytes": 16384,
+            "path_depth": 4,
+            "path_hashes": 64,
+            "path_bytes": 2048,
+            "partial": false
+          }
+        ]
+      }
+    },
+    {
+      "label": "RAM0",
+      "bytes": 19404,
+      "batch_log_l": 13,
+      "ring_switch_bytes": 8704,
+      "Ligerito": {
+        "label": "RAM0",
+        "bytes": 8992,
+        "packed_log_n": 6,
+        "dims": [
+          [
+            0,
+            6
+          ]
+        ],
+        "folded_roots": 0,
+        "rounds": 0,
+        "levels": [
+          {
+            "level": 0,
+            "mu": 0,
+            "nu": 6,
+            "queries": 8,
+            "columns_F128": 64,
+            "row_bytes": 8192,
+            "path_depth": 3,
+            "path_hashes": 24,
+            "path_bytes": 768,
+            "partial": false
+          }
+        ]
+      }
+    }
+  ],
+  "online_top_commitments": 1,
+  "preprocessed_roots": 2,
+  "evaluation_arguments_total": 3,
+  "scope": "diagnostic; byte conservation is not proof soundness"
+}

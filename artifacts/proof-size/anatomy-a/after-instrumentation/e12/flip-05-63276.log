@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 55.38 ms REJECT
+magnetar-verify: REJECT — TwistRegs: nonempty[2]: round 1 does not telescope

@@ -1,0 +1,2 @@
+[verify-warm] run 1/1 20.53 ms REJECT
+magnetar-verify: REJECT — unsupported combined state section version

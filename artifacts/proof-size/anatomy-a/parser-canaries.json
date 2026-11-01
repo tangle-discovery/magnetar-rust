@@ -1,0 +1,12 @@
+[
+  {
+    "canary": "truncated",
+    "refused": true,
+    "exact_error": "AssertionError(('Mosaic', 286984, 32, 287015))"
+  },
+  {
+    "canary": "appended",
+    "refused": true,
+    "exact_error": "AssertionError((537860, 537861))"
+  }
+]
