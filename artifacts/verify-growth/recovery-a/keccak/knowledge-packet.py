@@ -24,7 +24,7 @@ for p in files:
    try:body=raw.decode('utf-8');assert '\x00' not in body;lang=p.suffix.lstrip('.')
    except (UnicodeError,AssertionError):body=base64.b64encode(raw).decode();lang='base64'
   fence='`'*max(3,max([len(x) for x in re.findall('`+',body)]+[0])+1)
-  body=fence+lang+'\n'+body.rstrip('\n')+'\n'+fence+'\n'
+  body=fence+lang+'\n'+body+('' if not body or body.endswith('\n') else '\n')+fence+'\n'
  blocks.append({'path':path,'content':body})
 # Bound native tool stdout and individual Knowledge proposals.
 out=ROOT.parent/'.knowledge-publish';out.mkdir(exist_ok=True)

@@ -119,6 +119,10 @@
     "bytes": 1593,
     "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
   },
+  "artifacts/verify-growth/recovery-a/keccak/checkin.json": {
+    "bytes": 1593,
+    "sha256": "17bcadaa15906b85d7a4a722a8b03bdda364d0202d5e0a5d6ef56ebac381fff5"
+  },
   "artifacts/verify-growth/recovery-a/keccak/cli-check-initial-failure.log": {
     "bytes": 392,
     "sha256": "6c282b7b33114ab958fbe07366e6002a9402bd0431560de1738b34c73d075f30"
@@ -328,8 +332,8 @@
     "sha256": "09ea248bed86c0919a9c3465d171110f9e1db135b45351096652f263a36e73d2"
   },
   "artifacts/verify-growth/recovery-a/keccak/knowledge-packet.py": {
-    "bytes": 2765,
-    "sha256": "5385a94d3626c82798da158715ce3562f885b4d5cc28ffed044acf0eea293a12"
+    "bytes": 2797,
+    "sha256": "3198c376542127b97f494c917f68cec71e0c50afc2ffee2d660d0901d65412be"
   },
   "artifacts/verify-growth/recovery-a/keccak/mapped-complement/keccak-f1600.elf": {
     "bytes": 24768,
