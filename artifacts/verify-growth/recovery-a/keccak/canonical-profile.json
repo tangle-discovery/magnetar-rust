@@ -1,0 +1,50 @@
+{
+ "name": "example-codex-worker",
+ "description": "an example child profile",
+ "harness": "codex",
+ "model": {
+  "provider": "openai",
+  "default": "gpt-6.1-sol",
+  "reasoningEffort": "xhigh",
+  "metadata": {
+   "credentialSource": "subscription"
+  }
+ },
+ "prompt": {
+  "instructions": [
+   "You are <role>: <one sentence>.",
+   "Do the work your spawn task names.",
+   "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens."
+  ]
+ },
+ "tools": {
+  "web_search": true,
+  "agent_runtime_coordination_knowledge_read": true,
+  "agent_runtime_coordination_knowledge_search": true,
+  "agent_runtime_coordination_knowledge_resolve": true,
+  "agent_runtime_coordination_knowledge_record": true,
+  "agent_runtime_coordination_submit_result": true,
+  "agent_runtime_coordination_report_blocked": true,
+  "agent_runtime_coordination_spawn_worker": true,
+  "agent_runtime_coordination_observe_agent": true,
+  "agent_runtime_coordination_steer_agent": true,
+  "agent_runtime_coordination_read_journal": true,
+  "agent_runtime_coordination_run_graph": true
+ },
+ "resources": {
+  "failOnError": true
+ },
+ "metadata": {
+  "example": true
+ },
+ "seats": [
+  {
+   "harness": "codex",
+   "provider": "openai",
+   "model": "gpt-6.1-sol",
+   "selector": {
+    "kind": "all-eligible"
+   }
+  }
+ ]
+}

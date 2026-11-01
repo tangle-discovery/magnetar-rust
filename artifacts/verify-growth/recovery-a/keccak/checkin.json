@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-01T03:37:27.678084+00:00",
+  "frozen_candidate_commit": "fc40b042adda6422714b62203b9837d33a95c95f",
+  "ref": "refs/disco/magnetar-rust-sandbox-20261101a/sandbox-1eb949bf80b9",
+  "push_argv": [
+    "git",
+    "-C",
+    "repo",
+    "push"
+  ],
+  "publication": "All134artifact/source/evidence pages recorded before candidate commit. Initial commit failed because author identity was absent; repository-local agent identity configured, commit then succeeded. Initial push after failed commit published only inherited e51a5ba on this worker ref; repaired push publishes the candidate. No heads/tags touched.",
+  "identity_repair": {
+    "user.name": "Magnetar Keccak Recovery",
+    "user.email": "magnetar-keccak-recovery@local.invalid",
+    "error": "Author identity unknown\nfatal: unable to auto-detect email address (got 'agent@51de355798ef.(none)')"
+  },
+  "native_session": {
+    "id": "retained-session-89ea9e26a4004d9a3311c6fbcc4fa499c8e8da8d2af716e71f730274540cbb1e",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T03:16:14.222Z",
+    "lastAccessedAt": "2026-11-01T03:16:15.012Z",
+    "providerSessionId": "01a1951b-92a5-7751-b095-9ac1914bb6e3",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/e98c2c91f38362756b7f91ea21887264ec271fff13408db0789e0a483a5ff2f4"
+  },
+  "candidate_elf_sha256": "1bca5e6e9e82dde8980ec538787622972a6a6dc52285e8cca73661a66721d9c0",
+  "count": 5081,
+  "incumbent_count": 5535,
+  "budget4096": "FAIL",
+  "independent_root_remeasurement": "pending",
+  "all_security_claims": "remain open"
+}

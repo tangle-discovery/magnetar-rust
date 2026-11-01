@@ -1,0 +1,230 @@
+{
+  "utc": "2026-11-01T03:26:00.476395+00:00",
+  "rows": [
+    {
+      "argv": [
+        "rustc",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition",
+        "2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,-zbb",
+        "-C",
+        "panic=abort",
+        "-C",
+        "code-model=small",
+        "--target",
+        "riscv64imac-unknown-none-elf",
+        "-C",
+        "link-arg=-Tguests/link.ld",
+        "-C",
+        "link-arg=--build-id=none",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/main.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/raw.elf"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`\n  |\n  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future\n  = help: consider filing a feature request\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zaamo`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zalrsc`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zca`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: 4 warnings emitted\n\n"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/normalize",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/raw.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/incumbent/rebuilt.elf"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition",
+        "2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,-zbb",
+        "-C",
+        "panic=abort",
+        "-C",
+        "code-model=small",
+        "--target",
+        "riscv64imac-unknown-none-elf",
+        "-C",
+        "link-arg=-Tguests/link.ld",
+        "-C",
+        "link-arg=--build-id=none",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/complement/main.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/complement/raw.elf"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`\n  |\n  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future\n  = help: consider filing a feature request\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zaamo`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zalrsc`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zca`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: 4 warnings emitted\n\n"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/normalize",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/complement/raw.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/complement/keccak-f1600.elf"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition",
+        "2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,-zbb",
+        "-C",
+        "panic=abort",
+        "-C",
+        "code-model=small",
+        "--target",
+        "riscv64imac-unknown-none-elf",
+        "-C",
+        "link-arg=-Tguests/link.ld",
+        "-C",
+        "link-arg=--build-id=none",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/mapped-complement/main.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/mapped-complement/raw.elf"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`\n  |\n  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future\n  = help: consider filing a feature request\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zaamo`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zalrsc`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zca`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: 4 warnings emitted\n\n"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/normalize",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/mapped-complement/raw.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/mapped-complement/keccak-f1600.elf"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition",
+        "2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,-zbb",
+        "-C",
+        "panic=abort",
+        "-C",
+        "code-model=small",
+        "--target",
+        "riscv64imac-unknown-none-elf",
+        "-C",
+        "link-arg=-Tguests/link.ld",
+        "-C",
+        "link-arg=--build-id=none",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/main.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/raw.elf"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`\n  |\n  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future\n  = help: consider filing a feature request\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zaamo`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zalrsc`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zca`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: 4 warnings emitted\n\n"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/normalize",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/raw.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition",
+        "2021",
+        "-O",
+        "-C",
+        "panic=abort",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/native-run.rs",
+        "--extern",
+        "mvm=target/release/libmvm.rlib",
+        "-L",
+        "dependency=target/release/deps",
+        "-o",
+        "/home/agent/workspace/repo/target/recovery-a-keccak-native"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition",
+        "2021",
+        "-O",
+        "-C",
+        "panic=abort",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/native-normalize-run.rs",
+        "--extern",
+        "normalize=target/release/libnormalize.rlib",
+        "-L",
+        "dependency=target/release/deps",
+        "-o",
+        "/home/agent/workspace/repo/target/recovery-a-keccak-normalize-native"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "hashes": {
+    "artifacts/verify-growth/recovery-a/keccak/incumbent/main.rs": "3ff35d4344cbbdfbfc21b738619d9949f664486cbca670fe546b5d81e1eaf6ea",
+    "artifacts/verify-growth/recovery-a/keccak/incumbent/keccak-f1600.elf": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+    "artifacts/verify-growth/recovery-a/keccak/incumbent/rebuilt.elf": "2ba2134a53d798264943b70bd45bdeda488efb9885ae40f4ed60bb99e2e899c7",
+    "artifacts/verify-growth/recovery-a/keccak/incumbent/raw.elf": "ecc9f8367b335dd7a97ad092af77e2a7438009044b535e4ed7df4000939049df",
+    "artifacts/verify-growth/recovery-a/keccak/complement/main.rs": "44607d82b49629b912c94bb88c1a84d4629a0981e86e9866aade871ad8b2507b",
+    "artifacts/verify-growth/recovery-a/keccak/complement/keccak-f1600.elf": "633c776a458f3fd48952e620c6739e9efe845944033bd57db3a1e8db95683335",
+    "artifacts/verify-growth/recovery-a/keccak/complement/raw.elf": "0cac882c571b111ef4d9d4d2e044c667c20ec09a8af154a7743771d1de7d6df4",
+    "artifacts/verify-growth/recovery-a/keccak/mapped-complement/main.rs": "c02b34e82b1a794cdead47d43d94d06e0fc1741d8657be24f4aed9579b3694bc",
+    "artifacts/verify-growth/recovery-a/keccak/mapped-complement/keccak-f1600.elf": "42fb217d4c3634e5e2b629def0b46ab57a5672a1dbeb6fa9b90a31d39200ffb5",
+    "artifacts/verify-growth/recovery-a/keccak/mapped-complement/raw.elf": "ed1f911da080d51ae0daa1f263a61831b13ce396993daf5a6d4da6430652f572",
+    "artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/main.rs": "d141f47e2033799dfecf9b34d58905b6fbb56f4afea9e25c30366f7c3865b305",
+    "artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/keccak-f1600.elf": "1bca5e6e9e82dde8980ec538787622972a6a6dc52285e8cca73661a66721d9c0",
+    "artifacts/verify-growth/recovery-a/keccak/based-mapped-complement/raw.elf": "84a4a23c80768acb59f6eb1ceb94cffb86ca4bfe7e22b00849527b907b032d08",
+    "target/recovery-a-keccak-native": "6fbb3f8710ebeed4e48ff9eda781ea80a0340597707ca9f6b42a16d23c36f1e4"
+  }
+}

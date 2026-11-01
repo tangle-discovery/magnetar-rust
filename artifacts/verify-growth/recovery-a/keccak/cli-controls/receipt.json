@@ -1,0 +1,221 @@
+{
+  "utc": "2026-11-01T03:25:25.088394+00:00",
+  "host": "51de355798ef",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "session": {
+    "id": "retained-session-89ea9e26a4004d9a3311c6fbcc4fa499c8e8da8d2af716e71f730274540cbb1e",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T03:16:14.222Z",
+    "lastAccessedAt": "2026-11-01T03:16:15.012Z",
+    "providerSessionId": "01a1951b-92a5-7751-b095-9ac1914bb6e3",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/e98c2c91f38362756b7f91ea21887264ec271fff13408db0789e0a483a5ff2f4"
+  },
+  "seed_hex": "24567759571dd69b346087ae5eaf7d01e3f610e0ce0c403adf2d1ea0aa620de0",
+  "source_commit": "e51a5baa3c3d2774850cd75bdf978d1aaeb553ce",
+  "source_status": " M guests/bin/keccak-f1600.elf\n M guests/keccak-f1600.elf\n M guests/src/keccak-f1600/main.rs\n?? artifacts/verify-growth/recovery-a/\n?? work/verify-growth/\n",
+  "hashes": {
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/seed.bin": "77ed28740686ca0caf4d33ea659e92b7c2246e7612c7ab029f49b198bbe6d18a",
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/candidate.vk": "00fd2bb0db8a4add19df3c3f37afb771159eccce92bcd9b24334988efc471a3b",
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/preprocess.log": "8f2f75b28d7892dd332a7e26e4d4287756ba95dd2798ed82c27400f83cd1013f",
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/budget4096.log": "f800c5acf5a59c8242be2ed8866c1163293181d69533ef0aa22bad8e490b64aa",
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/honest.proof": "4652239999e94a91f3475885d7d0a83f5c596fe348226517fbf6a5f143be74e5",
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/public.json": "96a29971d6c44d50c7cbb7c6d2252f9ab1a4ae11353e537f300f9a77504ac7e8",
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/honest8192.log": "5bb83941e28d7449401c30a572feccb11b12dd82c4f81720674882a78164d349",
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/verify-honest.log": "8f57128be9fceb8d6d5b0bf559b1586996d06a546c6144e46b0c817e691f9a5f",
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/wrong-output.json": "132b5ae83b46c2f3d1b94612faf36a446e05a631d1f07055770f5802a6e439a4",
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/wrong-output.log": "9ffd9128bea165ba101fd09c1a669c8afb288bd81cb89181c69b04aea7e5a7b1",
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/wrong-input.json": "44949585fc44914fee9ca37db665c7f142127f66e9a3f6b497c7b5fca9ab19f5",
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/wrong-input.log": "40ce1d1c6048f39282d8d9cee3f2156747e33e08aaa21d3cfec9fe03162b5d1e",
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/wrong-request.log": "b7e2b2a5f974b21dd91d20b6af6d8380b5e08d6554c7bbed425af825ba111272",
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/wrong.proof": "e196d2f7052ccac11f8ed7e9768a60056bb3a7a336dfe832f5f8b4b8030a7eed",
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/wrong-proof.log": "da5f729c12486e4fea66de2d5520b2f834f1e16cc16155936a68be1c683f2f75",
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/other.vk": "c75de54d9eb965eb355f61eff05d7d7e880864424a1c3c209393cf59c2d10d41",
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/other-key.log": "41cbc9664a8b83a5999ede0ce2c937bd4937d2a0b4032a995cb25ee74dce5fef",
+    "artifacts/verify-growth/recovery-a/keccak/cli-controls/wrong-key.log": "ab5c4ae6d075c6c35b52d35256d51e3e7f74c6d0cd381c06d56373a57efbfa26",
+    "guests/keccak-f1600.elf": "1bca5e6e9e82dde8980ec538787622972a6a6dc52285e8cca73661a66721d9c0",
+    "guests/src/keccak-f1600/main.rs": "ac10efd623aa54fad522aebbb098bd91b8f06bd4e02992e117b98efa1a772a13",
+    "artifacts/verify-growth/recovery-a/keccak/cli-check.py": "a80650f46950e2ec2669d4b674db5a33f77b206b788ec72f3e6dc16ccaaf8ecf",
+    "target/release/magnetar-preprocess": "a8070c0e6e31509bbffad037238148fd9f7d8a71bd38b8a29cc3dba01eb0e57e",
+    "target/release/magnetar-prove": "0d4dce130aed3e6bc4f615bee8b9081a6d5835468fab57560f3b76bcb0f59243",
+    "target/release/magnetar-verify": "a9c9e919886741e514314d7aa7986a66177fc57f407fbe536fa1ba4ccf3aec0d"
+  },
+  "rows": [
+    {
+      "label": "preprocess",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/candidate.vk"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "budget4096",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/budget4096.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/budget4096.public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216)\n"
+    },
+    {
+      "label": "honest8192",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/seed.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/honest.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "verify-honest",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/candidate.vk",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/honest.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/verify-cwd",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 40.40 ms ACCEPT\n"
+    },
+    {
+      "label": "wrong-output",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/candidate.vk",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/honest.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/wrong-output.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/verify-cwd",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 7.04 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "label": "wrong-input",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/candidate.vk",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/honest.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/wrong-input.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/verify-cwd",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 18.87 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "label": "wrong-request",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/candidate.vk",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/honest.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/verify-cwd",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 6.35 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 8192; verifier requested 4096\n"
+    },
+    {
+      "label": "wrong-proof",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/candidate.vk",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/wrong.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/verify-cwd",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 43.59 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n"
+    },
+    {
+      "label": "other-key",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-preprocess",
+        "--program",
+        "/home/agent/workspace/repo/guests/fibonacci.elf",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/other.vk"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "wrong-key",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-verify",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/other.vk",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/honest.proof",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/verify-cwd",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n"
+    }
+  ],
+  "scope": "honest diagnostic8192 acceptance and concrete rejections; strict4096 rejected; no security claim or OS read-denial claim"
+}

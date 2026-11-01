@@ -1,0 +1,18 @@
+{
+  "label": "verify-honest",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/candidate.vk",
+    "--cycles",
+    "8192",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/honest.proof",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-a/keccak/cli-controls/verify-cwd",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 40.40 ms ACCEPT\n"
+}

@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-01T03:26:58.043594+00:00",
+  "branch": "runs/magnetar-rust-sandbox-20261101a/sandbox-1eb949bf80b9",
+  "based_on_root": "e51a5ba",
+  "optimized_incumbent": "da8358f50f449ea9436e8987d30bc8712126dbec",
+  "inherited_receipts": "e664b94",
+  "native_count": 5081,
+  "native_control_count": 5535,
+  "budget4096": "FAIL",
+  "hashes": {
+    "guests/src/keccak-f1600/main.rs": "d141f47e2033799dfecf9b34d58905b6fbb56f4afea9e25c30366f7c3865b305",
+    "guests/keccak-f1600.elf": "1bca5e6e9e82dde8980ec538787622972a6a6dc52285e8cca73661a66721d9c0",
+    "guests/bin/keccak-f1600.elf": "1bca5e6e9e82dde8980ec538787622972a6a6dc52285e8cca73661a66721d9c0",
+    "guests/link.ld": "f577e287c72365cd6347bf35b0bef2333e7feda3b09c7f142368bb624044cae7",
+    "crates/mvm/src/interp.rs": "fceade8289d879c8f58d3bc5ed22954dcfca8f64b49ba80ec1949c1d6b65f937",
+    "guests/tools/normalize/src/interp.rs": "839fdf9a403c8d008d04b5028e0c1bce3a67a974ed57e0177627ba4fba610f61",
+    "guests/tools/normalize/src/bin/rvrun.rs": "5197af597f8b1ccdd46795762fa74ee6f38f5e2cb1e9d31bdf3273ad59d34418",
+    "docs/sources/reference-vectors/fips.json": "5c3c21b81fd78aaab966ad97fb474feae9478592684514432280f7f44fb1d1b1",
+    "artifacts/reference-rv64i/qemu_abi.py": "f231a080194f16d4b16b7a2b3ed8ce6f15dde651b7b46961cff0564464878876",
+    "artifacts/reference-rv64i/frozen/models.py": "b0790e4331eebd366bdd52dea2467f163f37e291a90ee7401ebbc2dd0e9ac546",
+    "artifacts/verify-growth/recovery-a/keccak/gen-complement.py": "9181e375f29ae77d1945a0a5dc14647aa3bd39e9a463e97f3bf57ea1bd1d39a3",
+    "artifacts/verify-growth/recovery-a/keccak/build.py": "7ef37ef046f296e87588bd1d0a2138acc32fa59d70461aae44f83d31786568a9",
+    "artifacts/verify-growth/recovery-a/keccak/measure.py": "0d43c0368f882e58cdf0c9599e67e93c83e65a94b1cc45d0673c19abba5f9c47",
+    "artifacts/verify-growth/recovery-a/keccak/gen-mapped-complement.py": "e1fcf0af72e295edd70ee318bd6c827bdf7bd5c08a334208d06aaee92442775f",
+    "artifacts/verify-growth/recovery-a/keccak/gen-based-mapped-complement.py": "32f36ba25fea2d6b29edd3afc221e32c90b83c9c990609467234ee60476cc09c",
+    "artifacts/verify-growth/recovery-a/keccak/cli-check.py": "a80650f46950e2ec2669d4b674db5a33f77b206b788ec72f3e6dc16ccaaf8ecf",
+    "artifacts/verify-growth/recovery-a/keccak/reference-check.py": "9c61a9dc8c02827d97fedb2c8396da40a9ed3c50d1102f422747a63423145a7e",
+    "artifacts/verify-growth/recovery-a/keccak/build-receipt.json": "2b47499994aa177619e82ecd8e866a56b397311464f3520391acda361a25fbb0"
+  },
+  "scope": "checked development candidate, independent root review required; full-system security remains open"
+}

@@ -1,0 +1,37 @@
+{
+  "utc": "2026-11-01T03:25:59.010243+00:00",
+  "errors": [
+    {
+      "call": "python3 artifacts/verify-growth/recovery-a/keccak/gen-complement.py",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/home/agent/workspace/guests/tests/workloads.rs'",
+      "repair": "Resolved repository root via parents[4], not parents[5]."
+    },
+    {
+      "call": "python3 artifacts/verify-growth/recovery-a/keccak/gen-complement.py",
+      "error": "AssertionError: round 0: lane 4/9/14/19/24 got 0000000000000000",
+      "repair": "Nonlinear term must be computed in scratch before overwriting its XOR source; restored deferred Chi schedule."
+    },
+    {
+      "call": "python3 artifacts/verify-growth/recovery-a/keccak/gen-mapped-complement.py",
+      "error": "NameError: name 'asm_lines' is not defined",
+      "repair": "Narrowed generator replacement to lines initialization; emitted source verified afterward."
+    },
+    {
+      "call": "env -u RUSTC_WRAPPER cargo build --release --offline --locked --manifest-path repo/Cargo.toml",
+      "cwd": "/home/agent/workspace",
+      "error": "error: no matching package named `libc` found; location searched: `kellnr` index (which is replacing registry `crates-io`)",
+      "repair": "Run from repo cwd to apply existing .cargo/config.toml; no dependency or check modified."
+    },
+    {
+      "call": "python3 artifacts/verify-growth/recovery-a/keccak/cli-check.py",
+      "error": "KeyError: 'input_digest'",
+      "repair": "Public ABI key is input; retain prior proof/logs, use explicit --resume to complete remaining probes with same ELF/seed."
+    },
+    {
+      "call": "cp repo/artifacts/verify-growth/recovery-a/keccak/mapped-complement/main.rs repo/guests/src/keccak-f1600/main.rs",
+      "cwd": "/home/agent/workspace/repo",
+      "error": "cp: cannot stat 'repo/artifacts/verify-growth/recovery-a/keccak/mapped-complement/main.rs': No such file or directory",
+      "repair": "Used workspace cwd with repo-relative Python paths; final build/selfcheck used actual candidate."
+    }
+  ]
+}
