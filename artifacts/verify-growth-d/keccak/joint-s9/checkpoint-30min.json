@@ -1,0 +1,42 @@
+{
+  "utc": "2026-11-01T13:26:44.883754+00:00",
+  "checkin": "30-minute durable partial, scientific work continues; no task completion",
+  "checked_commit": "19e8337db12ad50bbfa50791d88bbf0788b899d8",
+  "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-80972be4243b",
+  "retired_before": 4759,
+  "retired_checked": 4715,
+  "strict4096fit": false,
+  "universal_feasibility": "UNKNOWN",
+  "proof_bytes_before": 935480,
+  "proof_bytes_after": 935480,
+  "requested_T": 8192,
+  "rows_before": {
+    "active_retired": 4759,
+    "halted": 3433
+  },
+  "rows_after": {
+    "active_retired": 4715,
+    "halted": 3477
+  },
+  "new_QEMU_seeds": 18,
+  "all_seed_source_certificate": "PASS compositional ANF every actual instruction in source; independentQEMUremains separate",
+  "controls": "wronginverse,wrongsource,wrongoutput REJECT; nativehonestPASS and proof/public/key/request modificationsREJECT; strict4096 no proof/public emitted",
+  "full_gates": "lockedoffline release/selfcheck14PASS/workloadtests/FIPS34/currentbindingPASS",
+  "source_next": {
+    "output_register_placement": "source model4712+assembleroneextra expected4713; native/QEMUcountchecking in progress",
+    "sparse_joint": "known137twice seeded arm298; rotatedBoolean6000cells best291, stillworse thanretained289 region, no lowerbound",
+    "next_viable": "Seed sparsejoint search with actual calibrated289-operation prefix/boundary graph, retain nonlinear+rotatedmoves and live cost"
+  },
+  "publication": {
+    "acknowledged": "identity, joint-search.py, calibration137.json",
+    "pending_current": [
+      "knowledge_record#2 canonicalstatus",
+      "#3 code/checker/summary",
+      "#4 capsule00..03",
+      "#5 capsule04..07"
+    ],
+    "pending_inherited": "s6 receipts preserved from mounted settlement, not repeated",
+    "archive": "82bounded48kbase64parts, exactmatchednativebytes preserved and coldunpackPASS; publicationdrainedbeforemorebatches"
+  },
+  "blockers": "No tool failure recurring. PendingKnowledgewritesare running,notfailure; no duplicate calls. Gitlocalauthor configured afterfirstcommitrefused, then checkedstepcommittedandpushed."
+}
