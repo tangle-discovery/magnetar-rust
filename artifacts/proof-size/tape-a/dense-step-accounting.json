@@ -1,0 +1,31 @@
+{
+  "kind": "evidence",
+  "production_source_commit": "3a33753425d2a20571d78eae5d57a9e05ea692bf",
+  "production_source_hashes_still_match": {
+    "crates/mprove/src/memstages.rs": true,
+    "crates/msumcheck/src/compact.rs": true,
+    "crates/mprove/src/c3.rs": true,
+    "crates/mprove/src/pcs.rs": true,
+    "magnetar.json": true
+  },
+  "new_test": "crates/msumcheck/tests/full_field_dense_a.rs",
+  "method": "Half-dense byte and packed factors force dense walk under current len/4 support cutoff; full-F256 point/scalar and high EqLut coordinate compared against materialized SumcheckBuilder256. Fixed draws are arithmetic oracle only.",
+  "test_passed": 1,
+  "ignored": 0,
+  "proof_bytes_before_after": [
+    443492,
+    443492
+  ],
+  "tape_bytes_before_after": [
+    26068,
+    26068
+  ],
+  "mosaic_bytes_before_after": [
+    256488,
+    256488
+  ],
+  "measurement": "Production unchanged. Same exact immutable native proof reverified after test addition; no anatomy reprove.",
+  "native_verify_exit": 0,
+  "delta_bytes": 0,
+  "security_bits": 0
+}
