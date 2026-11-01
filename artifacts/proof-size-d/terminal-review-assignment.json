@@ -1,0 +1,35 @@
+{
+  "sourceSHA": "442edfac066b3a0321770fbd220f60770e9b51fd",
+  "sourceRef": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-4eba4ad280cd",
+  "rootMessageId": "179174dd-3342-4d69-aeb5-f95426c84cdb",
+  "reviewOwner": "magnetar-rust-sandbox-20261101d:s2:s2",
+  "reviewPage": "pages/magnetar-rust-sandbox/work/proof-size-d-terminal-review.md",
+  "delivery": "Runtime steer delivered:true; independent review and native case counts pending",
+  "rootReportedOnly": {
+    "workspace": {
+      "pass": 572,
+      "fail": 0,
+      "ignored": 2
+    },
+    "pcsPass": 125,
+    "terminalHonestAccept": 6,
+    "terminalModifiedReject": 30,
+    "conditionalDistance": 24,
+    "pairView": 64,
+    "nativeCLIGate": "running at root's message; outcome unverified here"
+  },
+  "accountingOwners": {
+    "bytes": "s2:s0, exact full before/after byte partition",
+    "ledger": "s2:s1, active-field/interactive prices and remaining premises"
+  },
+  "notes": [
+    "Root owns evalarg/codec/parameters and C3domainv4; no competing source edits",
+    "Baselinefcb98c5 stays frozen diagnostic",
+    "Actual distinct queries clamp to min149,row count; price exact support",
+    "Production power batching must use nonzero residual degree<=S-1",
+    "Terminal vector adds32*2^mu_R bytes per opening before changed schedule; full actual bytes remain pending",
+    "Full-system terminal gap remains open pending independent review"
+  ],
+  "establishedBits": 0,
+  "targetBits": 120
+}
