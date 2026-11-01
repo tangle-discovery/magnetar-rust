@@ -1,0 +1,148 @@
+{
+  "kind": "process",
+  "profiler_settlement": {
+    "id": "magnetar-rust-sandbox-20261101b:s0:s0",
+    "status": "done",
+    "materialization": {
+      "status": "known",
+      "authoredProfileDigest": "sha256:e59c9aea35351709b385fc81a15e0be52a426826de8febb0c28ce2c8def6ddcc",
+      "effectiveProfileDigest": "sha256:f8303385b55ed1c7f7670de89befd29a7f0598430ee04a8524e74ff0af1bf299",
+      "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+      "platformAttachmentsDigest": "sha256:2fc729518b122ca22219daf565f40175447cf7fdb8964ebdfaf5d608ee4d7384",
+      "runtime": "tangle-sandbox",
+      "backend": "tangle-sandbox",
+      "model": {
+        "status": "known",
+        "id": "gpt-6.1-sol"
+      },
+      "execution": {
+        "kind": "environment",
+        "id": "sandbox-e3694fcbdad7"
+      },
+      "materializer": "environment-provider-create"
+    },
+    "executionBindings": [
+      {
+        "status": "known",
+        "attemptId": "magnetar-rust-sandbox-20261101b:s0:s0:attempt:fe30af76-8643-4f99-9d78-8b5d3cd261f4",
+        "materializationReceiptDigest": "sha256:6e2b1e75f602fff5b4e049e902b9936e38cc8134c338984d636bc95f48f11df9",
+        "bindingDigest": "sha256:ed7db356c4287829ddee8862cce27ed0548784b37a4ba74ca7ad100ca0eb991b",
+        "descriptor": {
+          "kind": "agent-environment",
+          "transport": "provider",
+          "backend": "tangle-sandbox",
+          "coordination": true
+        }
+      }
+    ],
+    "outRef": "sha256:74acc37293b4f6031df00b5d073c53253158edb3eef8f575fe3fdf5772944d1b",
+    "output": {
+      "status": "PARTIAL_CHECKED_RUN_ACTIVE",
+      "page": "pages/magnetar-rust-sandbox/work/prover-rate/b-profile.md",
+      "branch": "refs/disco/magnetar-rust-sandbox-20261101b/sandbox-e3694fcbdad7",
+      "commit": "d9b1c2d",
+      "source": "f1b9fcf3122136e84f94ad21f80607b042316412",
+      "literal_status": "exact f1b9fcf 2^20 wall=UNKNOWN; stage CPU/RSS=UNKNOWN; run pending.",
+      "controller": {
+        "pid": 8537,
+        "session": 8537,
+        "native_pid": 8624,
+        "launch_utc": "2026-11-01T05:01:18Z",
+        "launch_count": 1,
+        "artifact_root": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile",
+        "resume": "Do not relaunch or kill. Read e20/native/final.json when present; continue accounting and required gates using frozen binaries."
+      },
+      "checked": {
+        "offline_locked_release": true,
+        "compiler": "rustc 1.90.0",
+        "true_e12": {
+          "rows": 4096,
+          "retired": 3141,
+          "halted": 955,
+          "wall_s": 6.360586258999319,
+          "cpu_s": 16.469842,
+          "wait4_peak_rss_kib": 308840
+        },
+        "degraded_rejected": 50,
+        "independent_packet_rejections": 9,
+        "framing_rejections": 3,
+        "native_controls": "honest accept; modified proof/output/key/request reject",
+        "e20_trace": {
+          "rows": 1048576,
+          "retired": 732652,
+          "halted": 315924,
+          "occupancy_percent": 69.87113952636719
+        }
+      },
+      "paper_comparison": "Paper baseline >=98.8% occupancy; unequal workloads. No historical timing substitution or hardware normalization.",
+      "pending": [
+        "e20 completion and full stage costs",
+        "scripts/selfcheck.sh",
+        "scripts/check-current-binding.py",
+        "Knowledge publication receipts #1/#2 and remaining artifact export"
+      ],
+      "security_bits": 0,
+      "dispute": "c309bb08b9af remains unresolved",
+      "continuation_required": true
+    }
+  },
+  "queue_after_settlement": [
+    {
+      "id": "magnetar-rust-sandbox-20261101b:s0:s1",
+      "status": "running",
+      "lastActivityAt": 1793509762562,
+      "nativeActionCount": 12
+    },
+    {
+      "id": "magnetar-rust-sandbox-20261101b:s0:s2",
+      "status": "queued",
+      "lastActivityAt": 1793508942536,
+      "nativeActionCount": 0
+    }
+  ],
+  "failed_routes": [
+    {
+      "tool": "spawn_worker",
+      "receipt": "spawn_worker#5",
+      "error": "duplicate-key; same-key reduced budget cannot resize queued assignment"
+    },
+    {
+      "tool": "steer_agent",
+      "args": {
+        "workerId": "magnetar-rust-sandbox-20261101b:s0:s2"
+      },
+      "error": "runtime-has-no-inbox despite progress.steerable=true"
+    },
+    {
+      "tool": "spawn_worker",
+      "args_file": "profile-completion.json",
+      "error": "resources.skills[2]: environment sandbox-4c201ec35071: sandbox host is restarting its agent"
+    },
+    {
+      "tool": "spawn_worker",
+      "args_file": "joint-query-audit.json",
+      "error": "resources.skills[2]: environment sandbox-4c201ec35071: Failed to connect to Sandbox API: fetch failed"
+    },
+    {
+      "tool": "report_blocked",
+      "error": "one report accidentally omitted args after turn-local store reset; coordinator returned invalid-profile; corrected exact-args replay pending#7"
+    }
+  ],
+  "pending": [
+    "spawn_worker#7 queued-budget replay",
+    "spawn_worker#8 retained-profile continuation replay",
+    "spawn_worker#9 narrow joint-query replay",
+    "knowledge_record#6 state publication",
+    "knowledge_read#10 canonical b state/digest"
+  ],
+  "source_recovery": {
+    "joint_commit": "02f274e1df31ea12564da80c41e1b078440b2a51",
+    "joint_tree": "557c8c3ea315ecf8fb7bfbf38ef693afaea76bb9",
+    "joint_durable_ref": "refs/disco/magnetar-rust-sandbox-20261101a/sandbox-3379816ddc3d",
+    "virtual_commit": "ce1f621a",
+    "virtual_tree": "a871d4e8bec526c0c6ce3127bb24df01800215f5",
+    "virtual_durable_ref": "refs/disco/magnetar-rust-sandbox-20261101a/sandbox-f22a43e3f3f5",
+    "experimental31042d0": "not durably recovered; do not retry nonexistent commit fetch",
+    "root_patches": "incumbent artifacts/root-a/totalpcs"
+  }
+}
