@@ -4,10 +4,10 @@
     "knowledge_record#16",
     "knowledge_record#18"
   ],
-  "running": null,
-  "recovery": "Main handoff and consolidated22page lead review/history publication22acknowledged. No lead mutation pending.",
+  "running": "knowledge_record#23",
+  "recovery": "Main/review22acknowledged; unique2page tape baseline architecture/source-geometry audit pending23.",
   "next_proposal": "independent-reviews-next-args.json",
-  "next_page_count": 22,
+  "next_page_count": 2,
   "next_submitted": true,
   "worker_publications_unknown": [
     "profile35-page batch",
@@ -20,5 +20,5 @@
     "knowledge_record#21",
     "knowledge_record#22"
   ],
-  "next_payload": "after21-consolidated-args.json"
+  "next_payload": "tape-baseline-audit-args.json"
 }

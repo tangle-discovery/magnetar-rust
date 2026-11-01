@@ -1,0 +1,134 @@
+{
+  "status": "BASELINE_SOURCE_GEOMETRY_AUDIT",
+  "source": "crates/mprove/src/memstages.rs",
+  "git_blob": "ef59e406a3c2370441e9d3d0a21216ebfe045db1",
+  "file_sha256": "6a5f9e5536062fe312209e4746dfb6ecd9d9c4d1da276e192f9fe3dae91d59ad",
+  "source_scope": "Same tape file in inherited lead production and repaired442edfa. Revalidate against latest root/worker source before integration.",
+  "shape": {
+    "T": 1048576,
+    "tape_alloc_vars": 7,
+    "lq": 3,
+    "output_bytes": 8
+  },
+  "sumchecks": [
+    {
+      "stage": "S1v",
+      "logical_vars": "log_t+5",
+      "logical_cube_points_per_trace_row": 32,
+      "logical_cube_points_at_T2e20": 33554432,
+      "purpose": "offset+length value identity",
+      "existing_router_sparse_driver": false
+    },
+    {
+      "stage": "S1c",
+      "logical_vars": "log_t+10",
+      "logical_cube_points_per_trace_row": 1024,
+      "logical_cube_points_at_T2e20": 1073741824,
+      "purpose": "offset+length carry chain",
+      "existing_router_sparse_driver": false
+    },
+    {
+      "stage": "S1t",
+      "logical_vars": "log_t+12",
+      "logical_cube_points_per_trace_row": 4096,
+      "logical_cube_points_at_T2e20": 4294967296,
+      "purpose": "trace length binding and upper-zero extension",
+      "existing_router_sparse_driver": false
+    },
+    {
+      "stage": "S2n",
+      "logical_vars": "log_t+10",
+      "logical_cube_points_per_trace_row": 1024,
+      "logical_cube_points_at_T2e20": 1073741824,
+      "purpose": "exactly-once output coverage",
+      "existing_router_sparse_driver": true
+    },
+    {
+      "stage": "S3n",
+      "logical_vars": "log_t+13",
+      "logical_cube_points_per_trace_row": 8192,
+      "logical_cube_points_at_T2e20": 8589934592,
+      "purpose": "routed public output byte binding",
+      "existing_router_sparse_driver": true
+    },
+    {
+      "stage": "S4b",
+      "logical_vars": "log_t+9",
+      "logical_cube_points_per_trace_row": 512,
+      "logical_cube_points_at_T2e20": 536870912,
+      "purpose": "EQM router-bit consistency",
+      "existing_router_sparse_driver": false
+    },
+    {
+      "stage": "S4c",
+      "logical_vars": "log_t+13",
+      "logical_cube_points_per_trace_row": 8192,
+      "logical_cube_points_at_T2e20": 8589934592,
+      "purpose": "offset+byte-index carry chain",
+      "existing_router_sparse_driver": false
+    },
+    {
+      "stage": "S6",
+      "logical_vars": "log_t+9",
+      "logical_cube_points_per_trace_row": 512,
+      "logical_cube_points_at_T2e20": 536870912,
+      "purpose": "one-hot length, Booleanity and committed length equality",
+      "existing_router_sparse_driver": false
+    },
+    {
+      "stage": "S7",
+      "logical_vars": "log_t+6",
+      "logical_cube_points_per_trace_row": 64,
+      "logical_cube_points_at_T2e20": 67108864,
+      "purpose": "64/32-bit scan wrapper ties",
+      "existing_router_sparse_driver": false
+    }
+  ],
+  "public_selector_supports": {
+    "succ_delta_tab": {
+      "domain_points": 1024,
+      "nonzero_points": 31,
+      "predicate": "i_prime=i+1, i<31"
+    },
+    "corner_delta_tab": {
+      "domain_points": 1024,
+      "nonzero_points": 1
+    },
+    "len_sel_tab_alloc7": {
+      "domain_points": 4096,
+      "nonzero_points": 4,
+      "predicate": "i<4 and c=64+i"
+    },
+    "len_zero_hi_tab_alloc7": {
+      "domain_points": 4096,
+      "nonzero_points": 28,
+      "predicate": "i>=4 and c=0"
+    }
+  },
+  "architectural_targets": [
+    "Collapse exact public selector contractions or retain compact packed bit factors without Cartesian fullF256 work; any sparse traversal must remain pair-closed for the actual variable order.",
+    "S2n/S3n already have output-support router drivers; do not claim a new sparse routing fix by renaming them.",
+    "Keep necessary O(T) execution/witness binding even for tiny or empty public output; public-data work may scale with actual I/O.",
+    "Existing tp:S1 tags conflateS1v/S1c/S1t and tp:S4 tags conflateS4b/S4c. Separately instrumented substage counters need explicit identities; do not fabricate existing substage timing."
+  ],
+  "required_semantics": [
+    "OFF+len integer carry chain, initial/final offsets and scan stitching",
+    "LF5 low4bits tied to committed Tape columns64..67 and high bits constrained zero",
+    "CJ exact OFF+j carry chain, both successor and endpoint conditions",
+    "LH one-hot/Booleanity and committed length value equality",
+    "EQM own-index identity and exactly-once byte coverage",
+    "Q8 public-output MLE and PB8 exact witness terminal claim; retain corresponding q-router factors in bothS3products",
+    "64/32-bit wrappers and correct zero/delta gates; un-gated replicated sums vanish in characteristic2",
+    "Full F256 points/values, exact residual authentication and root-owned codec/transcript integration"
+  ],
+  "measurements": {
+    "dynamic_full_f256": "UNKNOWN until separate accounting run",
+    "inclusive_base_f128": "UNKNOWN until separate accounting run",
+    "allocated_dense_f256_tables": "NOT inferred from logical cube cardinalities",
+    "multiplication_savings_or_speedup": "UNKNOWN; these are source geometry and selector support counts only",
+    "paper_per_substage_counts": "UNKNOWN where not supplied"
+  },
+  "kernel_tuning": "Deferred; source architecture/construction repair authorized byoperator146 now.",
+  "address_semantics": "Do not assume full RAMaddress semantics; separate rootABI32/proof30 repair.",
+  "full_established_security_bits": 0
+}
