@@ -45,11 +45,20 @@ fn program() -> mvm::elf::Program {
     fn addi(rd: u32, rs: u32, imm: u32) -> u32 {
         (imm << 20) | (rs << 15) | (rd << 7) | 0x13
     }
-    // Both nonzero static shift selectors, a write to x11, then ECALL.
+    // Nonzero shifts plus a real sparse high-address read, mutable low
+    // address write/read and x11/ECALL. LUI+SLLI constructs a positive
+    // 64-bit 0x80002000, without sign-extension/address-wrap assumptions.
     let words = [
         addi(1, 0, 37),
         (3 << 20) | (1 << 15) | (1 << 12) | (2 << 7) | 0x13,
         (2 << 20) | (2 << 15) | (5 << 12) | (10 << 7) | 0x13,
+        (0x40001 << 12) | (5 << 7) | 0x37,
+        (1 << 20) | (5 << 15) | (1 << 12) | (5 << 7) | 0x13,
+        (5 << 15) | (3 << 12) | (6 << 7) | 0x03,
+        (2 << 12) | (5 << 7) | 0x37,
+        (6 << 20) | (10 << 15) | (4 << 12) | (10 << 7) | 0x33,
+        (10 << 20) | (5 << 15) | (3 << 12) | 0x23,
+        (5 << 15) | (3 << 12) | (10 << 7) | 0x03,
         addi(11, 0, 8),
         addi(17, 0, 3),
         0x73,
@@ -60,7 +69,14 @@ fn program() -> mvm::elf::Program {
     let code = words.into_iter().flat_map(u32::to_le_bytes).collect();
     let elf = mvm::elf::testutil::build_test_elf(
         0x1000,
-        &[(0x1000, mvm::elf::PF_R | mvm::elf::PF_X, code)],
+        &[
+            (0x1000, mvm::elf::PF_R | mvm::elf::PF_X, code),
+            (
+                0x8000_2000,
+                mvm::elf::PF_R | mvm::elf::PF_W,
+                0x9182_7364_abcd_ef01u64.to_le_bytes().to_vec(),
+            ),
+        ],
     );
     mvm::elf::load(&elf).unwrap()
 }
@@ -319,6 +335,16 @@ fn complete_actual_vs_owner_graph_uses_one_total_pcs_without_source_oracles() {
     let n = system.log_t as usize;
     let memory = tw::build_mem_witness(&records, system.log_t);
     let initial = SparseRam0::from_program(&program).unwrap();
+    assert_eq!(initial.entries, vec![(0x1000_0400, 0x9182_7364_abcd_ef01)]);
+    assert!(memory.ram.read_addrs[0].contains(&0x1000_0400));
+    assert!(memory.ram.write_addrs.contains(&0x400));
+    assert!(memory.ram.incs.iter().any(|&v| v != 0));
+    let output: Vec<_> = records
+        .iter()
+        .filter(|r| r.tape_len > 0)
+        .flat_map(|r| r.tape_val.to_le_bytes()[..r.tape_len as usize].to_vec())
+        .collect();
+    assert_eq!(output, (0x9182_7364_abcd_ef01u64 ^ 74).to_le_bytes());
     let params = owners::Params {
         a_rom: system.a_rom,
         log_t: system.log_t,
@@ -671,5 +697,5 @@ fn complete_actual_vs_owner_graph_uses_one_total_pcs_without_source_oracles() {
         let report=format!("actual_vs=PASS\nvirtual_commitments=0\nsource_oracles=0\nsource_roots=3\ntotal_pcs_proofs=1\nmodified_controls={mutations}_REJECT\nowner_bytes={}\n",owner_bytes.len());
         std::fs::write(path.join("owner-result.txt"), report).unwrap();
     }
-    eprintln!("COMPLETE_OWNER_GRAPH actual_vs=PASS shift=PASS registers=PASS full_width_ram=PASS sparse_initial=PASS folded_shout=PASS state_prefix=PASS a1=UNCHANGED exact_indices=REMAPPED virtual_commitments=0 source_oracles=0 source_roots=3 total_pcs_proofs=1 modified_controls={mutations}_REJECT");
+    eprintln!("COMPLETE_OWNER_GRAPH actual_vs=PASS shift=PASS registers=PASS full_width_ram=PASS sparse_initial=PASS folded_shout=PASS state_prefix=PASS a1=UNCHANGED exact_indices=REMAPPED virtual_commitments=0 source_oracles=0 source_roots=3 total_pcs_proofs=1 ram_history=NONZERO high_read_byte=0x80002000 low_store_byte=0x2000 modified_controls={mutations}_REJECT");
 }
