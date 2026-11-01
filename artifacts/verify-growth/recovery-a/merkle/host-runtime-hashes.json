@@ -1,0 +1,13 @@
+{
+  "host": "f8eaa8ffe670",
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "toolchain": "Rust1.90.0",
+  "hashes": {
+    "/usr/bin/python3.13": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9",
+    "/home/agent/.rustup/toolchains/1.90.0-x86_64-unknown-linux-gnu/bin/rustc": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+    "/lib/x86_64-linux-gnu/libgcc_s.so.1": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+    "/lib/x86_64-linux-gnu/libc.so.6": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92"
+  },
+  "ldd_native": "\tlinux-vdso.so.1 (0x00007fffa2b73000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000711401c50000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000711401a5c000)\n\t/lib64/ld-linux-x86-64.so.2 (0x0000711401cea000)\n",
+  "ldd_fixed_cli": "\tlinux-vdso.so.1 (0x00007ffc36df4000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007a6d43899000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007a6d436a5000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007a6d43933000)\n"
+}
