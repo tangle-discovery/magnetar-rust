@@ -1,1 +1,1 @@
-CURRENT_CONTROLS_PASS; positive=1; require_full_exit=1; real_input_degraded_rejected=6; complete_security=UNKNOWN
+CURRENT_CONTROLS_PASS; positive=1; require_full_exit=1; real_input_degraded_rejected=6; fresh_receipt_checked=1; fake_report_rejected=1; valid_variant_checked=1; complete_security=UNKNOWN

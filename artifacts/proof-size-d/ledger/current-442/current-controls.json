@@ -6,11 +6,30 @@
         "/usr/bin/python3",
         "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/security-ledger-d.py",
         "--bundle",
-        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442"
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442",
+        "--receipt",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmpohoc0l4m/fresh-receipt.json"
       ],
       "exit": 0,
       "expected": "LEDGER_D_AUDIT_PASS; COMPLETE_SYSTEM_UNKNOWN",
       "stdout_sha256": "1bda210890cef8413000839552c919f6af9075800954b63c997929fbeab8ef1d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "valid-dimension-variant",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/security-ledger-d.py",
+        "--bundle",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmpohoc0l4m",
+        "--root",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/source",
+        "--receipt",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmpohoc0l4m/fresh-receipt.json"
+      ],
+      "exit": 0,
+      "expected": "LEDGER_D_AUDIT_PASS; COMPLETE_SYSTEM_UNKNOWN",
+      "stdout_sha256": "4f99800c086febd9d3aa7d8c12d3ca0905b013aefbd67cb39616535df526bbe6",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
@@ -33,7 +52,7 @@
         "/usr/bin/python3",
         "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/security-ledger-d.py",
         "--bundle",
-        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmp2lvfz2wq",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmpbjqdpf71",
         "--root",
         "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/source"
       ],
@@ -48,7 +67,7 @@
         "/usr/bin/python3",
         "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/security-ledger-d.py",
         "--bundle",
-        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmp2lvfz2wq",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmpbjqdpf71",
         "--root",
         "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/source"
       ],
@@ -63,7 +82,7 @@
         "/usr/bin/python3",
         "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/security-ledger-d.py",
         "--bundle",
-        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmp2lvfz2wq",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmpbjqdpf71",
         "--root",
         "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/source"
       ],
@@ -78,7 +97,7 @@
         "/usr/bin/python3",
         "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/security-ledger-d.py",
         "--bundle",
-        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmp2lvfz2wq",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmpbjqdpf71",
         "--root",
         "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/source"
       ],
@@ -93,7 +112,7 @@
         "/usr/bin/python3",
         "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/security-ledger-d.py",
         "--bundle",
-        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmp2lvfz2wq",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmpbjqdpf71",
         "--root",
         "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/source"
       ],
@@ -108,7 +127,7 @@
         "/usr/bin/python3",
         "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/security-ledger-d.py",
         "--bundle",
-        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmp2lvfz2wq",
+        "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/tmpbjqdpf71",
         "--root",
         "/home/agent/workspace/repo/artifacts/proof-size-d/ledger/current-442/source"
       ],
@@ -118,6 +137,9 @@
       "stderr_sha256": "f119d84b361aa337a89119646471fdf601a86f28aed9d4533da2e3431e5e549b"
     }
   ],
+  "fresh_receipt_independently_checked": true,
+  "print_only_fake_producer_rejected": true,
+  "valid_changed_dimension_checked": true,
   "scope": "current bundle, real input mutations; audit success leaves complete security UNKNOWN",
   "source_commit": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
   "protocol_source_442edfa_byte_identity": "terminal-source-continuity.json",

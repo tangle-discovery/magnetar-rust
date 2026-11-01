@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Independent receipt checker. Does not import the producing ledger."""
-import copy, json, math, re, sys
+import copy, hashlib, json, math, re, sys
 from pathlib import Path
 from fractions import Fraction
 Q=1<<256
@@ -52,6 +52,12 @@ def check(data):
 
 def main():
     path=Path(sys.argv[1]);data=json.loads(read(path));count=check(data)
+    bundle=Path(__file__).resolve().parent
+    inputs=json.loads(read(bundle/'inputs.json'))
+    if data['source_hashes']!=inputs['source_hashes']: raise ValueError('input/source binding mismatch')
+    for name,expected in data['source_hashes'].items():
+        if hashlib.sha256(read(bundle/'source'/name).encode()).hexdigest()!=expected: raise ValueError('source bytes differ')
+    if data['script_sha256']!=hashlib.sha256(read(bundle/'security-ledger-d.py').encode()).hexdigest(): raise ValueError('producer script differs')
     controls=[]
     for label,mutate in [
         ('missing-field',lambda x:x['geometries'][0]['algebra_rows'][0].pop('arithmetic_field')),

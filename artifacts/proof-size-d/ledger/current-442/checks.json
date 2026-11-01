@@ -6,7 +6,7 @@
   "producer": "LEDGER_D_AUDIT_PASS; COMPLETE_SYSTEM_UNKNOWN",
   "independent_checker": "INDEPENDENT_RECEIPT_PASS; geometries=9; degraded_rejected=6",
   "native_reconciliation": "NATIVE_RECONCILIATION_PASS; reused=8; nonPCS_shapes_and_algebra_match",
-  "current_input_controls": "positive=1,require-full=1,6degradedrejected",
+  "current_input_controls": "positive=1,require-full=1,6degradedrejected,freshreceipt+fakeproducer+validvariantchecked",
   "store_format_all_four_replays": true,
   "python": "3.13.5",
   "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
@@ -27,5 +27,8 @@
   "source_archive_whitespace_exception": "verbatim state_continuity.rs contains inherited extra blank line at EOF; source hash preserved; own authored-code whitespace checks pass",
   "open_dispute": "c309bb08b9af",
   "established_bits": 0,
-  "target_bits": 120
+  "target_bits": 120,
+  "fresh_receipt_checked": true,
+  "print_only_report_rejected": true,
+  "valid_changed_dimension_checked": true
 }
