@@ -114,3 +114,22 @@ fn every_message_and_malformed_inventory_is_rejected() {
     let mut wrong=requests.clone();wrong[0].point.pop();
     assert!(vs::verify(&mut Transcript::new("state-consumer-tamper"),n,width,initial,&wrong,&proofs).is_err());
 }
+
+#[test]
+fn public_initial_requests_need_no_virtual_or_increment_opening() {
+    let (n,width,initial)=(5u32,47u32,0x912387abcu128);
+    let mut seed=917;
+    let mut p=point(6,&mut seed);p.resize(6+n as usize,F::ZERO);
+    let repeated=vec![initial;1usize<<n];
+    let request=StateRequest{output:false,value:mpoly::mle_eval256(&bits(&repeated,width),&p),point:p};
+    let increments=vec![137u128;1usize<<n];
+    let (proofs,claims)=vs::prove(&mut Transcript::new("initial-state-consumer"),n,width,
+        initial,&increments,&[request.clone()]).unwrap();
+    assert!(claims.is_empty());assert!(proofs[0].rounds.is_empty());
+    assert_eq!(proofs[0].increment_value,F::ZERO);
+    assert!(vs::verify(&mut Transcript::new("initial-state-consumer"),n,width,
+        initial,&[request.clone()],&proofs).unwrap().is_empty());
+    let mut changed=proofs.clone();changed[0].increment_value=F::ONE;
+    assert!(vs::verify(&mut Transcript::new("initial-state-consumer"),n,width,
+        initial,&[request],&changed).is_err());
+}

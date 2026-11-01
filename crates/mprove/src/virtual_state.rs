@@ -27,6 +27,7 @@ pub struct StateRequest {
 
 #[derive(Clone, Debug)]
 pub struct StateEvaluationProof {
+    /// Empty with zero increment_value for an exact public StateIn at j=0.
     pub rounds: Vec<[F; 3]>,
     pub increment_value: F,
 }
@@ -86,6 +87,10 @@ fn terminal(ts: &mut Transcript, request: usize, value: F) {
         &[request as u64], 0, &[value]);
 }
 
+fn initial_only(request: &StateRequest, columns: usize) -> bool {
+    !request.output && request.point[columns..].iter().all(|r| *r == F::ZERO)
+}
+
 /// LT(s,r), or LT(s,r)+eq(s,r) for the inclusive output prefix.
 pub fn prefix_kernel(s: &[F], r: &[F], output: bool) -> Result<F, String> {
     if s.len() != r.len() { return Err("virtual state kernel dimensions".into()); }
@@ -109,6 +114,14 @@ pub fn prove(ts: &mut Transcript, log_t: u32, width: u32, initial: u128,
     for (index, request) in requests.iter().enumerate() {
         let (column, cycle) = request.point.split_at(columns);
         let weights = mpoly::eq_table256(column);
+        if initial_only(request, columns) {
+            if request.value != fold_word(initial, &weights) {
+                return Err("virtual state initial request differs from public initial state".into());
+            }
+            terminal(ts, index, F::ZERO);
+            proofs.push(StateEvaluationProof { rounds: Vec::new(), increment_value: F::ZERO });
+            continue;
+        }
         let values: Vec<F> = increments.iter().map(|&v| fold_word(v, &weights)).collect();
         // Suffix sums of eq(r,j) are exactly the Boolean kernel LT(i,r).
         let mut kernel = mpoly::eq_table256(cycle);
@@ -152,7 +165,7 @@ pub fn verify(ts: &mut Transcript, log_t: u32, width: u32, initial: u128,
     -> Result<Vec<DirectClaim>, String>
 {
     let columns = geometry(log_t, width, initial)?;
-    if proofs.len() != requests.len() || proofs.iter().any(|p| p.rounds.len() != log_t as usize) {
+    if proofs.len() != requests.len() {
         return Err("virtual state proof count or round dimensions".into());
     }
     bind_requests(ts, log_t, width, initial, requests)?;
@@ -160,6 +173,16 @@ pub fn verify(ts: &mut Transcript, log_t: u32, width: u32, initial: u128,
     for (index, (request, proof)) in requests.iter().zip(proofs).enumerate() {
         let (column, cycle) = request.point.split_at(columns);
         let initial_value = fold_word(initial, &mpoly::eq_table256(column));
+        if initial_only(request, columns) {
+            if request.value != initial_value || !proof.rounds.is_empty() || proof.increment_value != F::ZERO {
+                return Err("virtual state noncanonical or incorrect public initial request".into());
+            }
+            terminal(ts, index, F::ZERO);
+            continue;
+        }
+        if proof.rounds.len() != log_t as usize {
+            return Err("virtual state round dimensions".into());
+        }
         let mut check = SumcheckVerifier::new(request.value + initial_value, log_t as usize);
         let mut point = Vec::with_capacity(log_t as usize);
         for (round, coeff) in proof.rounds.iter().enumerate() {
