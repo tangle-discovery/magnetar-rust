@@ -21,7 +21,10 @@ files=code+[p for p in OUT.iterdir() if p.is_file()]+[p for p in (OUT/'checked')
 manifest=[]
 for p in sorted(files):
     relative=p.relative_to(ROOT)
-    path=Path('pages/magnetar-rust-sandbox')/Path(str(relative)+'.md')
+    if p in code:
+        path=Path('pages/magnetar-rust-sandbox/artifacts/prover-rate/virtual-a/code')/Path(str(relative)+'.md')
+    else:
+        path=Path('pages/magnetar-rust-sandbox')/Path(str(relative) if p.suffix=='.md' else str(relative)+'.md')
     data=p.read_bytes();digest=hashlib.sha256(data).hexdigest()
     try:
         if b'\x00' in data:raise UnicodeError('binary data')
@@ -30,7 +33,7 @@ for p in sorted(files):
         else:fence='```'
     except UnicodeError:
         body=base64.b64encode(data).decode();language='base64';fence='```'
-    page=f'---\nkind: evidence\nsource_sha256: {digest}\nsource_bytes: {len(data)}\npublication_status: staged-only\n---\n\n{fence}{language}\n{body}\n{fence}\n'
+    page=(body if body.startswith('---\n') else '---\nkind: evidence\n---\n\n'+body) if p.suffix=='.md' else f'---\nkind: evidence\nsource_sha256: {digest}\nsource_bytes: {len(data)}\n---\n\n{fence}{language}\n{body}\n{fence}\n'
     dest=DEST/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(page)
     page_id=str(path)[len('pages/'):-len('.md')].replace('/','-').replace('_','-')
     manifest.append({'path':str(path),'page_id':page_id,'sha256':hashlib.sha256(page.encode()).hexdigest(),

@@ -9,8 +9,9 @@ Source premise EXISTS in Magnetar revised2026-10-15 §§4.4,5.3–5.5. Construct
 repair is required: active C3 still commits every nonpadding witness subcube and
 does not feed the VS instances into its consumers. No120bit or performance gain
 is claimed. Established security_bits remains0. Dispute c309bb08b9af is open;
-two doublings remain two. This page is staged locally: Knowledge read/record and
-report_blocked are absent, so publication and live peer agreement are UNKNOWN.
+two doublings remain two. Knowledge tools were absent during initial work and
+became available at this check-in. Publication is now in progress; earlier exact
+failed calls remain evidence of that interval, not a current service outage.
 
 Actual sandbox `sandbox-f22a43e3f3f5`, independently confirmed by `tangle sandbox
 get`; host546583d83e7f, AMD EPYC-Genoa/KVM,8CPU quota,16GiB, Rust1.90.0,
@@ -21,7 +22,16 @@ Started e27d918, descendant of07ebbc0. The CLI reports a bare sandbox with no
 materialized profile. Effective model/provider/subscription route UNKNOWN;
 mounted example configuration is not execution evidence. Initial skill/source
 hashes are in [first check-in](../../artifacts/prover-rate/virtual-a/first-checkin.md)
-and [provenance](../../artifacts/prover-rate/virtual-a/provenance-initial.json).
+and [provenance](../../artifacts/prover-rate/virtual-a/provenance-initial.json.md).
+
+Observed Runtime actor is magnetar-rust-sandbox-20261101a:s0:s1. Parent admission
+profile digest3a0a395769689fac042969a39aa36eac1c3995ec71510cd9802ca63f30cf143d
+declares codex/openai/gpt-6.1-sol/xhigh/subscription; actual model/seat routing
+remains UNKNOWN. The restored live ledger, lead integration contract and peer
+totalpcs-a page were read before publication. Peer checked commit02f274e exposes
+`pcs::total::reduce_witness(prepared, vs, stages, tr)` but still has the baseline
+all-segment/first-match mapping. Our exact located residual interface below is
+the required extension; no peer agreement or integrated repair is invented.
 
 The two SIMD relations share the same bit-valued W. Binary coefficients are F2,
 packing coefficients F128, while current VS and the new consumer arguments use
@@ -47,7 +57,16 @@ checks against source tables; all33 changed-value instances reject. Shout,
 memory and state commitments are still simulated by exact source-data checks
 in this diagnostic: full C3/PCS composition remains pending. Exact argv,binary,
 ELF,seed and observed parameters are in
-[VS continuation provenance](../../artifacts/prover-rate/virtual-a/checked/vs-provenance.json).
+[VS continuation provenance](../../artifacts/prover-rate/virtual-a/checked/vs-provenance.json.md).
+
+Full modified files mirror repository paths under the owned
+`artifacts/prover-rate/virtual-a/code/` prefix, including
+[consumer adapters](../../artifacts/prover-rate/virtual-a/code/crates/mprove/src/virtual_discharge.rs.md),
+[pullback reductions](../../artifacts/prover-rate/virtual-a/code/crates/mprove/src/virtual_pullback.rs.md)
+and [actual VS probe](../../artifacts/prover-rate/virtual-a/code/crates/mprove/examples/virtual-vs-probe.rs.md).
+Canonical PCS ownership remains with totalpcs-a; no shared PCS module is edited
+by this worker. Its `reduce_witness` stage API must accept exact source-location
+resolution, rather than selecting the first `(code, dimension)` match.
 
 |Virtual segment|Implemented claim-taking consumer|Residual targets|
 |---|---|---|
@@ -73,7 +92,7 @@ first-match stage mapping cannot be reused for these Alu requests. Missing,
 incorrect or virtual locations reject at the new terminal boundary. Details and
 the exact API are in [integration plan](../../artifacts/prover-rate/virtual-a/integration-plan.md).
 
-Checked kit: locked offline release build; mspartan tests;80 native consumer and
+Checked kit: locked offline release build; mspartan tests;87 native consumer and
 boundary scenarios;3 real guest traces, each5 honest address sequences and10
 mutations; native C3 honest Fibonacci,21 binding rejections and9 VS/consumer
 mutations; selfcheck14/14 with0skips. Independent scorers read frozen stdout as
@@ -84,7 +103,7 @@ failures from stale JSON/framing and one missing guest path are retained too.
 
 Native C3 checks run the incumbent assembly: they do not establish virtual
 discharge. Every new consumer remains conditional on root integration and final
-PCS authentication. The focused [c3 patch](../../artifacts/prover-rate/virtual-a/c3-value-points.patch)
+PCS authentication. The focused [c3 patch](../../artifacts/prover-rate/virtual-a/c3-value-points.patch.md)
 passes `git apply --check`, is intentionally unapplied, and is only an intermediate
 point-wiring step. Root alone must install the full proof queue, reject every
 virtual component in the actual early G builder, use the located residuals, retain
@@ -99,25 +118,47 @@ python3 artifacts/prover-rate/virtual-a/run_vs_checks.py
 ```
 
 The final source/binary/ELF/seed/argv/hardware/quota capsule is
-[checked/provenance.json](../../artifacts/prover-rate/virtual-a/checked/provenance.json);
+[checked/provenance.json](../../artifacts/prover-rate/virtual-a/checked/provenance.json.md);
 per-command exits,CPU,wall and kernel peakRSS are in
-[commands.json](../../artifacts/prover-rate/virtual-a/checked/commands.json).
+[commands.json](../../artifacts/prover-rate/virtual-a/checked/commands.json.md).
 This is a diagnostic, not a benchmark or end-to-end soundness certificate.
 Conditional error charges and the remaining proof-composition obligations are
 explicit in the integration plan. Required gaps continue to gate tuning.
 
 All native output bytes (including proofs,keys,seeds and failed probe routes) are
-frozen in [native-output-capsule.tar.xz](../../artifacts/prover-rate/virtual-a/native-output-capsule.tar.xz)
-with a [per-file hash manifest](../../artifacts/prover-rate/virtual-a/native-output-capsule-manifest.json).
+frozen in [native-output-capsule.tar.xz](../../artifacts/prover-rate/virtual-a/native-output-capsule.tar.xz.md)
+with a [per-file hash manifest](../../artifacts/prover-rate/virtual-a/native-output-capsule-manifest.json.md).
 `python3 artifacts/prover-rate/virtual-a/recheck_frozen.py` extracts inert data,
 checks every byte digest and independently recomputes the consumer,real-trace,
-C3 and selfcheck verdicts. The [frozen verdict](../../artifacts/prover-rate/virtual-a/frozen-verdict.json)
+C3 and selfcheck verdicts. The [frozen verdict](../../artifacts/prover-rate/virtual-a/frozen-verdict.json.md)
 does not run any delivered proof or report as code. Full modified Rust and
 scripts plus evidence pages are staged by `stage_knowledge_pages.py` under the
-workspace's `knowledge-proposals/`; no remote Knowledge write is claimed.
+workspace's `knowledge-proposals/`; restored Knowledge calls have acknowledged the initial130 pages.
 
-Production consumer code and all157 checked source files match immutable code
+The earlier80-case consumer snapshot and its157 checked source files match immutable code
 commit `b5348a3f7fe9bfa0079f92300e95832b37042682`, as recorded by
-[commit binding](../../artifacts/prover-rate/virtual-a/checked-commit-binding.json).
-The VS continuation changes only its native probe/checker and evidence; it
-asserts that every production source digest still matches that checked capsule.
+[commit binding](../../artifacts/prover-rate/virtual-a/checked-commit-binding.json.md).
+That initial VS continuation changed only its native probe/checker and evidence.
+The new direct-geometry helper follow-up is source-bound by the refreshed checked capsule.
+
+The current follow-up adds deterministic direct-only witness geometry and an
+exact resolved-claim seam, without editing canonical PCS modules:
+
+```rust
+direct_witness_subcubes(&Layout) -> Vec<marith::layout::Subcube>;
+direct_witness_geometry(&Layout) -> Vec<CommittedGeometry>;
+partition_vs_claims(&Layout, &[VirtualClaim])
+    -> Result<(Vec<LocatedClaim>, Vec<VirtualClaim>), String>;
+resolve_final_residuals(&Layout, &[LocatedClaim], &[CommittedGeometry])
+    -> Result<Vec<(usize, Vec<F256>, F256)>, String>;
+```
+
+The final tuple is the canonical Mosaic input. It rejects a duplicated
+component identity, preserves original public source locations for direct VS
+claims, and rejects virtual components in the committed inventory even when
+no claim targets them. All87 native consumer/boundary cases pass. The actual VS
+probe now also resolves and checks every direct subcube against its source data
+on all3 real guests. Totalpcs-a/root must route these tuples into the canonical
+batch/ring-switch reduction and use the selector in the actual G builder.
+The first130 evidence/code pages were acknowledged by Knowledge; updated helper
+code and this interface follow-up are being published with fresh digest checks.

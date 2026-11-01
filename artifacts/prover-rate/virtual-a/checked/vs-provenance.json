@@ -1,9 +1,9 @@
 {
   "production_source_matches_prior_capsule": true,
   "production_source_binding": "../checked-commit-binding.json",
-  "continuation_source_commit": "b5348a3f7fe9bfa0079f92300e95832b37042682",
-  "probe_source_sha256": "5d10d5d804be4dfdc3f0eb274b029c3c8244e0663345f5bf1e71c4945108ca79",
-  "probe_binary_sha256": "61bea0d5dd7d2e87dddb00be7a158bb0c4c9bdcbe160e3702d2253dee87d4228",
+  "continuation_source_commit": "3f0250085922204a669db1499d0808392dbd09fb",
+  "probe_source_sha256": "23307c559f08ea2d50d83e3ad89d9d179672a48042401290a66295b3cb943475",
+  "probe_binary_sha256": "0b82a68fda2b61ba79c6e4ee03730ab33eafd4656b055e0ec9bd84408da2fa4c",
   "guest_sha256": {
     "guests/committed/fibonacci.elf": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
     "guests/committed/hot-cell-increment.elf": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb",

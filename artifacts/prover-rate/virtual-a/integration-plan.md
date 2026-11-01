@@ -78,6 +78,30 @@ bind that mapping in the early statement geometry. No primitive is forked.
 targets even if a supplied inventory contains them. The G builder must enforce
 the same exclusion on actual component bytes before cmG.
 
+The checked public geometry helpers now make this handoff concrete:
+
+```rust
+virtual_discharge::direct_witness_subcubes(&Layout) -> Vec<marith::layout::Subcube>;
+virtual_discharge::direct_witness_geometry(&Layout) -> Vec<CommittedGeometry>;
+virtual_discharge::partition_vs_claims(&Layout, &[VirtualClaim])
+    -> Result<(Vec<LocatedClaim>, Vec<VirtualClaim>), String>;
+virtual_discharge::resolve_final_residuals(&Layout, &[LocatedClaim], &[CommittedGeometry])
+    -> Result<Vec<(usize, Vec<F256>, F256)>, String>;
+```
+
+The final tuple is the existing canonical Mosaic batch claim representation.
+Root/totalpcs-a should add a lower seam accepting these already resolved claims
+and reuse its existing batching/ring-switch/joint argument. The current
+`pcs::total::reduce_witness` from02f274e still accepts old VS/stage claims and
+must not feed new Alu claims through its first-match mapper. These signatures
+are an interface proposal to that owner, not a claim that peer has integrated it.
+Use `direct_witness_subcubes` identically in public component geometry,
+`build_g_direct`/`g_components`, and verifier layouts; then append the existing
+stage auxiliaries in their canonical order. The terminal inventory guard now
+rejects a virtual component even if no claim targets it, including an empty
+claim list. The real VS probe checks all selected direct subcubes against their
+exact source data and preserves the source ordinal when splitting direct claims.
+
 `TwistResiduals.pcs` contains only existing OH/Inc
 auxiliaries, and `ram0` uses the existing key commitment. `addresses` contains
 verified ordinary address-bit values at the *initial fresh bit-binding cycle

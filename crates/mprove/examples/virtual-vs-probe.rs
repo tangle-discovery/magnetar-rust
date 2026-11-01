@@ -41,6 +41,26 @@ fn main() {
         &mut Transcript::new("virtual-vs-input"),
     )
     .unwrap();
+    let (direct_claims, virtual_claims) = vd::partition_vs_claims(&layout, &claims).unwrap();
+    assert_eq!(virtual_claims.len(), 11);
+    let direct_geometry = vd::direct_witness_geometry(&layout);
+    let resolved = vd::resolve_final_residuals(&layout, &direct_claims, &direct_geometry).unwrap();
+    let direct_sources = vd::direct_witness_subcubes(&layout);
+    for (i, point, value) in resolved {
+        let sc = direct_sources[i];
+        let k = sc.log_len as usize;
+        let bits = (0..1usize << point.len())
+            .map(|v| {
+                sys.w_rows
+                    .bit_padded(v >> k, sc.start as usize + (v & ((1usize << k) - 1)))
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(
+            bits_eval(&bits, &point),
+            value,
+            "located direct VS residual differs from exact source subcube"
+        );
+    }
     let get = |id: SegId| {
         claims
             .iter()

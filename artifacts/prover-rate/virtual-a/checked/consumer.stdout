@@ -76,6 +76,13 @@ shout_address_round	false	0	0	0
 terminal_direct_honest	true	0	0	0
 terminal_virtual	false	0	0	0
 terminal_unknown_geometry	false	0	0	0
+terminal_hidden_virtual	false	0	0	0
+terminal_empty_hidden_virtual	false	0	0	0
+direct_geometry_honest	true	0	0	0
+partition_shape_honest	true	0	0	0
+partition_missing	false	0	0	0
+resolve_direct_honest	true	0	0	0
+resolve_duplicate_geometry	false	0	0	0
 terminal_located_honest	true	0	0	0
 terminal_missing_location	false	0	0	0
 terminal_wrong_location	false	0	0	0

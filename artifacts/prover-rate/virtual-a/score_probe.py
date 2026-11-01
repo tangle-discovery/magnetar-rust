@@ -18,9 +18,12 @@ NAMES |= {f"shout_address_{c}" for c in ("honest","committed_source","geometry",
 NAMES |= {f"shout_address_{c}" for c in ("truncated","trailing","version")}
 NAMES |= {"terminal_direct_honest","terminal_virtual","terminal_unknown_geometry"}
 NAMES |= {"terminal_located_honest","terminal_missing_location","terminal_wrong_location"}
+NAMES |= {"terminal_hidden_virtual","terminal_empty_hidden_virtual","direct_geometry_honest",
+          "partition_shape_honest","partition_missing","resolve_direct_honest","resolve_duplicate_geometry"}
 HONEST = {"regs_honest", "ram_honest", "shift_honest", "pc_honest", "fetch_honest", "state_in_honest", "state_out_honest"}
 HONEST |= {"ram_address_honest","shout_address_honest","terminal_direct_honest"}
 HONEST |= {"terminal_located_honest"}
+HONEST |= {"direct_geometry_honest","partition_shape_honest","resolve_direct_honest"}
 FIELDS = ["case", "consumer_accept", "residual_mismatches", "address_mismatches", "initial_mismatches"]
 
 def assess(raw):

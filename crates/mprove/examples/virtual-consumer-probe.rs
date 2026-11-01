@@ -711,6 +711,77 @@ fn run_address_and_boundary() {
         0,
         0,
     );
+    emit(
+        "terminal_hidden_virtual",
+        vd::check_final_residuals(&[direct.clone()], &[(direct.poly, 9), (virtual_.poly, 9)])
+            .is_ok(),
+        0,
+        0,
+        0,
+    );
+    emit(
+        "terminal_empty_hidden_virtual",
+        vd::check_final_residuals(&[], &[(virtual_.poly, 9)]).is_ok(),
+        0,
+        0,
+        0,
+    );
+    let selected = vd::direct_witness_subcubes(&layout);
+    emit(
+        "direct_geometry_honest",
+        selected
+            .iter()
+            .all(|sc| sc.id.is_some_and(vd::is_direct_segment)),
+        0,
+        0,
+        0,
+    );
+    let inputs = layout
+        .seg_subcubes()
+        .into_iter()
+        .map(|sc| VirtualClaim {
+            poly: PolyId::Segment(sc.id.unwrap().code()),
+            point: vec![F256::ONE; sc.log_len as usize + n],
+            value: F256::ONE,
+        })
+        .collect::<Vec<_>>();
+    let partition = vd::partition_vs_claims(&layout, &inputs).unwrap();
+    emit(
+        "partition_shape_honest",
+        partition.1.len() == 11 && partition.0.len() == selected.len(),
+        0,
+        0,
+        0,
+    );
+    emit(
+        "partition_missing",
+        vd::partition_vs_claims(&layout, &inputs[..inputs.len() - 1]).is_ok(),
+        0,
+        0,
+        0,
+    );
+    let geometry = vd::direct_witness_geometry(&layout);
+    emit(
+        "resolve_direct_honest",
+        vd::resolve_final_residuals(&layout, &partition.0, &geometry).is_ok(),
+        0,
+        0,
+        0,
+    );
+    let mut duplicate = vd::direct_witness_geometry(&layout);
+    let g = &geometry[0];
+    duplicate.push(vd::CommittedGeometry {
+        poly: g.poly,
+        variables: g.variables,
+        witness_subcube: g.witness_subcube,
+    });
+    emit(
+        "resolve_duplicate_geometry",
+        vd::resolve_final_residuals(&layout, &partition.0, &duplicate).is_ok(),
+        0,
+        0,
+        0,
+    );
     let subcubes = layout.seg_subcubes();
     let cube = *subcubes
         .iter()

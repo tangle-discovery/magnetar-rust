@@ -94,7 +94,7 @@ warning: unused import: `Mat`
 
 warning: `mspartan` (lib) generated 4 warnings (run `cargo fix --lib -p mspartan` to apply 2 suggestions)
 warning: `mspartan` (lib test) generated 3 warnings (2 duplicates) (run `cargo fix --lib -p mspartan --tests` to apply 1 suggestion)
-    Finished `release` profile [optimized] target(s) in 0.01s
+    Finished `release` profile [optimized] target(s) in 0.02s
      Running unittests src/lib.rs (target/release/deps/mspartan-5b98a9133572947f)
      Running tests/commit_stub.rs (target/release/deps/commit_stub-89b02a10402be46d)
      Running tests/fs_binding.rs (target/release/deps/fs_binding-ec49d07cfea3c4e4)

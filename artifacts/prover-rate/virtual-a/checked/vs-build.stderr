@@ -1058,4 +1058,4 @@ warning: variable `r_G` should have a snake case name
 
 warning: `mprove` (lib) generated 78 warnings (run `cargo fix --lib -p mprove` to apply 33 suggestions)
    Compiling mprove v0.1.0 (/home/agent/workspace/repo/crates/mprove)
-    Finished `release` profile [optimized] target(s) in 5.27s
+    Finished `release` profile [optimized] target(s) in 6.55s

@@ -40,6 +40,111 @@ pub struct CommittedGeometry {
     pub witness_subcube: Option<WitnessLocation>,
 }
 
+pub fn is_direct_segment(id: SegId) -> bool {
+    matches!(
+        id,
+        SegId::Alu
+            | SegId::Flags
+            | SegId::StoreCopy
+            | SegId::LowBits
+            | SegId::Tape
+            | SegId::IncState
+    )
+}
+
+/// Deterministic source selection for the canonical PCS builder. The existing
+/// packing/commitment implementation must use exactly these witness subcubes,
+/// then its already registered auxiliaries; no virtual bytes are selected.
+pub fn direct_witness_subcubes(layout: &Layout) -> Vec<marith::layout::Subcube> {
+    layout
+        .seg_subcubes()
+        .into_iter()
+        .filter(|sc| sc.id.is_some_and(is_direct_segment))
+        .collect()
+}
+
+pub fn direct_witness_geometry(layout: &Layout) -> Vec<CommittedGeometry> {
+    direct_witness_subcubes(layout)
+        .into_iter()
+        .map(|sc| CommittedGeometry {
+            poly: PolyId::Segment(sc.id.unwrap().code()),
+            variables: sc.log_len as usize + layout.log_t as usize,
+            witness_subcube: Some(WitnessLocation {
+                start: sc.start,
+                log_columns: sc.log_len,
+            }),
+        })
+        .collect()
+}
+
+/// Keep VS's public layout ordinal while partitioning its verified outputs.
+/// The ordinal, not a code/length guess, identifies split direct segments.
+pub fn partition_vs_claims(
+    layout: &Layout,
+    claims: &[VirtualClaim],
+) -> Result<(Vec<LocatedClaim>, Vec<VirtualClaim>), String> {
+    let subcubes = layout.seg_subcubes();
+    if claims.len() != subcubes.len() {
+        return Err("VS claim inventory differs from public layout".into());
+    }
+    let mut direct = Vec::new();
+    let mut virtual_ = Vec::new();
+    let n = layout.log_t as usize;
+    for (c, sc) in claims.iter().zip(subcubes) {
+        let id = sc.id.unwrap();
+        if c.poly != PolyId::Segment(id.code()) || c.point.len() != n + sc.log_len as usize {
+            return Err("VS claim order/geometry differs from public layout".into());
+        }
+        if is_direct_segment(id) {
+            let mut point = c.point[n..].to_vec();
+            point.extend_from_slice(&c.point[..n]);
+            direct.push(LocatedClaim {
+                claim: VirtualClaim {
+                    poly: c.poly,
+                    point,
+                    value: c.value,
+                },
+                witness_subcube: Some(WitnessLocation {
+                    start: sc.start,
+                    log_columns: sc.log_len,
+                }),
+            });
+        } else {
+            virtual_.push(c.clone());
+        }
+    }
+    Ok((direct, virtual_))
+}
+
+/// Resolved component indices use the existing Mosaic claim representation.
+/// The verifier derives the same public list, so indices are never proof-selected.
+pub fn resolve_final_residuals(
+    layout: &Layout,
+    claims: &[LocatedClaim],
+    committed: &[CommittedGeometry],
+) -> Result<Vec<(usize, Vec<F256>, F256)>, String> {
+    check_located_final_residuals(layout, claims, committed)?;
+    claims
+        .iter()
+        .map(|c| {
+            let indices = committed
+                .iter()
+                .enumerate()
+                .filter(|(_, g)| {
+                    g.poly == c.claim.poly
+                        && g.variables == c.claim.point.len()
+                        && g.witness_subcube == c.witness_subcube
+                })
+                .map(|(i, _)| i)
+                .collect::<Vec<_>>();
+            if indices.len() != 1 {
+                return Err("committed component identity is not unique".into());
+            }
+            Ok((indices[0], c.claim.point.clone(), c.claim.value))
+        })
+        .collect()
+}
+
 /// Exact terminal interface for the PCS owner, including location when a
 /// segment is split into multiple committed subcubes. Geometry is public and
 /// must describe G before its commitment, never be selected from proof data.
@@ -48,6 +153,13 @@ pub fn check_located_final_residuals(
     claims: &[LocatedClaim],
     committed: &[CommittedGeometry],
 ) -> Result<(), String> {
+    for g in committed {
+        if let PolyId::Segment(code) = g.poly {
+            if !SegId::from_code(code).is_some_and(is_direct_segment) {
+                return Err("virtual/unknown segment present in committed public geometry".into());
+            }
+        }
+    }
     for located in claims {
         let c = &located.claim;
         check_final_residuals(std::slice::from_ref(c), &[(c.poly, c.point.len())])?;
@@ -306,18 +418,17 @@ pub fn check_final_residuals(
     claims: &[VirtualClaim],
     committed: &[(PolyId, usize)],
 ) -> Result<(), String> {
+    for &(poly, _) in committed {
+        if let PolyId::Segment(code) = poly {
+            if !SegId::from_code(code).is_some_and(is_direct_segment) {
+                return Err("virtual/unknown segment present in committed public geometry".into());
+            }
+        }
+    }
     for c in claims {
         if let PolyId::Segment(code) = c.poly {
             let id = SegId::from_code(code).ok_or("unknown residual segment")?;
-            if !matches!(
-                id,
-                SegId::Alu
-                    | SegId::Flags
-                    | SegId::StoreCopy
-                    | SegId::LowBits
-                    | SegId::Tape
-                    | SegId::IncState
-            ) {
+            if !is_direct_segment(id) {
                 return Err("virtual segment reached terminal PCS boundary".into());
             }
         }

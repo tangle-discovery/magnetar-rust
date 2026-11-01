@@ -1,5 +1,5 @@
 {
-  "source_commit": "356367e024052f3968db17c27cbb5a8ff8f90ebf",
+  "source_commit": "3f0250085922204a669db1499d0808392dbd09fb",
   "branch": "runs/magnetar-rust-sandbox-20261101a/sandbox-f22a43e3f3f5",
   "source_hashes": {
     ".cargo/config.toml": "77e9219c27274120197571fd165cbe4121963b5ad3bc0b20b383c86ef0ce6c2b",
@@ -84,8 +84,9 @@
     "crates/mprove/examples/section_sizes.rs": "10e59eb07312f152e03985046666fc1b5b631ec09b18923f21ca2a635c916dd5",
     "crates/mprove/examples/tape_repro.rs": "6e5faff6aff7e75f276ba08ff20921d9ae01319f934209c74ba74fc67f6299f8",
     "crates/mprove/examples/verify_profile.rs": "f148b15736f2b61387e17d13e52ded55b7ce7dae4b0f381cd5b8a000ea58af01",
-    "crates/mprove/examples/virtual-consumer-probe.rs": "e013652075dd1ea6dbd77dae89f1845c92ea1ca9cc27a07669916a7b4678f627",
+    "crates/mprove/examples/virtual-consumer-probe.rs": "e8a667a984df529fa80d01eed970c7c3cfa3eef8de64cd25ab83be2d3fe68632",
     "crates/mprove/examples/virtual-trace-probe.rs": "ebef3aae18d4c38934337a74f0b696c2a63bc430181704ac245362c6822e2b5e",
+    "crates/mprove/examples/virtual-vs-probe.rs": "23307c559f08ea2d50d83e3ad89d9d179672a48042401290a66295b3cb943475",
     "crates/mprove/examples/vs_profile.rs": "d6557505302543934be8903c18cfd6cf00fb386fbf1622404b966473195f9c69",
     "crates/mprove/src/audit.rs": "00f1bf6aa77a69c6fa83875fb54745a1767b5e6d8172957a33ffccafaceccf0b",
     "crates/mprove/src/bin/magnetar-preprocess.rs": "0478d1f4ffe0bb394ed5a17bfad93707dd0419a733789dc02bf981e665a7e4a4",
@@ -113,7 +114,7 @@
     "crates/mprove/src/shout_j_tests.rs": "68157694573dcc614de2b3d4b3b83bcee4b470d83dd56c46bf122baf936d0322",
     "crates/mprove/src/shout_stage.rs": "5cee14ef5da8840e42418a82190a8a956c55f299486c90a5d9a714d9e520d201",
     "crates/mprove/src/state_continuity.rs": "85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1",
-    "crates/mprove/src/virtual_discharge.rs": "5106ebb3c0ec9c6f2c40791e27a50672797d563f9ebdd18215f98c16ec65bf7a",
+    "crates/mprove/src/virtual_discharge.rs": "2284b0322289b948a7ade76e126e7e2bd66018517e53f2614777d0c4c0accd3b",
     "crates/mprove/src/virtual_pullback.rs": "a59ec6325fc763dab3c51c2d2003d535196cb4f79add2c99aaaaf298ddfaae61",
     "crates/mprove/src/wire.rs": "5aad6cbc3692e9da3aa070a7afa319d380e1f1aab655cbddbfe5eebd4a2c6029",
     "crates/mprove/tests/fresh_witness.rs": "5615362a247cedb956d05c7de848f9c2506d062b977601ded7467c4b473de14a",
@@ -160,13 +161,13 @@
     "crates/mvm/tests/workloads.rs": "662cc5214811edaa541227bad1e3132ca70b2deb14bfc9a8dc2e56debb0574ee",
     "crates/mvm/tests/workloads_fuzz.rs": "5fe0209391e38ffb97da62973348d49e24f29bbc4799bb8ff82edaa1ec320073"
   },
-  "worktree_status": " M artifacts/prover-rate/virtual-a/score_probe.py\n M crates/mprove/examples/virtual-consumer-probe.rs\n M crates/mprove/src/lib.rs\n M crates/mprove/src/virtual_discharge.rs\n?? artifacts/prover-rate/virtual-a/address-link-check.log\n?? artifacts/prover-rate/virtual-a/c3-patch-check.log\n?? artifacts/prover-rate/virtual-a/c3-value-points.patch\n?? artifacts/prover-rate/virtual-a/checked-driver.log\n?? artifacts/prover-rate/virtual-a/checked-first-path-failure-commands.json\n?? artifacts/prover-rate/virtual-a/checked-first-path-failure.log\n?? artifacts/prover-rate/virtual-a/checked-first-path-failure.stderr\n?? artifacts/prover-rate/virtual-a/checked/\n?? artifacts/prover-rate/virtual-a/consumer-check.log\n?? artifacts/prover-rate/virtual-a/consumer-existing-tests.log\n?? artifacts/prover-rate/virtual-a/make_c3_patch.py\n?? artifacts/prover-rate/virtual-a/native-c3-driver.log\n?? artifacts/prover-rate/virtual-a/native-c3-initial-format-failure.log\n?? artifacts/prover-rate/virtual-a/native-c3-initial-format-failure/\n?? artifacts/prover-rate/virtual-a/native-c3-initial-section-failure.log\n?? artifacts/prover-rate/virtual-a/native-c3-initial-section-failure/\n?? artifacts/prover-rate/virtual-a/native-c3/\n?? artifacts/prover-rate/virtual-a/native-consumer-final-verdict.json\n?? artifacts/prover-rate/virtual-a/native-consumer-final.stderr\n?? artifacts/prover-rate/virtual-a/native-consumer-final.tsv\n?? artifacts/prover-rate/virtual-a/native-consumer-initial-address-point-failure.tsv\n?? artifacts/prover-rate/virtual-a/native-consumer-step2-final.stderr\n?? artifacts/prover-rate/virtual-a/native-consumer-step2-final.tsv\n?? artifacts/prover-rate/virtual-a/native-consumer-step2.stderr\n?? artifacts/prover-rate/virtual-a/native-consumer-step2.tsv\n?? artifacts/prover-rate/virtual-a/native-consumer-verdict.json\n?? artifacts/prover-rate/virtual-a/native-consumer.stderr\n?? artifacts/prover-rate/virtual-a/native-consumer.tsv\n?? artifacts/prover-rate/virtual-a/run_checks.py\n?? artifacts/prover-rate/virtual-a/rustfmt-install.log\n?? artifacts/prover-rate/virtual-a/sandbox-get.json\n?? artifacts/prover-rate/virtual-a/sandbox-identity.json\n?? artifacts/prover-rate/virtual-a/sandbox-profile.stderr\n?? artifacts/prover-rate/virtual-a/sandbox-profile.stdout\n?? artifacts/prover-rate/virtual-a/score_trace.py\n?? artifacts/prover-rate/virtual-a/step2-build.log\n?? artifacts/prover-rate/virtual-a/step2-check.log\n?? artifacts/prover-rate/virtual-a/step2-examples-build.log\n?? artifacts/prover-rate/virtual-a/trace-fibonacci.stderr\n?? artifacts/prover-rate/virtual-a/trace-fibonacci.tsv\n?? artifacts/prover-rate/virtual-a/trace-initial-location-failure.stderr\n?? artifacts/prover-rate/virtual-a/trace-initial-location-failure.tsv\n?? crates/mprove/examples/virtual-trace-probe.rs\n?? crates/mprove/src/virtual_pullback.rs\n",
+  "worktree_status": " M artifacts/prover-rate/virtual-a/checked-driver.log\n M artifacts/prover-rate/virtual-a/checked/build.stderr\n M artifacts/prover-rate/virtual-a/checked/commands.json\n M artifacts/prover-rate/virtual-a/checked/consumer-score.stdout\n M artifacts/prover-rate/virtual-a/checked/consumer.stdout\n M artifacts/prover-rate/virtual-a/checked/examples-build.stderr\n M artifacts/prover-rate/virtual-a/checked/mspartan.stderr\n M artifacts/prover-rate/virtual-a/checked/mspartan.stdout\n M artifacts/prover-rate/virtual-a/checked/selfcheck.stdout\n M artifacts/prover-rate/virtual-a/score_probe.py\n M artifacts/prover-rate/virtual-a/stage_knowledge_pages.py\n M crates/mprove/examples/virtual-consumer-probe.rs\n M crates/mprove/examples/virtual-vs-probe.rs\n M crates/mprove/src/virtual_discharge.rs\n M work/prover-rate/virtual-a.md\n?? artifacts/prover-rate/virtual-a/checked/native-c3/\n?? artifacts/prover-rate/virtual-a/native-c3-initial-format-failure/\n?? artifacts/prover-rate/virtual-a/native-c3-initial-section-failure/\n?? artifacts/prover-rate/virtual-a/native-c3/\n",
   "binaries": {
-    "target/release/magnetar-prove": "73e9f5a6ce2989885c67f782d1038fdaf967330043324625fe3b1ee902f377b9",
-    "target/release/magnetar-preprocess": "f7d457a958f8e08713e7295af5f112294f2cc6d8c86c29eda9153292e452e85d",
-    "target/release/magnetar-verify": "9684497f495d9417e50d01b331c8b4b93d13a32081954b85dbb426f91e2d1ee2",
-    "target/release/examples/virtual-consumer-probe": "ef5bf8b534e2e990cf2e596ccd3e20c45ec693019755da10e5266923c9b26d08",
-    "target/release/examples/virtual-trace-probe": "fbcdfc04c08780c143783bb18c8da3b1f3e36806260b7f573ab3cb4cbb5200a8"
+    "target/release/magnetar-prove": "ff8569eaaf19badb66c64eb00a3746e2aafd027f9d18879b302e42d4cf236883",
+    "target/release/magnetar-preprocess": "16b039584f0c679dbd1867899896f5453667fd32a636d49da26e8696b9a54011",
+    "target/release/magnetar-verify": "edbd3aebd89023545da935856b0c3aa55c235524ca586c6d03d1e4f79f68453e",
+    "target/release/examples/virtual-consumer-probe": "f8f655cfc5de4ca05b932b9ae0b194a05b09025b08baa09b6497bf583d7a2bbb",
+    "target/release/examples/virtual-trace-probe": "bd33b85820c9efd1330379e1a7599cdaf0f015981c90beb9e3d3fbdc681eb836"
   },
   "guest_sha256": {
     "guests/committed/fibonacci.elf": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219",
