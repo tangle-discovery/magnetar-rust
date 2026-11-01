@@ -1,0 +1,13 @@
+{
+  "status": "CONTROLS_PASS",
+  "exponent": 12,
+  "retired": 3141,
+  "rows": 4096,
+  "occupancy": 0.766845703125,
+  "vk_bytes": 155,
+  "proof_bytes": 537860,
+  "control_rejections": 10,
+  "program_read_denied": true,
+  "source_commit": "f1b9fcf3122136e84f94ad21f80607b042316412",
+  "full_growth": "UNKNOWN"
+}

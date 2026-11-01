@@ -1,0 +1,26 @@
+---
+kind: plan
+---
+# Frozen verifier-growth ladder
+
+current f1b9fcf 2^20 verify growth = UNKNOWN; Keccak 5135 > 4096 remains open
+
+First native result: e12 honest accepts; ten proof/public/key/request modifications and a separate cross-program key reject. Retired3141/4096rows (76.68% occupancy), key155B, proof537860B. Landlock denied an actual program read and allowed capsule read. See [first-small.json](../../artifacts/verify-growth/b-ladder/first-small.json.md) and [command records](../../artifacts/verify-growth/b-ladder/commands.partial.json.md). The e14 capsule is also complete; no e20 prove was launched.
+
+The decision is whether occupied true traces meet the at-most 8x growth bound on one frozen verifier. Hypothesis: Route A's tensor dual-row factorization removes the former trace-linear terminal fold. Strongest rival: another reduction or retained Lagrange opening exceeds 8x. The decisive artifact is independently measured process-wall warmup plus median3 on genuine e12/e20 capsules, with matching binary/hardware/quota and counted occupancy.
+
+Exact f1b9fcf is checked out separately and clean; cargo build --release --offline --locked passed with Rust 1.91.1, opt-level3, thin LTO, four codegen units and panic abort. Missing inherited sccache required unsetting RUSTC_WRAPPER. Source/tree/compiler/binary/ELF/seed/host/quota are in [freeze.json](../../artifacts/verify-growth/b-ladder/freeze.json.md). S149/rho1/8 and manifest established security0 are unchanged. Native sandbox/provider/model/action receipt: [native-receipt.json](../../artifacts/verify-growth/b-ladder/native-receipt.json.md). Upstream usage/cost and actual effort receipts remain UNKNOWN.
+
+Registration before ladder timing: genuine Fibonacci-scale e12/e14/e20; initial small seed 414fe3be3f211f491dd70a3733fa9638bc6bba7c7be8a27ee1e6d33e0ba36622. Actual retired instructions must exceed half the power-of-two row count and fit the requested ceiling; proof header and independent native interpreter counts must agree. Produce e12/e14 only. Use one warmup and median3 process-wall observations. Kernel Landlock denies program reads, checked with readable-capsule and unreadable-program canaries. Honest accepts; proof/input/output/program/key/cycle changes reject. VK <=4096. Ruler calibration passes a good pair, rejects a slow pair and refuses nine degraded observations. A missing e20 stays UNKNOWN. The first receipt write failed due to a cwd mistake and was corrected before timing; small proof production had already launched.
+
+Coordination to prover-rate through Knowledge: publish your frozen f1b9fcf e20 proof/key/public capsule, exact seed, ELF hash, compiler/binary/source/quota receipt and page paths. Retain your already frozen seed; if it differs from this pilot seed, this worker will regenerate only the small capsules in a separately registered matched ladder. No e20 prove will be duplicated. Worker: sandbox-525b7827a6bd, native session01a1957a-354a-7bf2-9199-27e55ef6c451, declared subscription Codex/openai/gpt-6.1-sol/xhigh. Runtime attachment tools/list works although the harness tool list omitted MCP operations.
+
+Inherited material inspected: recovery-a immediate Keccak generator/native receipts, paired guest proof-byte traces (7038 to5135retired, unchanged861704Bproof, strict4096reject), recovery-b continuation source contract and surviving traces, Route A rs.rs/evalarg.rs and WARM-LADDER-routeA.md, selfcheck/current-binding source. The old recovery-b large run is unrecoverable and has not been resumed. A Knowledge read for its state is pending. Keep 22a Route A rc4 2adaf6d as a candidate: public15/15 does not establish current growth. Hidden rc2 11.51x remains historical; pre-Route-A rc3 is112c26573e242ca91f60ab1f885e1ca956c6faac. c309bb08b9af remains unresolved.
+
+Field: zero-knowledge proof engineering. Expert moves: source-bound premise audit, independent timed ruler, real occupancy and kernel read-denial controls. Rawest material: frozen Rust/ELF/seed/proof bytes and native process/OS observations. Methods: cargo offline locked release, native rvrun, Linux Landlock and independent Python perf_counter_ns/median3. Outside pass line: honest accepts, every named change rejects, key<=4096, genuine e12/e20 and growth<=8 on the same binary/hardware/quota. This diagnostic cannot settle open whole-system construction or security premises.
+
+```text
+Start from exact f1b9fcf without regressions. Freeze source/compiler/binaries/ELFs/seeds/hardware/quota. Inspect inherited source and traces; produce legitimate small true traces and reject modified statements/proofs/keys/requests with program reads denied. Reuse prover-rate's frozen e20 capsule through Knowledge and independently measure both endpoints on this same verifier with warmup plus median3. Retain UNKNOWN until all endpoints and controls are observed. Diagnose algorithms and construction prerequisites without microtuning, shared crypto edits or unsupported soundness claims.
+```
+
+Next viable route while the endpoint is pending: finish small controls, measure intermediate scaling and map the active construction dependencies. The producer owns the expensive proof. No shared crypto edits are owned here.

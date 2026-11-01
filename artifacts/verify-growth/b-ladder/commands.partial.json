@@ -1,0 +1,384 @@
+[
+  {
+    "label": "e12-count",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/rvrun",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/fibonacci-scale.e12.elf",
+      "414fe3be3f211f491dd70a3733fa9638bc6bba7c7be8a27ee1e6d33e0ba36622",
+      "--cycles",
+      "4096"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder",
+    "exit": 0,
+    "seconds": 0.0016556900000068708,
+    "expected": 0,
+    "log": "e12-count.log"
+  },
+  {
+    "label": "e12-preprocess",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/fibonacci-scale.e12.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/vk.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder",
+    "exit": 0,
+    "seconds": 0.013827197000864544,
+    "expected": 0,
+    "log": "e12-preprocess.log"
+  },
+  {
+    "label": "e12-prove",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/fibonacci-scale.e12.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/seed.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder",
+    "exit": 0,
+    "seconds": 5.463970790999156,
+    "expected": 0,
+    "log": "e12-prove.log"
+  },
+  {
+    "label": "read-denial-canary",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/landlock",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+      "/usr/bin/cat",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/fibonacci-scale.e12.elf"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder",
+    "exit": 1,
+    "seconds": 0.0032049090004875325,
+    "expected": 1,
+    "log": "read-denial-canary.log"
+  },
+  {
+    "label": "read-allow-canary",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/landlock",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+      "/usr/bin/cat",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder",
+    "exit": 0,
+    "seconds": 0.0026871569998547784,
+    "expected": 0,
+    "log": "read-allow-canary.log"
+  },
+  {
+    "label": "honest",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/landlock",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+    "exit": 0,
+    "seconds": 0.04124937000051432,
+    "expected": 0,
+    "log": "honest.log"
+  },
+  {
+    "label": "wrong-input",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/landlock",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/wrong-input.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+    "exit": 1,
+    "seconds": 0.009950323999873945,
+    "expected": 1,
+    "log": "wrong-input.log"
+  },
+  {
+    "label": "wrong-output",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/landlock",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/wrong-output.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+    "exit": 1,
+    "seconds": 0.009778102999916882,
+    "expected": 1,
+    "log": "wrong-output.log"
+  },
+  {
+    "label": "wrong-program",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/landlock",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/wrong-program.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+    "exit": 1,
+    "seconds": 0.0033056809998015524,
+    "expected": 1,
+    "log": "wrong-program.log"
+  },
+  {
+    "label": "proof-middle",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/landlock",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/proof-middle.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+    "exit": 1,
+    "seconds": 0.034363514000688156,
+    "expected": 1,
+    "log": "proof-middle.log"
+  },
+  {
+    "label": "proof-last",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/landlock",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/vk.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/proof-last.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+    "exit": 1,
+    "seconds": 0.04318004499964445,
+    "expected": 1,
+    "log": "proof-last.log"
+  },
+  {
+    "label": "wrong-key",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/landlock",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/wrong-key.bin",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+    "exit": 1,
+    "seconds": 0.009730570999636257,
+    "expected": 1,
+    "log": "wrong-key.log"
+  },
+  {
+    "label": "wrong-request-4095",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/landlock",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/vk.bin",
+      "--cycles",
+      "4095",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+    "exit": 1,
+    "seconds": 0.005047118999755185,
+    "expected": 1,
+    "log": "wrong-request-4095.log"
+  },
+  {
+    "label": "wrong-request-4097",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/landlock",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/vk.bin",
+      "--cycles",
+      "4097",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+    "exit": 1,
+    "seconds": 0.004759156000545772,
+    "expected": 1,
+    "log": "wrong-request-4097.log"
+  },
+  {
+    "label": "wrong-request-8192",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/landlock",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/vk.bin",
+      "--cycles",
+      "8192",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+    "exit": 1,
+    "seconds": 0.005230677000326978,
+    "expected": 1,
+    "log": "wrong-request-8192.log"
+  },
+  {
+    "label": "changed-encoded-request-and-flag",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/landlock",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/vk.bin",
+      "--cycles",
+      "4097",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/changed-encoded-request.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+    "exit": 1,
+    "seconds": 0.00967987500007439,
+    "expected": 1,
+    "log": "changed-encoded-request-and-flag.log"
+  },
+  {
+    "label": "e14-count",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/rvrun",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/fibonacci-scale.e14.elf",
+      "414fe3be3f211f491dd70a3733fa9638bc6bba7c7be8a27ee1e6d33e0ba36622",
+      "--cycles",
+      "16384"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder",
+    "exit": 0,
+    "seconds": 0.002295475999744667,
+    "expected": 0,
+    "log": "e14-count.log"
+  },
+  {
+    "label": "e14-preprocess",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/fibonacci-scale.e14.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e14/jail/vk.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder",
+    "exit": 0,
+    "seconds": 0.03006997099964792,
+    "expected": 0,
+    "log": "e14-preprocess.log"
+  },
+  {
+    "label": "e14-prove",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/fibonacci-scale.e14.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/seed.bin",
+      "--cycles",
+      "16384",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e14/jail/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e14/jail/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder",
+    "exit": 0,
+    "seconds": 17.374525955000536,
+    "expected": 0,
+    "log": "e14-prove.log"
+  },
+  {
+    "label": "cross-program-key",
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/landlock",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/bin/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/cross-program.vk",
+      "--cycles",
+      "4096",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/b-ladder/e12/jail",
+    "exit": 1,
+    "seconds": 0.0030643669997516554,
+    "expected": 1,
+    "log": "cross-program-key.log"
+  }
+]

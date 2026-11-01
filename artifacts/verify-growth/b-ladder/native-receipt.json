@@ -1,0 +1,38 @@
+{
+  "utc": "2026-11-01T05:06:36.948406+00:00",
+  "sandbox": "sandbox-525b7827a6bd",
+  "native_session": "01a1957a-354a-7bf2-9199-27e55ef6c451",
+  "harness": "codex",
+  "model": "gpt-6.1-sol",
+  "auth_mode": "oauth",
+  "declared_provider": "openai",
+  "declared_credential_source": "subscription",
+  "declared_reasoning_effort": "xhigh",
+  "actual_provider_usage_receipt": "UNKNOWN",
+  "actual_reasoning_effort_receipt": "UNKNOWN",
+  "actions": [
+    "native exec pwd, git status and frozen release build",
+    "mounted Runtime MCP tools/list via authenticated native launch attachment"
+  ],
+  "tool_materialization_gap": "Native harness tools omitted Runtime MCP operations; own backend mcp-status says no servers. Authorized attachment from native command works.",
+  "hardware_quota": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-15"
+  },
+  "failures": [
+    "cargo/rustc initially not installed",
+    "build failed: missing sccache wrapper; wrapper unset for actual build",
+    "first native receipt write used repo cwd with workspace-relative paths and raised StopIteration; corrected at workspace root before ladder measurements"
+  ],
+  "initial_head": "50fa9a1f16d86900b4b6c229712d7a327e18efaa",
+  "measured_source": "f1b9fcf3122136e84f94ad21f80607b042316412",
+  "e20_owner": "prover-rate; no duplicate prove launched",
+  "skill_sha256": {
+    "be-ambitious": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "profile-authoring": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    "reader-quality": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b",
+    "research-director": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+  },
+  "cost": "UNKNOWN"
+}
