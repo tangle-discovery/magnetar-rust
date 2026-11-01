@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "repo/artifacts/prover-rate/recovery-b/profile/knowledge-export/final-restored/check_delivered.py",
+    "--profile",
+    "repo/artifacts/prover-rate/recovery-b/profile/knowledge-export/final-restored"
+  ],
+  "exit": 0
+}

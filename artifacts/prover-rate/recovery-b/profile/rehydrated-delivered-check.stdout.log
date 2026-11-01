@@ -1,0 +1,114 @@
+{
+  "source": "78ae09dd3286bb623dd6389ac119350f58335773",
+  "prover_sha256": "696bef0a540a342019058203133054d95c594cc5ea74bac2323c330740338b26",
+  "wall_s": 476.8538354839998,
+  "child_cpu_s": 2047.9362390000001,
+  "lifetime_peak_rss_kib": 6846404,
+  "stage_count": 18,
+  "native_controls": [
+    {
+      "case": "honest",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 58.25 ms ACCEPT\n",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/knowledge-export/final-restored/magnetar-delivered-rw_ha_73/verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ]
+    },
+    {
+      "case": "proof",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 25.82 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/knowledge-export/final-restored/magnetar-delivered-rw_ha_73/verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "bad-proof.bin",
+        "--public",
+        "public.json"
+      ]
+    },
+    {
+      "case": "public-output",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 17.93 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/knowledge-export/final-restored/magnetar-delivered-rw_ha_73/verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "bad-output.json"
+      ]
+    },
+    {
+      "case": "public-input",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 6.69 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/knowledge-export/final-restored/magnetar-delivered-rw_ha_73/verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "bad-input.json"
+      ]
+    },
+    {
+      "case": "key",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/knowledge-export/final-restored/magnetar-delivered-rw_ha_73/verify",
+        "--vk",
+        "wrong-vk.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ]
+    },
+    {
+      "case": "request",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 2.87 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 1048576; verifier requested 1048575\n",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/knowledge-export/final-restored/magnetar-delivered-rw_ha_73/verify",
+        "--vk",
+        "vk.bin",
+        "--cycles",
+        "1048575",
+        "--proof",
+        "proof.bin",
+        "--public",
+        "public.json"
+      ]
+    }
+  ],
+  "scope": "data-accounting reproduction and current native verification controls; established whole-system security remains0"
+}
+CURRENT_RELEASE_PROFILE_DELIVERED_PASS

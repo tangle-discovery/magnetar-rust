@@ -1,0 +1,18 @@
+{
+  "source_base": "78ae09dd3286bb623dd6389ac119350f58335773",
+  "argv": [
+    "git",
+    "-C",
+    "frozen-78ae09d",
+    "apply",
+    "--check",
+    "/home/agent/workspace/repo/artifacts/prover-rate/recovery-b/profile/integration.patch"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "",
+  "patch_sha256": "688ee5790677c37e49a780d6bdfb3ba7ecedc020bc219302467f5017355f8325",
+  "protocol_source_changes": false,
+  "data_ref": "refs/disco/magnetar-rust-sandbox-20261101a/sandbox-33d3a096dec7",
+  "scope": "instrumentation-only patch; full data in worker commits/Knowledge; root owns c3.rs and shared primitives"
+}

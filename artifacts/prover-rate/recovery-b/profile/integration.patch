@@ -245,6 +245,101 @@ index 0000000..7ba0a1f
 +
 +if __name__ == "__main__":
 +    main()
+diff --git a/artifacts/prover-rate/recovery-b/profile/check_delivered.py b/artifacts/prover-rate/recovery-b/profile/check_delivered.py
+new file mode 100644
+index 0000000..e30e338
+--- /dev/null
++++ b/artifacts/prover-rate/recovery-b/profile/check_delivered.py
+@@ -0,0 +1,89 @@
++#!/usr/bin/env python3
++"""Independently recompute delivered data, then execute the frozen verifier.
++
++Receipts are parsed as data; their verdict strings never authorize acceptance.
++No prover is invoked by this rerun. The verifier sees VK/public/proof argv only.
++"""
++import argparse
++import hashlib
++import importlib.util
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import tarfile
++import tempfile
++
++SOURCE = "78ae09dd3286bb623dd6389ac119350f58335773"
++PROVER = "696bef0a540a342019058203133054d95c594cc5ea74bac2323c330740338b26"
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--profile", type=Path, default=Path(__file__).resolve().parent)
++    a = ap.parse_args()
++    out = a.profile.resolve()
++    spec = importlib.util.spec_from_file_location("independent", out / "independent-profile-calibration.py")
++    checker = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(checker)
++    packet = json.loads((out / "e20-packet.json").read_text())
++    # This independent implementation does not import account.py.
++    account = checker.check(packet, SOURCE, PROVER)
++    with tarfile.open(out / "frozen-native-binaries.tar.gz") as tar:
++        for item in json.loads((out / "frozen.json").read_text())["binaries"]:
++            name = Path(item["path"]).name
++            data = tar.extractfile("bin/" + name).read()
++            if len(data) != item["bytes"] or hashlib.sha256(data).hexdigest() != item["sha256"]:
++                raise ValueError("frozen executable bytes mismatch: " + name)
++    if packet["trace"]["records"] != 1048576 or packet["trace"]["retired_rv64i"] != 732652:
++        raise ValueError("wrong bound true e20 trace")
++    observations = []
++    with tempfile.TemporaryDirectory(prefix="magnetar-delivered-", dir=out) as temp:
++        temp = Path(temp)
++        with tarfile.open(out / "frozen-native-binaries.tar.gz") as tar:
++            (temp / "verify").write_bytes(tar.extractfile("bin/magnetar-verify").read())
++        (temp / "verify").chmod(0o555)
++        for name in ["proof.bin", "public.json", "vk.bin"]:
++            shutil.copyfile(out / "e20" / name, temp / name)
++        shutil.copyfile(out / "e20/verifier-files-only/wrong-vk.bin", temp / "wrong-vk.bin")
++        public = json.loads((temp / "public.json").read_text())
++        for field in ["input", "output"]:
++            altered = dict(public)
++            value = bytes.fromhex(public[field])
++            altered[field] = (bytes([value[0] ^ 1]) + value[1:]).hex()
++            (temp / ("bad-" + field + ".json")).write_text(json.dumps(altered))
++        proof = bytearray((temp / "proof.bin").read_bytes())
++        proof[len(proof) // 2] ^= 1
++        (temp / "bad-proof.bin").write_bytes(proof)
++        base = [str(temp / "verify"), "--vk", "vk.bin", "--cycles", "1048576",
++                "--proof", "proof.bin", "--public", "public.json"]
++        cases = [("honest", base)]
++        for name, index, value in [("proof", 6, "bad-proof.bin"),
++                                   ("public-output", 8, "bad-output.json"),
++                                   ("public-input", 8, "bad-input.json"),
++                                   ("key", 2, "wrong-vk.bin"),
++                                   ("request", 4, "1048575")]:
++            argv = list(base)
++            argv[index] = value
++            cases.append((name, argv))
++        env = dict(os.environ)
++        env.pop("MAGNETAR_TIMING", None)
++        env.pop("MAGNETAR_RSS", None)
++        for name, argv in cases:
++            result = subprocess.run(argv, cwd=temp, env=env, capture_output=True, text=True)
++            if (name == "honest") != (result.returncode == 0):
++                raise ValueError("native verifier control failed: " + name)
++            observations.append(dict(case=name, exit=result.returncode,
++                                     stdout=result.stdout, stderr=result.stderr, argv=argv))
++    print(json.dumps(dict(source=SOURCE, prover_sha256=PROVER,
++        wall_s=account["wall_s"], child_cpu_s=account["child_cpu_s"],
++        lifetime_peak_rss_kib=account["lifetime_peak_rss_kib"],
++        stage_count=account["stage_count"], native_controls=observations,
++        scope="data-accounting reproduction and current native verification controls; established whole-system security remains0"), indent=2))
++    print("CURRENT_RELEASE_PROFILE_DELIVERED_PASS")
++
++
++if __name__ == "__main__":
++    main()
 diff --git a/artifacts/prover-rate/recovery-b/profile/driver.py b/artifacts/prover-rate/recovery-b/profile/driver.py
 new file mode 100644
 index 0000000..6f2acec
@@ -535,6 +630,149 @@ index 0000000..fb7c51f
 +
 +if __name__ == "__main__":
 +    main()
+diff --git a/artifacts/prover-rate/recovery-b/profile/independent-profile-calibration.py b/artifacts/prover-rate/recovery-b/profile/independent-profile-calibration.py
+new file mode 100644
+index 0000000..e664936
+--- /dev/null
++++ b/artifacts/prover-rate/recovery-b/profile/independent-profile-calibration.py
+@@ -0,0 +1,137 @@
++#!/usr/bin/env python3
++"""Recompute the delivered small-run profile without importing its author code.
++
++This checks attribution and data binding. It cannot certify soundness, stage
++counter precision, a true 2^20 run, or a speedup.
++"""
++import argparse
++import copy
++import hashlib
++import json
++import math
++import re
++from pathlib import Path
++
++STAGES = "guest_exec build_vs prepare_pcs prove_vs twist_regs twist_ram tape scan state shift store shout assemble pcs rom_open ram0_open serialize".split()
++
++
++def finite(value):
++    if isinstance(value, bool) or not isinstance(value, (int, float)):
++        raise ValueError("missing numeric measurement")
++    if not math.isfinite(value) or value < 0:
++        raise ValueError("nonfinite or negative measurement")
++    return value
++
++
++def check(packet, source, prover_hash):
++    meta, final, trace = (packet[k] for k in ("meta", "final", "trace"))
++    events, samples = packet["events"], packet["samples"]
++    if meta["source"] != source or meta["binary"]["sha256"] != prover_hash:
++        raise ValueError("frozen source/prover mismatch")
++    for identity, observed in zip([meta["runner"], *meta["inputs"]], packet["input_bytes"]):
++        data = bytes.fromhex(observed["hex"])
++        if identity["path"] != observed["path"] or identity["bytes"] != len(data):
++            raise ValueError("input path/length mismatch")
++        if hashlib.sha256(data).hexdigest() != identity["sha256"]:
++            raise ValueError("input bytes/hash mismatch")
++    if len(packet["input_bytes"]) != 1 + len(meta["inputs"]) or len(meta["inputs"]) < 2:
++        raise ValueError("input byte coverage mismatch")
++    if final["complete"] is not True or type(final["exit_code"]) is not int or final["exit_code"] != 0:
++        raise ValueError("native run incomplete or failed")
++    elapsed, cpu, peak = (finite(final[k]) for k in ("elapsed_s", "cpu_s", "rss_kib_lifetime_peak"))
++    if min(elapsed, cpu, peak) <= 0 or not math.isclose(cpu, finite(final["cpu_user_s"]) + finite(final["cpu_system_s"]), abs_tol=1e-8):
++        raise ValueError("lifetime accounting mismatch")
++    if len(samples) != final["samples"] or not samples or not events:
++        raise ValueError("missing native samples/events")
++    rows, active, halted, retired = (finite(trace[k]) for k in ("records", "active_micro_rows", "halted_rows", "retired_rv64i"))
++    if rows != 2 ** trace["log_t"] or active + halted != rows or trace["first_halt_index"] != active:
++        raise ValueError("trace geometry mismatch")
++    if active <= rows / 2 or retired <= rows / 2 or not math.isclose(active / rows, trace["active_fraction"], abs_tol=1e-12):
++        raise ValueError("short padded or inconsistent trace")
++    if not re.fullmatch(r"(?:[0-9a-f]{2})+", trace["output"]):
++        raise ValueError("missing trace output")
++    snapshots = samples + [event["snapshot"] for event in events if event.get("snapshot")]
++    for sample in snapshots:
++        for name in ("wall_s", "cpu_s", "rss_kib", "threads"):
++            finite(sample[name])
++        if sample["wall_s"] > elapsed or sample["cpu_s"] > cpu + 1 / meta["tick_hz"]:
++            raise ValueError("sample outside native lifetime")
++    for left, right in zip(samples, samples[1:]):
++        if left["wall_s"] > right["wall_s"] or left["cpu_s"] > right["cpu_s"]:
++            raise ValueError("nonmonotone native samples")
++    boundaries = []
++    previous_event = 0
++    for event in events:
++        wall = finite(event["wall_s"])
++        if not previous_event <= wall <= elapsed or event.get("truncated_line"):
++            raise ValueError("bad event ordering/framing")
++        previous_event = wall
++        match = re.match(r"^\[c3-timing\]\s+(\S+)\s+", event["line"])
++        if match and match[1] in STAGES:
++            boundaries.append((match[1], wall, finite(event["snapshot"]["cpu_s"])))
++    if [entry[0] for entry in boundaries] != STAGES:
++        raise ValueError("stage set/order mismatch")
++    previous = ("start", 0.0, 0.0)
++    stages = []
++    for current in boundaries + [("cli_tail_selfverify_io", elapsed, cpu)]:
++        name, wall, used = current
++        if wall <= previous[1] or used < previous[2]:
++            raise ValueError("nonpositive stage duration or decreasing CPU")
++        window = [sample for sample in snapshots if previous[1] <= sample["wall_s"] <= wall]
++        if not window or max(sample["rss_kib"] for sample in window) <= 0:
++            raise ValueError("stage RSS coverage absent")
++        duration, work = wall - previous[1], used - previous[2]
++        stages.append(dict(stage=name, wall_s_arrival=duration, cpu_s_sampled=work,
++                           observed_cpu_parallelism=work / duration,
++                           rss_kib_sampled_peak=max(sample["rss_kib"] for sample in window),
++                           threads_max_observed=max(sample["threads"] for sample in window)))
++        previous = current
++    if not math.isclose(sum(row["wall_s_arrival"] for row in stages), elapsed, abs_tol=1e-10):
++        raise ValueError("stage wall closure failed")
++    if not math.isclose(sum(row["cpu_s_sampled"] for row in stages), cpu, abs_tol=1e-10):
++        raise ValueError("stage CPU closure failed")
++    if stages != packet["authored_account"]["stages"]:
++        raise ValueError("independent stage attribution differs")
++    return dict(target_log=trace["log_t"], wall_s=elapsed, child_cpu_s=cpu,
++                lifetime_peak_rss_kib=peak, average_parallelism=cpu / elapsed,
++                active_rows=active, retired_rv64i=retired, stage_count=len(stages),
++                stages=stages,
++                scope="small-run accounting reproduction; no 2^20 result, speedup, or soundness certificate")
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("packet", type=Path)
++    parser.add_argument("--source", required=True)
++    parser.add_argument("--prover-hash", required=True)
++    args = parser.parse_args()
++    packet = json.loads(args.packet.read_text())
++    result = check(packet, args.source, args.prover_hash)
++    cases = {
++        "incomplete": lambda p: p["final"].__setitem__("complete", False),
++        "missing_cpu": lambda p: p["final"].pop("cpu_s"),
++        "nan_cpu": lambda p: p["final"].__setitem__("cpu_s", float("nan")),
++        "missing_samples": lambda p: p["samples"].clear(),
++        "missing_events": lambda p: p["events"].clear(),
++        "wrong_source": lambda p: p["meta"].__setitem__("source", "0" * 40),
++        "changed_input": lambda p: p["input_bytes"][-1].__setitem__("hex", "ff" * 32),
++        "short_padded": lambda p: p["trace"].__setitem__("retired_rv64i", 1),
++        "forged_account_stage": lambda p: p["authored_account"]["stages"][0].__setitem__("wall_s_arrival", 0),
++    }
++    rejected = []
++    for name, mutate in cases.items():
++        altered = copy.deepcopy(packet)
++        mutate(altered)
++        try:
++            check(altered, args.source, args.prover_hash)
++        except (KeyError, TypeError, ValueError):
++            rejected.append(name)
++        else:
++            raise RuntimeError("degraded packet accepted: " + name)
++    result["degraded_packets_rejected"] = rejected
++    print(json.dumps(result, indent=2, allow_nan=False))
++    print("INDEPENDENT_PROFILE_CALIBRATION_PASS")
++
++
++if __name__ == "__main__":
++    main()
 diff --git a/artifacts/prover-rate/recovery-b/profile/model_ledger.py b/artifacts/prover-rate/recovery-b/profile/model_ledger.py
 new file mode 100644
 index 0000000..4848a55
@@ -647,12 +885,144 @@ index 0000000..4848a55
 +
 +if __name__ == "__main__":
 +    main()
+diff --git a/artifacts/prover-rate/recovery-b/profile/native-j.py b/artifacts/prover-rate/recovery-b/profile/native-j.py
+new file mode 100644
+index 0000000..2aee762
+--- /dev/null
++++ b/artifacts/prover-rate/recovery-b/profile/native-j.py
+@@ -0,0 +1,126 @@
++#!/usr/bin/env python3
++"""Native unsafe-baseline receipts. Never substitutes inherited measurements.
++
++External marker arrival and sampled RSS are approximate. wait4 is the independent
++lifetime CPU/peak authority. Only an explicit final receipt means completion.
++"""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import platform
++import selectors
++import subprocess
++import time
++
++
++def digest(path):
++    p = Path(path)
++    return {"path": str(p.resolve()), "bytes": p.stat().st_size,
++            "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
++
++
++def read(path):
++    try:
++        return Path(path).read_text().strip()
++    except OSError as e:
++        return str(e)
++
++
++def snap(pid, start):
++    try:
++        stat = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
++        status = dict(line.split(":", 1) for line in
++                      Path(f"/proc/{pid}/status").read_text().splitlines())
++        return {"wall_s": time.monotonic() - start,
++                "cpu_s": (int(stat[11]) + int(stat[12])) / os.sysconf("SC_CLK_TCK"),
++                "rss_kib": int(status.get("VmRSS", "0 kB").split()[0]),
++                "hwm_kib": int(status.get("VmHWM", "0 kB").split()[0]),
++                "threads": int(status["Threads"]), "state": stat[0]}
++    except (OSError, KeyError, ValueError):
++        return None
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--out", required=True)
++    ap.add_argument("--identity", action="append", default=[])
++    ap.add_argument("argv", nargs=argparse.REMAINDER)
++    a = ap.parse_args()
++    argv = a.argv[1:] if a.argv[:1] == ["--"] else a.argv
++    out = Path(a.out)
++    out.mkdir(parents=True, exist_ok=False)
++    start = time.monotonic()
++    meta = {"argv": argv, "cwd": os.getcwd(), "start_utc": time.strftime("%FT%TZ", time.gmtime()),
++            "hostname": platform.node(), "uname": list(platform.uname()),
++            "source": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
++            "git_status": subprocess.check_output(["git", "status", "--porcelain"], text=True),
++            "binary": digest(argv[0]), "runner": digest(__file__),
++            "inputs": [digest(p) for p in a.identity],
++            "tick_hz": os.sysconf("SC_CLK_TCK"), "sample_period_s": 0.02,
++            "affinity": sorted(os.sched_getaffinity(0)),
++            "env": {k: os.environ.get(k) for k in ["RAYON_NUM_THREADS", "MAGNETAR_THREADS", "MAGNETAR_TIMING", "MAGNETAR_RSS", "MAGNETAR_PROFILE_J", "MAGNETAR_MMAP_KIB", "CARGO_TARGET_DIR", "RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "RUSTC_WRAPPER"]},
++            "cpuinfo": read("/proc/cpuinfo"),
++            "cgroup": {p: read("/sys/fs/cgroup/" + p) for p in ["cpu.max", "cpu.stat", "memory.max", "memory.current", "memory.events", "cpuset.cpus.effective"]},
++            "scope": "unsafe-baseline diagnostics; no full-system soundness conclusion"}
++    with (out / "stdout.log").open("wb") as stdout, (out / "stderr.log").open("wb") as stderr, (out / "samples.jsonl").open("w", buffering=1) as samples, (out / "events.jsonl").open("w", buffering=1) as events:
++        p = subprocess.Popen(argv, stdout=stdout, stderr=subprocess.PIPE)
++        meta["pid"] = p.pid
++        meta["proc_exe"] = os.readlink(f"/proc/{p.pid}/exe")
++        (out / "meta.json").write_text(json.dumps(meta, indent=2) + "\n")
++        sel = selectors.DefaultSelector()
++        sel.register(p.stderr, selectors.EVENT_READ)
++        pending = b""
++        latest = None
++        count = 0
++        max_rss = 0
++        max_threads = 0
++        last_heartbeat = 0
++        while sel.get_map():
++            s = snap(p.pid, start)
++            if s:
++                samples.write(json.dumps(s) + "\n")
++                latest = s
++                count += 1
++                max_rss = max(max_rss, s["rss_kib"])
++                max_threads = max(max_threads, s["threads"])
++                if s["wall_s"] - last_heartbeat >= 10:
++                    (out / "partial.json").write_text(json.dumps({"complete": False, "latest": latest, "samples": count, "sampled_peak_rss_kib": max_rss, "max_threads": max_threads}, indent=2) + "\n")
++                    last_heartbeat = s["wall_s"]
++            for key, _ in sel.select(0.02):
++                data = os.read(key.fd, 65536)
++                if not data:
++                    sel.unregister(key.fileobj)
++                    continue
++                stderr.write(data)
++                stderr.flush()
++                pending += data
++                while b"\n" in pending:
++                    line, pending = pending.split(b"\n", 1)
++                    events.write(json.dumps({"wall_s": time.monotonic() - start,
++                                             "line": line.decode(errors="replace"),
++                                             "snapshot": snap(p.pid, start)}) + "\n")
++        if pending:
++            events.write(json.dumps({"wall_s": time.monotonic() - start, "line": pending.decode(errors="replace"), "truncated_line": True}) + "\n")
++        _, status, usage = os.wait4(p.pid, 0)
++        p.returncode = os.waitstatus_to_exitcode(status)
++    cpu = usage.ru_utime + usage.ru_stime
++    elapsed = time.monotonic() - start
++    final = {"complete": True, "exit_code": p.returncode, "elapsed_s": elapsed,
++             "cpu_user_s": usage.ru_utime, "cpu_system_s": usage.ru_stime, "cpu_s": cpu,
++             "average_parallelism": cpu / elapsed, "rss_kib_lifetime_peak": usage.ru_maxrss,
++             "samples": count, "sampled_peak_rss_kib": max_rss, "max_threads": max_threads,
++             "last_proc": latest,
++             "wait4_minus_last_proc_cpu_s": cpu - (latest["cpu_s"] if latest else 0),
++             "minor_faults": usage.ru_minflt, "major_faults": usage.ru_majflt,
++             "voluntary_switches": usage.ru_nvcsw, "involuntary_switches": usage.ru_nivcsw,
++             "sampler_cpu_s": time.process_time(),
++             "cgroup_final": {p: read("/sys/fs/cgroup/" + p) for p in ["cpu.stat", "memory.events"]}}
++    (out / "final.json").write_text(json.dumps(final, indent=2) + "\n")
++    print(json.dumps(final), flush=True)
++    raise SystemExit(0 if p.returncode == 0 else 1)
++
++
++if __name__ == "__main__":
++    main()
 diff --git a/artifacts/prover-rate/recovery-b/profile/publication.py b/artifacts/prover-rate/recovery-b/profile/publication.py
 new file mode 100644
-index 0000000..138593f
+index 0000000..2dff660
 --- /dev/null
 +++ b/artifacts/prover-rate/recovery-b/profile/publication.py
-@@ -0,0 +1,92 @@
+@@ -0,0 +1,95 @@
 +#!/usr/bin/env python3
 +"""Prepare complete immutable Knowledge-page blocks without sending messages.
 +
@@ -691,7 +1061,8 @@ index 0000000..138593f
 +        if not path.is_file() or any(s in path.parts for s in ("__pycache__", "knowledge-export", "bin")):
 +            continue
 +        # The owned live run is persisted through immutable checkpoints.
-+        if rel.startswith("e20/") or rel.startswith("e20-controller.") or rel.startswith("supervisor."):
++        complete = (OUT / "e20/native/final.json").exists()
++        if not complete and (rel.startswith("e20/") or rel.startswith("e20-controller.") or rel.startswith("supervisor.")):
 +            continue
 +        data = path.read_bytes()
 +        entry = dict(file=rel, bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
@@ -699,6 +1070,8 @@ index 0000000..138593f
 +            text = data.decode("utf-8")
 +            if "\x00" in text:
 +                raise UnicodeError("binary")
++            if len(data) > 100000:
++                raise UnicodeError("large data transported with lossless compression")
 +        except UnicodeError:
 +            compressed = gzip.compress(data, mtime=0)
 +            if len(compressed) < len(data):
