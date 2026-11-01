@@ -1,0 +1,29 @@
+{
+  "kind": "evidence",
+  "utc": "2026-11-01T05:18:26.388166+00:00",
+  "tested_worker_commit": "3e4a71c3e20b2f3ec99cbf313e1ad1e1e49f4ebb",
+  "root_integration_commit": "73679cb39df2192a9b592de47e03c3558009b567",
+  "toolchain": "Rust 1.90.0 x86_64",
+  "command": [
+    "cargo",
+    "test",
+    "--release",
+    "--offline",
+    "--locked",
+    "-p",
+    "mpcs",
+    "--test",
+    "noninteractive_extractor_b"
+  ],
+  "tested_in": "isolated detached review-extractor worktree, shared build cache",
+  "exit": 0,
+  "passed": 6,
+  "failed": 0,
+  "scope": "Conditional full-row-oracle unique-radius recovery and both native bases/component splitting. No production protocol, parameters or proof-byte change; no whole-system soundness certificate.",
+  "hashes": {
+    "crates/mpcs/tests/noninteractive_extractor_b.rs": "873ae48d084ec16be2e68b4aa0a6bc306c9a5b2eea19ba39973b68d544dcd315",
+    "artifacts/noninteractive-b/extractor.rs": "87c577dd30a732faf586ef67b78f1eb9fc8c7326faeedf8d6ec5d51f008446fc",
+    "artifacts/noninteractive-b/extraction-proof.md": "032c09da63bdd0bb3579c20b26ccf27745683d3cc1c20a8e1811e9404d70df13",
+    "artifacts/root-b/extractor-independent.log": "b9724d5726903f6e2d49bd10490ef9792c44dbde953dbafb908f6d57a6faa1eb"
+  }
+}
