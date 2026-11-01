@@ -1,0 +1,25 @@
+[runs/magnetar-rust-sandbox-20261101d/sandbox-182dbc04412a bc16afe9] Check reproduced offline gates and all independent QEMU outputs in current sandbox
+ 39 files changed, 2025 insertions(+), 167 deletions(-)
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/build.log
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/current-binding-help.log
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/current-binding.log
+ create mode 100755 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/current-binding/check-binding
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/current-binding/command-0.log
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/current-binding/command-1.log
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/current-binding/command-2.log
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/current-binding/command-3.log
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/current-binding/command-4.log
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/current-binding/command-5.log
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/current-binding/input.bin
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/current-binding/modified.bin
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/current-binding/proof.bin
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/current-binding/public.json
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/current-binding/receipt.json
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/current-binding/vk.bin
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/fips.json
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/fips.log
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/incomplete-assessment.log
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/landlock-abi.json
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/protocol-and-measurement-scope.md
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/runtime-pending.json
+ create mode 100644 artifacts/verify-growth-d/ladder/current-b8e9cef/resume-182dbc/selfcheck.log

@@ -1,0 +1,27 @@
+{
+  "archive_sha256": "a1d04f21d69cf408bfd798fca748ac8264b65344768d0107cd1d17964b5841ae",
+  "archive_bytes": 750778,
+  "chunks": [
+    {
+      "name": "e20-packet.part000.b64",
+      "sha256": "c095ec68cccb003fad99dff629f96375f96f76345c8077272149d03560c80f15",
+      "bytes": 350001
+    },
+    {
+      "name": "e20-packet.part001.b64",
+      "sha256": "96e2ddc79d3e5bd991f4bc04632098df4c279f7cb77dadf6db01f65d399951db",
+      "bytes": 350001
+    },
+    {
+      "name": "e20-packet.part002.b64",
+      "sha256": "ca559f4b6f3f20b79a0b5b2eca3b8fd2f16a62554cb3fc98b2c3071bf6e03378",
+      "bytes": 301041
+    }
+  ],
+  "final_evidence_sha256": "f5dd7d14ffd074abe4b2f0ee1efee8e6d707cb620d0a8634121138d5870d1ae2",
+  "final_evidence_encoded_sha256": "61b7e441bf0312b3fe6fcdac2dc45d400299a7d0a24e8c9049a5412727d5df54",
+  "e20_proof_sha256": "b90b7844477f4755a0e0de88fd1d7a564a7838434d542b1035f02d52962b4dcf",
+  "base_packet": "../encoded/manifest.json",
+  "base_packet_sha256": "70732246812e1ce9532c7e04ded54ec44da7db9abc89c67f541928b208a5ddde",
+  "base_publication": "UNKNOWN; pending original transaction and unsubmitted chunks retained separately; do not duplicate pending writes"
+}

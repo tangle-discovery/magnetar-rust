@@ -1,0 +1,4 @@
+LANDLOCK_PROGRAM_READ_DENIED
+[verify-warm] run 1/1 18.66 ms REJECT
+magnetar-verify: REJECT — vs verify: RoundSumMismatch
+NATIVE_WAIT4 wall_ns=24308461 user_s=0.010033 system_s=0.014046 rss_kib=8132

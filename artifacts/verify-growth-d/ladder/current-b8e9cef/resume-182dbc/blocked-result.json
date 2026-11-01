@@ -1,0 +1,28 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"blocked\":false,\"probe\":{\"tool\":\"knowledge_resolve\",\"ok\":true,\"result\":{\"running\":true,\"receipt\":\"knowledge_resolve#5\",\"tool\":\"knowledge_resolve\",\"elapsedMs\":46251,\"instruction\":\"knowledge_resolve is still running; nothing failed. Do not call it again: its result arrives with receipt knowledge_resolve#5 when you are next woken. Continue other work, or end your turn to wait.\"}},\"guidance\":\"The call worked when the coordinator made it under your identity, so the tool is not blocked. Use this result and continue the objective.\"}"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "blocked": false,
+      "probe": {
+        "tool": "knowledge_resolve",
+        "ok": true,
+        "result": {
+          "running": true,
+          "receipt": "knowledge_resolve#5",
+          "tool": "knowledge_resolve",
+          "elapsedMs": 46251,
+          "instruction": "knowledge_resolve is still running; nothing failed. Do not call it again: its result arrives with receipt knowledge_resolve#5 when you are next woken. Continue other work, or end your turn to wait."
+        }
+      },
+      "guidance": "The call worked when the coordinator made it under your identity, so the tool is not blocked. Use this result and continue the objective."
+    }
+  }
+}

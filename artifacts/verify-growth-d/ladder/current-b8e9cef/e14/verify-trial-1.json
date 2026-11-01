@@ -27,15 +27,15 @@
     "--public",
     "public.json"
   ],
-  "wall_s": 0.039002118,
-  "user_s": 0.03085,
-  "system_s": 0.007961,
-  "cpu_s": 0.038811,
-  "rss_kib": 15452,
+  "wall_s": 0.056859757,
+  "user_s": 0.039558,
+  "system_s": 0.016812,
+  "cpu_s": 0.05637,
+  "rss_kib": 15332,
   "quota": {
     "cpu.max": "800000 100000",
     "memory.max": "17179869184",
-    "cpuset.cpus.effective": "0-15"
+    "cpuset.cpus.effective": "0-11"
   },
   "environment": {
     "RAYON_NUM_THREADS": "8",
@@ -44,11 +44,11 @@
   },
   "landlock": true,
   "outer_python_wait4": {
-    "wall_s": 0.040361717,
-    "user_s": 0.031964,
-    "system_s": 0.007961,
-    "cpu_s": 0.039925,
-    "rss_kib": 24716
+    "wall_s": 0.059902332,
+    "user_s": 0.042408,
+    "system_s": 0.016812,
+    "cpu_s": 0.05922,
+    "rss_kib": 24772
   },
   "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
   "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",

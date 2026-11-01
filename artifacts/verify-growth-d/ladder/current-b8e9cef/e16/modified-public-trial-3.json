@@ -1,0 +1,56 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/jailer",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/guest.elf",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "65536",
+    "--proof",
+    "proof.bin",
+    "--public",
+    "modified-public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+  "exit": 1,
+  "verifier_argv": [
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+    "--vk",
+    "vk.bin",
+    "--cycles",
+    "65536",
+    "--proof",
+    "proof.bin",
+    "--public",
+    "modified-public.json"
+  ],
+  "wall_s": 0.019012442,
+  "user_s": 0.00893,
+  "system_s": 0.009923,
+  "cpu_s": 0.018853,
+  "rss_kib": 7488,
+  "quota": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-11"
+  },
+  "environment": {
+    "RAYON_NUM_THREADS": "8",
+    "MAGNETAR_VERIFY_REPEAT": "1",
+    "MAGNETAR_TIMING": null
+  },
+  "landlock": true,
+  "outer_python_wait4": {
+    "wall_s": 0.02073007,
+    "user_s": 0.010435,
+    "system_s": 0.009923,
+    "cpu_s": 0.020358,
+    "rss_kib": 24772
+  },
+  "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
+  "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+  "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1"
+}

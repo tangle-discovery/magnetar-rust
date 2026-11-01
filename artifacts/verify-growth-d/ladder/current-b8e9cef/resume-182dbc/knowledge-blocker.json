@@ -1,0 +1,26 @@
+{
+  "kind": "process",
+  "failures": [
+    {
+      "receipt": "knowledge_read#2",
+      "tool": "knowledge_read",
+      "ok": false,
+      "error": "knowledge read could not observe a stable mutation epoch: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 120 s behind knowledge_record by magnetar-rust-sandbox-20261101d:s3:s3 of pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/assessment.json.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build.log.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build_guests.py.md and 253 more (pid 338326 on drew-GTR-Pro, holding since 2026-11-01T11:19:15.163Z, 2385 s); 9 writer(s) still queued",
+      "elapsedMs": 98791
+    },
+    {
+      "receipt": "knowledge_resolve#3",
+      "tool": "knowledge_resolve",
+      "ok": false,
+      "error": "knowledge read could not observe a stable mutation epoch: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 120 s behind knowledge_record by magnetar-rust-sandbox-20261101d:s3:s3 of pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/assessment.json.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build.log.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build_guests.py.md and 253 more (pid 338326 on drew-GTR-Pro, holding since 2026-11-01T11:19:15.163Z, 2507 s); 10 writer(s) still queued",
+      "elapsedMs": 93310
+    }
+  ],
+  "pending_writes": [
+    "knowledge_record#1",
+    "knowledge_record#4"
+  ],
+  "command": "knowledge_read(pageId=magnetar-rust-sandbox-work-verify-growth-ladder-d); knowledge_resolve(exact references in resolve-args.json)",
+  "next_test": "report_blocked retries exact knowledge_resolve arguments; no pending write resubmitted",
+  "scientific_status": "complete native honest/rejection ladder, publication UNKNOWN"
+}

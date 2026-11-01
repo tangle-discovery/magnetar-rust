@@ -1,0 +1,4 @@
+LANDLOCK_PROGRAM_READ_DENIED
+[verify-warm] run 1/1 6.38 ms REJECT
+magnetar-verify: REJECT — proof requested --cycles 4096; verifier requested 4095
+NATIVE_WAIT4 wall_ns=11383905 user_s=0.006059 system_s=0.005049 rss_kib=5000

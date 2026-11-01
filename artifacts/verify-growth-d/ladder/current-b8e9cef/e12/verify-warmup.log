@@ -1,3 +1,3 @@
 LANDLOCK_PROGRAM_READ_DENIED
-[verify-warm] run 1/1 41.12 ms ACCEPT
-NATIVE_WAIT4 wall_ns=46695906 user_s=0.031497 system_s=0.010499 rss_kib=15340
+[verify-warm] run 1/1 56.79 ms ACCEPT
+NATIVE_WAIT4 wall_ns=64052426 user_s=0.042340 system_s=0.019154 rss_kib=15188

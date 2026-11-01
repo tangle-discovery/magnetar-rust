@@ -28,18 +28,6 @@
       "arguments_file": "resume-182dbc/identity-record-args.json"
     },
     {
-      "receipt": "knowledge_read#2",
-      "tool": "knowledge_read",
-      "scope": "canonical ladder page digest",
-      "arguments_file": "resume-182dbc/page-read-args.json"
-    },
-    {
-      "receipt": "knowledge_resolve#3",
-      "tool": "knowledge_resolve",
-      "scope": "prior pending artifact paths and new identity",
-      "arguments_file": "resume-182dbc/resolve-args.json"
-    },
-    {
       "receipt": "knowledge_record#4",
       "tool": "knowledge_record",
       "scope": "new early checkpoint page",
@@ -47,5 +35,11 @@
     }
   ],
   "rule": "All calls admitted as running, not failed; do not repeat writes or pending reads. Receipt waiter not served. Own journal so far empty. Consume runtime-delivered terminal outcomes when available.",
-  "prior_publication": "Preserved settlement and original encoded packet; never regenerate/overwrite old pending encoded paths."
+  "prior_publication": "Preserved settlement and original encoded packet; never regenerate/overwrite old pending encoded paths.",
+  "native_status": "NATIVE_HONEST_AND_REJECTION_LADDER_COMPLETE",
+  "terminal_failures": "knowledge-blocker.json",
+  "coordinator_retry": {
+    "receipt": "knowledge_resolve#5",
+    "state": "PENDING; report_blocked returned blocked:false and admitted retry; no terminal read result yet"
+  }
 }

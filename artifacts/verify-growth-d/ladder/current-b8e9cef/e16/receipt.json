@@ -18,12 +18,12 @@
     "a_rom": 6,
     "output": "73168cae5694daf1"
   },
-  "status": "REMEASUREMENT_PENDING",
+  "status": "NATIVE_HONEST_AND_REJECTION_COMPLETE",
   "hardware_identity": "identity.json and cpuinfo.txt",
   "quota": {
     "cpu.max": "800000 100000",
     "memory.max": "17179869184",
-    "cpuset.cpus.effective": "0-15"
+    "cpuset.cpus.effective": "0-11"
   },
   "independent_qemu": {
     "output_hex": "73168cae5694daf1",
@@ -137,15 +137,15 @@
         "--public",
         "public.json"
       ],
-      "wall_s": 0.039601672,
-      "user_s": 0.029503,
-      "system_s": 0.009834,
-      "cpu_s": 0.039337000000000004,
-      "rss_kib": 15976,
+      "wall_s": 0.042130341,
+      "user_s": 0.027975,
+      "system_s": 0.013987,
+      "cpu_s": 0.041962,
+      "rss_kib": 15960,
       "quota": {
         "cpu.max": "800000 100000",
         "memory.max": "17179869184",
-        "cpuset.cpus.effective": "0-15"
+        "cpuset.cpus.effective": "0-11"
       },
       "environment": {
         "RAYON_NUM_THREADS": "8",
@@ -154,11 +154,11 @@
       },
       "landlock": true,
       "outer_python_wait4": {
-        "wall_s": 0.040752166,
-        "user_s": 0.029502999999999998,
-        "system_s": 0.010799999999999999,
-        "cpu_s": 0.040303,
-        "rss_kib": 24716
+        "wall_s": 0.044259518,
+        "user_s": 0.027975,
+        "system_s": 0.01588,
+        "cpu_s": 0.043855,
+        "rss_kib": 24772
       },
       "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
       "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
@@ -194,15 +194,15 @@
           "--public",
           "public.json"
         ],
-        "wall_s": 0.039184633,
-        "user_s": 0.029954,
-        "system_s": 0.008986,
-        "cpu_s": 0.03894,
-        "rss_kib": 15844,
+        "wall_s": 0.062384823,
+        "user_s": 0.045033,
+        "system_s": 0.017012,
+        "cpu_s": 0.062044999999999996,
+        "rss_kib": 15860,
         "quota": {
           "cpu.max": "800000 100000",
           "memory.max": "17179869184",
-          "cpuset.cpus.effective": "0-15"
+          "cpuset.cpus.effective": "0-11"
         },
         "environment": {
           "RAYON_NUM_THREADS": "8",
@@ -211,11 +211,11 @@
         },
         "landlock": true,
         "outer_python_wait4": {
-          "wall_s": 0.040308879,
-          "user_s": 0.029953999999999998,
-          "system_s": 0.010015,
-          "cpu_s": 0.039969,
-          "rss_kib": 24716
+          "wall_s": 0.064474493,
+          "user_s": 0.046097,
+          "system_s": 0.018077,
+          "cpu_s": 0.064174,
+          "rss_kib": 24772
         },
         "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
         "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
@@ -250,15 +250,15 @@
           "--public",
           "public.json"
         ],
-        "wall_s": 0.047601361,
-        "user_s": 0.038355,
-        "system_s": 0.008851,
-        "cpu_s": 0.047206,
-        "rss_kib": 15964,
+        "wall_s": 0.049190621,
+        "user_s": 0.037996,
+        "system_s": 0.010998,
+        "cpu_s": 0.048994,
+        "rss_kib": 15952,
         "quota": {
           "cpu.max": "800000 100000",
           "memory.max": "17179869184",
-          "cpuset.cpus.effective": "0-15"
+          "cpuset.cpus.effective": "0-11"
         },
         "environment": {
           "RAYON_NUM_THREADS": "8",
@@ -267,11 +267,11 @@
         },
         "landlock": true,
         "outer_python_wait4": {
-          "wall_s": 0.048780891,
-          "user_s": 0.038355,
-          "system_s": 0.009928,
-          "cpu_s": 0.048283,
-          "rss_kib": 24716
+          "wall_s": 0.050753796,
+          "user_s": 0.037995999999999995,
+          "system_s": 0.012499999999999999,
+          "cpu_s": 0.05049599999999999,
+          "rss_kib": 24772
         },
         "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
         "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
@@ -306,15 +306,15 @@
           "--public",
           "public.json"
         ],
-        "wall_s": 0.03851236,
-        "user_s": 0.029235,
-        "system_s": 0.009072,
-        "cpu_s": 0.038307,
-        "rss_kib": 15848,
+        "wall_s": 0.069767589,
+        "user_s": 0.047725,
+        "system_s": 0.021874,
+        "cpu_s": 0.069599,
+        "rss_kib": 16072,
         "quota": {
           "cpu.max": "800000 100000",
           "memory.max": "17179869184",
-          "cpuset.cpus.effective": "0-15"
+          "cpuset.cpus.effective": "0-11"
         },
         "environment": {
           "RAYON_NUM_THREADS": "8",
@@ -323,11 +323,11 @@
         },
         "landlock": true,
         "outer_python_wait4": {
-          "wall_s": 0.039783987,
-          "user_s": 0.029234999999999997,
-          "system_s": 0.010171999999999999,
-          "cpu_s": 0.039407,
-          "rss_kib": 24716
+          "wall_s": 0.071422283,
+          "user_s": 0.047725,
+          "system_s": 0.023445,
+          "cpu_s": 0.07117,
+          "rss_kib": 24772
         },
         "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
         "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
@@ -335,19 +335,19 @@
       }
     ],
     "medians": {
-      "wall_s": 0.039184633,
-      "cpu_s": 0.03894,
-      "rss_kib": 15848
+      "wall_s": 0.062384823,
+      "cpu_s": 0.062044999999999996,
+      "rss_kib": 15952
     }
   },
   "internal_wall_ms": {
-    "warmup": 37.36,
+    "warmup": 59.5,
     "trials": [
-      17.58,
-      16.56,
-      17.49
+      17.61,
+      16.71,
+      18.19
     ],
-    "median": 17.49,
+    "median": 17.61,
     "cpu_rss_scope": "whole repeated process only; see verify-core-warm.json"
   },
   "rejection": {
@@ -380,15 +380,15 @@
         "--public",
         "public.json"
       ],
-      "wall_s": 0.031291263,
-      "user_s": 0.025958,
-      "system_s": 0.004992,
-      "cpu_s": 0.03095,
-      "rss_kib": 8428,
+      "wall_s": 0.030427053,
+      "user_s": 0.023054,
+      "system_s": 0.007016,
+      "cpu_s": 0.03007,
+      "rss_kib": 8632,
       "quota": {
         "cpu.max": "800000 100000",
         "memory.max": "17179869184",
-        "cpuset.cpus.effective": "0-15"
+        "cpuset.cpus.effective": "0-11"
       },
       "environment": {
         "RAYON_NUM_THREADS": "8",
@@ -397,16 +397,251 @@
       },
       "landlock": true,
       "outer_python_wait4": {
-        "wall_s": 0.032739558,
-        "user_s": 0.025958,
-        "system_s": 0.0062439999999999996,
-        "cpu_s": 0.032201999999999995,
-        "rss_kib": 24716
+        "wall_s": 0.03330497,
+        "user_s": 0.023053999999999998,
+        "system_s": 0.009962,
+        "cpu_s": 0.033016,
+        "rss_kib": 24772
       },
       "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
       "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
       "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
-      "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 28.78 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\nNATIVE_WAIT4 wall_ns=31291263 user_s=0.025958 system_s=0.004992 rss_kib=8428"
+      "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 27.60 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\nNATIVE_WAIT4 wall_ns=30427053 user_s=0.023054 system_s=0.007016 rss_kib=8632",
+      "warmup": {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/jailer",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/guest.elf",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "modified-proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+        "exit": 1,
+        "verifier_argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "modified-proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "wall_s": 0.055361951,
+        "user_s": 0.047075,
+        "system_s": 0.008012,
+        "cpu_s": 0.055087,
+        "rss_kib": 8576,
+        "quota": {
+          "cpu.max": "800000 100000",
+          "memory.max": "17179869184",
+          "cpuset.cpus.effective": "0-11"
+        },
+        "environment": {
+          "RAYON_NUM_THREADS": "8",
+          "MAGNETAR_VERIFY_REPEAT": "1",
+          "MAGNETAR_TIMING": null
+        },
+        "landlock": true,
+        "outer_python_wait4": {
+          "wall_s": 0.057655036,
+          "user_s": 0.047834999999999996,
+          "system_s": 0.009531999999999999,
+          "cpu_s": 0.057366999999999994,
+          "rss_kib": 24772
+        },
+        "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
+        "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+        "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
+        "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 50.75 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\nNATIVE_WAIT4 wall_ns=55361951 user_s=0.047075 system_s=0.008012 rss_kib=8576"
+      },
+      "trials": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "modified-proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+          "exit": 1,
+          "verifier_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "modified-proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "wall_s": 0.045893852,
+          "user_s": 0.031231,
+          "system_s": 0.014104,
+          "cpu_s": 0.045335,
+          "rss_kib": 8536,
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-11"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          },
+          "landlock": true,
+          "outer_python_wait4": {
+            "wall_s": 0.048772621,
+            "user_s": 0.032154999999999996,
+            "system_s": 0.015951,
+            "cpu_s": 0.048105999999999996,
+            "rss_kib": 24772
+          },
+          "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
+          "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+          "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
+          "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 41.11 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\nNATIVE_WAIT4 wall_ns=45893852 user_s=0.031231 system_s=0.014104 rss_kib=8536"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "modified-proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+          "exit": 1,
+          "verifier_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "modified-proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "wall_s": 0.029708941,
+          "user_s": 0.022581,
+          "system_s": 0.006872,
+          "cpu_s": 0.029453,
+          "rss_kib": 8632,
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-11"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          },
+          "landlock": true,
+          "outer_python_wait4": {
+            "wall_s": 0.032656964,
+            "user_s": 0.023601,
+            "system_s": 0.008912,
+            "cpu_s": 0.032513,
+            "rss_kib": 24772
+          },
+          "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
+          "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+          "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
+          "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 26.95 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\nNATIVE_WAIT4 wall_ns=29708941 user_s=0.022581 system_s=0.006872 rss_kib=8632"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "modified-proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+          "exit": 1,
+          "verifier_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "modified-proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "wall_s": 0.030427053,
+          "user_s": 0.023054,
+          "system_s": 0.007016,
+          "cpu_s": 0.03007,
+          "rss_kib": 8632,
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-11"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          },
+          "landlock": true,
+          "outer_python_wait4": {
+            "wall_s": 0.03330497,
+            "user_s": 0.023053999999999998,
+            "system_s": 0.009962,
+            "cpu_s": 0.033016,
+            "rss_kib": 24772
+          },
+          "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
+          "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+          "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
+          "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 27.60 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\nNATIVE_WAIT4 wall_ns=30427053 user_s=0.023054 system_s=0.007016 rss_kib=8632"
+        }
+      ],
+      "medians": {
+        "wall_s": 0.030427053,
+        "cpu_s": 0.03007,
+        "rss_kib": 8632
+      }
     },
     "modified-public": {
       "argv": [
@@ -437,15 +672,15 @@
         "--public",
         "modified-public.json"
       ],
-      "wall_s": 0.008735089,
-      "user_s": 0.001909,
-      "system_s": 0.006682,
-      "cpu_s": 0.008591,
-      "rss_kib": 7728,
+      "wall_s": 0.019012442,
+      "user_s": 0.00893,
+      "system_s": 0.009923,
+      "cpu_s": 0.018853,
+      "rss_kib": 7488,
       "quota": {
         "cpu.max": "800000 100000",
         "memory.max": "17179869184",
-        "cpuset.cpus.effective": "0-15"
+        "cpuset.cpus.effective": "0-11"
       },
       "environment": {
         "RAYON_NUM_THREADS": "8",
@@ -454,16 +689,251 @@
       },
       "landlock": true,
       "outer_python_wait4": {
-        "wall_s": 0.009966264,
-        "user_s": 0.0019089999999999999,
-        "system_s": 0.0077269999999999995,
-        "cpu_s": 0.009635999999999999,
-        "rss_kib": 24716
+        "wall_s": 0.02073007,
+        "user_s": 0.010435,
+        "system_s": 0.009923,
+        "cpu_s": 0.020358,
+        "rss_kib": 24772
       },
       "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
       "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
       "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
-      "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 6.70 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\nNATIVE_WAIT4 wall_ns=8735089 user_s=0.001909 system_s=0.006682 rss_kib=7728"
+      "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 14.38 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\nNATIVE_WAIT4 wall_ns=19012442 user_s=0.008930 system_s=0.009923 rss_kib=7488",
+      "warmup": {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/jailer",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/guest.elf",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "modified-public.json"
+        ],
+        "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+        "exit": 1,
+        "verifier_argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "modified-public.json"
+        ],
+        "wall_s": 0.009998438,
+        "user_s": 0.004873,
+        "system_s": 0.004873,
+        "cpu_s": 0.009746,
+        "rss_kib": 7736,
+        "quota": {
+          "cpu.max": "800000 100000",
+          "memory.max": "17179869184",
+          "cpuset.cpus.effective": "0-11"
+        },
+        "environment": {
+          "RAYON_NUM_THREADS": "8",
+          "MAGNETAR_VERIFY_REPEAT": "1",
+          "MAGNETAR_TIMING": null
+        },
+        "landlock": true,
+        "outer_python_wait4": {
+          "wall_s": 0.012544394,
+          "user_s": 0.006134,
+          "system_s": 0.006134,
+          "cpu_s": 0.012268,
+          "rss_kib": 24772
+        },
+        "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
+        "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+        "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
+        "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 7.47 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\nNATIVE_WAIT4 wall_ns=9998438 user_s=0.004873 system_s=0.004873 rss_kib=7736"
+      },
+      "trials": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "modified-public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+          "exit": 1,
+          "verifier_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "modified-public.json"
+          ],
+          "wall_s": 0.021523425,
+          "user_s": 0.01014,
+          "system_s": 0.011154,
+          "cpu_s": 0.021294,
+          "rss_kib": 7668,
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-11"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          },
+          "landlock": true,
+          "outer_python_wait4": {
+            "wall_s": 0.023819536,
+            "user_s": 0.01014,
+            "system_s": 0.013422,
+            "cpu_s": 0.023562,
+            "rss_kib": 24772
+          },
+          "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
+          "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+          "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
+          "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 16.63 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\nNATIVE_WAIT4 wall_ns=21523425 user_s=0.010140 system_s=0.011154 rss_kib=7668"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "modified-public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+          "exit": 1,
+          "verifier_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "modified-public.json"
+          ],
+          "wall_s": 0.009888351,
+          "user_s": 0.0,
+          "system_s": 0.009662,
+          "cpu_s": 0.009662,
+          "rss_kib": 7672,
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-11"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          },
+          "landlock": true,
+          "outer_python_wait4": {
+            "wall_s": 0.012463923,
+            "user_s": 0.001207,
+            "system_s": 0.010869,
+            "cpu_s": 0.012076,
+            "rss_kib": 24772
+          },
+          "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
+          "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+          "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
+          "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 7.28 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\nNATIVE_WAIT4 wall_ns=9888351 user_s=0.000000 system_s=0.009662 rss_kib=7672"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "modified-public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+          "exit": 1,
+          "verifier_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "modified-public.json"
+          ],
+          "wall_s": 0.019012442,
+          "user_s": 0.00893,
+          "system_s": 0.009923,
+          "cpu_s": 0.018853,
+          "rss_kib": 7488,
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-11"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          },
+          "landlock": true,
+          "outer_python_wait4": {
+            "wall_s": 0.02073007,
+            "user_s": 0.010435,
+            "system_s": 0.009923,
+            "cpu_s": 0.020358,
+            "rss_kib": 24772
+          },
+          "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
+          "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+          "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
+          "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 14.38 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\nNATIVE_WAIT4 wall_ns=19012442 user_s=0.008930 system_s=0.009923 rss_kib=7488"
+        }
+      ],
+      "medians": {
+        "wall_s": 0.019012442,
+        "cpu_s": 0.018853,
+        "rss_kib": 7668
+      }
     },
     "different-key": {
       "argv": [
@@ -494,15 +964,15 @@
         "--public",
         "public.json"
       ],
-      "wall_s": 0.001645271,
-      "user_s": 0.001521,
-      "system_s": 0.0,
-      "cpu_s": 0.001521,
-      "rss_kib": 3112,
+      "wall_s": 0.002264823,
+      "user_s": 0.0,
+      "system_s": 0.002138,
+      "cpu_s": 0.002138,
+      "rss_kib": 3356,
       "quota": {
         "cpu.max": "800000 100000",
         "memory.max": "17179869184",
-        "cpuset.cpus.effective": "0-15"
+        "cpuset.cpus.effective": "0-11"
       },
       "environment": {
         "RAYON_NUM_THREADS": "8",
@@ -511,16 +981,251 @@
       },
       "landlock": true,
       "outer_python_wait4": {
-        "wall_s": 0.00273239,
-        "user_s": 0.001521,
-        "system_s": 0.000939,
-        "cpu_s": 0.00246,
-        "rss_kib": 24716
+        "wall_s": 0.003664582,
+        "user_s": 0.000677,
+        "system_s": 0.002815,
+        "cpu_s": 0.003492,
+        "rss_kib": 24772
       },
       "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
       "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
       "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
-      "reason": "LANDLOCK_PROGRAM_READ_DENIED\nmagnetar-verify: REJECT \u2014 public program identity does not match the verifying key\nNATIVE_WAIT4 wall_ns=1645271 user_s=0.001521 system_s=0.000000 rss_kib=3112"
+      "reason": "LANDLOCK_PROGRAM_READ_DENIED\nmagnetar-verify: REJECT \u2014 public program identity does not match the verifying key\nNATIVE_WAIT4 wall_ns=2264823 user_s=0.000000 system_s=0.002138 rss_kib=3356",
+      "warmup": {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/jailer",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/guest.elf",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+          "--vk",
+          "other-vk.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+        "exit": 1,
+        "verifier_argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+          "--vk",
+          "other-vk.bin",
+          "--cycles",
+          "65536",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "wall_s": 0.004223304,
+        "user_s": 0.0,
+        "system_s": 0.004083,
+        "cpu_s": 0.004083,
+        "rss_kib": 3372,
+        "quota": {
+          "cpu.max": "800000 100000",
+          "memory.max": "17179869184",
+          "cpuset.cpus.effective": "0-11"
+        },
+        "environment": {
+          "RAYON_NUM_THREADS": "8",
+          "MAGNETAR_VERIFY_REPEAT": "1",
+          "MAGNETAR_TIMING": null
+        },
+        "landlock": true,
+        "outer_python_wait4": {
+          "wall_s": 0.005803867,
+          "user_s": 0.0,
+          "system_s": 0.005569999999999999,
+          "cpu_s": 0.005569999999999999,
+          "rss_kib": 24772
+        },
+        "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
+        "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+        "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
+        "reason": "LANDLOCK_PROGRAM_READ_DENIED\nmagnetar-verify: REJECT \u2014 public program identity does not match the verifying key\nNATIVE_WAIT4 wall_ns=4223304 user_s=0.000000 system_s=0.004083 rss_kib=3372"
+      },
+      "trials": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "other-vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+          "exit": 1,
+          "verifier_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "other-vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "wall_s": 0.004338337,
+          "user_s": 0.0,
+          "system_s": 0.004193,
+          "cpu_s": 0.004193,
+          "rss_kib": 3236,
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-11"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          },
+          "landlock": true,
+          "outer_python_wait4": {
+            "wall_s": 0.005744737,
+            "user_s": 0.0,
+            "system_s": 0.005529,
+            "cpu_s": 0.005529,
+            "rss_kib": 24772
+          },
+          "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
+          "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+          "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
+          "reason": "LANDLOCK_PROGRAM_READ_DENIED\nmagnetar-verify: REJECT \u2014 public program identity does not match the verifying key\nNATIVE_WAIT4 wall_ns=4338337 user_s=0.000000 system_s=0.004193 rss_kib=3236"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "other-vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+          "exit": 1,
+          "verifier_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "other-vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "wall_s": 0.00234937,
+          "user_s": 0.0,
+          "system_s": 0.002156,
+          "cpu_s": 0.002156,
+          "rss_kib": 3204,
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-11"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          },
+          "landlock": true,
+          "outer_python_wait4": {
+            "wall_s": 0.005303873,
+            "user_s": 0.0,
+            "system_s": 0.004941,
+            "cpu_s": 0.004941,
+            "rss_kib": 24772
+          },
+          "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
+          "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+          "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
+          "reason": "LANDLOCK_PROGRAM_READ_DENIED\nmagnetar-verify: REJECT \u2014 public program identity does not match the verifying key\nNATIVE_WAIT4 wall_ns=2349370 user_s=0.000000 system_s=0.002156 rss_kib=3204"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "other-vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+          "exit": 1,
+          "verifier_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "other-vk.bin",
+            "--cycles",
+            "65536",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "wall_s": 0.002264823,
+          "user_s": 0.0,
+          "system_s": 0.002138,
+          "cpu_s": 0.002138,
+          "rss_kib": 3356,
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-11"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          },
+          "landlock": true,
+          "outer_python_wait4": {
+            "wall_s": 0.003664582,
+            "user_s": 0.000677,
+            "system_s": 0.002815,
+            "cpu_s": 0.003492,
+            "rss_kib": 24772
+          },
+          "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
+          "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+          "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
+          "reason": "LANDLOCK_PROGRAM_READ_DENIED\nmagnetar-verify: REJECT \u2014 public program identity does not match the verifying key\nNATIVE_WAIT4 wall_ns=2264823 user_s=0.000000 system_s=0.002138 rss_kib=3356"
+        }
+      ],
+      "medians": {
+        "wall_s": 0.00234937,
+        "cpu_s": 0.002156,
+        "rss_kib": 3236
+      }
     },
     "different-request": {
       "argv": [
@@ -551,15 +1256,15 @@
         "--public",
         "public.json"
       ],
-      "wall_s": 0.003931046,
-      "user_s": 0.001903,
-      "system_s": 0.001903,
-      "cpu_s": 0.003806,
-      "rss_kib": 5416,
+      "wall_s": 0.00522936,
+      "user_s": 0.002015,
+      "system_s": 0.003023,
+      "cpu_s": 0.005038,
+      "rss_kib": 5256,
       "quota": {
         "cpu.max": "800000 100000",
         "memory.max": "17179869184",
-        "cpuset.cpus.effective": "0-15"
+        "cpuset.cpus.effective": "0-11"
       },
       "environment": {
         "RAYON_NUM_THREADS": "8",
@@ -568,16 +1273,251 @@
       },
       "landlock": true,
       "outer_python_wait4": {
-        "wall_s": 0.004933698,
-        "user_s": 0.001903,
-        "system_s": 0.002784,
-        "cpu_s": 0.004687,
-        "rss_kib": 24716
+        "wall_s": 0.007351619,
+        "user_s": 0.002015,
+        "system_s": 0.005183,
+        "cpu_s": 0.0071979999999999995,
+        "rss_kib": 24772
       },
       "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
       "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
       "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
-      "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 2.22 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 65536; verifier requested 65535\nNATIVE_WAIT4 wall_ns=3931046 user_s=0.001903 system_s=0.001903 rss_kib=5416"
+      "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 2.77 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 65536; verifier requested 65535\nNATIVE_WAIT4 wall_ns=5229360 user_s=0.002015 system_s=0.003023 rss_kib=5256",
+      "warmup": {
+        "argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/jailer",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/guest.elf",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "65535",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+        "exit": 1,
+        "verifier_argv": [
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+          "--vk",
+          "vk.bin",
+          "--cycles",
+          "65535",
+          "--proof",
+          "proof.bin",
+          "--public",
+          "public.json"
+        ],
+        "wall_s": 0.013848449,
+        "user_s": 0.004288,
+        "system_s": 0.006432,
+        "cpu_s": 0.01072,
+        "rss_kib": 5172,
+        "quota": {
+          "cpu.max": "800000 100000",
+          "memory.max": "17179869184",
+          "cpuset.cpus.effective": "0-11"
+        },
+        "environment": {
+          "RAYON_NUM_THREADS": "8",
+          "MAGNETAR_VERIFY_REPEAT": "1",
+          "MAGNETAR_TIMING": null
+        },
+        "landlock": true,
+        "outer_python_wait4": {
+          "wall_s": 0.015354368,
+          "user_s": 0.004288,
+          "system_s": 0.007913,
+          "cpu_s": 0.012201,
+          "rss_kib": 24772
+        },
+        "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
+        "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+        "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
+        "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 9.34 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 65536; verifier requested 65535\nNATIVE_WAIT4 wall_ns=13848449 user_s=0.004288 system_s=0.006432 rss_kib=5172"
+      },
+      "trials": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65535",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+          "exit": 1,
+          "verifier_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65535",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "wall_s": 0.004635966,
+          "user_s": 0.001095,
+          "system_s": 0.003285,
+          "cpu_s": 0.00438,
+          "rss_kib": 5256,
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-11"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          },
+          "landlock": true,
+          "outer_python_wait4": {
+            "wall_s": 0.005949636,
+            "user_s": 0.001095,
+            "system_s": 0.00456,
+            "cpu_s": 0.005655,
+            "rss_kib": 24772
+          },
+          "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
+          "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+          "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
+          "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 2.52 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 65536; verifier requested 65535\nNATIVE_WAIT4 wall_ns=4635966 user_s=0.001095 system_s=0.003285 rss_kib=5256"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65535",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+          "exit": 1,
+          "verifier_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65535",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "wall_s": 0.004753634,
+          "user_s": 0.000901,
+          "system_s": 0.003604,
+          "cpu_s": 0.004505,
+          "rss_kib": 5312,
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-11"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          },
+          "landlock": true,
+          "outer_python_wait4": {
+            "wall_s": 0.007195924,
+            "user_s": 0.000901,
+            "system_s": 0.006166,
+            "cpu_s": 0.0070669999999999995,
+            "rss_kib": 24772
+          },
+          "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
+          "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+          "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
+          "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 2.47 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 65536; verifier requested 65535\nNATIVE_WAIT4 wall_ns=4753634 user_s=0.000901 system_s=0.003604 rss_kib=5312"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/jailer",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/guest.elf",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65535",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "cwd": "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e16/verify-inputs",
+          "exit": 1,
+          "verifier_argv": [
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-verify",
+            "--vk",
+            "vk.bin",
+            "--cycles",
+            "65535",
+            "--proof",
+            "proof.bin",
+            "--public",
+            "public.json"
+          ],
+          "wall_s": 0.00522936,
+          "user_s": 0.002015,
+          "system_s": 0.003023,
+          "cpu_s": 0.005038,
+          "rss_kib": 5256,
+          "quota": {
+            "cpu.max": "800000 100000",
+            "memory.max": "17179869184",
+            "cpuset.cpus.effective": "0-11"
+          },
+          "environment": {
+            "RAYON_NUM_THREADS": "8",
+            "MAGNETAR_VERIFY_REPEAT": "1",
+            "MAGNETAR_TIMING": null
+          },
+          "landlock": true,
+          "outer_python_wait4": {
+            "wall_s": 0.007351619,
+            "user_s": 0.002015,
+            "system_s": 0.005183,
+            "cpu_s": 0.0071979999999999995,
+            "rss_kib": 24772
+          },
+          "resource_scope": "verifier child forked from native launcher after confinement; outer scope retained",
+          "jailer_sha256": "9cc3ba9728501f18974196346f0c0267a4c75c8c8dd2827b4932bbd1756bd274",
+          "jailer_source_sha256": "e45d2f2e60f7a95b26a21fea8857d54975a88dbbd020e4941fd30d2c2ddf7ac1",
+          "reason": "LANDLOCK_PROGRAM_READ_DENIED\n[verify-warm] run 1/1 2.77 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 65536; verifier requested 65535\nNATIVE_WAIT4 wall_ns=5229360 user_s=0.002015 system_s=0.003023 rss_kib=5256"
+        }
+      ],
+      "medians": {
+        "wall_s": 0.004753634,
+        "cpu_s": 0.004505,
+        "rss_kib": 5256
+      }
     }
   },
   "proof_bytes": 879988,
@@ -595,5 +1535,7 @@
     "native_hostname": "6997659215a4",
     "prior_handoff": "5eaa270a1b21779fa5e9ccd3f946dc11c8a2c6cb",
     "timing_scope": "retained proving only; verifier remeasured separately"
-  }
+  },
+  "verification_identity_sha256": "8b771b0385cef45c9c79927cda52a57c0def9f65f5f81a9970f8f62a26b84396",
+  "verification_native_session": "01a196f4-fdb9-7572-b49c-93836e98373f"
 }

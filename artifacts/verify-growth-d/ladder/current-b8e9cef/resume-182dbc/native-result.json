@@ -1,0 +1,307 @@
+{
+  "kind": "evidence",
+  "utc": "2026-11-01T12:06:28.365931+00:00",
+  "native_status": "NATIVE_HONEST_AND_REJECTION_LADDER_COMPLETE",
+  "assessment": {
+    "status": "COMPLETE",
+    "pending_rungs": [],
+    "source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+    "completed": 5,
+    "security_bits_established": 0,
+    "proof_growth": [
+      {
+        "from": 12,
+        "to": 14,
+        "trace_ratio": 4,
+        "proof_byte_ratio": 1.1073159625903937,
+        "pass": true
+      },
+      {
+        "from": 14,
+        "to": 16,
+        "trace_ratio": 4,
+        "proof_byte_ratio": 1.19032469254035,
+        "pass": true
+      },
+      {
+        "from": 16,
+        "to": 18,
+        "trace_ratio": 4,
+        "proof_byte_ratio": 1.2777128779028806,
+        "pass": true
+      },
+      {
+        "from": 18,
+        "to": 20,
+        "trace_ratio": 4,
+        "proof_byte_ratio": 0.9884735656882242,
+        "pass": true
+      }
+    ],
+    "rows": [
+      {
+        "k": 12,
+        "trace": {
+          "requested_cycles": 4096,
+          "T": 4096,
+          "retired": 4091,
+          "active_micro_rows": 4091,
+          "halted_rows": 5,
+          "occupancy": 0.998779296875,
+          "a_rom": 6,
+          "output": "73b6bcb27291f042"
+        },
+        "proof_bytes": 667636,
+        "vk_bytes": 155,
+        "verify_median": {
+          "wall_s": 0.038995466,
+          "cpu_s": 0.038607,
+          "rss_kib": 15360
+        },
+        "internal_wall_ms": {
+          "warmup": 60.52,
+          "trials": [
+            15.85,
+            15.59,
+            17.01
+          ],
+          "median": 15.85,
+          "cpu_rss_scope": "whole repeated process only; see verify-core-warm.json"
+        }
+      },
+      {
+        "k": 14,
+        "trace": {
+          "requested_cycles": 16384,
+          "T": 16384,
+          "retired": 16382,
+          "active_micro_rows": 16382,
+          "halted_rows": 2,
+          "occupancy": 0.9998779296875,
+          "a_rom": 6,
+          "output": "d35c7559245398e6"
+        },
+        "proof_bytes": 739284,
+        "vk_bytes": 155,
+        "verify_median": {
+          "wall_s": 0.056859757,
+          "cpu_s": 0.05637,
+          "rss_kib": 15464
+        },
+        "internal_wall_ms": {
+          "warmup": 37.07,
+          "trials": [
+            16.68,
+            16.86,
+            16.18
+          ],
+          "median": 16.68,
+          "cpu_rss_scope": "whole repeated process only; see verify-core-warm.json"
+        }
+      },
+      {
+        "k": 16,
+        "trace": {
+          "requested_cycles": 65536,
+          "T": 65536,
+          "retired": 65532,
+          "active_micro_rows": 65532,
+          "halted_rows": 4,
+          "occupancy": 0.99993896484375,
+          "a_rom": 6,
+          "output": "73168cae5694daf1"
+        },
+        "proof_bytes": 879988,
+        "vk_bytes": 155,
+        "verify_median": {
+          "wall_s": 0.062384823,
+          "cpu_s": 0.062044999999999996,
+          "rss_kib": 15952
+        },
+        "internal_wall_ms": {
+          "warmup": 59.5,
+          "trials": [
+            17.61,
+            16.71,
+            18.19
+          ],
+          "median": 17.61,
+          "cpu_rss_scope": "whole repeated process only; see verify-core-warm.json"
+        }
+      },
+      {
+        "k": 18,
+        "trace": {
+          "requested_cycles": 262144,
+          "T": 262144,
+          "retired": 262142,
+          "active_micro_rows": 262142,
+          "halted_rows": 2,
+          "occupancy": 0.9999923706054688,
+          "a_rom": 6,
+          "output": "d3dcc7951f4a9a36"
+        },
+        "proof_bytes": 1124372,
+        "vk_bytes": 155,
+        "verify_median": {
+          "wall_s": 0.060678412,
+          "cpu_s": 0.060374000000000004,
+          "rss_kib": 16896
+        },
+        "internal_wall_ms": {
+          "warmup": 37.93,
+          "trials": [
+            18.7,
+            17.76,
+            18.27
+          ],
+          "median": 18.27,
+          "cpu_rss_scope": "whole repeated process only; see verify-core-warm.json"
+        }
+      },
+      {
+        "k": 20,
+        "trace": {
+          "requested_cycles": 1048576,
+          "T": 1048576,
+          "retired": 1048572,
+          "active_micro_rows": 1048572,
+          "halted_rows": 4,
+          "occupancy": 0.9999961853027344,
+          "a_rom": 6,
+          "output": "7316824b2a5a3330"
+        },
+        "proof_bytes": 1111412,
+        "vk_bytes": 155,
+        "verify_median": {
+          "wall_s": 0.066187184,
+          "cpu_s": 0.066075,
+          "rss_kib": 16716
+        },
+        "internal_wall_ms": {
+          "warmup": 38.78,
+          "trials": [
+            19.33,
+            18.34,
+            18.45
+          ],
+          "median": 18.45,
+          "cpu_rss_scope": "whole repeated process only; see verify-core-warm.json"
+        }
+      }
+    ],
+    "verifier_wall_growth": 1.6973046045917235,
+    "verifier_cpu_growth": 1.711477193255109,
+    "committed_trace_growth": 256,
+    "retired_growth": 256.3119041799071,
+    "target_pass": true
+  },
+  "source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+  "identity": {
+    "kind": "process",
+    "utc": "2026-11-01T11:55:38.545637+00:00",
+    "retained_lineage": "magnetar-rust-sandbox-20261101d:s3:s3",
+    "configured_sandbox_branch_suffix": "sandbox-182dbc04412a",
+    "native_hostname": "8495f221cd96",
+    "native_provider_session": "01a196f4-fdb9-7572-b49c-93836e98373f",
+    "model": "gpt-6.1-sol",
+    "auth_mode": "oauth",
+    "effective_materialization_receipt": "UNKNOWN; lineage settlement receipt is prior physical Sandbox only",
+    "uname": [
+      "Linux",
+      "8495f221cd96",
+      "6.8.0-147-generic",
+      "#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026",
+      "x86_64",
+      ""
+    ],
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "quota": {
+      "cpu.max": "800000 100000",
+      "memory.max": "17179869184",
+      "cpuset.cpus.effective": "0-11"
+    },
+    "prior_identity": "retained-6997659215a4/identity.json",
+    "prior_handoff": "5eaa270a1b21779fa5e9ccd3f946dc11c8a2c6cb",
+    "mount_hashes": {
+      "/home/agent/inputs/repository.md": "0fd88dc74d8d8156c4b1c5e1cf0662887fcce7fca0dadae8857d8f92a50bc6d4",
+      "/home/agent/inputs/commission.md": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+      "/home/agent/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+      "/home/agent/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+      "/home/agent/inputs/reader-standard.json": "44eea79e449a2f40c61846bf516b6edf10feaad0dbe39f54ed253a834e5dcda6",
+      "/home/agent/inputs/plan.md": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d",
+      "/home/agent/inputs/ladder-e20-ownership.json": "409082d99f8b79fb526620e702084bfcbd89be234bd0c94d87b8de638ba54763",
+      "/home/agent/inputs/ladder-settlement.json": "464fd9a6aed014f71574cc7f7be298da0add01e60c43c48e30625d7609e4c9b3"
+    },
+    "measurement_policy": "all verifier trials on this physical environment; no normalization or timing splice",
+    "ownership": {
+      "owner": "ladder-d",
+      "decision": "authorized",
+      "source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+      "seed_hex": "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+      "elf_sha256": "18f9243ff1e35dc53c39b0c0ae0956b7757ed8bb434a464abd81e5fa8799f6cc",
+      "iterations": 209709,
+      "retired": 1048572,
+      "halted_rows": 4,
+      "output_hex": "7316824b2a5a3330",
+      "prover_sha256": "fafc14efd6bb14af31f3fd85c1a7eeb3f0b3d6ac28a28396d18cc1be6683fe15",
+      "verifier_sha256": "46e772952048b16c9f1579a0825da2bb9d3a703afc6c6860f9ef495e11a4cd1b",
+      "authorized_worker_lineage": "magnetar-rust-sandbox-20261101d:s3:s3",
+      "authorized_sandbox": "sandbox-ba34b4fbd79c",
+      "authorization_origin": "Root lead-message e843cde8-b557-46a9-b1e2-6948bc0f8a91, journal row46",
+      "scope": "Sole genuine e20 ladder owner on this exact source/input; distinct from completed prover-profile workload. Relayed from explicit root authorization; not a copy of root JSON whose push was pending."
+    }
+  },
+  "e20_prove": {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/frozen-bin/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e20/guest.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/input.bin",
+      "--cycles",
+      "1048576",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e20/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder/current-b8e9cef/e20/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "verifier_argv": null,
+    "wall_s": 513.031299883,
+    "user_s": 1776.501315,
+    "system_s": 61.77486,
+    "cpu_s": 1838.276175,
+    "rss_kib": 6841836,
+    "quota": {
+      "cpu.max": "800000 100000",
+      "memory.max": "17179869184",
+      "cpuset.cpus.effective": "0-11"
+    },
+    "environment": {
+      "RAYON_NUM_THREADS": "8",
+      "MAGNETAR_VERIFY_REPEAT": "1",
+      "MAGNETAR_TIMING": null
+    },
+    "landlock": false
+  },
+  "e20_proof_sha256": "b90b7844477f4755a0e0de88fd1d7a564a7838434d542b1035f02d52962b4dcf",
+  "denied_verifier_processes": 105,
+  "degraded_rejected": 15,
+  "publication_status": "PENDING terminal Knowledge receipts; no scientific whole-system completion claimed",
+  "security_bits_established": 0
+}
