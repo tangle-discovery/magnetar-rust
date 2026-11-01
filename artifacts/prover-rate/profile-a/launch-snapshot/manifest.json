@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-01T02:40:55Z",
+  "controller_exec_session": 52081,
+  "kind": "process",
+  "complete": false,
+  "wall_s": "UNKNOWN;run pending",
+  "cut": [
+    {
+      "source": "artifacts/prover-rate/profile-a/e20/launch.json",
+      "snapshot": "artifacts/prover-rate/profile-a/launch-snapshot/e20--launch.json",
+      "bytes": 1637,
+      "sha256": "4caa6359f1f221ef1920f509589d6cf724fd7f5987cc55863c46189a3c8f98c9"
+    },
+    {
+      "source": "artifacts/prover-rate/profile-a/e20/trace.stdout.log",
+      "snapshot": "artifacts/prover-rate/profile-a/launch-snapshot/e20--trace.stdout.log",
+      "bytes": 2948,
+      "sha256": "eded1592b51257036e93f5e6794fe31176dd987dbc4e655d3eb9f17d04d65b29"
+    },
+    {
+      "source": "artifacts/prover-rate/profile-a/e20/trace.json",
+      "snapshot": "artifacts/prover-rate/profile-a/launch-snapshot/e20--trace.json",
+      "bytes": 268,
+      "sha256": "7babca0e590cc99aa2cebe95b6f62ccf90875e82a61040f512dd06244b448842"
+    },
+    {
+      "source": "artifacts/prover-rate/profile-a/e20/native/meta.json",
+      "snapshot": "artifacts/prover-rate/profile-a/launch-snapshot/e20--native--meta.json",
+      "bytes": 25383,
+      "sha256": "fa266aca7107f7707ce4a273ad2c8754cf4570a6fbb37e6d3e3f7b50e1742871"
+    },
+    {
+      "source": "artifacts/prover-rate/profile-a/e20/native/events.jsonl",
+      "snapshot": "artifacts/prover-rate/profile-a/launch-snapshot/e20--native--events.jsonl",
+      "bytes": 11177,
+      "sha256": "eb4737d0d4db964050ebd32edca16c9e34f8e58a682030e8beae521300e5f841"
+    },
+    {
+      "source": "artifacts/prover-rate/profile-a/e20/native/stderr.log",
+      "snapshot": "artifacts/prover-rate/profile-a/launch-snapshot/e20--native--stderr.log",
+      "bytes": 3288,
+      "sha256": "81455f3faa551703cf1dacf81c67ea7cc92f2fc6fb2bc39a6df5f99812abc649"
+    },
+    {
+      "source": "artifacts/prover-rate/profile-a/e20/native/partial.json",
+      "snapshot": "artifacts/prover-rate/profile-a/launch-snapshot/e20--native--partial.json",
+      "bytes": 255,
+      "sha256": "29cfd16157c5f4235b3859ed149d0b0889188027e4f7fa79f8550876479cea07"
+    }
+  ]
+}

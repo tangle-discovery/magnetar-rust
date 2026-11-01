@@ -1,0 +1,690 @@
+{
+  "kind": "evidence",
+  "baseline_source": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "actual_parameters": {
+    "queries": 149,
+    "rate": "1/8",
+    "established_security_bits": 0,
+    "per_level_query_bits_conditional": 123.68117478509544,
+    "ten_level_union_bits_conditional": 120.35924669020807
+  },
+  "trace": {
+    "records": 1048576,
+    "log_t": 20,
+    "active_micro_rows": 732652,
+    "first_halt_index": 732652,
+    "halted_rows": 315924,
+    "retired_rv64i": 732652,
+    "active_fraction": 0.6987113952636719,
+    "a_rom": 6,
+    "step_record_bytes": 144,
+    "output": "7f511615282440b6"
+  },
+  "relations": {
+    "binary": {
+      "log_q": 20,
+      "log_m": 13,
+      "w_vars": 4096,
+      "x_vars": 4095,
+      "nnz_a": 7454,
+      "nnz_b": 7336,
+      "nnz_c": 811
+    },
+    "field": {
+      "log_q": 20,
+      "log_m": 13,
+      "w_vars": 4096,
+      "x_vars": 4095,
+      "nnz_a": 68,
+      "nnz_b": 3138,
+      "nnz_c": 192
+    }
+  },
+  "witness": {
+    "rows": 1048576,
+    "columns": 4096,
+    "bits": 4294967296
+  },
+  "mosaic": {
+    "log_bits": 33,
+    "bits": 8589934592,
+    "packed_f128": 67108864,
+    "components": 59,
+    "component_bits": 7281311808
+  },
+  "mosaic_source_line": "MOSAIC log_bits=33 bits=8589934592 packed_f128=67108864 components=59 component_bits=7281311808 params=LigeritoParams { dims: [(20, 6), (15, 5)], queries: 149, log_inv_rate: 3, basis: Tensor }",
+  "components": [
+    {
+      "index": 0,
+      "code": 0,
+      "log_bits": 23
+    },
+    {
+      "index": 1,
+      "code": 1,
+      "log_bits": 28
+    },
+    {
+      "index": 2,
+      "code": 2,
+      "log_bits": 26
+    },
+    {
+      "index": 3,
+      "code": 3,
+      "log_bits": 26
+    },
+    {
+      "index": 4,
+      "code": 4,
+      "log_bits": 26
+    },
+    {
+      "index": 5,
+      "code": 5,
+      "log_bits": 26
+    },
+    {
+      "index": 6,
+      "code": 6,
+      "log_bits": 25
+    },
+    {
+      "index": 7,
+      "code": 7,
+      "log_bits": 26
+    },
+    {
+      "index": 8,
+      "code": 8,
+      "log_bits": 26
+    },
+    {
+      "index": 9,
+      "code": 9,
+      "log_bits": 26
+    },
+    {
+      "index": 10,
+      "code": 10,
+      "log_bits": 26
+    },
+    {
+      "index": 11,
+      "code": 11,
+      "log_bits": 27
+    },
+    {
+      "index": 12,
+      "code": 11,
+      "log_bits": 28
+    },
+    {
+      "index": 13,
+      "code": 11,
+      "log_bits": 29
+    },
+    {
+      "index": 14,
+      "code": 11,
+      "log_bits": 29
+    },
+    {
+      "index": 15,
+      "code": 11,
+      "log_bits": 28
+    },
+    {
+      "index": 16,
+      "code": 11,
+      "log_bits": 26
+    },
+    {
+      "index": 17,
+      "code": 11,
+      "log_bits": 23
+    },
+    {
+      "index": 18,
+      "code": 11,
+      "log_bits": 22
+    },
+    {
+      "index": 19,
+      "code": 11,
+      "log_bits": 21
+    },
+    {
+      "index": 20,
+      "code": 11,
+      "log_bits": 20
+    },
+    {
+      "index": 21,
+      "code": 12,
+      "log_bits": 25
+    },
+    {
+      "index": 22,
+      "code": 12,
+      "log_bits": 24
+    },
+    {
+      "index": 23,
+      "code": 13,
+      "log_bits": 27
+    },
+    {
+      "index": 24,
+      "code": 14,
+      "log_bits": 22
+    },
+    {
+      "index": 25,
+      "code": 14,
+      "log_bits": 20
+    },
+    {
+      "index": 26,
+      "code": 15,
+      "log_bits": 27
+    },
+    {
+      "index": 27,
+      "code": 16,
+      "log_bits": 26
+    },
+    {
+      "index": 28,
+      "code": 101,
+      "log_bits": 25
+    },
+    {
+      "index": 29,
+      "code": 102,
+      "log_bits": 25
+    },
+    {
+      "index": 30,
+      "code": 110,
+      "log_bits": 25
+    },
+    {
+      "index": 31,
+      "code": 111,
+      "log_bits": 25
+    },
+    {
+      "index": 32,
+      "code": 105,
+      "log_bits": 26
+    },
+    {
+      "index": 33,
+      "code": 106,
+      "log_bits": 6
+    },
+    {
+      "index": 34,
+      "code": 108,
+      "log_bits": 24
+    },
+    {
+      "index": 35,
+      "code": 112,
+      "log_bits": 28
+    },
+    {
+      "index": 36,
+      "code": 113,
+      "log_bits": 26
+    },
+    {
+      "index": 37,
+      "code": 114,
+      "log_bits": 26
+    },
+    {
+      "index": 38,
+      "code": 120,
+      "log_bits": 24
+    },
+    {
+      "index": 39,
+      "code": 121,
+      "log_bits": 24
+    },
+    {
+      "index": 40,
+      "code": 122,
+      "log_bits": 24
+    },
+    {
+      "index": 41,
+      "code": 109,
+      "log_bits": 26
+    },
+    {
+      "index": 42,
+      "code": 110,
+      "log_bits": 23
+    },
+    {
+      "index": 43,
+      "code": 111,
+      "log_bits": 23
+    },
+    {
+      "index": 44,
+      "code": 112,
+      "log_bits": 23
+    },
+    {
+      "index": 45,
+      "code": 113,
+      "log_bits": 23
+    },
+    {
+      "index": 46,
+      "code": 114,
+      "log_bits": 23
+    },
+    {
+      "index": 47,
+      "code": 115,
+      "log_bits": 23
+    },
+    {
+      "index": 48,
+      "code": 122,
+      "log_bits": 26
+    },
+    {
+      "index": 49,
+      "code": 124,
+      "log_bits": 29
+    },
+    {
+      "index": 50,
+      "code": 125,
+      "log_bits": 29
+    },
+    {
+      "index": 51,
+      "code": 126,
+      "log_bits": 29
+    },
+    {
+      "index": 52,
+      "code": 127,
+      "log_bits": 29
+    },
+    {
+      "index": 53,
+      "code": 128,
+      "log_bits": 29
+    },
+    {
+      "index": 54,
+      "code": 129,
+      "log_bits": 29
+    },
+    {
+      "index": 55,
+      "code": 123,
+      "log_bits": 26
+    },
+    {
+      "index": 56,
+      "code": 124,
+      "log_bits": 21
+    },
+    {
+      "index": 57,
+      "code": 125,
+      "log_bits": 21
+    },
+    {
+      "index": 58,
+      "code": 150,
+      "log_bits": 26
+    }
+  ],
+  "work_unit_scope": "logical geometry; not measured arithmetic operation counts; F256 multiply counts UNKNOWN",
+  "paper": {
+    "version": "mounted revised2026-10-15 Magnetar ePrint2026/2423",
+    "url": "https://eprint.iacr.org/2026/2423.pdf",
+    "text_sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+    "pdf_sha256": "UNKNOWN; PDF bytes not mounted",
+    "printed_pages": {
+      "Mosaic": [
+        26,
+        27,
+        28
+      ],
+      "VirtualSpartan": [
+        28,
+        29,
+        30
+      ],
+      "Router": [
+        30,
+        31,
+        32
+      ],
+      "Construction3": [
+        33,
+        34
+      ],
+      "setup": [
+        35
+      ],
+      "tables2and3": [
+        36,
+        37
+      ]
+    },
+    "hardware": "12M4Max performance cores;128GiB;single prover;median3afterwarmup;120bit proven proximity regime",
+    "fibonacci_e20_cycles_per_s": 7540000,
+    "fibonacci_e22_cycles_per_s": 8730000,
+    "fibonacci_e20_proof_s_derived_from_rounded_rate": 0.1390684350132626,
+    "stage_stopwatches": "UNKNOWN; paper does not publish per-stage CPU/RSS stopwatch data",
+    "scope": "proof-only rate versus end-to-end rate separate; baseline runs fill>=98.8%;our trace69.87%active"
+  },
+  "stage_models": [
+    {
+      "stage": "guest_exec",
+      "source_work_units": "retired RV64I instructions and padded micro rows",
+      "paper_model": "guest execution/trace construction outside proof-only stopwatch",
+      "code": "crates/mprove/src/protocol3.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    },
+    {
+      "stage": "build_vs",
+      "source_work_units": "rows * witness columns; sparse binary/field relation nonzeros",
+      "paper_model": "dual SIMD R1CS shares one witness; paper5.1",
+      "code": "crates/mprove/src/protocol3.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    },
+    {
+      "stage": "prepare_pcs",
+      "source_work_units": "components; logical/packed bits; packed F128 slots",
+      "paper_model": "Mosaic packs direct+auxiliary segments before first challenge; virtual segments uncommitted; paper5.2,5.5step1",
+      "code": "crates/mprove/src/pcs.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    },
+    {
+      "stage": "prove_vs",
+      "source_work_units": "T; two relation nonzero counts; logT instance rounds + row rounds",
+      "paper_model": "two lockstep outer reductions, six terminal batch, shared inner, per-segment consistency; paper4.3,5.3",
+      "code": "crates/mspartan/src/sparse_outer.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    },
+    {
+      "stage": "twist_regs",
+      "source_work_units": "T; address-bit domain6, split2, two reads/one write",
+      "paper_model": "BinaryTwist one-hot register addresses and increments consume virtual values; paper4.4,5.5step3",
+      "code": "crates/mprove/src/memwire.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    },
+    {
+      "stage": "twist_ram",
+      "source_work_units": "T; address-bit domain27, split3, one read/one write",
+      "paper_model": "BinaryTwist mutable RAM and increments; paper4.4,5.5step4",
+      "code": "crates/mprove/src/memwire.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    },
+    {
+      "stage": "tape",
+      "source_work_units": "T; input32bytes/output8bytes; tape components source geometry",
+      "paper_model": "public-input/output consistency; no separate paper tape timing row",
+      "code": "crates/mprove/src/memstages.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    },
+    {
+      "stage": "scan",
+      "source_work_units": "T; synthetic2-cell link",
+      "paper_model": "I/O consistency implementation step; no separate paper stopwatch",
+      "code": "crates/mprove/src/c3.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    },
+    {
+      "stage": "state",
+      "source_work_units": "T; state width a_rom+33; adjacency and boundary binding",
+      "paper_model": "fetch/decode/execute adjacency and public boundaries; paper5.1 next MLE/lemma5",
+      "code": "crates/mprove/src/state_continuity.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    },
+    {
+      "stage": "shift",
+      "source_work_units": "T;64bit source words; routing selectors",
+      "paper_model": "BinaryRouter shift outputs consume VS claim and reduce to source/selector claims; paper5.4",
+      "code": "crates/mprove/src/memwire_stages.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    },
+    {
+      "stage": "store",
+      "source_work_units": "T; four width cases;three low address bits",
+      "paper_model": "BinaryRouter subword store consumes RAM increment claim; paper5.4",
+      "code": "crates/mprove/src/memwire_stages.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    },
+    {
+      "stage": "shout",
+      "source_work_units": "T;ROM address bits6;one-hot support",
+      "paper_model": "BinaryShout lookup and exact-one refinement, consuming bytecode/register-index/selectors; paper4.4,5.5step6",
+      "code": "crates/mprove/src/memstages.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    },
+    {
+      "stage": "assemble",
+      "source_work_units": "source claim/component geometry; actual claim count UNKNOWN",
+      "paper_model": "lift all remaining claims and batch into one evaluation; paper5.2,5.5step7",
+      "code": "crates/mprove/src/c3.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    },
+    {
+      "stage": "pcs",
+      "source_work_units": "packed F128 slots;S149;rho1/8;source-derived dims",
+      "paper_model": "Mosaic batch+ring switching+one Ligerito evaluation; paper5.2",
+      "code": "crates/mprove/src/pcs.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    },
+    {
+      "stage": "rom_open",
+      "source_work_units": "ROM key/table geometry",
+      "paper_model": "current separate preprocessed ROM evaluation; literal-one-total-evaluation gap stays open",
+      "code": "crates/mprove/src/c3.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    },
+    {
+      "stage": "ram0_open",
+      "source_work_units": "initial memory key/table geometry",
+      "paper_model": "current separate preprocessed RAM0 evaluation; literal-one-total-evaluation gap stays open",
+      "code": "crates/mprove/src/c3.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    },
+    {
+      "stage": "serialize",
+      "source_work_units": "actual proof bytes UNKNOWN pending proof completion",
+      "paper_model": "canonical proof encoding; no paper separate timing row",
+      "code": "crates/mprove/src/wire.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    },
+    {
+      "stage": "cli_tail_selfverify_io",
+      "source_work_units": "native internal verification/file writes",
+      "paper_model": "outside paper proving-only stopwatch",
+      "code": "crates/mprove/src/bin/magnetar-prove.rs",
+      "wall_s": "UNKNOWN; run pending",
+      "cpu_s": "UNKNOWN; run pending",
+      "stage_peak_rss_exact": "UNKNOWN; only samples planned"
+    }
+  ],
+  "diagnosis_independent_lines": {
+    "rc3_opt_level3": {
+      "source": "112c26573e242ca91f60ab1f885e1ca956c6faac:Cargo.toml",
+      "opt_level": 3,
+      "artifact": {
+        "path": "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/historical-rc3-Cargo.toml",
+        "bytes": 733,
+        "sha256": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb"
+      },
+      "binary_compiler_hardware": "UNKNOWN; source configuration only"
+    },
+    "outer_1_92": {
+      "workload": "historical verify-scale;seed_a2640/10576;retired15867/63483;T2^14/2^16",
+      "seconds_by_logT": {
+        "12": 0.353,
+        "14": 1.216,
+        "16": 4.482
+      },
+      "raw_fourfold_step_ratio": 3.685855263157895,
+      "doublings": 2,
+      "per_true_doubling": 1.9198581362063956,
+      "historical_hardware_description": "32core Ryzen;16GiB cgroup;shared/noisy host;exact CPU quota UNKNOWN",
+      "source_commit_binary_elf_seed_sha256_binding": "UNKNOWN;cannot attribute to exact22a rc3",
+      "dispute": "c309bb08b9af unresolved;this arithmetic is not referee ruling"
+    },
+    "roughly_1000x": {
+      "status": "UNBOUND historical diagnosis",
+      "exact_source_workload_hardware_stopwatch": "UNKNOWN",
+      "not_confirmed_by_new_different_host_point": true
+    },
+    "current_vs_paper": {
+      "status": "UNKNOWN; native proof pending; only descriptive ratios allowed later",
+      "controlled_speedup": "UNESTABLISHED; different source/hardware/security/occupancy/stopwatch"
+    }
+  },
+  "source_identities": [
+    {
+      "path": "/home/agent/workspace/repo/crates/mprove/src/protocol3.rs",
+      "bytes": 39208,
+      "sha256": "5f8a21b008176d492bc04918df606a38fd69e63d593f027e846dffcd656bde0a"
+    },
+    {
+      "path": "/home/agent/workspace/repo/crates/mprove/src/pcs.rs",
+      "bytes": 70693,
+      "sha256": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969"
+    },
+    {
+      "path": "/home/agent/workspace/repo/crates/mspartan/src/sparse_outer.rs",
+      "bytes": 82272,
+      "sha256": "5dcdfe2766a424156842b5fb179d4c12c76ac5b2631072381b79ae18ff37fe84"
+    },
+    {
+      "path": "/home/agent/workspace/repo/crates/mprove/src/memwire.rs",
+      "bytes": 88880,
+      "sha256": "4c88e91f2788b6921d488c07030a5bc92f69ea022d445cb961a5500f111456f2"
+    },
+    {
+      "path": "/home/agent/workspace/repo/crates/mprove/src/memstages.rs",
+      "bytes": 130026,
+      "sha256": "b1ebe90fc7c6dbd889ee5c80eb6fff5135efe76842914a509f8c8b56a16f1b00"
+    },
+    {
+      "path": "/home/agent/workspace/repo/crates/mprove/src/c3.rs",
+      "bytes": 108378,
+      "sha256": "9f6bab9556d68b62c3ffaaed9fae413f19563806f98e423ef0750715a54ab1d9"
+    },
+    {
+      "path": "/home/agent/workspace/repo/crates/mprove/src/state_continuity.rs",
+      "bytes": 11827,
+      "sha256": "85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1"
+    },
+    {
+      "path": "/home/agent/workspace/repo/crates/mprove/src/memwire_stages.rs",
+      "bytes": 65241,
+      "sha256": "538bad242571f7fce2cc8c8b54437f5fa0a4bf444b5b9b7d35578f60b3a2baa9"
+    },
+    {
+      "path": "/home/agent/workspace/repo/crates/mprove/src/wire.rs",
+      "bytes": 15786,
+      "sha256": "5aad6cbc3692e9da3aa070a7afa319d380e1f1aab655cbddbfe5eebd4a2c6029"
+    },
+    {
+      "path": "/home/agent/workspace/repo/crates/mprove/src/bin/magnetar-prove.rs",
+      "bytes": 5514,
+      "sha256": "a3a7e55fb1dafe1b07dfce717db5b391a235e6ce2c6476d81d6ba69fb80808b5"
+    },
+    {
+      "path": "/home/agent/workspace/repo/Cargo.toml",
+      "bytes": 733,
+      "sha256": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb"
+    },
+    {
+      "path": "/home/agent/workspace/repo/Cargo.lock",
+      "bytes": 3266,
+      "sha256": "bc936d08ca93be31d8f51a22cbc74108e9bf346d1ddfc562a84985b17a870851"
+    },
+    {
+      "path": "/home/agent/workspace/repo/crates/mpcs/src/params.rs",
+      "bytes": 32520,
+      "sha256": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f"
+    },
+    {
+      "path": "/home/agent/workspace/repo/benches/after-vsouter/stages.csv",
+      "bytes": 7340,
+      "sha256": "d3fa3ccffc1c5c0452798d1c67b697faa73f9aa0aac296e6024e5285095e491c"
+    },
+    {
+      "path": "/home/agent/workspace/repo/benches/after-vsouter/summary.csv",
+      "bytes": 607,
+      "sha256": "90a484bd9b005b014b34cbbe5b7523c5477dc04b7a0b0126e7bef507896ad719"
+    },
+    {
+      "path": "/home/agent/workspace/repo/benches/c3-scale-20261020/table.md",
+      "bytes": 4494,
+      "sha256": "7c3b63dadd0a74c15e5773571933bd5523925a719c6e78522cd147591f3855fa"
+    },
+    {
+      "path": "/home/agent/workspace/repo/CHECK-DISPUTE.md",
+      "bytes": 3687,
+      "sha256": "d79e052cea0cb0bf4cf030ece145ca5b381e40472fed903614ca375835b6110f"
+    },
+    {
+      "path": "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/historical-rc3-Cargo.toml",
+      "bytes": 733,
+      "sha256": "239ed3307cd986710b2d0287c465141e25be415c5017668c3088c377e2afbadb"
+    },
+    {
+      "path": "/home/agent/inputs/sources/magnetar-2026-2423.txt",
+      "bytes": 139274,
+      "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+    }
+  ]
+}

@@ -1,0 +1,1995 @@
+{
+  "baseline_commit": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "files": {
+    "guests/bench-bin/verify-scale.elf": {
+      "path": "/home/agent/workspace/repo/guests/bench-bin/verify-scale.elf",
+      "bytes": 4236,
+      "sha256": "127df0f7fb8b68cdb0f642518044509229709da6d0340812773ed97eb2bc3820"
+    },
+    "guests/bin/binary-search.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/binary-search.elf",
+      "bytes": 8192,
+      "sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec"
+    },
+    "guests/bin/checkfit-loop12.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/checkfit-loop12.elf",
+      "bytes": 8192,
+      "sha256": "1e1d7c93ca87c1dfba23101a6037738c31ebfc0004d48d18157e32068a781e98"
+    },
+    "guests/bin/checkfit-loop14.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/checkfit-loop14.elf",
+      "bytes": 8192,
+      "sha256": "ecea63c8d7816663467643a979f975d4f86d234c75e8d991a956db1e27148991"
+    },
+    "guests/bin/checkfit-maxdata.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/checkfit-maxdata.elf",
+      "bytes": 4212,
+      "sha256": "d94f00110764aa9a9ef8815e472628e5b87429433f679f3c975158eb3dea0986"
+    },
+    "guests/bin/checkfit-memheavy.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/checkfit-memheavy.elf",
+      "bytes": 8192,
+      "sha256": "eb942a910ce69758e500be1641ee47355f16b39ab6ba71becf2fc881c4a16907"
+    },
+    "guests/bin/erc20-mixed-block.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/erc20-mixed-block.elf",
+      "bytes": 8192,
+      "sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff"
+    },
+    "guests/bin/erc20-transfer-from.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/erc20-transfer-from.elf",
+      "bytes": 4720,
+      "sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f"
+    },
+    "guests/bin/erc20-transfer.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/erc20-transfer.elf",
+      "bytes": 4548,
+      "sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59"
+    },
+    "guests/bin/evm-erc20-transfer.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/evm-erc20-transfer.elf",
+      "bytes": 12712,
+      "sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0"
+    },
+    "guests/bin/fibonacci.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/fibonacci.elf",
+      "bytes": 4232,
+      "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219"
+    },
+    "guests/bin/hot-cell-increment.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/hot-cell-increment.elf",
+      "bytes": 4208,
+      "sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb"
+    },
+    "guests/bin/keccak-f1600.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/keccak-f1600.elf",
+      "bytes": 30248,
+      "sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579"
+    },
+    "guests/bin/lz4-decode.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/lz4-decode.elf",
+      "bytes": 8192,
+      "sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a"
+    },
+    "guests/bin/pointer-chase.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/pointer-chase.elf",
+      "bytes": 8192,
+      "sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c"
+    },
+    "guests/bin/radix-sort-u64.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/radix-sort-u64.elf",
+      "bytes": 4368,
+      "sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699"
+    },
+    "guests/bin/sha256-merkle-path.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/sha256-merkle-path.elf",
+      "bytes": 23508,
+      "sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5"
+    },
+    "guests/bin/sha256.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/sha256.elf",
+      "bytes": 19328,
+      "sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8"
+    },
+    "guests/bin/stream-copy.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/stream-copy.elf",
+      "bytes": 8192,
+      "sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9"
+    },
+    "guests/bin/tape-flood-16k.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/tape-flood-16k.elf",
+      "bytes": 8200,
+      "sha256": "429663b462bd807357d2b4f1fecdcc98f6a89c6beaa426a8d100853b4ca513d1"
+    },
+    "guests/bin/tape-flood-64k.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/tape-flood-64k.elf",
+      "bytes": 8200,
+      "sha256": "035f6a933b035e8554ad3082643001d2ba2c5c025d499fdea37d40d5d726e474"
+    },
+    "guests/bin/tape-flood.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/tape-flood.elf",
+      "bytes": 8200,
+      "sha256": "b0d54e7c86d5718decd4e2a0f84032a7aa7fb8781ee89d1f6e8600fc89b2e23a"
+    },
+    "guests/bin/varint-decode.elf": {
+      "path": "/home/agent/workspace/repo/guests/bin/varint-decode.elf",
+      "bytes": 8192,
+      "sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652"
+    },
+    "guests/binary-search.elf": {
+      "path": "/home/agent/workspace/repo/guests/binary-search.elf",
+      "bytes": 8192,
+      "sha256": "5040d2f78b4d9216fe74f2dcff1555386f52ac86cf537d377d9f4197bb97c8ec"
+    },
+    "guests/build.sh": {
+      "path": "/home/agent/workspace/repo/guests/build.sh",
+      "bytes": 2480,
+      "sha256": "7455f7c8ddef93da5b0ffb4c06560c3108b7f20820f275bdadd4812270fd882f"
+    },
+    "guests/committed/fibonacci.elf": {
+      "path": "/home/agent/workspace/repo/guests/committed/fibonacci.elf",
+      "bytes": 4232,
+      "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219"
+    },
+    "guests/committed/hot-cell-increment.elf": {
+      "path": "/home/agent/workspace/repo/guests/committed/hot-cell-increment.elf",
+      "bytes": 4208,
+      "sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb"
+    },
+    "guests/erc20-mixed-block.elf": {
+      "path": "/home/agent/workspace/repo/guests/erc20-mixed-block.elf",
+      "bytes": 8192,
+      "sha256": "bf73e48a43ff26eb49077fdbf6dbe707565a6ae226a16aa2c276040a63db38ff"
+    },
+    "guests/erc20-transfer-from.elf": {
+      "path": "/home/agent/workspace/repo/guests/erc20-transfer-from.elf",
+      "bytes": 4720,
+      "sha256": "1625bbdc7bdc30277ca838e33b73d8acf526d10c50a474a47cd63a5dbd04558f"
+    },
+    "guests/erc20-transfer.elf": {
+      "path": "/home/agent/workspace/repo/guests/erc20-transfer.elf",
+      "bytes": 4548,
+      "sha256": "5c3e67d11bc8511a876b37e0fcd75422c687b25110d00a2f8781df155dab7a59"
+    },
+    "guests/evm-erc20-transfer.elf": {
+      "path": "/home/agent/workspace/repo/guests/evm-erc20-transfer.elf",
+      "bytes": 12712,
+      "sha256": "d5a091ee064639913bc4932924e814a0602754e504272937a194bc71240718d0"
+    },
+    "guests/fibonacci.elf": {
+      "path": "/home/agent/workspace/repo/guests/fibonacci.elf",
+      "bytes": 4232,
+      "sha256": "37cf6794f5c9a210a49362a7aaccaca5972474bfc98d4100453b72f891e65219"
+    },
+    "guests/fresh/fresh-alu-all.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-alu-all.elf",
+      "bytes": 1404,
+      "sha256": "ea3a0817b338a04737aaeb102f46795051dc56fc7d22c9d586b38572029382cd"
+    },
+    "guests/fresh/fresh-ar3.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-ar3.elf",
+      "bytes": 4124,
+      "sha256": "828e2a2d5f5b672c8b7e97ed376c6c05dcf363e63fd66fa6efd7330324e82d7a"
+    },
+    "guests/fresh/fresh-ar4.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-ar4.elf",
+      "bytes": 4140,
+      "sha256": "b9e3e9cf230bfe4c0a08ed1fc23bfc9339c3e67de0b86df0114f5572a66125ee"
+    },
+    "guests/fresh/fresh-ar5.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-ar5.elf",
+      "bytes": 4204,
+      "sha256": "8681dc13c3bb0fed0d77246483ef373d4bdc17e8796770b9eb56c85bca65f31c"
+    },
+    "guests/fresh/fresh-ar6.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-ar6.elf",
+      "bytes": 4268,
+      "sha256": "8c9039d9aedab9bc63cabb6b05e9910b9712b13cc24397e5847ab8281dbe05af"
+    },
+    "guests/fresh/fresh-bigcode-dead.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-bigcode-dead.elf",
+      "bytes": 34392,
+      "sha256": "2826bd44490e8a653843c3df8f7e9af71a0cd14140a8f016b51044199110abba"
+    },
+    "guests/fresh/fresh-bigcode-run.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-bigcode-run.elf",
+      "bytes": 33952,
+      "sha256": "8d85a40953410439bd0500127f6103ed23c948c831756ff3654a4fb30ce24ad8"
+    },
+    "guests/fresh/fresh-bigcode15-dead.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-bigcode15-dead.elf",
+      "bytes": 68392,
+      "sha256": "cc6e9fc1e29fdb434f34a8335a6ddaeb23fa806746960a8c2fee8577799d6485"
+    },
+    "guests/fresh/fresh-branch-cmp.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-branch-cmp.elf",
+      "bytes": 1076,
+      "sha256": "85dcdca566bf83933fda3571025159082154c142863d65dbd43faa3c3945021e"
+    },
+    "guests/fresh/fresh-dataseg-init.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-dataseg-init.elf",
+      "bytes": 928,
+      "sha256": "5cbc0f355d4a001bbcbf2f48ae29b5c4aa0ece03cf14205140de024d8b43385e"
+    },
+    "guests/fresh/fresh-dataseg-multi.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-dataseg-multi.elf",
+      "bytes": 552,
+      "sha256": "c7e970b2ff88041dce7bf5668eed9975c1538a95e85cda27733092207b5e7e35"
+    },
+    "guests/fresh/fresh-ecall-read.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-ecall-read.elf",
+      "bytes": 532,
+      "sha256": "2d15a1576baccae0fba9ac6340d1e3859871579823ae7dd563f0228555b5a02a"
+    },
+    "guests/fresh/fresh-ecall-write.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-ecall-write.elf",
+      "bytes": 736,
+      "sha256": "a3550a7abcbc43a9b8e114501880112121643df2b88508fa1bfd34b2780bbef3"
+    },
+    "guests/fresh/fresh-entry-mid.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-entry-mid.elf",
+      "bytes": 320,
+      "sha256": "4bc6489eff373612d0caef49124fa5a06459eecf0e3e7b5f5e4dee2115fc3740"
+    },
+    "guests/fresh/fresh-halt-4095.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-halt-4095.elf",
+      "bytes": 244,
+      "sha256": "e2dce53f1df8fe5df26cf83bdff48ea8ba328624d57b18c2f4e2a80e4539eb6d"
+    },
+    "guests/fresh/fresh-halt-4096.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-halt-4096.elf",
+      "bytes": 248,
+      "sha256": "a6bfbd818d12bf77723e252bf1cf5286c2c2a5488ea6c982ee6503a89209de5e"
+    },
+    "guests/fresh/fresh-halt-8200.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-halt-8200.elf",
+      "bytes": 248,
+      "sha256": "2e0673b1d29e5c52c0ae5e2f9fe23cbfef2b1c18de68cc2dd60d4f6660ebb3e4"
+    },
+    "guests/fresh/fresh-halt-tiny.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-halt-tiny.elf",
+      "bytes": 188,
+      "sha256": "105718fd5171b0924cab51132d7c62c6b5f65311ca4e6904d00280e50deda49c"
+    },
+    "guests/fresh/fresh-jump-chain.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-jump-chain.elf",
+      "bytes": 284,
+      "sha256": "64ad4ec0b56fc6faa0bd6112f54faf193bfcff3972c272449c58f70350c37752"
+    },
+    "guests/fresh/fresh-loadkinds.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-loadkinds.elf",
+      "bytes": 952,
+      "sha256": "7b1c0474472608484b5857a967dad299a59f19f1888093878d2038f1e63452b8"
+    },
+    "guests/fresh/fresh-lui-auipc.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-lui-auipc.elf",
+      "bytes": 276,
+      "sha256": "4f80e3c2d32a5300ee59b39dffcc16ccdc780af3bfbbf570d3e4dcb939277309"
+    },
+    "guests/fresh/fresh-mem-bss.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-mem-bss.elf",
+      "bytes": 344,
+      "sha256": "8ab8cbecbfd914934830780b5869d56ea5c2ce558cc1fa5996e6e8b4dc361cb9"
+    },
+    "guests/fresh/fresh-rc-dataseg.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-rc-dataseg.elf",
+      "bytes": 8512,
+      "sha256": "e0b4fe07259c0beb32215dd28846e5499fe14cb4ba9d226fbe327dfd57174023"
+    },
+    "guests/fresh/fresh-rc-input.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-rc-input.elf",
+      "bytes": 4852,
+      "sha256": "b9119f151f3e59406f898dda9e2de890b58373982654ba04bf35fa4bb9f8b451"
+    },
+    "guests/fresh/fresh-rc-loopmem.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-rc-loopmem.elf",
+      "bytes": 12288,
+      "sha256": "aa88ad43681a874cbc61303eaf5e4a14708512ec6dc7b3664c66f54a56bbbcf6"
+    },
+    "guests/fresh/fresh-rc-mixed.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-rc-mixed.elf",
+      "bytes": 5840,
+      "sha256": "b324e46a20d184bc8afeb468da43b2f5b96caafaf309fcf522a284ce95a6995e"
+    },
+    "guests/fresh/fresh-shift-imm.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-shift-imm.elf",
+      "bytes": 704,
+      "sha256": "4aab8ae88a02debfbf249d500ddbae8d327eea337ce0943a47df12012b83596f"
+    },
+    "guests/fresh/fresh-shift-reg.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-shift-reg.elf",
+      "bytes": 1996,
+      "sha256": "be0df66322e5e85eebb5e723b8b160d15b3daaaf5864e32c3a191e8ec41071aa"
+    },
+    "guests/fresh/fresh-store-roundtrip.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-store-roundtrip.elf",
+      "bytes": 472,
+      "sha256": "15617abf8c0c7899d059f0caa8aaa63f77ec8bf971d3462890748c294a77a61a"
+    },
+    "guests/fresh/fresh-tiny3-exit.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-tiny3-exit.elf",
+      "bytes": 4116,
+      "sha256": "db4f32af980f358d6ffd1dd3dbba82b61cf9f892bbcc8046d9b6aeca23ef88d4"
+    },
+    "guests/fresh/fresh-tiny4-shift.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-tiny4-shift.elf",
+      "bytes": 4152,
+      "sha256": "bb5bcab9d22d4a7f981e15f628ae5b7972de8260d64fed5695ba82e958d747e6"
+    },
+    "guests/fresh/fresh-tiny5-seedcmp.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-tiny5-seedcmp.elf",
+      "bytes": 4204,
+      "sha256": "26a3bf3abb33c69ae3ccca23d7961f7e5b9d9fbf303842854e81f9872bf73edb"
+    },
+    "guests/fresh/fresh-xseg-gaps.elf": {
+      "path": "/home/agent/workspace/repo/guests/fresh/fresh-xseg-gaps.elf",
+      "bytes": 360,
+      "sha256": "ce2ec89cd94fee5a1055fec247d88693b5600acf55f7ca27941fac2b19e5fda6"
+    },
+    "guests/hot-cell-increment.elf": {
+      "path": "/home/agent/workspace/repo/guests/hot-cell-increment.elf",
+      "bytes": 4208,
+      "sha256": "5f1798e05db3fb840c8146321b7a0f0f421abdca4e394d052d6c14faa382bebb"
+    },
+    "guests/keccak-f1600.elf": {
+      "path": "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+      "bytes": 30248,
+      "sha256": "d415e3f0488fc19d2c927fb96f4fe6aea11a3f0d7ec2e69562ff9f66f2ecd579"
+    },
+    "guests/link.ld": {
+      "path": "/home/agent/workspace/repo/guests/link.ld",
+      "bytes": 926,
+      "sha256": "f577e287c72365cd6347bf35b0bef2333e7feda3b09c7f142368bb624044cae7"
+    },
+    "guests/lz4-decode.elf": {
+      "path": "/home/agent/workspace/repo/guests/lz4-decode.elf",
+      "bytes": 8192,
+      "sha256": "b3fd12ad4f6d96d83790660e9131135fcc8984c48e168930485492c765effb6a"
+    },
+    "guests/pointer-chase.elf": {
+      "path": "/home/agent/workspace/repo/guests/pointer-chase.elf",
+      "bytes": 8192,
+      "sha256": "d6453190e6f4cd1d9abf7539c2413063fa25163ba9165e76ba7940dedd05d90c"
+    },
+    "guests/radix-sort-u64.elf": {
+      "path": "/home/agent/workspace/repo/guests/radix-sort-u64.elf",
+      "bytes": 4368,
+      "sha256": "a909638b1256a00bf4cf0a76ea6e82b7f40b22463d81405c3e80584685693699"
+    },
+    "guests/repro/gen.py": {
+      "path": "/home/agent/workspace/repo/guests/repro/gen.py",
+      "bytes": 2042,
+      "sha256": "7360de470ed012f7bad6b2d24d77a71856fc55b19933cc993876c238dfe66823"
+    },
+    "guests/repro/pad-entry.elf": {
+      "path": "/home/agent/workspace/repo/guests/repro/pad-entry.elf",
+      "bytes": 120,
+      "sha256": "093ad59acd5c7888a653485bf7932372eccaf1ae2671a117bd4788641a73ead3"
+    },
+    "guests/repro/pad-jump.elf": {
+      "path": "/home/agent/workspace/repo/guests/repro/pad-jump.elf",
+      "bytes": 124,
+      "sha256": "789448476bf9da1cb608162edd0dd19120f71ba7f2d2777d2eec54e0f2e6e470"
+    },
+    "guests/repro/seed.bin": {
+      "path": "/home/agent/workspace/repo/guests/repro/seed.bin",
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "guests/repro/seed.hex.txt": {
+      "path": "/home/agent/workspace/repo/guests/repro/seed.hex.txt",
+      "bytes": 64,
+      "sha256": "ffe8f8e7a3b232deae73428ac14a8a9766a13f162d0a16bd7077aa49d1f97e4e"
+    },
+    "guests/scale/bin/branchy-scale.e12.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/branchy-scale.e12.elf",
+      "bytes": 8192,
+      "sha256": "2b5284eaf008d600a01456f87018b6da38ef7c21517e1fba59502522c352c995"
+    },
+    "guests/scale/bin/branchy-scale.e12.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/branchy-scale.e12.raw.elf",
+      "bytes": 9096,
+      "sha256": "7ef557dc6bb945072c11e2e952a88ec93a4c30e4e9f00445392b23d305e7b8af"
+    },
+    "guests/scale/bin/branchy-scale.e14.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/branchy-scale.e14.elf",
+      "bytes": 8192,
+      "sha256": "8886cc2bbbae609f4f465ae8f8ae873af1db84c6a304e9cc3bfb9b9b51154e8e"
+    },
+    "guests/scale/bin/branchy-scale.e14.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/branchy-scale.e14.raw.elf",
+      "bytes": 9096,
+      "sha256": "0e4b0c471cd3409f0443b2060b97bf393be55c5340cca55c690427013e0e139c"
+    },
+    "guests/scale/bin/branchy-scale.e16.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/branchy-scale.e16.elf",
+      "bytes": 8192,
+      "sha256": "09cef0d99d51c00e33fd5bbf1331c6e5cbbad50376522f52d6b6768c83b43869"
+    },
+    "guests/scale/bin/branchy-scale.e16.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/branchy-scale.e16.raw.elf",
+      "bytes": 9096,
+      "sha256": "68ebd291c192dcf2017607f74dc9001b38434878edceae207f30a23b9a594706"
+    },
+    "guests/scale/bin/branchy-scale.e18.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/branchy-scale.e18.elf",
+      "bytes": 8192,
+      "sha256": "e561a23661ceb7881a56e33e9a3a8b8c78dca03e6fa36507dbb709718c680e25"
+    },
+    "guests/scale/bin/branchy-scale.e18.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/branchy-scale.e18.raw.elf",
+      "bytes": 9096,
+      "sha256": "dc742b5f1511fba7acde77523d44f5d6ff19e17e28387e5191f839590f5f71e1"
+    },
+    "guests/scale/bin/branchy-scale.e20.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/branchy-scale.e20.elf",
+      "bytes": 8192,
+      "sha256": "991b32348c3a876a906d262ab65d04ee55979a276a5ed160f0c0286fd2442dfb"
+    },
+    "guests/scale/bin/branchy-scale.e20.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/branchy-scale.e20.raw.elf",
+      "bytes": 9096,
+      "sha256": "f78fa90e766b353bfd69ed5d8c3766fd9c0d2ac0f98135611726865df05e9ebb"
+    },
+    "guests/scale/bin/fibonacci-scale.e12.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+      "bytes": 4224,
+      "sha256": "3d3727e60154b38aaa11100f93490174b7a432b75428041c3be1a75db225621d"
+    },
+    "guests/scale/bin/fibonacci-scale.e12.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.raw.elf",
+      "bytes": 4880,
+      "sha256": "a63f4c24403e76a8d08214b7ab9582b155bea8996f309c4f08e0135030cc075a"
+    },
+    "guests/scale/bin/fibonacci-scale.e14.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e14.elf",
+      "bytes": 4228,
+      "sha256": "64b98d0dd074382962e0c5fab3e291bbb0fb8a4ea50340d42bcc3aa4d2a50e02"
+    },
+    "guests/scale/bin/fibonacci-scale.e14.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e14.raw.elf",
+      "bytes": 4888,
+      "sha256": "0a4ffde3e973cec9d6a39c2972f29c0ad355c3dcb633c4b70adcfeba871635d7"
+    },
+    "guests/scale/bin/fibonacci-scale.e16.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e16.elf",
+      "bytes": 4228,
+      "sha256": "186a1deb7794876582f7586e2579e50138f38af2c6a3b4b81de72a9ba7178165"
+    },
+    "guests/scale/bin/fibonacci-scale.e16.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e16.raw.elf",
+      "bytes": 4888,
+      "sha256": "a150e2dc2740c2ff804551715d44e9381a12addb272457ab89a5138d9f5da72e"
+    },
+    "guests/scale/bin/fibonacci-scale.e17.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e17.elf",
+      "bytes": 4228,
+      "sha256": "0bd995852155e187e3ff75aeffae38d4ea8a9b3a9e28c6e22c1e69cdbccfac53"
+    },
+    "guests/scale/bin/fibonacci-scale.e17.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e17.raw.elf",
+      "bytes": 4888,
+      "sha256": "22900afe1c1fb3a57d18f709112a1645ac07c49a5d9bb7ca5d33f8b7852c2fb8"
+    },
+    "guests/scale/bin/fibonacci-scale.e18.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e18.elf",
+      "bytes": 4228,
+      "sha256": "94da02fbc8ec88584288297ff5441b58d87d1973a4facf85e1fc33f0e4c31fea"
+    },
+    "guests/scale/bin/fibonacci-scale.e18.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e18.raw.elf",
+      "bytes": 4888,
+      "sha256": "e280ae846d4424885a93982f3c15dcdd7fb8afabb8a2aa774f7f208662cacedd"
+    },
+    "guests/scale/bin/fibonacci-scale.e19.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e19.elf",
+      "bytes": 4228,
+      "sha256": "fa279b283b38bf0be8467a480b893598960d90d23b1e5b42637e4e049d083e08"
+    },
+    "guests/scale/bin/fibonacci-scale.e19.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e19.raw.elf",
+      "bytes": 4888,
+      "sha256": "405f86a071d76929cc98eddd5bf93509da1d2b5a238c2236ad0bd8d181db20b3"
+    },
+    "guests/scale/bin/fibonacci-scale.e20.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+      "bytes": 4228,
+      "sha256": "a69fac2dd6cc0b9afe9d6d70dce7931f7ccad2f6e97852b6286ba3b46ee0ce66"
+    },
+    "guests/scale/bin/fibonacci-scale.e20.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.raw.elf",
+      "bytes": 4888,
+      "sha256": "4dd00b78f45f6f1c9efcbad26d74357bcc57107db093c77260c10fba3a4579bc"
+    },
+    "guests/scale/bin/fibonacci-scale.e21.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e21.elf",
+      "bytes": 4228,
+      "sha256": "b28ffc3b8bdb082fbd6bc89923abf40ba7db71f08487ebf5f272c83390cc99f4"
+    },
+    "guests/scale/bin/fibonacci-scale.e21.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e21.raw.elf",
+      "bytes": 4888,
+      "sha256": "f0c173839cf089f5662cb2f11375e9f15c88fd567a41f895a43f12d6e91d486f"
+    },
+    "guests/scale/bin/fibonacci-scale.e22.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e22.elf",
+      "bytes": 4228,
+      "sha256": "49652de6e445d49a3c6811c0be71c6b0f94e599d1bcd6575c841299574da67ac"
+    },
+    "guests/scale/bin/fibonacci-scale.e22.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e22.raw.elf",
+      "bytes": 4888,
+      "sha256": "e8fb57347e17150eaf0df7c07c55199a037bc9a63be08369509cf2d3623d6104"
+    },
+    "guests/scale/bin/keccak-f1600-scale.e20.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/keccak-f1600-scale.e20.elf",
+      "bytes": 30064,
+      "sha256": "383f6bfff15ec84140054864cdd54a2182e2e691e5130edd994aa03e4524aa93"
+    },
+    "guests/scale/bin/keccak-f1600-scale.e20.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/keccak-f1600-scale.e20.raw.elf",
+      "bytes": 30872,
+      "sha256": "5601f4293f6b432dfc851cf236df8f52cac4ece4ef3fac1372fdf618ab1ae357"
+    },
+    "guests/scale/bin/keccak-f1600-scale.e21.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/keccak-f1600-scale.e21.elf",
+      "bytes": 30064,
+      "sha256": "e4085dc5817b1af06f88e74a0604b0a5b68b51af9ed8af07fcf4c619071c172f"
+    },
+    "guests/scale/bin/keccak-f1600-scale.e21.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/keccak-f1600-scale.e21.raw.elf",
+      "bytes": 30872,
+      "sha256": "a8bc81ecf6b05aa559133d0212aef647485337872e18ca80b97112afb9b91d3f"
+    },
+    "guests/scale/bin/keccak-f1600-scale.e22.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/keccak-f1600-scale.e22.elf",
+      "bytes": 30064,
+      "sha256": "d43f71c23333f7d250ec22a0d3219d24c65c62698dac2d73e2de2889213db62f"
+    },
+    "guests/scale/bin/keccak-f1600-scale.e22.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/keccak-f1600-scale.e22.raw.elf",
+      "bytes": 30872,
+      "sha256": "2179ca35c114621f1e19f37f458afa557f7ad556a7d50c24599627264f54979d"
+    },
+    "guests/scale/bin/memrotate-scale.e12.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/memrotate-scale.e12.elf",
+      "bytes": 8192,
+      "sha256": "222a511ebd95bf33f85c2f32aa8d8ec92c62139a45c3d3f26af76929e4554273"
+    },
+    "guests/scale/bin/memrotate-scale.e12.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/memrotate-scale.e12.raw.elf",
+      "bytes": 9032,
+      "sha256": "c8d7a6f657f40a961b82c73f943081ca77b62b79c3c04b82e0516a4396364cb8"
+    },
+    "guests/scale/bin/memrotate-scale.e14.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/memrotate-scale.e14.elf",
+      "bytes": 8192,
+      "sha256": "ea8fa62bd897e1466ba384fca8e103ad16a05378debc87e054975951eced3606"
+    },
+    "guests/scale/bin/memrotate-scale.e14.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/memrotate-scale.e14.raw.elf",
+      "bytes": 9032,
+      "sha256": "c74cefb94b757f25e276f6559e5902d69d9b122a19eea7241446276dd21409d4"
+    },
+    "guests/scale/bin/memrotate-scale.e16.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/memrotate-scale.e16.elf",
+      "bytes": 8192,
+      "sha256": "d43167dc8bb2e53d55d0ed84d334c4650115d512a11cd5b08ff50c87b40878ed"
+    },
+    "guests/scale/bin/memrotate-scale.e16.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/memrotate-scale.e16.raw.elf",
+      "bytes": 9032,
+      "sha256": "a235ba1e7479c631f8aa0877f05b7241567334fda5ec6f528a22d51224ca3ec1"
+    },
+    "guests/scale/bin/memrotate-scale.e18.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/memrotate-scale.e18.elf",
+      "bytes": 8192,
+      "sha256": "dda6c128b7c2db35f28f4c2bb35d07a9712d185cea90ba13c0e4fdd9f62849ad"
+    },
+    "guests/scale/bin/memrotate-scale.e18.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/memrotate-scale.e18.raw.elf",
+      "bytes": 9032,
+      "sha256": "fc7bb109ae0176ab01375cc3a13cbe27022853f0613ec373147a775639017aae"
+    },
+    "guests/scale/bin/memrotate-scale.e20.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/memrotate-scale.e20.elf",
+      "bytes": 8192,
+      "sha256": "823e5640edfaff7a274f5c9fd6867d08b718ed8e7326a96068ccd66f3646bfe6"
+    },
+    "guests/scale/bin/memrotate-scale.e20.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/memrotate-scale.e20.raw.elf",
+      "bytes": 9032,
+      "sha256": "1746d7597e2918687a464b340248efce12a3a688d821470a1343a87f5c8e2da3"
+    },
+    "guests/scale/bin/sha256-scale.e12.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/sha256-scale.e12.elf",
+      "bytes": 19328,
+      "sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8"
+    },
+    "guests/scale/bin/sha256-scale.e12.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/sha256-scale.e12.raw.elf",
+      "bytes": 19984,
+      "sha256": "9e6a4e8412a3c752a3c90b315d08762584533978d90ed12a709c25207f7ad41c"
+    },
+    "guests/scale/bin/sha256-scale.e16.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/sha256-scale.e16.elf",
+      "bytes": 20172,
+      "sha256": "c44b70a00a406ef5e3645939cb6077e0120f678e8c9d88c5d1151ff58cd40ec7"
+    },
+    "guests/scale/bin/sha256-scale.e16.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/sha256-scale.e16.raw.elf",
+      "bytes": 20832,
+      "sha256": "4c665d8ba6a02b2a129a44b00a2ba0c5aa694b0ce774890da221c244dbd4135e"
+    },
+    "guests/scale/bin/sha256-scale.e17.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/sha256-scale.e17.elf",
+      "bytes": 20172,
+      "sha256": "48b85efa17d0d8ed5b77ccab0cc89842a824f0e98a8baa20111a33fd30956944"
+    },
+    "guests/scale/bin/sha256-scale.e17.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/sha256-scale.e17.raw.elf",
+      "bytes": 20832,
+      "sha256": "6ecbf1f4bd62650367e3276ba8266da7666c245bd0438d74d43d574ce9e79b67"
+    },
+    "guests/scale/bin/sha256-scale.e18.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/sha256-scale.e18.elf",
+      "bytes": 20172,
+      "sha256": "1bc55589a484239c61a035bc53bf7a3595667072f71e6dd135f5bc28c1ef95fc"
+    },
+    "guests/scale/bin/sha256-scale.e18.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/sha256-scale.e18.raw.elf",
+      "bytes": 20832,
+      "sha256": "bcac10c8dbef0629c3f5ffed09f3628b872301a4cfce063401608b179e1a8cd4"
+    },
+    "guests/scale/bin/sha256-scale.e19.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/sha256-scale.e19.elf",
+      "bytes": 20172,
+      "sha256": "b07447c939c16c80ac534aeafd00edad695d337d883a933a2cd02d464035962d"
+    },
+    "guests/scale/bin/sha256-scale.e19.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/sha256-scale.e19.raw.elf",
+      "bytes": 20832,
+      "sha256": "17e623dc7468b05f7e168b41b021a6ffc1c3438da5e7eb06d3240cb991500d4f"
+    },
+    "guests/scale/bin/sha256-scale.e20.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/sha256-scale.e20.elf",
+      "bytes": 20172,
+      "sha256": "cfb9442047ab09cb4cc837fd67344b38fcad43014f010986e81ddc17df43edd7"
+    },
+    "guests/scale/bin/sha256-scale.e20.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/sha256-scale.e20.raw.elf",
+      "bytes": 20832,
+      "sha256": "e32d18d321e58a1e87af4f172bebad39cfd863618739e02c4e7f977f94e1eaf8"
+    },
+    "guests/scale/bin/sha256-scale.e21.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/sha256-scale.e21.elf",
+      "bytes": 20172,
+      "sha256": "18cbf9d7d88f78e139e2180bd9afe8b91b2b8e5a20d38f17f191a0b01a1375d4"
+    },
+    "guests/scale/bin/sha256-scale.e21.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/sha256-scale.e21.raw.elf",
+      "bytes": 20832,
+      "sha256": "bcbceba030893e0994d5bc3a4d058ddec15f5c893b8d3b975b23e3334ae0f61f"
+    },
+    "guests/scale/bin/sha256-scale.e22.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/sha256-scale.e22.elf",
+      "bytes": 20172,
+      "sha256": "dfd7c6e6192db0ffb441eabca9d18f2e09562ebe6a2de23a1305ccdd252d8e34"
+    },
+    "guests/scale/bin/sha256-scale.e22.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/sha256-scale.e22.raw.elf",
+      "bytes": 20832,
+      "sha256": "8b3a9c266fb3ab8ef9cef052aee945280d9b2c4726060d4ace543bccb3a77493"
+    },
+    "guests/scale/bin/stream-copy-scale.e12.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/stream-copy-scale.e12.elf",
+      "bytes": 8192,
+      "sha256": "63b5abc1292a2c78449f7266af7bbb72c483c842892e90b41506b68d53cc20da"
+    },
+    "guests/scale/bin/stream-copy-scale.e12.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/stream-copy-scale.e12.raw.elf",
+      "bytes": 9088,
+      "sha256": "5ff9e935ac1c9bfd64a208f9aba99c970d6edcedc389c71e0fa066cf8335460f"
+    },
+    "guests/scale/bin/stream-copy-scale.e20.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/stream-copy-scale.e20.elf",
+      "bytes": 8192,
+      "sha256": "38260c4506da3bd4796ce00831448f8ee85175ecc1022a53b1fc60989faacc6b"
+    },
+    "guests/scale/bin/stream-copy-scale.e20.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/stream-copy-scale.e20.raw.elf",
+      "bytes": 9088,
+      "sha256": "df43e64580790d3324ecd73c14f0735ee3b877e3f3d8f8d6a30c54c34feb2fe4"
+    },
+    "guests/scale/bin/stream-copy-scale.e21.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/stream-copy-scale.e21.elf",
+      "bytes": 8192,
+      "sha256": "b604b1bd74181a924110f3c7317ddb6451957c700b9bf27b742ee07c1cb60462"
+    },
+    "guests/scale/bin/stream-copy-scale.e21.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/stream-copy-scale.e21.raw.elf",
+      "bytes": 9088,
+      "sha256": "08abf7ed9400dc9ea936ac91401d2afa5ba45975053bd4e8b2f048d2727f88e1"
+    },
+    "guests/scale/bin/stream-copy-scale.e22.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/stream-copy-scale.e22.elf",
+      "bytes": 8192,
+      "sha256": "4a0cd512766f9f9c405f8dfc84538341762d564ffc518464d5f0d3b3d0f46bf9"
+    },
+    "guests/scale/bin/stream-copy-scale.e22.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/stream-copy-scale.e22.raw.elf",
+      "bytes": 9088,
+      "sha256": "28065d8c64b11fb2f12cfa86b309cf06a97805ca15d2b72fc63f7ef5da14ff46"
+    },
+    "guests/scale/bin/tapeflood-scale.e12.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/tapeflood-scale.e12.elf",
+      "bytes": 8208,
+      "sha256": "3e7b79bd19de41f44d24db8824c32a71db27b1e5777e901d6d24acb09e4e1ea4"
+    },
+    "guests/scale/bin/tapeflood-scale.e12.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/tapeflood-scale.e12.raw.elf",
+      "bytes": 8968,
+      "sha256": "64baa577b74931f7a7cfcf4c2983d970570b554ac2dc1473f26e31ce95e528c5"
+    },
+    "guests/scale/bin/tapeflood-scale.e14.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/tapeflood-scale.e14.elf",
+      "bytes": 8208,
+      "sha256": "6183712aad0f701bf1cf12b2e62489961e8ed3826af2a2931d99f68ba4592286"
+    },
+    "guests/scale/bin/tapeflood-scale.e14.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/tapeflood-scale.e14.raw.elf",
+      "bytes": 8968,
+      "sha256": "d53fbf272b72c1c437d0b929e68bd6f668c36919162ecce14388fcde9898ed28"
+    },
+    "guests/scale/bin/tapeflood-scale.e16.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/tapeflood-scale.e16.elf",
+      "bytes": 8208,
+      "sha256": "2b33f99c41d0a230daeb61c4f60e27519b0d8a68ef8089ca73ee1b15c42f7058"
+    },
+    "guests/scale/bin/tapeflood-scale.e16.raw.elf": {
+      "path": "/home/agent/workspace/repo/guests/scale/bin/tapeflood-scale.e16.raw.elf",
+      "bytes": 8968,
+      "sha256": "aa959657837dd459068d9aba3be9ee4b4c3086d4a38c82a954c270d3094982e5"
+    },
+    "guests/scale/build.sh": {
+      "path": "/home/agent/workspace/repo/guests/scale/build.sh",
+      "bytes": 6790,
+      "sha256": "fe04ae3cfc1c05348a134ce442bfd5c5b763b217c393f71d4ea01d34b232bd31"
+    },
+    "guests/scale/calib.csv": {
+      "path": "/home/agent/workspace/repo/guests/scale/calib.csv",
+      "bytes": 2027,
+      "sha256": "a5c8697f093c6dae0089010de6a25c684fcbfdc09cbb361eced70f4eb352c54a"
+    },
+    "guests/scale/src/branchy-scale/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/scale/src/branchy-scale/main.rs",
+      "bytes": 2521,
+      "sha256": "b74eef5de0e02e4e277e93c06ee408f1edcfe77d2b6056b0801eaca8f83ecdc2"
+    },
+    "guests/scale/src/fibonacci-scale/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/scale/src/fibonacci-scale/main.rs",
+      "bytes": 1494,
+      "sha256": "8afba5b60f6b82e415fb62979c56174c60e58f4b3ee2906bbde839aeeea28ca1"
+    },
+    "guests/scale/src/keccak-f1600-scale/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/scale/src/keccak-f1600-scale/main.rs",
+      "bytes": 5646,
+      "sha256": "480817f0d86fb3fc6421044deca3349e599243d51e9286e88ccf4eb382ee36c0"
+    },
+    "guests/scale/src/memrotate-scale/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/scale/src/memrotate-scale/main.rs",
+      "bytes": 2348,
+      "sha256": "b1bb1f1f9fc3f338c473f8c81157d68ebaaf9e2be0e025ab205f773fb2a0f09f"
+    },
+    "guests/scale/src/sha256-scale/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/scale/src/sha256-scale/main.rs",
+      "bytes": 1761,
+      "sha256": "fd3285551c44dffdf620a4e32f9044e39670435b042a11a516f2adb0fcdffe8a"
+    },
+    "guests/scale/src/stream-copy-scale/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/scale/src/stream-copy-scale/main.rs",
+      "bytes": 2120,
+      "sha256": "899e401ee5a03b06b3ad70d1a1b571516ab38066bc5064bcb77fd96658f8c41f"
+    },
+    "guests/scale/src/tapeflood-scale/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/scale/src/tapeflood-scale/main.rs",
+      "bytes": 2183,
+      "sha256": "be3ea796fe15e315429e937bfbeccbc5b5a69bd95db3063c9248fe2a45451715"
+    },
+    "guests/sha256-merkle-path.elf": {
+      "path": "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+      "bytes": 23508,
+      "sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5"
+    },
+    "guests/sha256.elf": {
+      "path": "/home/agent/workspace/repo/guests/sha256.elf",
+      "bytes": 19328,
+      "sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8"
+    },
+    "guests/src/binary-search/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/binary-search/main.rs",
+      "bytes": 1204,
+      "sha256": "5a281bb374774700b8f553549448b1edb98a8f907c7135d5177476fdf0b0b733"
+    },
+    "guests/src/checkfit-loop12/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/checkfit-loop12/main.rs",
+      "bytes": 875,
+      "sha256": "f83cb2a381ddcc94aa27fdeb5129dba7428a0de47eb836e0120eaacf482f5c31"
+    },
+    "guests/src/checkfit-loop14/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/checkfit-loop14/main.rs",
+      "bytes": 977,
+      "sha256": "e91a3c8d2ecd90a5660be9eed30d14d65251384c1d92a8c1940249c1ff3dcc8b"
+    },
+    "guests/src/checkfit-maxdata/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/checkfit-maxdata/main.rs",
+      "bytes": 712,
+      "sha256": "64f667f968bce47d7b8585acd7423c3056414bafa0680433565ade0ca7d40568"
+    },
+    "guests/src/checkfit-memheavy/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/checkfit-memheavy/main.rs",
+      "bytes": 971,
+      "sha256": "e29e52b384aff2d06e8f8239a7536d2be222d681f850ce44aa1c5dd2bf83154f"
+    },
+    "guests/src/common/mod.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/common/mod.rs",
+      "bytes": 11936,
+      "sha256": "23769f91426ecc19097ec2c229e0f4cfe03cd2ed78bd7cbc730c11765c0f704d"
+    },
+    "guests/src/erc20-mixed-block/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/erc20-mixed-block/main.rs",
+      "bytes": 2016,
+      "sha256": "fbc3b57163c7a6d3b2597981eb68cf57ac20c33b4e6d7ef1bdafdc979ab555c8"
+    },
+    "guests/src/erc20-transfer-from/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/erc20-transfer-from/main.rs",
+      "bytes": 1230,
+      "sha256": "0f53b534585c5d58780aed1ba1ce630680eba257b0c4d94404dc19b5af0ab26c"
+    },
+    "guests/src/erc20-transfer/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/erc20-transfer/main.rs",
+      "bytes": 1103,
+      "sha256": "1e465811ee033269663de7d950237e70cbc27ea9c12875d1d17e082e2c935cd9"
+    },
+    "guests/src/evm-erc20-transfer/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/evm-erc20-transfer/main.rs",
+      "bytes": 7634,
+      "sha256": "c3386bdaa48a4c5aec45a2ddca76feffc42d21e04f3ec39ad867fe2db42fc2cb"
+    },
+    "guests/src/fibonacci/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/fibonacci/main.rs",
+      "bytes": 526,
+      "sha256": "5b8d59d8e8a148c1249f2e6d1ba75eb39e0a35e82cbd514c1d1b0f80e5b54bbd"
+    },
+    "guests/src/fresh-ar3/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/fresh-ar3/main.rs",
+      "bytes": 1065,
+      "sha256": "2c1461bf086a60792052f35167b98aa82342dce07e1894b1662abf4072d08c29"
+    },
+    "guests/src/fresh-ar4/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/fresh-ar4/main.rs",
+      "bytes": 1027,
+      "sha256": "900b206536457908d506fa6ece429d667a5be2acc7bc873e19300143fa5462b5"
+    },
+    "guests/src/fresh-ar5/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/fresh-ar5/main.rs",
+      "bytes": 485,
+      "sha256": "6ae927422a403db3544216bb821c09e48e3ed356a3aa3f60db29cc3074bf4c9e"
+    },
+    "guests/src/fresh-ar6/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/fresh-ar6/main.rs",
+      "bytes": 615,
+      "sha256": "fdc6ea685cd0fe4cf17838a1592fe58aff6c702c860850ec9c85f2c97ec9d883"
+    },
+    "guests/src/fresh-rc-dataseg/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/fresh-rc-dataseg/main.rs",
+      "bytes": 2093,
+      "sha256": "b40843a36c648d5d491dcc5c501f3a3dfdb13851fca80e8e84e26e2017860442"
+    },
+    "guests/src/fresh-rc-input/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/fresh-rc-input/main.rs",
+      "bytes": 1488,
+      "sha256": "d39a155d996b77d2c00b7d60e2046889fed71a487916d45ef24c5e258d677596"
+    },
+    "guests/src/fresh-rc-loopmem/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/fresh-rc-loopmem/main.rs",
+      "bytes": 1525,
+      "sha256": "47b5c798cf71a97079bc48b86563b1e04c6587bc219b072a64a374cbdf9ad1fb"
+    },
+    "guests/src/fresh-rc-mixed/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/fresh-rc-mixed/main.rs",
+      "bytes": 1376,
+      "sha256": "04c7e6fc7efb8d831079b93de5c9e011207debea0ac4e9d097f8f8526d37236e"
+    },
+    "guests/src/fresh-tiny3-exit/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/fresh-tiny3-exit/main.rs",
+      "bytes": 202,
+      "sha256": "4c8ce86ba731eebd03a6903222cfc364189901b4a88c29394ab4eaaba35d7ff7"
+    },
+    "guests/src/fresh-tiny4-shift/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/fresh-tiny4-shift/main.rs",
+      "bytes": 285,
+      "sha256": "2bf9717e9db0a28644f0f636896d95a8647a2bba945e1630994b331e37c07743"
+    },
+    "guests/src/fresh-tiny5-seedcmp/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/fresh-tiny5-seedcmp/main.rs",
+      "bytes": 292,
+      "sha256": "dbedf58e05836261aebb3c134c669c127eb80994f6a26868b375721f4c85b083"
+    },
+    "guests/src/hot-cell-increment/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/hot-cell-increment/main.rs",
+      "bytes": 564,
+      "sha256": "539fd507e4986998fa6a965c7653d2669f004256a59651b605e81f4520a6694e"
+    },
+    "guests/src/keccak-f1600/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/keccak-f1600/main.rs",
+      "bytes": 5329,
+      "sha256": "852d4e357efe48e3e2483d93ec22ba33cff4c2d09b32976d5250aecc3bb9dae0"
+    },
+    "guests/src/lz4-decode/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/lz4-decode/main.rs",
+      "bytes": 3124,
+      "sha256": "273e13c651a5f52ab452303fd9e9f4c4f2c6c4c4ce78b8f8f0d7f2b08ffc9a91"
+    },
+    "guests/src/pointer-chase/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/pointer-chase/main.rs",
+      "bytes": 715,
+      "sha256": "91cfb621b95408ecafc47190b9020329cd16092564a476075456871343276284"
+    },
+    "guests/src/probe-regs/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/probe-regs/main.rs",
+      "bytes": 848,
+      "sha256": "633b27adc169e8b08f844f0c5476917e011f6eade0303b1b84dc155178b6f403"
+    },
+    "guests/src/radix-sort-u64/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/radix-sort-u64/main.rs",
+      "bytes": 1186,
+      "sha256": "ad6c0a43aa3e847bb6a025a4e581e47f656290b2efeef18e8f4cf6d7fd9430e3"
+    },
+    "guests/src/sha256-merkle-path/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/sha256-merkle-path/main.rs",
+      "bytes": 1667,
+      "sha256": "04e3c2c39de1c15c4284a5d0cde817a4ed63780f1b4992fd1aee49744054e182"
+    },
+    "guests/src/sha256/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/sha256/main.rs",
+      "bytes": 1040,
+      "sha256": "50431653c4890aaf299905dc5bb9fd7fae33983e82262388ffb87fd79d71d518"
+    },
+    "guests/src/stream-copy/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/stream-copy/main.rs",
+      "bytes": 687,
+      "sha256": "5e1116fec7e24ea22341610faa6e3cb28b581901eaafd19abfa89a681560c3ce"
+    },
+    "guests/src/tape-flood-16k/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/tape-flood-16k/main.rs",
+      "bytes": 880,
+      "sha256": "72e7d6930e9f1ff459b04ad727ee6f39d5e6b2b87727421aa1132b4088c7ecf9"
+    },
+    "guests/src/tape-flood-64k/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/tape-flood-64k/main.rs",
+      "bytes": 1100,
+      "sha256": "e78506a199f10204eba15cd492b0a7a9e07900d45f49c321a98f3c9fc6cfc9bc"
+    },
+    "guests/src/tape-flood/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/tape-flood/main.rs",
+      "bytes": 860,
+      "sha256": "12c62e1057351fa4d72de80ee3f6468b1546830c506b731ced35a9fcb3ed7d06"
+    },
+    "guests/src/varint-decode/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/varint-decode/main.rs",
+      "bytes": 1483,
+      "sha256": "9c7fa208f313ef0fe5d2e9b70b90724a8679b4899e21270292c8edf89a894d8b"
+    },
+    "guests/src/verify-scale/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/src/verify-scale/main.rs",
+      "bytes": 675,
+      "sha256": "51c9952fd6f03ddac110e225f2a2f429b31a7eb4ba8efcb506e0d68eb1e04cee"
+    },
+    "guests/stream-copy.elf": {
+      "path": "/home/agent/workspace/repo/guests/stream-copy.elf",
+      "bytes": 8192,
+      "sha256": "b77a3ce22bc240c8c340c83200ebd821f87852308b8497a7777c99b911cf60b9"
+    },
+    "guests/tape-flood-16k.elf": {
+      "path": "/home/agent/workspace/repo/guests/tape-flood-16k.elf",
+      "bytes": 8200,
+      "sha256": "429663b462bd807357d2b4f1fecdcc98f6a89c6beaa426a8d100853b4ca513d1"
+    },
+    "guests/tape-flood-64k.elf": {
+      "path": "/home/agent/workspace/repo/guests/tape-flood-64k.elf",
+      "bytes": 8200,
+      "sha256": "035f6a933b035e8554ad3082643001d2ba2c5c025d499fdea37d40d5d726e474"
+    },
+    "guests/tape-flood.elf": {
+      "path": "/home/agent/workspace/repo/guests/tape-flood.elf",
+      "bytes": 8200,
+      "sha256": "b0d54e7c86d5718decd4e2a0f84032a7aa7fb8781ee89d1f6e8600fc89b2e23a"
+    },
+    "guests/tests/workloads.rs": {
+      "path": "/home/agent/workspace/repo/guests/tests/workloads.rs",
+      "bytes": 19531,
+      "sha256": "c5df2813f90592f8066f69c57dc40801a1234e9e1da5474c9a81bd8af51f1579"
+    },
+    "guests/tools/fresh_battery.py": {
+      "path": "/home/agent/workspace/repo/guests/tools/fresh_battery.py",
+      "bytes": 42399,
+      "sha256": "f1f81215e76e821f9f2bbe4094121a3e0c5d4fca7979e4a2070600fb962b1af8"
+    },
+    "guests/tools/fresh_battery_run.sh": {
+      "path": "/home/agent/workspace/repo/guests/tools/fresh_battery_run.sh",
+      "bytes": 4530,
+      "sha256": "27280632cec48d7709fa46855f46f15147f432dd6dc7176c25a20bf4d3055531"
+    },
+    "guests/tools/fresh_models.py": {
+      "path": "/home/agent/workspace/repo/guests/tools/fresh_models.py",
+      "bytes": 4974,
+      "sha256": "ec86d373c1620339f36f354524cf620e5a7aa1c079a6ae8ecc93cab8045943f7"
+    },
+    "guests/tools/gen_fresh_battery.sh": {
+      "path": "/home/agent/workspace/repo/guests/tools/gen_fresh_battery.sh",
+      "bytes": 2331,
+      "sha256": "0c6ec0eae6529ceeb54850c411830a352a15f5420e022f4e823d6f2898bcc42d"
+    },
+    "guests/tools/gen_keccak_asm_s4.py": {
+      "path": "/home/agent/workspace/repo/guests/tools/gen_keccak_asm_s4.py",
+      "bytes": 12468,
+      "sha256": "3d10e8e2190742d799640469bbf759eb3e71bcb095691531f3cbfb3d7def12c6"
+    },
+    "guests/tools/gen_small_arom.sh": {
+      "path": "/home/agent/workspace/repo/guests/tools/gen_small_arom.sh",
+      "bytes": 3712,
+      "sha256": "3ffa67416bb11278ce03ce9e258c3243b2d0f1bef6068e57072c2f3abde159f7"
+    },
+    "guests/tools/gen_wide.py": {
+      "path": "/home/agent/workspace/repo/guests/tools/gen_wide.py",
+      "bytes": 51960,
+      "sha256": "b9b2869263b3023e67aa47afee68b5cfe828371c5950bc812a8ef4656a06f2d0"
+    },
+    "guests/tools/normalize/Cargo.toml": {
+      "path": "/home/agent/workspace/repo/guests/tools/normalize/Cargo.toml",
+      "bytes": 444,
+      "sha256": "ab7be14a4cb5e8cd657279e9cd62eb0f63c4545c8f79cb88ad68084122ea72db"
+    },
+    "guests/tools/normalize/src/bin/romreport.rs": {
+      "path": "/home/agent/workspace/repo/guests/tools/normalize/src/bin/romreport.rs",
+      "bytes": 1966,
+      "sha256": "60a08bc3e9c71718fe8c6a34f391c557897c1f8e8dc22e9b3c259597706bafdd"
+    },
+    "guests/tools/normalize/src/bin/rvrun.rs": {
+      "path": "/home/agent/workspace/repo/guests/tools/normalize/src/bin/rvrun.rs",
+      "bytes": 1987,
+      "sha256": "5197af597f8b1ccdd46795762fa74ee6f38f5e2cb1e9d31bdf3273ad59d34418"
+    },
+    "guests/tools/normalize/src/elf.rs": {
+      "path": "/home/agent/workspace/repo/guests/tools/normalize/src/elf.rs",
+      "bytes": 7646,
+      "sha256": "9a2e9aace088073b67f42383b017f6fce4cf594a5cd0a16d7a5513ca42b5413b"
+    },
+    "guests/tools/normalize/src/interp.rs": {
+      "path": "/home/agent/workspace/repo/guests/tools/normalize/src/interp.rs",
+      "bytes": 16745,
+      "sha256": "839fdf9a403c8d008d04b5028e0c1bce3a67a974ed57e0177627ba4fba610f61"
+    },
+    "guests/tools/normalize/src/lib.rs": {
+      "path": "/home/agent/workspace/repo/guests/tools/normalize/src/lib.rs",
+      "bytes": 202,
+      "sha256": "9f5ba002feae29a4d0bb67bba49a7e5ec68903ac0923a749d690692e18a665a1"
+    },
+    "guests/tools/normalize/src/main.rs": {
+      "path": "/home/agent/workspace/repo/guests/tools/normalize/src/main.rs",
+      "bytes": 1207,
+      "sha256": "4c752f56f5aa9e531da0d4e219542bedeb906b9f504110f83ba52714dfd6df30"
+    },
+    "guests/tools/normalize/src/rewrite.rs": {
+      "path": "/home/agent/workspace/repo/guests/tools/normalize/src/rewrite.rs",
+      "bytes": 13262,
+      "sha256": "ed6bd6ce91d49ca45ec43411ad0978e773f7c2cf2f4385216dd4286401e1a0e3"
+    },
+    "guests/tools/normalize/src/rvc.rs": {
+      "path": "/home/agent/workspace/repo/guests/tools/normalize/src/rvc.rs",
+      "bytes": 18363,
+      "sha256": "582ce9d81b3f89b15106e35381041436d094840831584b4b3efe97631430085f"
+    },
+    "guests/tools/normalize/tests/differential.rs": {
+      "path": "/home/agent/workspace/repo/guests/tools/normalize/tests/differential.rs",
+      "bytes": 12673,
+      "sha256": "5702c39a3cc0c44bd13c976e9c2800fd291ee005cc0d88df997ac13c1ccde014"
+    },
+    "guests/tools/normalize/tests/interp_workloads.rs": {
+      "path": "/home/agent/workspace/repo/guests/tools/normalize/tests/interp_workloads.rs",
+      "bytes": 1443,
+      "sha256": "78ee5298cef3f757da60a4b617ba9db597a333653567fc5714b9909f8e5256f2"
+    },
+    "guests/tools/normalize/tests/rvc_vectors.rs": {
+      "path": "/home/agent/workspace/repo/guests/tools/normalize/tests/rvc_vectors.rs",
+      "bytes": 6316,
+      "sha256": "62982ceda55af72ccf16235417dbdfc817d0a6039bbc3d36bedf7c56ca4fce0f"
+    },
+    "guests/tools/normalize/tests/sweep.rs": {
+      "path": "/home/agent/workspace/repo/guests/tools/normalize/tests/sweep.rs",
+      "bytes": 1795,
+      "sha256": "c2c291c08d15fb8b05bc249157a697103b8f6c04f7a03a7fd9021441a9dcd1b3"
+    },
+    "guests/tools/tamper_matrix.sh": {
+      "path": "/home/agent/workspace/repo/guests/tools/tamper_matrix.sh",
+      "bytes": 5038,
+      "sha256": "68d18be3b90333eaaddbde5535e3dffa6008447f8b03229dd315ae7ab623fa4f"
+    },
+    "guests/tools/wide_run.sh": {
+      "path": "/home/agent/workspace/repo/guests/tools/wide_run.sh",
+      "bytes": 7448,
+      "sha256": "87fdf4675a720c569925b535ec9c390b7d4d4ceaad1d616f6b9a53322b680ab0"
+    },
+    "guests/varint-decode.elf": {
+      "path": "/home/agent/workspace/repo/guests/varint-decode.elf",
+      "bytes": 8192,
+      "sha256": "8433947d8a4b30af4d1b289a4d6e8507a7bc4cdd96131969aa4c8643ff737652"
+    },
+    "guests/wide/f-access-alias.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-access-alias.elf",
+      "bytes": 172,
+      "sha256": "07451513e0683d0478ea1a8f723e612e73ec20f6b57bf1d7f4531ceecd05d991"
+    },
+    "guests/wide/f-branch-unaligned.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-branch-unaligned.elf",
+      "bytes": 136,
+      "sha256": "a31106a86ecad370f840fdda194082d9e4aecb6fb81b0f49e7348013e6c1db7e"
+    },
+    "guests/wide/f-decode-bad.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-decode-bad.elf",
+      "bytes": 136,
+      "sha256": "a091af0c1f1dccd34f15cb79dfc4c246a9d0f85e98add8c8dec6ca10247a6d22"
+    },
+    "guests/wide/f-decode-m-ext.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-decode-m-ext.elf",
+      "bytes": 136,
+      "sha256": "322559217c203da41315ec3a0661af508a3ac2f17d92d2b68080fb009ec85429"
+    },
+    "guests/wide/f-ebreak.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-ebreak.elf",
+      "bytes": 136,
+      "sha256": "67cb8343b696627e730137b7784e9f568350253d92fd6d43ae0a2d7bfde49f77"
+    },
+    "guests/wide/f-ecall-a7-0.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-ecall-a7-0.elf",
+      "bytes": 140,
+      "sha256": "9c764821669f791fd8d957165714f04a00550d9943fb87f5879a45419ef60b78"
+    },
+    "guests/wide/f-ecall-a7-4.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-ecall-a7-4.elf",
+      "bytes": 140,
+      "sha256": "ae27d97aee8be7d4c69f05f2debbd94d598d73752069b1c08b378784e8f98242"
+    },
+    "guests/wide/f-ecall-a7-94.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-ecall-a7-94.elf",
+      "bytes": 140,
+      "sha256": "6e52f4d93065a0fbda6785ea4e52b9e63e1cd2f33584b5a5b95ec50beab0faf6"
+    },
+    "guests/wide/f-ecall3-huge.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-ecall3-huge.elf",
+      "bytes": 144,
+      "sha256": "995bd5878f56a873fd2dcc0b12341921742e7a30416e36d866f87f763bf6cc44"
+    },
+    "guests/wide/f-ecall3-len0.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-ecall3-len0.elf",
+      "bytes": 144,
+      "sha256": "0acba68b99f3d9eb00d682143299bf7e1d33c7e3eb36031e252103d9937ed554"
+    },
+    "guests/wide/f-ecall3-len9.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-ecall3-len9.elf",
+      "bytes": 144,
+      "sha256": "869c4d92b26ddc123e51615218e75403dfc0385c881dafe0deec10f12f59657d"
+    },
+    "guests/wide/f-ecall93-nonzero.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-ecall93-nonzero.elf",
+      "bytes": 144,
+      "sha256": "db19e448e699a5b3231808e9369ddb087169d956807138bf4e1a7412aa96c6d1"
+    },
+    "guests/wide/f-entry-outside.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-entry-outside.elf",
+      "bytes": 128,
+      "sha256": "b4ad91017b4f8f302e3d2928d37b5b986bb4f1b8a0f0be0ff7fffd0f111ea12b"
+    },
+    "guests/wide/f-entry-unaligned.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-entry-unaligned.elf",
+      "bytes": 128,
+      "sha256": "4ce3735d65b2cf939bf97ba8262f17fc46f2c25f52cce70be3fe968796b84a6e"
+    },
+    "guests/wide/f-fetch-oob.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-fetch-oob.elf",
+      "bytes": 128,
+      "sha256": "ea7caed4c07b949ad5e8d9f6e32eca363b90261b60ec9411157934dc2d09cc24"
+    },
+    "guests/wide/f-highdata-2^32.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-highdata-2^32.elf",
+      "bytes": 320,
+      "sha256": "52e62a330315941d56189efa21c83acbd318e0e73880170a5927b06b453e2215"
+    },
+    "guests/wide/f-jal-unaligned.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-jal-unaligned.elf",
+      "bytes": 136,
+      "sha256": "376ad3299f8cae551b16cab62326e55bbdfa0f94793369e38ca6933ab37e6e50"
+    },
+    "guests/wide/f-jalr-above-2^32.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-jalr-above-2^32.elf",
+      "bytes": 140,
+      "sha256": "f59cb1c1c30802725ddbf8307a9fa48f0d6f78ce6fcd844bd16b75ffd99b069c"
+    },
+    "guests/wide/f-jalr-unaligned.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-jalr-unaligned.elf",
+      "bytes": 140,
+      "sha256": "c44b121ae8626cb2bb1f0269baa49a4a3edf9052155cc95e1e56e58548bc05a1"
+    },
+    "guests/wide/f-load-straddle-xseg-end.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-load-straddle-xseg-end.elf",
+      "bytes": 136,
+      "sha256": "d44904a8db56fe0e017508aa1bb7bcee9bb05a08b2405cb9e6214e3d68e33844"
+    },
+    "guests/wide/f-mis-ld.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-mis-ld.elf",
+      "bytes": 140,
+      "sha256": "f801450f2e481283cfc2588c913f538b6f065ed10e783e6aa9eb5dcf942d831a"
+    },
+    "guests/wide/f-mis-lh.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-mis-lh.elf",
+      "bytes": 140,
+      "sha256": "c494fe1b09dead9ff42572e95c1788a208f93fa52ab86eff0dca287968648388"
+    },
+    "guests/wide/f-mis-lw.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-mis-lw.elf",
+      "bytes": 140,
+      "sha256": "b89c58d2b7f78946594f5c11b187286080b0af9eaf85866e6abb1c3a5157f5fc"
+    },
+    "guests/wide/f-mis-sd.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-mis-sd.elf",
+      "bytes": 228,
+      "sha256": "8915fcb1fd35a79b838650d03ec33fa95610eceef00c40288621ca6768770d55"
+    },
+    "guests/wide/f-mis-sh.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-mis-sh.elf",
+      "bytes": 228,
+      "sha256": "4c34060e06b93cb92485921f79a62fcacefc52d46a35db6c697a77abd973e05c"
+    },
+    "guests/wide/f-mis-sw.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-mis-sw.elf",
+      "bytes": 228,
+      "sha256": "89165a66668ae5f6aace1d0b6c3408044f95993e893b113d5f940fdb2b8428f8"
+    },
+    "guests/wide/f-pad-entry.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-pad-entry.elf",
+      "bytes": 120,
+      "sha256": "6f9103dc5f5d73d14137e3256509de4a694f8e4a6674579e8cbe2af38d73428d"
+    },
+    "guests/wide/f-pad-jump.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-pad-jump.elf",
+      "bytes": 124,
+      "sha256": "ba104667bb686c1615e967ea2ef85538c8fa9104303190a84fcb7c4184016a7c"
+    },
+    "guests/wide/f-store-cell0.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-store-cell0.elf",
+      "bytes": 160,
+      "sha256": "287949cf47b7404e9a440c710984f2ce89419ec1f83d703bde2e68bca5e66de6"
+    },
+    "guests/wide/f-store-x-cross.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-store-x-cross.elf",
+      "bytes": 276,
+      "sha256": "90e46ad3c599b9b8efa5f9a1928a6482b8e78437459d0f7260abac08b0468f5a"
+    },
+    "guests/wide/f-store-x.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/f-store-x.elf",
+      "bytes": 140,
+      "sha256": "15eb1f2a87d5de7f12356cbb4f48f9625b57d3f0e7ca4caf0e8e3b37e0b2b949"
+    },
+    "guests/wide/w-access-high.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-access-high.elf",
+      "bytes": 292,
+      "sha256": "a19c367f196c1ab33751474691fa2e3ed1a891071005d1b9ae2df2590007d358"
+    },
+    "guests/wide/w-arom-0.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-0.elf",
+      "bytes": 272,
+      "sha256": "6ef4f6e16c46b7f064b424f87b009a3b7bf7d7aa267ef3059c85aba09331f810"
+    },
+    "guests/wide/w-arom-1.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-1.elf",
+      "bytes": 276,
+      "sha256": "e80f012f9a58e2156553523101ecf7ab8e53b6bf2ac0f3d0219eb281ed19fef0"
+    },
+    "guests/wide/w-arom-1024.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-1024.elf",
+      "bytes": 4368,
+      "sha256": "52941ef0999fb8aa8c6d9f97cce609fd40a1f164936fbb83357cb9c53d6cbd61"
+    },
+    "guests/wide/w-arom-11.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-11.elf",
+      "bytes": 316,
+      "sha256": "54e247b25ed02c98f7add521f61e4fff3009798d8472ee7deeca230d2b725fd9"
+    },
+    "guests/wide/w-arom-11585.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-11585.elf",
+      "bytes": 46612,
+      "sha256": "e319d30be247bb30b24c2a92c48796772e2bcb23204b92e6af76ac7a73908eaf"
+    },
+    "guests/wide/w-arom-128.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-128.elf",
+      "bytes": 784,
+      "sha256": "5f4318bd4737d51323e16a9ee8d2ce9e3d87fe22dcb4395b9659c316bc90faf6"
+    },
+    "guests/wide/w-arom-1448.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-1448.elf",
+      "bytes": 6064,
+      "sha256": "a4963e6d0d7c877f0dea2093e2173e8a4f81939da2f74fee0db467cd31537c46"
+    },
+    "guests/wide/w-arom-16.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-16.elf",
+      "bytes": 336,
+      "sha256": "a2732601a76d02056f23b280d3f083f47a39fded68fd09753fe08987c59f7223"
+    },
+    "guests/wide/w-arom-16384.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-16384.elf",
+      "bytes": 65808,
+      "sha256": "6682309c473690b912d21cd0292ce60be8374d3ca33f652f6aacf883af83a6fe"
+    },
+    "guests/wide/w-arom-181.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-181.elf",
+      "bytes": 996,
+      "sha256": "e5e8e89cc2491ee84749ad11bb3b01905c001b76b3f8ee1d4ad4d9cce2a36dfc"
+    },
+    "guests/wide/w-arom-2.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-2.elf",
+      "bytes": 280,
+      "sha256": "96d158a158f48461a180d09f98729628975835e34f90d43fb9ed8e5b0044d3b0"
+    },
+    "guests/wide/w-arom-2048.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-2048.elf",
+      "bytes": 8464,
+      "sha256": "06a89b84dd13b039800d396337240051ee831121ae615116b6899e88f4864acd"
+    },
+    "guests/wide/w-arom-22.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-22.elf",
+      "bytes": 360,
+      "sha256": "83fef085517cefcd73a9cd2741dc7591df793b07a84f5cb815f3144f1a2e119d"
+    },
+    "guests/wide/w-arom-23170.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-23170.elf",
+      "bytes": 92952,
+      "sha256": "c964db1e688878aca365887e31c14cccedb8c5af84f6570f88252f5e9e1b1956"
+    },
+    "guests/wide/w-arom-256.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-256.elf",
+      "bytes": 1296,
+      "sha256": "acc250c015505cfc784708d068a9df9e19c8608174fd15568c0fcef83e3c91d6"
+    },
+    "guests/wide/w-arom-2896.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-2896.elf",
+      "bytes": 11856,
+      "sha256": "c53ad504f1b66a0274f54bbb6819293018cd247bea0f208f7b4ff1dca793860e"
+    },
+    "guests/wide/w-arom-3.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-3.elf",
+      "bytes": 284,
+      "sha256": "11aaa9e30b93594229dd2144875342b5f341931aaa3d527a93c2f9258b5b5595"
+    },
+    "guests/wide/w-arom-32.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-32.elf",
+      "bytes": 400,
+      "sha256": "7e8e01981b994649151b5e6bf15ef0285f78870bc0d048ad3b2478b78dab6d46"
+    },
+    "guests/wide/w-arom-32768.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-32768.elf",
+      "bytes": 131344,
+      "sha256": "611eb8275b090818e4c4633f890d2236e010e1b85009c51e0d61252e3db3ef32"
+    },
+    "guests/wide/w-arom-362.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-362.elf",
+      "bytes": 1720,
+      "sha256": "066b9d79d3332d57f58b8d0f417a3e3bd0f6516e4416d87fd601b6e84fa2897d"
+    },
+    "guests/wide/w-arom-4.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-4.elf",
+      "bytes": 288,
+      "sha256": "3efb5c838eddd5472769e9bdb3f5ee2d40a0686f7abcfa04cf666dcc8985fb66"
+    },
+    "guests/wide/w-arom-4096.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-4096.elf",
+      "bytes": 16656,
+      "sha256": "3d1f909769fafbb9bae1b8ca95cd9e92c80f872219bc55694ef3ce0864a3913b"
+    },
+    "guests/wide/w-arom-45.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-45.elf",
+      "bytes": 452,
+      "sha256": "78b5a35339bd5e1e6c2c12441a859f2b8d56c52ad4405c7d1def2f7be27729cc"
+    },
+    "guests/wide/w-arom-512.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-512.elf",
+      "bytes": 2320,
+      "sha256": "196287ab063150ed34cb91e70e47dd33a3fbcf41f0f24d4cbc73f42925524df0"
+    },
+    "guests/wide/w-arom-5793.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-5793.elf",
+      "bytes": 23444,
+      "sha256": "74256615a067c4b8b01e2fb401c9d9528669691ea8ff255be5b22eeaf4a8f1db"
+    },
+    "guests/wide/w-arom-6.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-6.elf",
+      "bytes": 296,
+      "sha256": "ead3be2882816a91734c07723cc9d0d68d7774469b2719a400cb0d6a684dc2e9"
+    },
+    "guests/wide/w-arom-64.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-64.elf",
+      "bytes": 528,
+      "sha256": "869a90410f6a9be460acb64a1d150eefbf4e3e3b9cde898f36e423709bb757f9"
+    },
+    "guests/wide/w-arom-724.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-724.elf",
+      "bytes": 3168,
+      "sha256": "19168db6cf2136588681c9a62ba0135340a23944b1c68d1983eb1604e905d6e1"
+    },
+    "guests/wide/w-arom-8.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-8.elf",
+      "bytes": 304,
+      "sha256": "9219e45621d536e1a49c80e757012e8b851f9952aaa20b5e2c45bbd64ab3ebab"
+    },
+    "guests/wide/w-arom-8192.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-8192.elf",
+      "bytes": 33040,
+      "sha256": "56716067556ae5950bcdbae9adc829a63403852a9c536cd319fbca547c69ea4b"
+    },
+    "guests/wide/w-arom-90.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-90.elf",
+      "bytes": 632,
+      "sha256": "1c3bbdcaf38d2bb14082b47c0f240fe8823ffb27ac7e6c2b925a5c541f8fe957"
+    },
+    "guests/wide/w-arom-min.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-min.elf",
+      "bytes": 128,
+      "sha256": "33066e5ba4821b9b6ee07e93e375e3b7c71f60d9118b047942df4cc554aa1456"
+    },
+    "guests/wide/w-arom-t3.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-t3.elf",
+      "bytes": 132,
+      "sha256": "6c4d61fd12fc3eb9a99530c9931b23f02f411e8923307c2d404867100624c0bc"
+    },
+    "guests/wide/w-arom-t4.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-t4.elf",
+      "bytes": 140,
+      "sha256": "5a93350963e8b9cfdff70c009cc4b9ba7b43e83da1724e60884442d8cc962056"
+    },
+    "guests/wide/w-arom-t5.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-t5.elf",
+      "bytes": 160,
+      "sha256": "415d2f3ba8c3f3e7de936036872f601357280461d891ce90521a7c0623aa0b06"
+    },
+    "guests/wide/w-arom-t6.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-arom-t6.elf",
+      "bytes": 204,
+      "sha256": "24933138ca543e76f7f4f982e7a187a14b5df376c64a4c4a54a3210b348c6fc9"
+    },
+    "guests/wide/w-auipc-sweep.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-auipc-sweep.elf",
+      "bytes": 952,
+      "sha256": "ce42998f5403ef990a63e8e41474a8b6f93524742c1a58b41768f22bd2cb1473"
+    },
+    "guests/wide/w-branch-matrix.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-branch-matrix.elf",
+      "bytes": 2008,
+      "sha256": "6abd1d9bf6b513b3c8319db4f1d0db2e0010c0393418fc4765fd05075860c6e9"
+    },
+    "guests/wide/w-chaos-01.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-01.elf",
+      "bytes": 14428,
+      "sha256": "2717e21b9c4e28d826febdf7ae2362f0d6f85402f53e92429cc31b969047dbf1"
+    },
+    "guests/wide/w-chaos-02.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-02.elf",
+      "bytes": 1916,
+      "sha256": "6a81e1f9b2e2f4a2f86088044e780f942fd8f12627e87dd229c66fc41501e83c"
+    },
+    "guests/wide/w-chaos-03.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-03.elf",
+      "bytes": 1800,
+      "sha256": "29cafa1fdfd819e0fe0f312278229bd89caa7f1bb69c5917d77ce675ad357eb1"
+    },
+    "guests/wide/w-chaos-04.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-04.elf",
+      "bytes": 1244,
+      "sha256": "f63d8049b5034110f13b36fcc708bef9d6a6706de1073840379db703db909501"
+    },
+    "guests/wide/w-chaos-05.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-05.elf",
+      "bytes": 2772,
+      "sha256": "41ef75507832c1da29b15cd9bbf6409e34dc0206eaead91b85e16f4ed2504b86"
+    },
+    "guests/wide/w-chaos-06.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-06.elf",
+      "bytes": 1448,
+      "sha256": "af8eb4569d8e9ecc565d7845843d9420b819cda67614e851fee1dd8d6b6a4957"
+    },
+    "guests/wide/w-chaos-07.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-07.elf",
+      "bytes": 11560,
+      "sha256": "26a2c8fbc6afed489ed92bed2b5eb02c890957b9ce3aa8d149212d885b426493"
+    },
+    "guests/wide/w-chaos-08.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-08.elf",
+      "bytes": 1492,
+      "sha256": "f9c4d49037122eccb55f1a3a83c7bac701e8f1eb5a5ba771363c4907d241cfcd"
+    },
+    "guests/wide/w-chaos-09.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-09.elf",
+      "bytes": 1808,
+      "sha256": "bca84877fb799363f2ca7ea543572b50262a59e3522d5148b9af047e4dea3bf7"
+    },
+    "guests/wide/w-chaos-10.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-10.elf",
+      "bytes": 15420,
+      "sha256": "6d7db90aa738a9706db5d8b03d1cd951268280c4576a75b5f30c4ea811348b79"
+    },
+    "guests/wide/w-chaos-11.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-11.elf",
+      "bytes": 18152,
+      "sha256": "4c4577963f32b53cdcf9c3c3a4b1ad289be0b9685c9910a8f133ab175d9e0d70"
+    },
+    "guests/wide/w-chaos-12.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-12.elf",
+      "bytes": 1340,
+      "sha256": "77b3f9994204324c9015a87b2ad41e3970d00c810fc5b0125d7e1df88a7ebb7e"
+    },
+    "guests/wide/w-chaos-13.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-13.elf",
+      "bytes": 2740,
+      "sha256": "20ecd8b88ab84085f86c43df19d79aeca34a616facb3608fbde52b2996712f06"
+    },
+    "guests/wide/w-chaos-14.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-14.elf",
+      "bytes": 19804,
+      "sha256": "b7f64dec72cf9b6550dbf9ae3f6232b465df0a433ae6d0a147057b1532fb230f"
+    },
+    "guests/wide/w-chaos-15.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-15.elf",
+      "bytes": 3876,
+      "sha256": "6aaef7ce2fdd9afbdbe15fb987935548aac3e1751d0dc6a1bb716165fa27b8d0"
+    },
+    "guests/wide/w-chaos-16.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-16.elf",
+      "bytes": 2764,
+      "sha256": "7eeed4d07b4e5f6c83eee364b17d0c31ef1a48192a028e15007019fd624a4b5b"
+    },
+    "guests/wide/w-chaos-17.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-17.elf",
+      "bytes": 1400,
+      "sha256": "921080bfb3c4ddbc6dff77f5e753fe52158a66594457b7d0b76feb9202659ef2"
+    },
+    "guests/wide/w-chaos-18.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-18.elf",
+      "bytes": 13644,
+      "sha256": "3bbb87b7b965a9a778d00eba16ee492eedfe5be41c603e276add287020e1a12e"
+    },
+    "guests/wide/w-chaos-19.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-19.elf",
+      "bytes": 1216,
+      "sha256": "6428f282689a8d0972ffca127590ac44bc6338c5a2dff7902dcf5e49159be2e8"
+    },
+    "guests/wide/w-chaos-20.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-20.elf",
+      "bytes": 3504,
+      "sha256": "4914c6e6c1bb15ff17169e14738cbfce1b178d9f673793efc6e98137c0a17af7"
+    },
+    "guests/wide/w-chaos-21.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-21.elf",
+      "bytes": 2464,
+      "sha256": "497a0e9f56df3780d1d94cf5edd099ab7eb704267b30e25e760a9d3acc7411ad"
+    },
+    "guests/wide/w-chaos-22.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-22.elf",
+      "bytes": 1840,
+      "sha256": "3aa460c7e22d9a8b40653c9cd8ffaec4497f1a8289c0eacee4862276d8b42ab8"
+    },
+    "guests/wide/w-chaos-23.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-23.elf",
+      "bytes": 1464,
+      "sha256": "ef4b346940319ac7f62ff4957eb3faf03a1987e4bfda01ef9eb93fde52acd999"
+    },
+    "guests/wide/w-chaos-24.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-24.elf",
+      "bytes": 2888,
+      "sha256": "c6af8a091d6b2d2821fcf04e1908a71daabb4989eb171ef801bb00aee86ca244"
+    },
+    "guests/wide/w-chaos-25.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-25.elf",
+      "bytes": 1044,
+      "sha256": "0c20796b9290a3cb75db226b5d3bab8582a71e971dcb5495da7f211b76dad78e"
+    },
+    "guests/wide/w-chaos-26.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-26.elf",
+      "bytes": 12012,
+      "sha256": "3712c6d3b64e58597d532fa36501897aef7229efb698ae62096fcbb1a88292f3"
+    },
+    "guests/wide/w-chaos-27.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-27.elf",
+      "bytes": 1620,
+      "sha256": "df9c118906b15b8db7f6a2becbe216590453bb233fc690ef10d7d0eef380c7ee"
+    },
+    "guests/wide/w-chaos-28.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-28.elf",
+      "bytes": 5184,
+      "sha256": "a41289344ee4c26d676f0c5edbd5a1c3f48cc8d00263219ef858d8b9e1663e77"
+    },
+    "guests/wide/w-chaos-29.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-29.elf",
+      "bytes": 2608,
+      "sha256": "b50c8f4b1e4ecec620de94650dd735282631f229bff1f8b82e58e80d40f2f287"
+    },
+    "guests/wide/w-chaos-30.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-chaos-30.elf",
+      "bytes": 17184,
+      "sha256": "0f3d92539e610d16324b57c04b80700af73361d7d739e3988a88f9f03797ac6f"
+    },
+    "guests/wide/w-ecall-interleave.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-ecall-interleave.elf",
+      "bytes": 884,
+      "sha256": "8cf15d2e7090ef34f4d7342a1d6e43bd2214d5aac948193f8964ac732a0f981a"
+    },
+    "guests/wide/w-ecall2-all.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-ecall2-all.elf",
+      "bytes": 1688,
+      "sha256": "0a3f6594ef5bb0dff41dc2328a9aaf3ae7c86222aff826d8d16530781eb5836a"
+    },
+    "guests/wide/w-ecall3-values.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-ecall3-values.elf",
+      "bytes": 1932,
+      "sha256": "126caa0d3cb07304027fb47cd320f53f2756d8f9399c1ec7bf50ae8c39ee7287"
+    },
+    "guests/wide/w-empty-out-tiny.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-empty-out-tiny.elf",
+      "bytes": 152,
+      "sha256": "064ce78689d2701e36612d264ec2f9bf83befb9807879a7b0f96972d90213a03"
+    },
+    "guests/wide/w-fence-nop.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-fence-nop.elf",
+      "bytes": 1848,
+      "sha256": "c7b5c31d8493dc7c00c7e53efa16f308757228e8f8d24f54b635806ec1672edb"
+    },
+    "guests/wide/w-halt-10.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-10.elf",
+      "bytes": 160,
+      "sha256": "379fee420a9f57384668875f2e39f560c57907fa26ea082d5f169e0781af5ca3"
+    },
+    "guests/wide/w-halt-1023.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-1023.elf",
+      "bytes": 244,
+      "sha256": "be034477e6454a0bd696e1448a1d340a3042b9a83635a39676f32e41c571a5ad"
+    },
+    "guests/wide/w-halt-1024.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-1024.elf",
+      "bytes": 248,
+      "sha256": "e1f68dd7e444b868b533f60c874d28b9031d300158ac17a658b00325c68619b8"
+    },
+    "guests/wide/w-halt-1025.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-1025.elf",
+      "bytes": 252,
+      "sha256": "54dad7d3e751056a76b3d4df787d6178cc866b6800d9e53c219110c282411ea3"
+    },
+    "guests/wide/w-halt-11.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-11.elf",
+      "bytes": 164,
+      "sha256": "961001e80b378198781622b0ef63a956387c74ce686a60c30f86b669e3587aeb"
+    },
+    "guests/wide/w-halt-12.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-12.elf",
+      "bytes": 168,
+      "sha256": "2956577e10a70004ea5c439618889787b88ec7213fe2c51749597490259eec58"
+    },
+    "guests/wide/w-halt-127.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-127.elf",
+      "bytes": 244,
+      "sha256": "ac6db1b5929e4ce2ed1424f4b906a0ea53099cbde821724f0d321563c5515315"
+    },
+    "guests/wide/w-halt-128.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-128.elf",
+      "bytes": 248,
+      "sha256": "ae1049b9bde64f492dedda682d0c7792c143010967989ccdc05901bba214c6b7"
+    },
+    "guests/wide/w-halt-129.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-129.elf",
+      "bytes": 252,
+      "sha256": "258748ae98a1e54b3e581b644647e30bb2c37e2f5663e08745b7b2449f5606f4"
+    },
+    "guests/wide/w-halt-13.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-13.elf",
+      "bytes": 172,
+      "sha256": "402dc53dad30aa023a5ddee5dadce50ad9247f806b76b1c743cc24abef6907b0"
+    },
+    "guests/wide/w-halt-15.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-15.elf",
+      "bytes": 180,
+      "sha256": "a23af82782355eb901868d2abd2b427f392f4739e0128e198c7cb24d22a75750"
+    },
+    "guests/wide/w-halt-1536.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-1536.elf",
+      "bytes": 248,
+      "sha256": "f2ffab5e42afcca69c6fba775bd723cc04a276f89d9dd18d4d44c55fbe49724c"
+    },
+    "guests/wide/w-halt-16.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-16.elf",
+      "bytes": 184,
+      "sha256": "d747f9438e66620112fefc854ba72a46f73e387c970cc449fc57b770210b04b8"
+    },
+    "guests/wide/w-halt-17.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-17.elf",
+      "bytes": 188,
+      "sha256": "d66a910a174b8a03db4f4ba4cbb51cae2f16d905051e20dae96306cf58f11bb5"
+    },
+    "guests/wide/w-halt-192.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-192.elf",
+      "bytes": 248,
+      "sha256": "c156e973a30bd3547a732ebac7843f48e72adb429497937d157f4f823e5d589f"
+    },
+    "guests/wide/w-halt-2.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-2.elf",
+      "bytes": 128,
+      "sha256": "33066e5ba4821b9b6ee07e93e375e3b7c71f60d9118b047942df4cc554aa1456"
+    },
+    "guests/wide/w-halt-20.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-20.elf",
+      "bytes": 200,
+      "sha256": "f88ad7081f069585a83f4fdb55c0c34854c3e01d43de87c23b7b2cf2c261dc2f"
+    },
+    "guests/wide/w-halt-2047.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-2047.elf",
+      "bytes": 244,
+      "sha256": "48ac6d4308de3ce464c0d569b0111f9ba74e3f5215cec37ad0326d30f3e1069d"
+    },
+    "guests/wide/w-halt-2048.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-2048.elf",
+      "bytes": 248,
+      "sha256": "064224582d6bc76fc9f1b6e6eae8e151a5dccdbb259fd1f447be4ddf6eed0a1a"
+    },
+    "guests/wide/w-halt-2049.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-2049.elf",
+      "bytes": 252,
+      "sha256": "5c1dbf6eb9151b3d0f62d840946b528011ba4e8824fb2236fb2b7bf5572ff0b4"
+    },
+    "guests/wide/w-halt-24.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-24.elf",
+      "bytes": 216,
+      "sha256": "cf67fdc8840f385fcd451860b3aa45976c8b9f8045009d348a1a76e8b72e974a"
+    },
+    "guests/wide/w-halt-255.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-255.elf",
+      "bytes": 244,
+      "sha256": "9740eb1ec29ccb6b4bc4e0233caf0a27f00e671be3300a19969d793ec2649a80"
+    },
+    "guests/wide/w-halt-256.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-256.elf",
+      "bytes": 248,
+      "sha256": "bc17f9ef3287949ca2d27e6643ac53237e1fea8077bc4d7755c77d30b76a34cf"
+    },
+    "guests/wide/w-halt-257.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-257.elf",
+      "bytes": 252,
+      "sha256": "5d6232c2e2b62432a470bc44ec65d009a811eef5c8e727c71dddf03fb664281a"
+    },
+    "guests/wide/w-halt-3.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-3.elf",
+      "bytes": 132,
+      "sha256": "6c4d61fd12fc3eb9a99530c9931b23f02f411e8923307c2d404867100624c0bc"
+    },
+    "guests/wide/w-halt-3072.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-3072.elf",
+      "bytes": 248,
+      "sha256": "c76e241090e8aac6aac803efd6cb4bbd408c522e5354f9d71d17853d12841316"
+    },
+    "guests/wide/w-halt-31.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-31.elf",
+      "bytes": 244,
+      "sha256": "2c4bf29cd01e08754b7212c0e273e7363d60a30b15feb4826525e4aba7268d08"
+    },
+    "guests/wide/w-halt-32.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-32.elf",
+      "bytes": 248,
+      "sha256": "04d9307253853f754b5430680444bae414e782ff0473665019b9ab5b34db9a3c"
+    },
+    "guests/wide/w-halt-33.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-33.elf",
+      "bytes": 252,
+      "sha256": "a6a6c9f9621ecb811e1f25c9f8f3ecabba2df93b8103c46a4c545a2e388bfcee"
+    },
+    "guests/wide/w-halt-384.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-384.elf",
+      "bytes": 248,
+      "sha256": "e9f5fffe3788fd50ee6e29bdbc849c2420238c0289a7f7ec21d0c5a4ae1bbc16"
+    },
+    "guests/wide/w-halt-4.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-4.elf",
+      "bytes": 136,
+      "sha256": "e3f8de3a446aa9a535e3527314c26d2afb587ac60a2ddca8b5844753b1de9c41"
+    },
+    "guests/wide/w-halt-4095.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-4095.elf",
+      "bytes": 244,
+      "sha256": "e2dce53f1df8fe5df26cf83bdff48ea8ba328624d57b18c2f4e2a80e4539eb6d"
+    },
+    "guests/wide/w-halt-4096.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-4096.elf",
+      "bytes": 248,
+      "sha256": "a6bfbd818d12bf77723e252bf1cf5286c2c2a5488ea6c982ee6503a89209de5e"
+    },
+    "guests/wide/w-halt-48.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-48.elf",
+      "bytes": 248,
+      "sha256": "3f2f42a479ed7245264aea152829e5385d13c78ab44e3022bfa98542d6ebf790"
+    },
+    "guests/wide/w-halt-5.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-5.elf",
+      "bytes": 140,
+      "sha256": "4c7a5d8ad54801b6d526c2bc7fbed1d2c5bc412263cf9f76f767f78f05e2e664"
+    },
+    "guests/wide/w-halt-511.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-511.elf",
+      "bytes": 244,
+      "sha256": "1991d15fa989a8285561cf05d989602bcf716449271361d2625583a3e7f14b97"
+    },
+    "guests/wide/w-halt-512.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-512.elf",
+      "bytes": 248,
+      "sha256": "73f6d1b90eca929f1accc949d8af393bae598ece1058128682bcd0913a03c2da"
+    },
+    "guests/wide/w-halt-513.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-513.elf",
+      "bytes": 252,
+      "sha256": "6afb0361223854a6fd3b1e2576d00bd3c56bcc0df8e1c1a673fbce986091d44f"
+    },
+    "guests/wide/w-halt-6.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-6.elf",
+      "bytes": 144,
+      "sha256": "73e03410d51af4f35dc515f345d1c89a7af96f001a6a9c2293a64ca53bbdd438"
+    },
+    "guests/wide/w-halt-63.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-63.elf",
+      "bytes": 244,
+      "sha256": "0076613f7ebe24baecbaf2380cd3beab6db39c70f88902bceeb2e599d812ec74"
+    },
+    "guests/wide/w-halt-64.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-64.elf",
+      "bytes": 248,
+      "sha256": "8d60d04e757f537fc30eec7f70b9aa73f6a535cea5412463028fcfb906bdfe6d"
+    },
+    "guests/wide/w-halt-65.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-65.elf",
+      "bytes": 252,
+      "sha256": "42197aeaec34a23376345563aeca46c04f3da2c9e55082653a29a591ba7d4564"
+    },
+    "guests/wide/w-halt-7.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-7.elf",
+      "bytes": 148,
+      "sha256": "8f5755ab90656014aea7481dd82e7258f7a6ccfaa83799e1eea466ca4c2ba29d"
+    },
+    "guests/wide/w-halt-768.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-768.elf",
+      "bytes": 248,
+      "sha256": "83e068b62a0b5aaeecf557cce7f32580528f99cb6f98c2c179a91b26d95bf3f0"
+    },
+    "guests/wide/w-halt-8.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-8.elf",
+      "bytes": 152,
+      "sha256": "ee5520dbb3c5af7b81cb2f5fee4b75c0decba4c4c535135892c89e5266606584"
+    },
+    "guests/wide/w-halt-9.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-9.elf",
+      "bytes": 156,
+      "sha256": "a3a73d29eb6e49cd51c2c874e1f593017a0b096cb089e43020d0087e2964a599"
+    },
+    "guests/wide/w-halt-96.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-halt-96.elf",
+      "bytes": 248,
+      "sha256": "ec5e1b7013f455a4ec3d2e57d901b52ea48a0cda42643534f5f8f1c84c87eb69"
+    },
+    "guests/wide/w-jal-extremes.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-jal-extremes.elf",
+      "bytes": 124340,
+      "sha256": "12b96142da4b7a019aca198f4c3ba915517f47f62d8fac87982f6f97d83b20ed"
+    },
+    "guests/wide/w-layout-4x3d.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-layout-4x3d.elf",
+      "bytes": 784,
+      "sha256": "248064006b7d112275f2628d7a3caf4d397c605ed74baff0cb6e27d5c2c4bd3c"
+    },
+    "guests/wide/w-layout-align-mix.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-layout-align-mix.elf",
+      "bytes": 408,
+      "sha256": "09fb01e38497796d2654166b2e1367438696896ea3f4b546fff871f7c03a1dc6"
+    },
+    "guests/wide/w-layout-bss-only.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-layout-bss-only.elf",
+      "bytes": 432,
+      "sha256": "a8a8d21f405c81c045b9a74ef983b4a2b04457b8ccb7b949a858f8a89f4dd221"
+    },
+    "guests/wide/w-layout-dsegs-many.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-layout-dsegs-many.elf",
+      "bytes": 920,
+      "sha256": "5fafdb5fad6e2aa4d80a944198154755241326479c0cf4d9956d3fa0abda8575"
+    },
+    "guests/wide/w-layout-entry-last.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-layout-entry-last.elf",
+      "bytes": 376,
+      "sha256": "2514720be124e84dc80724eed8af6da9248a6b459779413681670adf5ee9e2c2"
+    },
+    "guests/wide/w-layout-gap-store.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-layout-gap-store.elf",
+      "bytes": 432,
+      "sha256": "21becb06e92dbe91584891f657b99ef330cdc78cd01be2437cbc9dd15be4a7ed"
+    },
+    "guests/wide/w-layout-ptnull.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-layout-ptnull.elf",
+      "bytes": 512,
+      "sha256": "b7d8a0ff6fee0a1c3d9215a66a98b84838fc3356237228abf078b2146a1a8604"
+    },
+    "guests/wide/w-loadsign-256.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-loadsign-256.elf",
+      "bytes": 12096,
+      "sha256": "ca86a022cfc715fdd29b68aba2115c831978dfaaab9e0bf9f53d823aa3cf5043"
+    },
+    "guests/wide/w-lui-sweep.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-lui-sweep.elf",
+      "bytes": 728,
+      "sha256": "9c5f839eb5b02fb2a765caa17a97ad3e17d8279ff8a35aea75e6f744ceafbffb"
+    },
+    "guests/wide/w-mem-edge.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-mem-edge.elf",
+      "bytes": 688,
+      "sha256": "36c6fd98a9f550f41e014facca13b1bc5ddfbda24a11237bc0c1ebf86a0f8fe2"
+    },
+    "guests/wide/w-mem-xrange.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-mem-xrange.elf",
+      "bytes": 372,
+      "sha256": "0b9ff37ac50a9b41e7921c1d3e313c5001c29380a04390edf688ea991e88084d"
+    },
+    "guests/wide/w-odd-vaddr-d.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-odd-vaddr-d.elf",
+      "bytes": 656,
+      "sha256": "94d991bbefb47c7a507dee13ae3b2e29227487b77c06b98062d9ac1924683d79"
+    },
+    "guests/wide/w-op-r-consts.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-op-r-consts.elf",
+      "bytes": 4792,
+      "sha256": "ce67952a3ecc310778d4fc0fdf3954002471a4c8646bf4375bb727a97b1ca8be"
+    },
+    "guests/wide/w-op-r-matrix.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-op-r-matrix.elf",
+      "bytes": 2616,
+      "sha256": "a42f139f1f80d5ac70e1389403e14904c3e8125d309dc48c15d7aabfac95e995"
+    },
+    "guests/wide/w-opimm-consts.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-opimm-consts.elf",
+      "bytes": 5216,
+      "sha256": "dde088f94fd2b7b4085b57afdc5142d2d7ac50d66e128c0531f9531e0d4c82d9"
+    },
+    "guests/wide/w-opimm-sweep.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-opimm-sweep.elf",
+      "bytes": 14864,
+      "sha256": "29a2b8f0c1d16fb5adc3e15cedee0c229d1bc0798f92fe944c4aa51d333c23b5"
+    },
+    "guests/wide/w-shiftimm-32.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-shiftimm-32.elf",
+      "bytes": 9560,
+      "sha256": "bf9e4280328b42f58f28d31a1f395d9495a79a21d6017a593476f82d68cb52cd"
+    },
+    "guests/wide/w-shiftimm-64.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-shiftimm-64.elf",
+      "bytes": 5592,
+      "sha256": "9db66418b8959c245e9de360d4179c53de59c3c19a941069b04429b0ec754416"
+    },
+    "guests/wide/w-shiftreg-sweep.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-shiftreg-sweep.elf",
+      "bytes": 10368,
+      "sha256": "92ae0dfaefc0559171963db545fcdf7324f859cd157df2fd3c4cf4982c8213c1"
+    },
+    "guests/wide/w-store-parity.elf": {
+      "path": "/home/agent/workspace/repo/guests/wide/w-store-parity.elf",
+      "bytes": 1628,
+      "sha256": "d85d179db021afef9adc107810fdcebd26d3542c6c588af0ceec3e61083d6345"
+    }
+  }
+}

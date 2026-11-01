@@ -1,0 +1,108 @@
+[
+  {
+    "original": "calibration-e12/proof.bin",
+    "encoding": "base64",
+    "original_bytes": 537860,
+    "original_sha256": "924206174f8ac9f8bccfde5bb48db8b63b0d3fcabf5486300a037711e2a80384",
+    "parts": [
+      {
+        "path": "frozen-data-chunks/calibration-e12--proof.bin.part0000.b64",
+        "bytes": 48000,
+        "sha256": "893e5b2c3e7fe21673016e8b08cc68527723a70cb37913367e43779ef1dcba72"
+      },
+      {
+        "path": "frozen-data-chunks/calibration-e12--proof.bin.part0001.b64",
+        "bytes": 48000,
+        "sha256": "b6a8cdf8341f281541ce08f914f8bb65193618ffa48bffb4b538541fbfb5dc6f"
+      },
+      {
+        "path": "frozen-data-chunks/calibration-e12--proof.bin.part0002.b64",
+        "bytes": 48000,
+        "sha256": "4e0b6d247673969eec58c041e965eae2fce4bbd7acaf3861fccfaadcb7b42fe0"
+      },
+      {
+        "path": "frozen-data-chunks/calibration-e12--proof.bin.part0003.b64",
+        "bytes": 48000,
+        "sha256": "f1f3373a2e3328b16634f29eecf1d717b900c2ae365effa7dcb79b1ac2d5f666"
+      },
+      {
+        "path": "frozen-data-chunks/calibration-e12--proof.bin.part0004.b64",
+        "bytes": 48000,
+        "sha256": "88c98df37620967b56eff52a05b8f6d6a64b85a7854178e025a3e3663ec1b464"
+      },
+      {
+        "path": "frozen-data-chunks/calibration-e12--proof.bin.part0005.b64",
+        "bytes": 48000,
+        "sha256": "06581fa088f4d395980e24a8e5cb75d1c8ec1ec38982e9a041bfa539bc92a9a9"
+      },
+      {
+        "path": "frozen-data-chunks/calibration-e12--proof.bin.part0006.b64",
+        "bytes": 48000,
+        "sha256": "d26bafb054c5c40db54d19a1f3589b839940e493cff6b74bc56477a7f69c45e0"
+      },
+      {
+        "path": "frozen-data-chunks/calibration-e12--proof.bin.part0007.b64",
+        "bytes": 48000,
+        "sha256": "2202f213fe4c645fc17a1d2b119becd08352904ceec47d96e7b70d3a1334b1ee"
+      },
+      {
+        "path": "frozen-data-chunks/calibration-e12--proof.bin.part0008.b64",
+        "bytes": 48000,
+        "sha256": "4f9a34c4c2aadf16d2c2a7012921d84a645dd3320c48fe3d2ab09c2780d0366f"
+      },
+      {
+        "path": "frozen-data-chunks/calibration-e12--proof.bin.part0009.b64",
+        "bytes": 48000,
+        "sha256": "0404f4717ccb37786903d166b830413ecd4dceb456fd6d76ae90a027e421bfba"
+      },
+      {
+        "path": "frozen-data-chunks/calibration-e12--proof.bin.part0010.b64",
+        "bytes": 48000,
+        "sha256": "73a2ef2fe68f67197fe371e70ee1582724b7688950eb0758d553e615a8841e81"
+      },
+      {
+        "path": "frozen-data-chunks/calibration-e12--proof.bin.part0011.b64",
+        "bytes": 48000,
+        "sha256": "23eed2c7a42e8c5e46ce60c0ecb4887f21ac94afdc00ce3e8371a388556562f9"
+      },
+      {
+        "path": "frozen-data-chunks/calibration-e12--proof.bin.part0012.b64",
+        "bytes": 48000,
+        "sha256": "1454dc52154133bc83f2a8854a1a393c1512b003e158361ebadcea05a023560b"
+      },
+      {
+        "path": "frozen-data-chunks/calibration-e12--proof.bin.part0013.b64",
+        "bytes": 48000,
+        "sha256": "88ab3be21b26c834adc70579d94a34a8ff49f9ef207eefb63aee9a725edc32db"
+      },
+      {
+        "path": "frozen-data-chunks/calibration-e12--proof.bin.part0014.b64",
+        "bytes": 45148,
+        "sha256": "cee781a0a97f4e254eaa197d6cd6ca88b05c16f0140a3b3d62ade018995f7d97"
+      }
+    ]
+  },
+  {
+    "original": "source-sha256.json",
+    "encoding": "gzip+base64",
+    "original_bytes": 347324,
+    "original_sha256": "85fdb7929f3a4340a7847ba4fc95bdeac4b34f1c7a030ed461bb6cc0139c8cde",
+    "parts": [
+      {
+        "path": "frozen-data-chunks/source-sha256.json.part0000.b64",
+        "bytes": 48000,
+        "sha256": "b4369347a6149b07080c32a67d50bd0ff87e63dd5e73e1329f15d80a3dbd7eec"
+      },
+      {
+        "path": "frozen-data-chunks/source-sha256.json.part0001.b64",
+        "bytes": 48000,
+        "sha256": "d5b0529a46a96537faf95e7a26264379773d8dd37efb55082e86f1078c0c9996"
+      },
+      {
+        "path": "frozen-data-chunks/source-sha256.json.part0002.b64",
+        "bytes": 7524,
+        "sha256": "f2672c1e527c1b4123ba6816d25fa6bf02bf1f519f2ef2e297398f07c8d67bf3"
+      }
+    ]
+  }
+]

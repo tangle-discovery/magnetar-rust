@@ -1,0 +1,42 @@
+[
+  {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/bin/magnetar-preprocess",
+    "sha256": "4dda9e66ae932d9647838defe26f8a39c33d2057d7f354846805349b3350e141",
+    "magic": "7f454c46",
+    "class": 2,
+    "encoding": 1,
+    "type": 3,
+    "machine": 62,
+    "frozen_digest_matches": true
+  },
+  {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/bin/magnetar-prove",
+    "sha256": "c43059073679e04165f01579979971dc8d5ec4cb3790f49a4b64c9a2539af662",
+    "magic": "7f454c46",
+    "class": 2,
+    "encoding": 1,
+    "type": 3,
+    "machine": 62,
+    "frozen_digest_matches": true
+  },
+  {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/bin/magnetar-verify",
+    "sha256": "44be340e44f8ca769759f406ff5cd28f82e844705f71dbb3d143e7095f052fcf",
+    "magic": "7f454c46",
+    "class": 2,
+    "encoding": 1,
+    "type": 3,
+    "machine": 62,
+    "frozen_digest_matches": true
+  },
+  {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/bin/trace-receipt",
+    "sha256": "ba8fc9bb3951926d3ee6af92a7d06bcd3b84e0656509e68507c41ba733018c17",
+    "magic": "7f454c46",
+    "class": 2,
+    "encoding": 1,
+    "type": 3,
+    "machine": 62,
+    "frozen_digest_matches": true
+  }
+]

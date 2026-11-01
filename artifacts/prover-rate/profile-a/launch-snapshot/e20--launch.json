@@ -1,0 +1,42 @@
+{
+  "native_argv": [
+    "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/bin/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/input.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/e20/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/e20/public.json"
+  ],
+  "controller_argv": [
+    "/usr/bin/python3",
+    "/home/agent/workspace/repo/benches/prover-profile/native-j.py",
+    "--out",
+    "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/e20/native",
+    "--identity",
+    "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+    "--identity",
+    "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/input.bin",
+    "--",
+    "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/bin/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/input.bin",
+    "--cycles",
+    "1048576",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/e20/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/prover-rate/profile-a/e20/public.json"
+  ],
+  "harness_source": "6e5ec50aa4d02299b94e7d81ef445f4eaf82992e",
+  "baseline_source": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "start_utc": "2026-11-01T02:39:30Z",
+  "operator_stop_only": true,
+  "no_timeout": true
+}
