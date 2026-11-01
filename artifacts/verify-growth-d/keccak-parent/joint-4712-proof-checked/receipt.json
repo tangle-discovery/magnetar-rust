@@ -1,0 +1,124 @@
+{
+  "child_commit": "3a3b3964a1dd11ea4768c8c19d46780cde270091",
+  "proof_source": "72be4a6fb5bce6f192e0b859a038231e8a50ad71",
+  "production_crates_tree": "4d9305f3add6a6067c7bc882bf409329feeb8e73",
+  "parent_verifier_sha256": "46e772952048b16c9f1579a0825da2bb9d3a703afc6c6860f9ef495e11a4cd1b",
+  "child_binary_sha256": {
+    "magnetar-prove": "e9d11594b38e837e94fb81a20f9349bc7896345e7b9204c0c5d0d0503da735ca",
+    "magnetar-verify": "eee48fdd0e05df2c82eda86691f7783dd9d1eae30146dad0109589ab27f58f67",
+    "magnetar-preprocess": "6d1ce3e3f6fe291aa08cec068e62b68a5465af9234f1c63784a25d96cab265bc"
+  },
+  "protocol": "terminal-v4",
+  "seed_hex": "9cdac52bd4e75cc85333d945434e9225035aa09e3d7076dfaf1ae7cd201711c8",
+  "scope": "Parent fresh 1 honest/5 rejection calls with a separately frozen verifier of the same crates tree, in a program-free cwd. No parent timing, kernel read-denial, independent ISA, all-seed equivalence or full-system security claim. Before-proof byte count remains a matched child-reported datum.",
+  "hashes": {
+    "proof.bin": "5c91dd84fe36bc3263c644de07a866407426a2a17896b57fbfc3957aaec4a6bb",
+    "vk.bin": "8f167ee3618e44895b401ba0269b7b9df66d57a237c2b002c1623e09e3a42c47",
+    "public.json": "814d47f5115fc27686f16e4f3cf0f7a1f7cc26db4f779db2ade6e0905879b403",
+    "other.vk": "f32a07bb6c2034a4025282bff26395142724e773f255fbcf2edcc4bdb223b76e"
+  },
+  "calls": [
+    {
+      "label": "honest",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/verifier",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/public.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 54.82 ms ACCEPT\n"
+    },
+    {
+      "label": "modified-proof",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/verifier",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/changed.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 58.83 ms REJECT\nmagnetar-verify: REJECT \u2014 Ligerito eval argument rejected\n"
+    },
+    {
+      "label": "modified-input",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/verifier",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/input.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 6.89 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "label": "modified-output",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/verifier",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/vk.bin",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/output.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 6.93 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+    },
+    {
+      "label": "different-key",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/verifier",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/other.vk",
+        "--cycles",
+        "8192",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "magnetar-verify: REJECT \u2014 public program identity does not match the verifying key\n"
+    },
+    {
+      "label": "different-request-same-trace-bucket",
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/verifier",
+        "--vk",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/vk.bin",
+        "--cycles",
+        "8191",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-proof-checked/public.json"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "[verify-warm] run 1/1 5.82 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 8192; verifier requested 8191\n"
+    }
+  ]
+}

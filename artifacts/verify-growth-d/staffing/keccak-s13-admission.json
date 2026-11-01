@@ -1,0 +1,134 @@
+{
+  "workerId": "magnetar-rust-sandbox-20261101d:s3:s13",
+  "assignmentId": "ordinal:10",
+  "identity": {
+    "profileDigest": "sha256:2b74476a3a23f8f7caccb996573541491a4b79374716354358f7946cf92dc0c5",
+    "taskDigest": "sha256:2ac714787dbd52e59f809299a4154b08d0874382c93473014d31dd82819911a8"
+  },
+  "continuity": "resume",
+  "resume": {
+    "ofWorker": "magnetar-rust-sandbox-20261101d:s3:s9",
+    "sequence": 5
+  },
+  "successorOf": "magnetar-rust-sandbox-20261101d:s3:s9",
+  "status": "acquiring",
+  "live": 3,
+  "queued": 0,
+  "freeSlots": 5,
+  "resourcesFromPath": [
+    {
+      "at": "skills[0]",
+      "path": "skills/research-director/SKILL.md",
+      "byteLength": 17314,
+      "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+    },
+    {
+      "at": "skills[1]",
+      "path": "skills/be-ambitious/SKILL.md",
+      "byteLength": 3085,
+      "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+    },
+    {
+      "at": "skills[2]",
+      "path": "skills/profile-authoring/SKILL.md",
+      "byteLength": 17241,
+      "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+    },
+    {
+      "at": "skills[3]",
+      "path": "skills/reader-quality/SKILL.md",
+      "byteLength": 9311,
+      "sha256": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b"
+    },
+    {
+      "at": "files[0].resource",
+      "path": "inputs/commission.md",
+      "byteLength": 37640,
+      "sha256": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025"
+    },
+    {
+      "at": "files[1].resource",
+      "path": "inputs/previous.md",
+      "byteLength": 3303,
+      "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8"
+    },
+    {
+      "at": "files[2].resource",
+      "path": "inputs/claims.json",
+      "byteLength": 17720,
+      "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5"
+    },
+    {
+      "at": "files[3].resource",
+      "path": "inputs/repository.md",
+      "byteLength": 1583,
+      "sha256": "0fd88dc74d8d8156c4b1c5e1cf0662887fcce7fca0dadae8857d8f92a50bc6d4"
+    },
+    {
+      "at": "files[4].resource",
+      "path": "inputs/profile-examples/codex.json",
+      "byteLength": 1593,
+      "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+    },
+    {
+      "at": "files[5].resource",
+      "path": "inputs/sources/handoff.md",
+      "byteLength": 17921,
+      "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a"
+    },
+    {
+      "at": "files[6].resource",
+      "path": "inputs/sources/v6-battery.md",
+      "byteLength": 5265,
+      "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55"
+    },
+    {
+      "at": "files[7].resource",
+      "path": "inputs/sources/open-blockers.md",
+      "byteLength": 1905,
+      "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f"
+    },
+    {
+      "at": "files[8].resource",
+      "path": "inputs/sources/gaps.json.md",
+      "byteLength": 2955,
+      "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b"
+    },
+    {
+      "at": "files[9].resource",
+      "path": "inputs/sources/provenance.json",
+      "byteLength": 1007,
+      "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1"
+    },
+    {
+      "at": "files[10].resource",
+      "path": "inputs/sources/magnetar-2026-2423.txt",
+      "byteLength": 139274,
+      "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+    },
+    {
+      "at": "files[11].resource",
+      "path": "workspace/repo/review/plan.md",
+      "byteLength": 21022,
+      "sha256": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d"
+    },
+    {
+      "at": "files[12].resource",
+      "path": "workspace/repo/artifacts/verify-growth-d/staffing/keccak-s9-deadline-settlement.json",
+      "byteLength": 4088,
+      "sha256": "7914fe6e11b4eade35e9bd88010c793abffb466b84f647f9be01d68fd2efeeb0"
+    },
+    {
+      "at": "files[13].resource",
+      "path": "workspace/repo/artifacts/verify-growth-d/keccak-parent/s9-final-state.json",
+      "byteLength": 6157,
+      "sha256": "c23c63498a50dfcdfe9384d8ecd4b65c8112ab2789fd4bacf871d899b88e6ee2"
+    },
+    {
+      "at": "files[14].resource",
+      "path": "workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/receipt.json",
+      "byteLength": 40945,
+      "sha256": "7f27e64c22be7ef024f75247ecbbbbd78c2d4be515863e12d9fc77d78f6e94fc"
+    }
+  ]
+}

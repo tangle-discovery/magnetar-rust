@@ -1,0 +1,159 @@
+{
+  "utc": "2026-11-01T15:06:20.021199+00:00",
+  "status": "CHECKED_PARTIAL_NOT_COMPLETE",
+  "lead_checkin": "Finish current step, start nothing new, record all results and submit incomplete; lead chooses continuation. No scientific completion claimed.",
+  "literal": "Keccak retired=4712; strict4096fit=FAIL; universal_feasibility=UNKNOWN",
+  "production_source_commit": "c38a91d9864d995b66b9dfce41add4f6fda1da1b",
+  "checked_evidence_tip_before_this_record": "09ac33bada7344fb48fcadd2f787edcb4bb571af",
+  "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-80972be4243b",
+  "source_sha256": "44ed1944790a7cecab976543c243a4b7634267ac525cd3790a53dac810807215",
+  "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+  "retired_before": 4759,
+  "retired_after": 4712,
+  "gain": 47,
+  "remaining_to4096": 616,
+  "proof_bytes_before": 935480,
+  "proof_bytes_after": 935480,
+  "requested_T": 8192,
+  "before_rows": {
+    "active_retired": 4759,
+    "halted": 3433
+  },
+  "after_rows": {
+    "active_retired": 4712,
+    "halted": 3480
+  },
+  "resources": {
+    "before": {
+      "wall_s": 39.41601536900271,
+      "cpu_s": 58.260917,
+      "peak_rss_kib": 1288824
+    },
+    "after": {
+      "wall_s": 20.701080592989456,
+      "cpu_s": 58.326948,
+      "peak_rss_kib": 1289076
+    },
+    "scope": "Actual single matched measurements, no timing gain or hardware normalization claimed."
+  },
+  "controls": {
+    "all24rounds_all200bytes": "PASS",
+    "source_all_seed": "PASS compositional Boolean ANF with independently arbitrary scratch registers",
+    "direct_QEMU": "PASS18fresh/boundarycases rv64i QEMU10.2.4",
+    "FIPS": "PASS34",
+    "wrong_inverse": "REJECT",
+    "degraded_source_and_output": "REJECT",
+    "offline_locked_release": "PASS",
+    "selfcheck": "14PASS0FAIL0SKIP",
+    "current_binding": "PASS",
+    "native_honest": "PASS",
+    "modified_proof_input_output_key_request": "REJECT",
+    "strict4096_prove": "REJECT no proof/public artifacts",
+    "cold_source_ELF_rebuild": "PASS",
+    "root_QEMU_fixture": "FAIL staleKeccakfixture, retained; unmodified directadapter executedcurrentbytes"
+  },
+  "archives": {
+    "first_native": {
+      "sha256": "05ac2717ce8bc9002d3c4c4c41879bf500b642946336d3e4d947ae3068082145",
+      "parts": 82,
+      "publication": "ALL ACKNOWLEDGED"
+    },
+    "final_native": {
+      "sha256": "37213a177b9715d1a56df43ae033300401c855d2aed4142de4609ebc261f3a14",
+      "parts": 21,
+      "acknowledged": [
+        "04..11",
+        "16..20"
+      ],
+      "pending_recovery_00_03": "knowledge_record#21 running after report_blocked; blocked=false is not acknowledgement",
+      "unknown_12_15": "HTTP502, knowledge_resolve#20 still running; not duplicated"
+    },
+    "model_diagnostics": {
+      "sha256": "4f28233328d04779b6d99379602b3fc1a273889c7a8ae1ee3ae254317d73bcc8",
+      "parts": 3,
+      "publication": "ALL ACKNOWLEDGED"
+    }
+  },
+  "critical_source_code_seed_metrics_pages": "ALL ACKNOWLEDGED via receipts#8/#9/#13; other failedcodebatch#3 recovered under report_blocked",
+  "earlier_inherited_s6_pending_receipts": "Preserved from mounted settlement; actual acknowledgement UNKNOWN in this new node, not polled or repeated",
+  "searches": {
+    "search-frozen.json": {
+      "cells": 6001,
+      "wall_seconds": 318.1827427929966,
+      "cpu_user_seconds": 261.072744,
+      "cpu_system_seconds": 0.270079,
+      "peak_rss_kib": 28112,
+      "best_instructions": 193
+    },
+    "sparse-search.json": {
+      "iterations": 8000,
+      "wall_seconds": 379.8677733099903,
+      "cpu_user_seconds": 351.694838,
+      "cpu_system_seconds": 0.20829199999999998,
+      "peak_rss_kib": 29468,
+      "best_instructions": 298
+    },
+    "sparse-rotated-search.json": {
+      "iterations": 6000,
+      "wall_seconds": 277.43153738003457,
+      "cpu_user_seconds": 257.440585,
+      "cpu_system_seconds": 0.365307,
+      "peak_rss_kib": 29184,
+      "best_instructions": 291
+    },
+    "sparse-calibrated-search.json": {
+      "cells": 12000,
+      "wall_seconds": 398.9762487100088,
+      "cpu_user_seconds": 398.042277,
+      "cpu_system_seconds": 0.12997899999999998,
+      "peak_rss_kib": 41352,
+      "best_instructions": 288
+    },
+    "two-boundaries.json": {
+      "cells": 256,
+      "wall_seconds": 282.7352631940157,
+      "cpu_user_seconds": 281.596101,
+      "cpu_system_seconds": 1.1699,
+      "peak_rss_kib": 237124,
+      "best_instructions": 388
+    },
+    "global-search.json": {
+      "cells": 128,
+      "wall_seconds": 36.833471230987925,
+      "cpu_user_seconds": 36.756895,
+      "cpu_system_seconds": 0.10597899999999999,
+      "peak_rss_kib": 29308,
+      "best_instructions": 4629
+    },
+    "global-wide.json": {
+      "cells": 4096,
+      "wall_seconds": 1118.2445047849906,
+      "cpu_user_seconds": 1112.250986,
+      "cpu_system_seconds": 3.921667,
+      "peak_rss_kib": 34528,
+      "best_instructions": 4629
+    },
+    "nonlinear-bases.json": {
+      "cells": 3105,
+      "wall_seconds": 87.6154363329988,
+      "cpu_user_seconds": 87.629969,
+      "cpu_system_seconds": 0.022997999999999998,
+      "peak_rss_kib": 28608,
+      "best_instructions": 193
+    }
+  },
+  "universal_lower_bound": "ABSENT; no CHECK-DISPUTE",
+  "next_viable_source_route": "Joint nonlinear/rotated-linear co-synthesis allowing auxiliary products outside the25originalchi quadratic forms and alternative packed state layouts. Keep explicit137linear and193emitted-boundary controls, count packing/masking/live registers/spills inside search. Existing one-word-per-lane,121basis,local-rewrite searches are restricted, not universal.",
+  "identity": {
+    "node": "magnetar-rust-sandbox-20261101d:s3:s9",
+    "sandbox": "sandbox-80972be4243b",
+    "native_session": "01a1972e-b31f-7043-b406-9c0cb3adc6d7",
+    "requested": "Codex gpt-6.1-sol/xhigh/subscription with canonical skills",
+    "actual_full_materialization_admission_model_receipt": "UNKNOWN bare sandbox; admission is not workload execution"
+  },
+  "rerun": [
+    "bash",
+    "artifacts/verify-growth-d/keccak/joint-s9/rerun-s9.sh",
+    "artifacts/verify-growth-d/keccak/joint-s9/new-replay"
+  ]
+}

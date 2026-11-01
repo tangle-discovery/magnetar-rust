@@ -1,0 +1,204 @@
+{
+  "profile": {
+    "name": "verify-growth-keccak-d",
+    "description": "Resume retained Keccak4712 context: new auxiliary nonlinear products and packed-state joint co-synthesis, whole-guest strictRV64I count.",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are the verify-growth keccak-d worker: Own faithful strictRV64I Keccak-f1600 guest fitting all24rounds and200outputbytes within4096retired instructions.",
+        "Do the work your spawn task names.",
+        "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens.",
+        "Read and apply mounted canonical research-director, be-ambitious, profile-authoring plus full inputs/commission.md, inputs/previous.md, inputs/claims.json and inputs/plan.md before work. Work in repo/ on the current d configured restricted branch; inherit source3d17c0b and planfcb98c5. Carry canonical skills and exact Codex gpt-6.1-sol/xhigh/subscription to any Runtime depth. One owner per primitive; root owns NI/soundness and prover team profiles. Required regime/parameter gaps gate protocol tuning; faithful guest repairs and diagnostics authorized. Preserve inherited evidence, strict RV64I/4096 request ceiling, independent QEMU/FIPS validation, and true-vs-halted distinction. Root alone monitors; record your own sandbox/native session/materialization identity from available receipt, never poll workers. Record durable partial work and exact blockers early and at30min; deadline is check-in, continue next viable route. Every deliverable leaves only as knowledge_record pages under pages/magnetar-rust-sandbox/, code files as <file>.md single fenced blocks. Commit/push checked steps only configured d refs; report exact SHA. UNKNOWN is the right conclusion for absent receipts or absent rigorous lower bound."
+      ]
+    },
+    "tools": {
+      "web_search": true,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_search": true,
+      "agent_runtime_coordination_knowledge_resolve": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true,
+      "agent_runtime_coordination_read_journal": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "inputs/commission.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/commission.md",
+            "path": "inputs/commission.md"
+          }
+        },
+        {
+          "path": "inputs/previous.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/previous.md",
+            "path": "inputs/previous.md"
+          }
+        },
+        {
+          "path": "inputs/claims.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/claims.json",
+            "path": "inputs/claims.json"
+          }
+        },
+        {
+          "path": "inputs/repository.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/repository.md",
+            "path": "inputs/repository.md"
+          }
+        },
+        {
+          "path": "inputs/profile-examples/codex.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/profile-examples/codex.json",
+            "path": "inputs/profile-examples/codex.json"
+          }
+        },
+        {
+          "path": "inputs/sources/handoff.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/handoff.md",
+            "path": "inputs/sources/handoff.md"
+          }
+        },
+        {
+          "path": "inputs/sources/v6-battery.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/v6-battery.md",
+            "path": "inputs/sources/v6-battery.md"
+          }
+        },
+        {
+          "path": "inputs/sources/open-blockers.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/open-blockers.md",
+            "path": "inputs/sources/open-blockers.md"
+          }
+        },
+        {
+          "path": "inputs/sources/gaps.json.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/gaps.json.md",
+            "path": "inputs/sources/gaps.json.md"
+          }
+        },
+        {
+          "path": "inputs/sources/provenance.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/provenance.json",
+            "path": "inputs/sources/provenance.json"
+          }
+        },
+        {
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/magnetar-2026-2423.txt",
+            "path": "inputs/sources/magnetar-2026-2423.txt"
+          }
+        },
+        {
+          "path": "inputs/plan.md",
+          "resource": {
+            "kind": "inline",
+            "name": "plan.md",
+            "path": "workspace/repo/review/plan.md"
+          }
+        },
+        {
+          "path": "inputs/keccak-s9-deadline-settlement.json",
+          "resource": {
+            "kind": "inline",
+            "name": "keccak-s9-deadline-settlement.json",
+            "path": "workspace/repo/artifacts/verify-growth-d/staffing/keccak-s9-deadline-settlement.json"
+          }
+        },
+        {
+          "path": "inputs/keccak-s9-final-state.json",
+          "resource": {
+            "kind": "inline",
+            "name": "keccak-s9-final-state.json",
+            "path": "workspace/repo/artifacts/verify-growth-d/keccak-parent/s9-final-state.json"
+          }
+        },
+        {
+          "path": "inputs/keccak-parent-4712.json",
+          "resource": {
+            "kind": "inline",
+            "name": "keccak-parent-4712.json",
+            "path": "workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/receipt.json"
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "run": "magnetar-rust-sandbox-20261101d",
+      "authoredFrom": "inputs/profile-examples/codex.json",
+      "reason": "Three independent leaf roles; root alone monitors. Native harness tools left at defaults; Runtime observation/steering/spawn/graph removed from leaves."
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "task": "Resume exact retained s3:s9 context after Runtime deadline settlement with null output. Your checked source/evidence survived: final-state at3a3b3964a1dd11ea4768c8c19d46780cde270091, productionc38a91d9864d995b66b9dfce41add4f6fda1da1b, evidence09ac33bada7344fb48fcadd2f787edcb4bb571af under sandbox-80972be4243b ref. Parent read all those primary records before continuation and independently reproduced4712 retirement/full200-byte frozen-model outputs on8seedcases; strict4096 rejects. Source44ed1944790a7cecab976543c243a4b7634267ac525cd3790a53dac810807215 andELF1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849 are incumbent. Preserve all checked counts/certificates, no cold restart or inherited publication work first.\nNEW source route from your own final-state: joint nonlinear/rotated-linear co-synthesis allowing auxiliary products outside25original chi quadratic forms, or an explicitly costed alternative packed-state layout. Start with137linear/193emitted-boundary calibrations and4712 actualguest. Existing one-word-per-lane/121basis/local-rewrite/global4629 abstract searches are restricted outcomes; do not rerun identical families. Register a tractable first new family, corrupted candidate calibration and full cost with packing/masking,live registers,spills and runtime ABI. Build actual guest source/ELFs whenever a new emitted improvement is predicted. Do not claim abstract4629 as measured4712 replacement. Try inter-round joint subgraphs if they change the product/packing family and keep all dependencies. If family is unprofitable, record exact ledger and continue another viable source route. Target<=4096 remains;616instructiondeficit is open.\nRoot rc5 still fails the unchanged strict4096 Keccak check. Runtime computation must initialize25 little-endian lanes from4seedwords andzeros, apply24 fullKeccakf1600rounds, emit200bytes for arbitrary runtime256bit seed. StrictRV64I, everyinstruction/ecall counted1; do not change ISA/cost/ceiling/floor, precompute seed/output or skip rounds/output. Hypothesis optimization; universal feasibilityUNKNOWN without rigorous universal lower bound. No failed finite search, restricted UNSAT or abstract model yields CHECK-DISPUTE. Only rigorous universal impossibility permits exact committed CHECK-DISPUTE+reproducer; keepworking.\nYour source nativeproof arm is frozen terminal-v4/crates4d9305f3add6a6067c7bc882bf409329feeb8e73; matched935480B before/after remains that exactsource/binary/seed arm. Root has moved to totalPCS terminal-v5 and later sourceb8dc4a934c62acc9bc0d963743b202cfc35027ef/crates84fd04587be3cdffd1c8ca884e6eb4bf879865ba, so no mixed byte/timing ratio. Root owns NI/PCS/codecs/proverprofiles, not your guest counts. Source work can remain on the retained branch; a new proof comparison must bind all source/binary/ELF/seed/params/hardware fields freshly. No protocol/security parameter tuning. SoleKeccakowner; avoid shared SHA or new Merklefiles.\nValidation: exact source/ELF/ISA audit, all-seed ANF/certificate with independently arbitrary scratch registers and broken-source controls if retaining that claim, QEMUcurrentELF fresh/boundary seeds, FIPS34, offline locked release/selfcheck/current-binding. Retain stale fixture failure separately; independent directadapter agreement is not wrapperPASS. For newguest improvements honest plus changedproof/input/output/key/request rejection and strict4096 no-proof behavior with program absent; Landlock denial onlyifactuallyrun. Report matched proof/VK bytes,wall/user+systemCPU/RSS,retired,T/active/halted distinction. Warmup+median3 for verifier timing claims; singlesdiagnostic labelled. No speedup or hardware normalization during concurrent search.\nAll old Knowledge pending calls andHTTP502/mutation locks stay recorded, not retried: root explicitly says no publication retries. Code/evidence alreadyACKed stays; first native82partsACKed andfinal21partspartial availability retained. Do not spend a continuation replaying failed/publication calls, waiting for old read digest or writing behind own pending readers. Commit/push source promptly, code/evidence pages once under pages/magnetar-rust-sandbox/artifacts/verify-growth-d/keccak/auxiliary/; safe CAS pages/magnetar-rust-sandbox/work/verify-growth/keccak-d.md only withactualfreshdigest. Literalexample: Keccak retired=4712; strict4096fit=FAIL; universal_feasibility=UNKNOWN. Fullmountedcommission/previous/claims/plan andcanonicalskills research-director/be-ambitious/profile-authoring/reader-quality apply everydepth; exactCodexgpt-6.1-sol/xhigh/subscription. No descendants/polling; rootalone monitors. Record newSandbox/nativeidentity andRuntime receipt ifavailable, no assumedphysicalcontinuity. At30min durablepartialactualcode/count/attemptledger then continue. Deadline ischeck-in not scientificcompletion; return checkedpartialonlyon actualbudgetbound/explicitleadcheckin, notpublicationtimeout. Ifblocked recordexactcmd/error andnextviablesourcetest. Checkedstepsonlycurrentdrestrictedref, reportexactSHA.",
+  "continuity": "resume",
+  "successorOf": "magnetar-rust-sandbox-20261101d:s3:s9",
+  "label": "Resume Keccak4712 after deadline for auxiliary-product joint synthesis",
+  "budget": {
+    "deadlineMs": 10800000,
+    "maxIterations": 200,
+    "maxTokens": 3000000
+  }
+}

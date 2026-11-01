@@ -1,0 +1,554 @@
+{
+  "incumbent_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "candidate_commit": "c38a91d9864d995b66b9dfce41add4f6fda1da1b",
+  "parent_source": "8c7a0294f84609f54099a8aa1b6f03fe8bf2cd5f",
+  "runner_sha256": "ea6ad5c828ff73ba4ad319ec6e00aa06da7a1fb199bdce5a48dacba15c4e44cb",
+  "model_sha256": "b0790e4331eebd366bdd52dea2467f163f37e291a90ee7401ebbc2dd0e9ac546",
+  "scope": "Parent native existing-ELF finite count/output checks; zero FIPS vector and frozen commission model. No independentISA, universal equivalence, impossibility, proof-byte, or timing conclusion.",
+  "rows": [
+    {
+      "arm": "incumbent",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/incumbent.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0,
+      "stdout": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\n",
+      "stderr": "cycles: 5135\n",
+      "retired": 5135,
+      "expected_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/incumbent.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/incumbent.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0,
+      "stdout": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\n",
+      "stderr": "cycles: 5135\n",
+      "retired": 5135,
+      "expected_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/incumbent.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/incumbent.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0,
+      "stdout": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\n",
+      "stderr": "cycles: 5135\n",
+      "retired": 5135,
+      "expected_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/incumbent.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "543b2faeda7b20ebf7ee307ec566e4f019ae871f209eff562a9dd795f2de0521",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/incumbent.elf",
+        "543b2faeda7b20ebf7ee307ec566e4f019ae871f209eff562a9dd795f2de0521",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0,
+      "stdout": "df7e1b2987ae5c704bdc4199e9ababbcab3743d69e38f35e553a6d71fa63673cf3e00648eb778329783760755a63ea7bc8566f7eaf544dec0ba1abd5d7948cffbaaf47722578bfcefad0cb9e7ae7ce6ce1135723f8039722258741bd6fa7c80ed3f4ef11e08a9c8643116231f4093f0b07a754d681d6af84f9814a221d5210fcd1327a4d4f6a903a9d07f8c16fdf2540aa54fdcf94a663030a2d700d5e739de80e41d790fea89faae495134ae43c9e05e17a2d822da98074e1117fcf46ef24bfc05f387485ae8520\n",
+      "stderr": "cycles: 5135\n",
+      "retired": 5135,
+      "expected_output": "df7e1b2987ae5c704bdc4199e9ababbcab3743d69e38f35e553a6d71fa63673cf3e00648eb778329783760755a63ea7bc8566f7eaf544dec0ba1abd5d7948cffbaaf47722578bfcefad0cb9e7ae7ce6ce1135723f8039722258741bd6fa7c80ed3f4ef11e08a9c8643116231f4093f0b07a754d681d6af84f9814a221d5210fcd1327a4d4f6a903a9d07f8c16fdf2540aa54fdcf94a663030a2d700d5e739de80e41d790fea89faae495134ae43c9e05e17a2d822da98074e1117fcf46ef24bfc05f387485ae8520"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "543b2faeda7b20ebf7ee307ec566e4f019ae871f209eff562a9dd795f2de0521",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/incumbent.elf",
+        "543b2faeda7b20ebf7ee307ec566e4f019ae871f209eff562a9dd795f2de0521",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "df7e1b2987ae5c704bdc4199e9ababbcab3743d69e38f35e553a6d71fa63673cf3e00648eb778329783760755a63ea7bc8566f7eaf544dec0ba1abd5d7948cffbaaf47722578bfcefad0cb9e7ae7ce6ce1135723f8039722258741bd6fa7c80ed3f4ef11e08a9c8643116231f4093f0b07a754d681d6af84f9814a221d5210fcd1327a4d4f6a903a9d07f8c16fdf2540aa54fdcf94a663030a2d700d5e739de80e41d790fea89faae495134ae43c9e05e17a2d822da98074e1117fcf46ef24bfc05f387485ae8520"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "c547c1f60b65f89dbdaade36250a507bbb12d61277cb433e882deef0d0bc1a98",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/incumbent.elf",
+        "c547c1f60b65f89dbdaade36250a507bbb12d61277cb433e882deef0d0bc1a98",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0,
+      "stdout": "e03fe9cb944d22365f11a03be98cee222f52cc0d8b5cccd05ff9f04a7cbe980460eae89a6f8c77f4c7e21f7bb8471abceadf1a97e01bbc54a1457a8a09e1c1f3803f7201e30add1f103da189868caa4040545cc746af738d92ed3202f1a09df3dc15fac8a450405ecd7e0dfaf96dcca0eae708f43f3c82cfbc7a470bf43eb016de6bad435ecd2f66f4cb9fdfb89183135684356da9a1e27b17c6c410407ba8ec41449fb21934c453635026152a37d3466fcb8a9e315839842899020a37a8c176b7eeaafdfc0797f6\n",
+      "stderr": "cycles: 5135\n",
+      "retired": 5135,
+      "expected_output": "e03fe9cb944d22365f11a03be98cee222f52cc0d8b5cccd05ff9f04a7cbe980460eae89a6f8c77f4c7e21f7bb8471abceadf1a97e01bbc54a1457a8a09e1c1f3803f7201e30add1f103da189868caa4040545cc746af738d92ed3202f1a09df3dc15fac8a450405ecd7e0dfaf96dcca0eae708f43f3c82cfbc7a470bf43eb016de6bad435ecd2f66f4cb9fdfb89183135684356da9a1e27b17c6c410407ba8ec41449fb21934c453635026152a37d3466fcb8a9e315839842899020a37a8c176b7eeaafdfc0797f6"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "c547c1f60b65f89dbdaade36250a507bbb12d61277cb433e882deef0d0bc1a98",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/incumbent.elf",
+        "c547c1f60b65f89dbdaade36250a507bbb12d61277cb433e882deef0d0bc1a98",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "e03fe9cb944d22365f11a03be98cee222f52cc0d8b5cccd05ff9f04a7cbe980460eae89a6f8c77f4c7e21f7bb8471abceadf1a97e01bbc54a1457a8a09e1c1f3803f7201e30add1f103da189868caa4040545cc746af738d92ed3202f1a09df3dc15fac8a450405ecd7e0dfaf96dcca0eae708f43f3c82cfbc7a470bf43eb016de6bad435ecd2f66f4cb9fdfb89183135684356da9a1e27b17c6c410407ba8ec41449fb21934c453635026152a37d3466fcb8a9e315839842899020a37a8c176b7eeaafdfc0797f6"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "f11d30bba8070640676f09f7907cbf8ca544461429e4dc367ed806ed6447b2c3",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/incumbent.elf",
+        "f11d30bba8070640676f09f7907cbf8ca544461429e4dc367ed806ed6447b2c3",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0,
+      "stdout": "e0e474a130324c0d879640053ffe47c9b66824de745df46366eda707755ef04be5a73a6396ccd8192dd7a8058532936d8c14280a03b23e3f13f86742912a5ab25b35f27606ad283b92acdfc9c831c36e0b26d78a966c167af5d7f0e5f2beb25ea6db2a025654ef075fa07622ea3e180e42c53d6c1ad084dd61d3777641704509ac007a52f80d4c34aa9c3d1ea4ffd0c3dc53ca69500d56a4c0a03f32b94b59cf5290bfd503e847f8c04cbd48dff77185fdca285e0ee38aac1c6674e69fea14997253f144817b0bcf\n",
+      "stderr": "cycles: 5135\n",
+      "retired": 5135,
+      "expected_output": "e0e474a130324c0d879640053ffe47c9b66824de745df46366eda707755ef04be5a73a6396ccd8192dd7a8058532936d8c14280a03b23e3f13f86742912a5ab25b35f27606ad283b92acdfc9c831c36e0b26d78a966c167af5d7f0e5f2beb25ea6db2a025654ef075fa07622ea3e180e42c53d6c1ad084dd61d3777641704509ac007a52f80d4c34aa9c3d1ea4ffd0c3dc53ca69500d56a4c0a03f32b94b59cf5290bfd503e847f8c04cbd48dff77185fdca285e0ee38aac1c6674e69fea14997253f144817b0bcf"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "f11d30bba8070640676f09f7907cbf8ca544461429e4dc367ed806ed6447b2c3",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/incumbent.elf",
+        "f11d30bba8070640676f09f7907cbf8ca544461429e4dc367ed806ed6447b2c3",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "e0e474a130324c0d879640053ffe47c9b66824de745df46366eda707755ef04be5a73a6396ccd8192dd7a8058532936d8c14280a03b23e3f13f86742912a5ab25b35f27606ad283b92acdfc9c831c36e0b26d78a966c167af5d7f0e5f2beb25ea6db2a025654ef075fa07622ea3e180e42c53d6c1ad084dd61d3777641704509ac007a52f80d4c34aa9c3d1ea4ffd0c3dc53ca69500d56a4c0a03f32b94b59cf5290bfd503e847f8c04cbd48dff77185fdca285e0ee38aac1c6674e69fea14997253f144817b0bcf"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "21e0a176c1316c423067cfe5e787a8175d5ef0a38a1b49cf98e5d956180310e5",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/incumbent.elf",
+        "21e0a176c1316c423067cfe5e787a8175d5ef0a38a1b49cf98e5d956180310e5",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0,
+      "stdout": "352fc5fce22315c859a569df0d15524179381fc93e902bab6ad239057743b577dbd1b88c4999a9af2ffb8d804e7998d5368927f764bbd8904cfa08ae457beb50368e12a060ae2571272207a849eaade49701326c90178dfde6046264ebbd0809d2ddad8f75ac4eff5dd6094d4f6f5a09577ffa4fc79d46cb71f59b48dfd3d515dd73ffbafe34168484dd9df25626a7f5ba4b82385faa0dd07034fa65bcf047428dc6fb12bf2bbadc29a43494bda54d0819e7105a700774dd8a6ad87128eb80f492a54c871c599f83\n",
+      "stderr": "cycles: 5135\n",
+      "retired": 5135,
+      "expected_output": "352fc5fce22315c859a569df0d15524179381fc93e902bab6ad239057743b577dbd1b88c4999a9af2ffb8d804e7998d5368927f764bbd8904cfa08ae457beb50368e12a060ae2571272207a849eaade49701326c90178dfde6046264ebbd0809d2ddad8f75ac4eff5dd6094d4f6f5a09577ffa4fc79d46cb71f59b48dfd3d515dd73ffbafe34168484dd9df25626a7f5ba4b82385faa0dd07034fa65bcf047428dc6fb12bf2bbadc29a43494bda54d0819e7105a700774dd8a6ad87128eb80f492a54c871c599f83"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "21e0a176c1316c423067cfe5e787a8175d5ef0a38a1b49cf98e5d956180310e5",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/incumbent.elf",
+        "21e0a176c1316c423067cfe5e787a8175d5ef0a38a1b49cf98e5d956180310e5",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "352fc5fce22315c859a569df0d15524179381fc93e902bab6ad239057743b577dbd1b88c4999a9af2ffb8d804e7998d5368927f764bbd8904cfa08ae457beb50368e12a060ae2571272207a849eaade49701326c90178dfde6046264ebbd0809d2ddad8f75ac4eff5dd6094d4f6f5a09577ffa4fc79d46cb71f59b48dfd3d515dd73ffbafe34168484dd9df25626a7f5ba4b82385faa0dd07034fa65bcf047428dc6fb12bf2bbadc29a43494bda54d0819e7105a700774dd8a6ad87128eb80f492a54c871c599f83"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "dba4545259b58984e1e96c97ae67c34a26472b7f0a1d06f3a87370acae951e9f",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/incumbent.elf",
+        "dba4545259b58984e1e96c97ae67c34a26472b7f0a1d06f3a87370acae951e9f",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0,
+      "stdout": "3d92f0d1a8f9d48c40f03f69677a648af035dd5e8d3418ab20541667c69be235f2d54408f0b2fadf18db9ecb1cc7010f2013ca359b19b6c75dfb455f608e22ce0c806492dbebd9cdc3d3593aaebac79afb0b64dc3e690264c9af67efc8af61e007c244890636fb4d1b7b59573db8f0fa187cc4d40587848dedd6c0ba5e56fb71b3d97e98471b015d722143e5f803bfd8d7d960792fef359a24f7fecb34762ac560fbf9bb3457ca9450d9b96420e4a034217883e71075fe88cc72897a5392b95045cf181fd633c3a2\n",
+      "stderr": "cycles: 5135\n",
+      "retired": 5135,
+      "expected_output": "3d92f0d1a8f9d48c40f03f69677a648af035dd5e8d3418ab20541667c69be235f2d54408f0b2fadf18db9ecb1cc7010f2013ca359b19b6c75dfb455f608e22ce0c806492dbebd9cdc3d3593aaebac79afb0b64dc3e690264c9af67efc8af61e007c244890636fb4d1b7b59573db8f0fa187cc4d40587848dedd6c0ba5e56fb71b3d97e98471b015d722143e5f803bfd8d7d960792fef359a24f7fecb34762ac560fbf9bb3457ca9450d9b96420e4a034217883e71075fe88cc72897a5392b95045cf181fd633c3a2"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "dba4545259b58984e1e96c97ae67c34a26472b7f0a1d06f3a87370acae951e9f",
+      "elf_sha256": "51b523bfde73757b1dea37583f87098f9d271945e41dd1ec01a791d07396bd2c",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/incumbent.elf",
+        "dba4545259b58984e1e96c97ae67c34a26472b7f0a1d06f3a87370acae951e9f",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "3d92f0d1a8f9d48c40f03f69677a648af035dd5e8d3418ab20541667c69be235f2d54408f0b2fadf18db9ecb1cc7010f2013ca359b19b6c75dfb455f608e22ce0c806492dbebd9cdc3d3593aaebac79afb0b64dc3e690264c9af67efc8af61e007c244890636fb4d1b7b59573db8f0fa187cc4d40587848dedd6c0ba5e56fb71b3d97e98471b015d722143e5f803bfd8d7d960792fef359a24f7fecb34762ac560fbf9bb3457ca9450d9b96420e4a034217883e71075fe88cc72897a5392b95045cf181fd633c3a2"
+    },
+    {
+      "arm": "candidate",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/candidate.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0,
+      "stdout": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea\n",
+      "stderr": "cycles: 4712\n",
+      "retired": 4712,
+      "expected_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+    },
+    {
+      "arm": "candidate",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/candidate.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+    },
+    {
+      "arm": "candidate",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/candidate.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0,
+      "stdout": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8\n",
+      "stderr": "cycles: 4712\n",
+      "retired": 4712,
+      "expected_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8"
+    },
+    {
+      "arm": "candidate",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/candidate.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8"
+    },
+    {
+      "arm": "candidate",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/candidate.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0,
+      "stdout": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1\n",
+      "stderr": "cycles: 4712\n",
+      "retired": 4712,
+      "expected_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+    },
+    {
+      "arm": "candidate",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/candidate.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+    },
+    {
+      "arm": "candidate",
+      "seed_hex": "543b2faeda7b20ebf7ee307ec566e4f019ae871f209eff562a9dd795f2de0521",
+      "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/candidate.elf",
+        "543b2faeda7b20ebf7ee307ec566e4f019ae871f209eff562a9dd795f2de0521",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0,
+      "stdout": "df7e1b2987ae5c704bdc4199e9ababbcab3743d69e38f35e553a6d71fa63673cf3e00648eb778329783760755a63ea7bc8566f7eaf544dec0ba1abd5d7948cffbaaf47722578bfcefad0cb9e7ae7ce6ce1135723f8039722258741bd6fa7c80ed3f4ef11e08a9c8643116231f4093f0b07a754d681d6af84f9814a221d5210fcd1327a4d4f6a903a9d07f8c16fdf2540aa54fdcf94a663030a2d700d5e739de80e41d790fea89faae495134ae43c9e05e17a2d822da98074e1117fcf46ef24bfc05f387485ae8520\n",
+      "stderr": "cycles: 4712\n",
+      "retired": 4712,
+      "expected_output": "df7e1b2987ae5c704bdc4199e9ababbcab3743d69e38f35e553a6d71fa63673cf3e00648eb778329783760755a63ea7bc8566f7eaf544dec0ba1abd5d7948cffbaaf47722578bfcefad0cb9e7ae7ce6ce1135723f8039722258741bd6fa7c80ed3f4ef11e08a9c8643116231f4093f0b07a754d681d6af84f9814a221d5210fcd1327a4d4f6a903a9d07f8c16fdf2540aa54fdcf94a663030a2d700d5e739de80e41d790fea89faae495134ae43c9e05e17a2d822da98074e1117fcf46ef24bfc05f387485ae8520"
+    },
+    {
+      "arm": "candidate",
+      "seed_hex": "543b2faeda7b20ebf7ee307ec566e4f019ae871f209eff562a9dd795f2de0521",
+      "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/candidate.elf",
+        "543b2faeda7b20ebf7ee307ec566e4f019ae871f209eff562a9dd795f2de0521",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "df7e1b2987ae5c704bdc4199e9ababbcab3743d69e38f35e553a6d71fa63673cf3e00648eb778329783760755a63ea7bc8566f7eaf544dec0ba1abd5d7948cffbaaf47722578bfcefad0cb9e7ae7ce6ce1135723f8039722258741bd6fa7c80ed3f4ef11e08a9c8643116231f4093f0b07a754d681d6af84f9814a221d5210fcd1327a4d4f6a903a9d07f8c16fdf2540aa54fdcf94a663030a2d700d5e739de80e41d790fea89faae495134ae43c9e05e17a2d822da98074e1117fcf46ef24bfc05f387485ae8520"
+    },
+    {
+      "arm": "candidate",
+      "seed_hex": "c547c1f60b65f89dbdaade36250a507bbb12d61277cb433e882deef0d0bc1a98",
+      "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/candidate.elf",
+        "c547c1f60b65f89dbdaade36250a507bbb12d61277cb433e882deef0d0bc1a98",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0,
+      "stdout": "e03fe9cb944d22365f11a03be98cee222f52cc0d8b5cccd05ff9f04a7cbe980460eae89a6f8c77f4c7e21f7bb8471abceadf1a97e01bbc54a1457a8a09e1c1f3803f7201e30add1f103da189868caa4040545cc746af738d92ed3202f1a09df3dc15fac8a450405ecd7e0dfaf96dcca0eae708f43f3c82cfbc7a470bf43eb016de6bad435ecd2f66f4cb9fdfb89183135684356da9a1e27b17c6c410407ba8ec41449fb21934c453635026152a37d3466fcb8a9e315839842899020a37a8c176b7eeaafdfc0797f6\n",
+      "stderr": "cycles: 4712\n",
+      "retired": 4712,
+      "expected_output": "e03fe9cb944d22365f11a03be98cee222f52cc0d8b5cccd05ff9f04a7cbe980460eae89a6f8c77f4c7e21f7bb8471abceadf1a97e01bbc54a1457a8a09e1c1f3803f7201e30add1f103da189868caa4040545cc746af738d92ed3202f1a09df3dc15fac8a450405ecd7e0dfaf96dcca0eae708f43f3c82cfbc7a470bf43eb016de6bad435ecd2f66f4cb9fdfb89183135684356da9a1e27b17c6c410407ba8ec41449fb21934c453635026152a37d3466fcb8a9e315839842899020a37a8c176b7eeaafdfc0797f6"
+    },
+    {
+      "arm": "candidate",
+      "seed_hex": "c547c1f60b65f89dbdaade36250a507bbb12d61277cb433e882deef0d0bc1a98",
+      "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/candidate.elf",
+        "c547c1f60b65f89dbdaade36250a507bbb12d61277cb433e882deef0d0bc1a98",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "e03fe9cb944d22365f11a03be98cee222f52cc0d8b5cccd05ff9f04a7cbe980460eae89a6f8c77f4c7e21f7bb8471abceadf1a97e01bbc54a1457a8a09e1c1f3803f7201e30add1f103da189868caa4040545cc746af738d92ed3202f1a09df3dc15fac8a450405ecd7e0dfaf96dcca0eae708f43f3c82cfbc7a470bf43eb016de6bad435ecd2f66f4cb9fdfb89183135684356da9a1e27b17c6c410407ba8ec41449fb21934c453635026152a37d3466fcb8a9e315839842899020a37a8c176b7eeaafdfc0797f6"
+    },
+    {
+      "arm": "candidate",
+      "seed_hex": "f11d30bba8070640676f09f7907cbf8ca544461429e4dc367ed806ed6447b2c3",
+      "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/candidate.elf",
+        "f11d30bba8070640676f09f7907cbf8ca544461429e4dc367ed806ed6447b2c3",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0,
+      "stdout": "e0e474a130324c0d879640053ffe47c9b66824de745df46366eda707755ef04be5a73a6396ccd8192dd7a8058532936d8c14280a03b23e3f13f86742912a5ab25b35f27606ad283b92acdfc9c831c36e0b26d78a966c167af5d7f0e5f2beb25ea6db2a025654ef075fa07622ea3e180e42c53d6c1ad084dd61d3777641704509ac007a52f80d4c34aa9c3d1ea4ffd0c3dc53ca69500d56a4c0a03f32b94b59cf5290bfd503e847f8c04cbd48dff77185fdca285e0ee38aac1c6674e69fea14997253f144817b0bcf\n",
+      "stderr": "cycles: 4712\n",
+      "retired": 4712,
+      "expected_output": "e0e474a130324c0d879640053ffe47c9b66824de745df46366eda707755ef04be5a73a6396ccd8192dd7a8058532936d8c14280a03b23e3f13f86742912a5ab25b35f27606ad283b92acdfc9c831c36e0b26d78a966c167af5d7f0e5f2beb25ea6db2a025654ef075fa07622ea3e180e42c53d6c1ad084dd61d3777641704509ac007a52f80d4c34aa9c3d1ea4ffd0c3dc53ca69500d56a4c0a03f32b94b59cf5290bfd503e847f8c04cbd48dff77185fdca285e0ee38aac1c6674e69fea14997253f144817b0bcf"
+    },
+    {
+      "arm": "candidate",
+      "seed_hex": "f11d30bba8070640676f09f7907cbf8ca544461429e4dc367ed806ed6447b2c3",
+      "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/candidate.elf",
+        "f11d30bba8070640676f09f7907cbf8ca544461429e4dc367ed806ed6447b2c3",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "e0e474a130324c0d879640053ffe47c9b66824de745df46366eda707755ef04be5a73a6396ccd8192dd7a8058532936d8c14280a03b23e3f13f86742912a5ab25b35f27606ad283b92acdfc9c831c36e0b26d78a966c167af5d7f0e5f2beb25ea6db2a025654ef075fa07622ea3e180e42c53d6c1ad084dd61d3777641704509ac007a52f80d4c34aa9c3d1ea4ffd0c3dc53ca69500d56a4c0a03f32b94b59cf5290bfd503e847f8c04cbd48dff77185fdca285e0ee38aac1c6674e69fea14997253f144817b0bcf"
+    },
+    {
+      "arm": "candidate",
+      "seed_hex": "21e0a176c1316c423067cfe5e787a8175d5ef0a38a1b49cf98e5d956180310e5",
+      "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/candidate.elf",
+        "21e0a176c1316c423067cfe5e787a8175d5ef0a38a1b49cf98e5d956180310e5",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0,
+      "stdout": "352fc5fce22315c859a569df0d15524179381fc93e902bab6ad239057743b577dbd1b88c4999a9af2ffb8d804e7998d5368927f764bbd8904cfa08ae457beb50368e12a060ae2571272207a849eaade49701326c90178dfde6046264ebbd0809d2ddad8f75ac4eff5dd6094d4f6f5a09577ffa4fc79d46cb71f59b48dfd3d515dd73ffbafe34168484dd9df25626a7f5ba4b82385faa0dd07034fa65bcf047428dc6fb12bf2bbadc29a43494bda54d0819e7105a700774dd8a6ad87128eb80f492a54c871c599f83\n",
+      "stderr": "cycles: 4712\n",
+      "retired": 4712,
+      "expected_output": "352fc5fce22315c859a569df0d15524179381fc93e902bab6ad239057743b577dbd1b88c4999a9af2ffb8d804e7998d5368927f764bbd8904cfa08ae457beb50368e12a060ae2571272207a849eaade49701326c90178dfde6046264ebbd0809d2ddad8f75ac4eff5dd6094d4f6f5a09577ffa4fc79d46cb71f59b48dfd3d515dd73ffbafe34168484dd9df25626a7f5ba4b82385faa0dd07034fa65bcf047428dc6fb12bf2bbadc29a43494bda54d0819e7105a700774dd8a6ad87128eb80f492a54c871c599f83"
+    },
+    {
+      "arm": "candidate",
+      "seed_hex": "21e0a176c1316c423067cfe5e787a8175d5ef0a38a1b49cf98e5d956180310e5",
+      "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/candidate.elf",
+        "21e0a176c1316c423067cfe5e787a8175d5ef0a38a1b49cf98e5d956180310e5",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "352fc5fce22315c859a569df0d15524179381fc93e902bab6ad239057743b577dbd1b88c4999a9af2ffb8d804e7998d5368927f764bbd8904cfa08ae457beb50368e12a060ae2571272207a849eaade49701326c90178dfde6046264ebbd0809d2ddad8f75ac4eff5dd6094d4f6f5a09577ffa4fc79d46cb71f59b48dfd3d515dd73ffbafe34168484dd9df25626a7f5ba4b82385faa0dd07034fa65bcf047428dc6fb12bf2bbadc29a43494bda54d0819e7105a700774dd8a6ad87128eb80f492a54c871c599f83"
+    },
+    {
+      "arm": "candidate",
+      "seed_hex": "dba4545259b58984e1e96c97ae67c34a26472b7f0a1d06f3a87370acae951e9f",
+      "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/candidate.elf",
+        "dba4545259b58984e1e96c97ae67c34a26472b7f0a1d06f3a87370acae951e9f",
+        "--cycles",
+        "8192"
+      ],
+      "exit": 0,
+      "stdout": "3d92f0d1a8f9d48c40f03f69677a648af035dd5e8d3418ab20541667c69be235f2d54408f0b2fadf18db9ecb1cc7010f2013ca359b19b6c75dfb455f608e22ce0c806492dbebd9cdc3d3593aaebac79afb0b64dc3e690264c9af67efc8af61e007c244890636fb4d1b7b59573db8f0fa187cc4d40587848dedd6c0ba5e56fb71b3d97e98471b015d722143e5f803bfd8d7d960792fef359a24f7fecb34762ac560fbf9bb3457ca9450d9b96420e4a034217883e71075fe88cc72897a5392b95045cf181fd633c3a2\n",
+      "stderr": "cycles: 4712\n",
+      "retired": 4712,
+      "expected_output": "3d92f0d1a8f9d48c40f03f69677a648af035dd5e8d3418ab20541667c69be235f2d54408f0b2fadf18db9ecb1cc7010f2013ca359b19b6c75dfb455f608e22ce0c806492dbebd9cdc3d3593aaebac79afb0b64dc3e690264c9af67efc8af61e007c244890636fb4d1b7b59573db8f0fa187cc4d40587848dedd6c0ba5e56fb71b3d97e98471b015d722143e5f803bfd8d7d960792fef359a24f7fecb34762ac560fbf9bb3457ca9450d9b96420e4a034217883e71075fe88cc72897a5392b95045cf181fd633c3a2"
+    },
+    {
+      "arm": "candidate",
+      "seed_hex": "dba4545259b58984e1e96c97ae67c34a26472b7f0a1d06f3a87370acae951e9f",
+      "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/keccak-parent/joint-4712-checked/candidate.elf",
+        "dba4545259b58984e1e96c97ae67c34a26472b7f0a1d06f3a87370acae951e9f",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "3d92f0d1a8f9d48c40f03f69677a648af035dd5e8d3418ab20541667c69be235f2d54408f0b2fadf18db9ecb1cc7010f2013ca359b19b6c75dfb455f608e22ce0c806492dbebd9cdc3d3593aaebac79afb0b64dc3e690264c9af67efc8af61e007c244890636fb4d1b7b59573db8f0fa187cc4d40587848dedd6c0ba5e56fb71b3d97e98471b015d722143e5f803bfd8d7d960792fef359a24f7fecb34762ac560fbf9bb3457ca9450d9b96420e4a034217883e71075fe88cc72897a5392b95045cf181fd633c3a2"
+    }
+  ]
+}

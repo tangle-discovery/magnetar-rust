@@ -1,0 +1,147 @@
+{
+  "id": "magnetar-rust-sandbox-20261101d:s3:s9",
+  "status": "done",
+  "assignmentId": "ordinal:6",
+  "identity": {
+    "profileDigest": "sha256:592250b17e76d5045be05eda9807b01840535212ee0793f9f86009860bc9ffc5",
+    "taskDigest": "sha256:9eadf82301376aacc24aaba2c69ecfa27c28c46e00a3d9b900207fb7f96cdee9"
+  },
+  "materialization": {
+    "status": "known",
+    "authoredProfileDigest": "sha256:592250b17e76d5045be05eda9807b01840535212ee0793f9f86009860bc9ffc5",
+    "effectiveProfileDigest": "sha256:dac176369a4f4142f613ff99fe42e48d2ad4b3856622a9142883c9739248e412",
+    "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+    "platformAttachmentsDigest": "sha256:bc87748acf3d32b26a4734f48b0fcea029c403a81125787fa5081f62b38739f4",
+    "runtime": "tangle-sandbox",
+    "backend": "tangle-sandbox",
+    "model": {
+      "status": "known",
+      "id": "gpt-6.1-sol"
+    },
+    "execution": {
+      "kind": "environment",
+      "id": "sandbox-80972be4243b"
+    },
+    "materializer": "environment-provider-create"
+  },
+  "executionBindings": [
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s3:s9:attempt:865ae1e9-a3f5-4d77-869e-32dce115e9a0",
+      "materializationReceiptDigest": "sha256:cbb03a46e8adf691e9e07493cca7a20c53ecb955a0e80191b4bba4b4c1843a62",
+      "bindingDigest": "sha256:9d964194964c5896e14a969640bd98a135f2831a9f41ba77737947cf5acf9b9f",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    }
+  ],
+  "spent": {
+    "iterations": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "ms": 0
+  },
+  "settledAt": 1793546809446,
+  "outRef": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "trace": {
+    "status": "unavailable",
+    "reason": "trace-source-unavailable"
+  },
+  "events": {
+    "status": "unavailable",
+    "reason": "not-captured"
+  },
+  "output": null,
+  "progress": {
+    "id": "magnetar-rust-sandbox-20261101d:s3:s9",
+    "status": "done",
+    "live": false,
+    "steerable": false,
+    "startedAt": 1793537734090,
+    "lastActivityAt": 1793546098110,
+    "idleMs": 760764,
+    "stalled": false,
+    "stallAfterMs": 180000,
+    "turns": 1,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "pendingMessages": 0,
+    "recentActivity": [
+      {
+        "at": 1793545582566,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793545582567,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793545582568,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record"
+      },
+      {
+        "at": 1793545582593,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793545628161,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record",
+        "status": "ok"
+      },
+      {
+        "at": 1793545799571,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record"
+      },
+      {
+        "at": 1793545849439,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__knowledge_record",
+        "status": "ok"
+      },
+      {
+        "at": 1793545962866,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__read_journal"
+      },
+      {
+        "at": 1793545963115,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__read_journal",
+        "status": "ok"
+      },
+      {
+        "at": 1793545963116,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__submit_result"
+      },
+      {
+        "at": 1793545963624,
+        "kind": "tool",
+        "label": "mcp__agent-runtime-coordination__submit_result",
+        "status": "ok"
+      },
+      {
+        "at": 1793546028290,
+        "kind": "turn",
+        "label": "model output"
+      }
+    ]
+  }
+}

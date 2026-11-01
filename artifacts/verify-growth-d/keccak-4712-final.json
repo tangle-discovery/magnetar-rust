@@ -1,0 +1,198 @@
+{
+  "status": "CHECKED_PARTIAL_NOT_STRICT4096",
+  "retired_before": 4759,
+  "retired_after": 4712,
+  "retired_gain": 47,
+  "strict4096fit": false,
+  "remaining_to4096": 616,
+  "universal_feasibility": "UNKNOWN; no rigorous universal lower bound or CHECK-DISPUTE",
+  "production_source_commit": "c38a91d9864d995b66b9dfce41add4f6fda1da1b",
+  "evidence_commit": "3a3b3964a1dd11ea4768c8c19d46780cde270091",
+  "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-80972be4243b",
+  "source_sha256": "44ed1944790a7cecab976543c243a4b7634267ac525cd3790a53dac810807215",
+  "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+  "parent_counts": "8 finite inputs including frozen zero FIPS vector and frozen commission model, both diagnostic8192 and strict4096 rejection",
+  "parent_proof": "Fresh honest/5proof,input,output,key,request rejections using separately frozen same-crates verifier; request8191 in same8192tracebucket; no kernel-jail claim",
+  "proof_source": "72be4a6fb5bce6f192e0b859a038231e8a50ad71",
+  "production_crates_tree": "4d9305f3add6a6067c7bc882bf409329feeb8e73",
+  "protocol": "terminal-v4",
+  "matched_seed": "9cdac52bd4e75cc85333d945434e9225035aa09e3d7076dfaf1ae7cd201711c8",
+  "proof_bytes_before": 935480,
+  "proof_bytes_after": 935480,
+  "vk_bytes": 155,
+  "occupancy": {
+    "T": 8192,
+    "before_retired": 4759,
+    "before_halted": 3433,
+    "after_retired": 4712,
+    "after_halted": 3480
+  },
+  "matched_child_resources": {
+    "before": [
+      {
+        "label": "preprocess",
+        "wall_seconds": 0.3324440830037929,
+        "cpu_user_seconds": 0.197203,
+        "cpu_system_seconds": 0.014685,
+        "peak_rss_kib": 19200
+      },
+      {
+        "label": "prove8192",
+        "wall_seconds": 39.41601536900271,
+        "cpu_user_seconds": 55.525378,
+        "cpu_system_seconds": 2.735539,
+        "peak_rss_kib": 1288824
+      },
+      {
+        "label": "honest",
+        "wall_seconds": 0.09224557102425024,
+        "cpu_user_seconds": 0.073656,
+        "cpu_system_seconds": 0.013934,
+        "peak_rss_kib": 22920
+      },
+      {
+        "label": "wrong-input",
+        "wall_seconds": 0.037419221946038306,
+        "cpu_user_seconds": 0.015888,
+        "cpu_system_seconds": 0.005958,
+        "peak_rss_kib": 22920
+      },
+      {
+        "label": "wrong-output",
+        "wall_seconds": 0.033970965014304966,
+        "cpu_user_seconds": 0.017206,
+        "cpu_system_seconds": 0.005059999999999999,
+        "peak_rss_kib": 22920
+      },
+      {
+        "label": "modified-proof",
+        "wall_seconds": 0.10907365201273933,
+        "cpu_user_seconds": 0.060981999999999995,
+        "cpu_system_seconds": 0.009996999999999999,
+        "peak_rss_kib": 22920
+      },
+      {
+        "label": "wrong-request",
+        "wall_seconds": 0.016082211979664862,
+        "cpu_user_seconds": 0.006222999999999999,
+        "cpu_system_seconds": 0.003111,
+        "peak_rss_kib": 24712
+      },
+      {
+        "label": "other-preprocess",
+        "wall_seconds": 0.038921202009078115,
+        "cpu_user_seconds": 0.012112,
+        "cpu_system_seconds": 0.004542,
+        "peak_rss_kib": 24712
+      },
+      {
+        "label": "wrong-key",
+        "wall_seconds": 0.002988004998769611,
+        "cpu_user_seconds": 0.0,
+        "cpu_system_seconds": 0.00227,
+        "peak_rss_kib": 24712
+      },
+      {
+        "label": "strict4096",
+        "wall_seconds": 0.22823507897555828,
+        "cpu_user_seconds": 0.188639,
+        "cpu_system_seconds": 0.021647,
+        "peak_rss_kib": 24712
+      }
+    ],
+    "after": [
+      {
+        "label": "preprocess",
+        "wall_seconds": 0.16378303297096863,
+        "cpu_user_seconds": 0.19377,
+        "cpu_system_seconds": 0.016063,
+        "peak_rss_kib": 19200
+      },
+      {
+        "label": "prove8192",
+        "wall_seconds": 20.701080592989456,
+        "cpu_user_seconds": 55.230826,
+        "cpu_system_seconds": 3.096122,
+        "peak_rss_kib": 1289076
+      },
+      {
+        "label": "honest",
+        "wall_seconds": 0.09170748799806461,
+        "cpu_user_seconds": 0.08156,
+        "cpu_system_seconds": 0.010069,
+        "peak_rss_kib": 23040
+      },
+      {
+        "label": "wrong-input",
+        "wall_seconds": 0.020001884025987238,
+        "cpu_user_seconds": 0.012636,
+        "cpu_system_seconds": 0.006803999999999999,
+        "peak_rss_kib": 23040
+      },
+      {
+        "label": "wrong-output",
+        "wall_seconds": 0.020600371004547924,
+        "cpu_user_seconds": 0.014983999999999999,
+        "cpu_system_seconds": 0.004994,
+        "peak_rss_kib": 23040
+      },
+      {
+        "label": "modified-proof",
+        "wall_seconds": 0.07448617304908112,
+        "cpu_user_seconds": 0.064896,
+        "cpu_system_seconds": 0.008985,
+        "peak_rss_kib": 23040
+      },
+      {
+        "label": "wrong-request",
+        "wall_seconds": 0.008216174028348178,
+        "cpu_user_seconds": 0.004751,
+        "cpu_system_seconds": 0.0028499999999999997,
+        "peak_rss_kib": 24832
+      },
+      {
+        "label": "other-preprocess",
+        "wall_seconds": 0.011772060010116547,
+        "cpu_user_seconds": 0.007486,
+        "cpu_system_seconds": 0.006653999999999999,
+        "peak_rss_kib": 24832
+      },
+      {
+        "label": "wrong-key",
+        "wall_seconds": 0.002514427003916353,
+        "cpu_user_seconds": 0.0,
+        "cpu_system_seconds": 0.001941,
+        "peak_rss_kib": 24832
+      },
+      {
+        "label": "strict4096",
+        "wall_seconds": 0.16580809804145247,
+        "cpu_user_seconds": 0.19094699999999998,
+        "cpu_system_seconds": 0.022407,
+        "peak_rss_kib": 24832
+      }
+    ]
+  },
+  "timing_scope": "Single diagnostic executions, no warmup/median claim. Intel i9-9900K, quota8 CPU/memory16GiB. No hardware normalization or speedup claim. Child raw resource accounting retained; parent count/proof calls untimed.",
+  "child_gates": {
+    "all_seed_source_claim": "PASS sourceANF; independentarbitraryscratchregisters quantified; prefixall256seedbits +22arbitrary1600bitboundaries +finalchi+200outputbytes",
+    "scope": "Child compositional ANF including arbitraryscratchregisters; not parent-proved universal ISA/soundness claim.",
+    "QEMU18": "PASS currentELF directadapter; inherited wrapper stalefixture FAIL retained",
+    "FIPS34": "PASS",
+    "selfcheck14": "PASS",
+    "current_binding": "PASS",
+    "offline_locked_release": "PASS"
+  },
+  "actor": "magnetar-rust-sandbox-20261101d:s3:s9",
+  "sandbox": "sandbox-80972be4243b",
+  "provider_session": "01a1972e-b31f-7043-b406-9c0cb3adc6d7",
+  "runtime_model": {
+    "status": "known",
+    "id": "gpt-6.1-sol"
+  },
+  "materialization_receipt": "sha256:cbb03a46e8adf691e9e07493cca7a20c53ecb955a0e80191b4bba4b4c1843a62",
+  "runtime_result": "Deadline settlement outputnull; recovered checked source/data from pushed ref instead. Tokens/spend/trace UNKNOWN.",
+  "continuation": "magnetar-rust-sandbox-20261101d:s3:s13 resumes s3:s9 sequence5, acquired admission; new physicalSandbox UNKNOWN at admission, no continuity claim",
+  "next_route": "New auxiliary products outside25 originalchi quadratics/alternativepackedstate layouts with137linear/193boundary controls and full emitted register/packing/spill cost; no old search or publication retry",
+  "publication": "Critical child source/seed/metric pages ACKed per final-state; finalnative packetpartial publication, missingparts remain pending/unresolved and notduplicated by lead. Merkle15pagepacket initialdelivery still queued locally, read30 nowcomplete."
+}

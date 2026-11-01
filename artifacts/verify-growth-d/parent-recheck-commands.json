@@ -110,6 +110,28 @@
         "NEW_OUTPUT_ROOT"
       ],
       "expect": "PARENT_MERKLE_JOINT_OFFLINE_REPRODUCER_PASS source=b8dc4a93 honest=4 rejection=16"
+    },
+    {
+      "argv": [
+        "python3",
+        "artifacts/verify-growth-d/keccak-parent/check.py",
+        "--candidate-ref",
+        "c38a91d9864d995b66b9dfce41add4f6fda1da1b",
+        "--candidate-count",
+        "4712",
+        "--out",
+        "artifacts/verify-growth-d/keccak-parent/recheck4712"
+      ],
+      "expect": "PARENT_KECCAK_CHECK_PASS seeds=8 arms=2 incumbent5135 candidate4712 strict4096rejects both"
+    },
+    {
+      "argv": [
+        "python3",
+        "artifacts/verify-growth-d/keccak-parent/check-4712-proof.py",
+        "--out",
+        "artifacts/verify-growth-d/keccak-parent/recheck4712proof"
+      ],
+      "expect": "PARENT_KECCAK_4712_PROOF_CHECK_PASS honest=1 rejection=5 proofBytes935480 VK155 terminalV4"
     }
   ],
   "historical_publication_recovery": {
