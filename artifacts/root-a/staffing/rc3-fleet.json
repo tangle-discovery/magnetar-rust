@@ -1,0 +1,91 @@
+{
+  "root_sandbox": "sandbox-afd84f095c72",
+  "runtime_in_flight": 9,
+  "active_nodes": [
+    {
+      "id": "magnetar-rust-sandbox-20261101a:s0",
+      "parent": "magnetar-rust-sandbox-20261101a",
+      "status": "running",
+      "runtime": "tangle-sandbox"
+    },
+    {
+      "id": "magnetar-rust-sandbox-20261101a:s6",
+      "parent": "magnetar-rust-sandbox-20261101a",
+      "status": "running",
+      "runtime": "tangle-sandbox"
+    },
+    {
+      "id": "magnetar-rust-sandbox-20261101a:s7",
+      "parent": "magnetar-rust-sandbox-20261101a",
+      "status": "running",
+      "runtime": "tangle-sandbox"
+    },
+    {
+      "id": "magnetar-rust-sandbox-20261101a:s8",
+      "parent": "magnetar-rust-sandbox-20261101a",
+      "status": "running",
+      "runtime": "tangle-sandbox"
+    },
+    {
+      "id": "magnetar-rust-sandbox-20261101a:s9",
+      "parent": "magnetar-rust-sandbox-20261101a",
+      "status": "running",
+      "runtime": "driver"
+    },
+    {
+      "id": "magnetar-rust-sandbox-20261101a:s6:s3",
+      "parent": "magnetar-rust-sandbox-20261101a:s6",
+      "status": "running",
+      "runtime": "driver"
+    },
+    {
+      "id": "magnetar-rust-sandbox-20261101a:s7:s0",
+      "parent": "magnetar-rust-sandbox-20261101a:s7",
+      "status": "running",
+      "runtime": "driver"
+    },
+    {
+      "id": "magnetar-rust-sandbox-20261101a:s7:s1",
+      "parent": "magnetar-rust-sandbox-20261101a:s7",
+      "status": "running",
+      "runtime": "driver"
+    },
+    {
+      "id": "magnetar-rust-sandbox-20261101a:s7:s2",
+      "parent": "magnetar-rust-sandbox-20261101a:s7",
+      "status": "queued",
+      "runtime": "driver"
+    }
+  ],
+  "active_gap_manager_roles": [
+    "prover-rate:s0",
+    "proof-size:s7",
+    "verify-growth:s6"
+  ],
+  "all_three_teams_with_three_working_workers": false,
+  "physical_live_boxes": "UNKNOWN; Runtime actor and materialization records do not measure provider box liveness",
+  "target_boxes_including_root": "12–16",
+  "captured_utc": "2026-11-01 03:42:23 UTC",
+  "observed_native_sandboxes": {
+    "root": "sandbox-afd84f095c72",
+    "prover_lead_historical_materialization": "sandbox-9895aa8d21db",
+    "verify_recovery_lead": "sandbox-2289ee8084c2",
+    "verify_keccak_worker": "sandbox-1eb949bf80b9",
+    "size_recovery_lead": "sandbox-daf3feb87e6b"
+  },
+  "notes": "s7 native execution did not retain original s2 sandbox/journal/child ownership despite API continuity:resume acceptance. Fresh leaf recovery authorized after failed probe settles; original tape/Shout cancelled without execution.",
+  "gap_worker_counts": {
+    "s0": {
+      "running": 0,
+      "queued": 0
+    },
+    "s6": {
+      "running": 1,
+      "queued": 0
+    },
+    "s7": {
+      "running": 2,
+      "queued": 1
+    }
+  }
+}

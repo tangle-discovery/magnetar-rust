@@ -105,7 +105,7 @@
     "id": "runtime-team-recovery",
     "state": "open",
     "claims": [],
-    "evidence": "Original communicator s1, size s2 and verifier s3 have now settled with budget stops. Security s5 continuation failed before execution because no cpx62 host would place 8000m/16384 MiB. Serialized retained requests s7(size),s8(communicator),s9(security) now show native tool activity. Latest Runtime tree has12 in-flight descendants including three gap leads s0/s6/s7, but not three working workers per gap team: prover1, size0 observed, verifier2 after growth settled and Merkle placement retry. Communicator has four fresh reader/memo admissions. Physical live boxes remain UNKNOWN; actor states and historic materialization receipts are not provider liveness. Exact recovery profiles/tasks/receipts in artifacts/root-a/staffing. Root is recovering profiler controller52081 through its manager, not duplicating a possibly live prove."
+    "evidence": "At 2026-11-01 03:42:23 UTC Runtime reports9 in-flight descendants: three gap-manager actors plus communicator/security and child work. Prover has0 currently running workers, verify1, size2working+1queued. Original s1/s2/s3 settled with budget stops; security s5 failed placement before execution. API resume accepted s7 but delivered new sandbox-daf3feb87e6b with empty journal and no original child ownership; source/state recovery is established, retained native-session recovery is not. Fresh size children are now admitted; root is consuming completed prover/verify work and restoring concurrency. Physical live boxes remain UNKNOWN, distinct from actors and historical materialization. Exact census artifacts/root-a/staffing/rc3-fleet.json; full staffing requirement remains unmet."
   }
 ]
 ```
