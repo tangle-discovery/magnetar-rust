@@ -125,7 +125,9 @@ mod tests {
 
     #[test]
     fn nonconstant_systematic_codewords_reject_duplicate_and_reordered_rows() {
-        for n in 8..=10 {
+        // n=8 has mu=0: all its encoded rows are literally equal, so swapping
+        // them is a no-op. n=9,10 exercise actual changed row order/content.
+        for n in 9..=10 {
             let (_, _, width) = geometry(n).expect("canonical fully opened regime");
             let table: Vec<K> = (0..1usize << n)
                 .map(|j| K((j as u128 + 37).wrapping_mul(0x9e3779b97f4a7c15)))
@@ -139,6 +141,7 @@ mod tests {
             let point = vec![F256::from_k(K(41)); n as usize + 7];
             let claims = vec![(point.clone(), mpoly::mle_eval256(&bits, &point))];
             let wire = open(&table, n).unwrap().to_bytes(n).unwrap();
+            assert_ne!(&wire[8..8 + width], &wire[8 + width..8 + 2 * width]);
             assert!(verify(
                 &root,
                 n,
