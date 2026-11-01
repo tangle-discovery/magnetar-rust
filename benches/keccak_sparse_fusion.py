@@ -198,7 +198,7 @@ def main():
         for rnd, ps in enumerate((a0,a1)):
             assert [evaluate(p,words) for p in ps] == st[rnd+1,'input']
     # Lift actual early source to exact ANF until the third chi would exceed degree4.
-    polynomials={}; matches={}; hit={}; products=[]; limit=None
+    polynomials={}; matches={}; hit={}; products=[]; product_polys={}; limit=None
     for node in nodes:
         op=node['op']; deps=node['args']; j=node['id']
         if op=='seed': p={1 << (64*node['word']):MASK}
@@ -213,6 +213,7 @@ def main():
             if da+db>4:
                 limit=node['instruction'];break
             p=mul(aa,bb)
+            product_polys[j]=p
             products.append(dict(node=j,instruction=node['instruction'],left=stats(aa),right=stats(bb),product=stats(p)))
             if op=='or':p=xor(xor(p,aa),bb)
         else:raise ValueError(node)
@@ -256,6 +257,20 @@ def main():
     product_groups={}
     for p in products:
         product_groups.setdefault(p['product']['sha256'],[]).append(p['node'])
+    # Complete64-rotation product equality, allowing a full-word complement.
+    # These are exact Boolean polynomials, including idempotence/cancellations;
+    # this screen goes beyond opaque AND-node or affine-only normalization.
+    orbit_groups={}
+    for j,p in product_polys.items():
+        choices=[]
+        for k in range(64):
+            q=rotate(p,k)
+            flip=bool(q.get(0,0)&1)
+            if flip:q=xor(q,{0:MASK})
+            choices.append((digest(q),k,flip))
+        h,k,flip=min(choices)
+        orbit_groups.setdefault(h,[]).append(dict(node=j,canonical_rotation=k,complement=flip))
+    duplicate_orbits=[g for g in orbit_groups.values() if len(g)>1]
     # Hash the complete ANF evidence, retain each output as machine-readable data.
     anf={f'round{rnd}-lane{lane}':[[hex(m),hex(v)] for m,v in sorted(p.items())]
          for rnd,state in enumerate((b0,a0,b1,a1)) for lane,p in enumerate(state)}
@@ -272,12 +287,12 @@ def main():
         hypothetical_zero_cost_first_two_residual=suffix_cost,remaining_over4096_after_zero_cost_first_two=suffix_cost-4096,
         fixed_suffix_condition='Preserve the existing remaining22round DAG/ABI; even zero cost for every first-two ancestor fails. No statement about other suffix algorithms.',
         duplicate_exact_nodes=duplicate_groups,duplicate_products=[g for g in product_groups.values() if len(g)>1],
-        nonlinear_products=products,round0=[stats(p) for p in a0],round1=[stats(p) for p in a1],
+        product_orbit_cells=len(product_polys)*64,duplicate_rotated_or_complemented_products=duplicate_orbits,nonlinear_products=products,round0=[stats(p) for p in a0],round1=[stats(p) for p in a1],
         roots={f'{rnd},{lane}':dict(node=hit[rnd,lane][0],complement=hit[rnd,lane][1]) for rnd in range(4) for lane in range(25)},
         next='Persistent lane rotation frames with mixed shifted Boolean products; fuse the tail shifts instead of optimizing theta/basis owned by s3:s5.')
     (args.out/'dag.json').write_text(json.dumps(nodes,indent=2)+'\n')
     (args.out/'finding.json').write_text(json.dumps(report,indent=2)+'\n')
-    print('KECCAK_SPARSE_DAG_PASS', 'retired='+str(len(tr)), 'prefix='+str(first_two_cost), 'residual='+str(suffix_cost), 'polynomial_nodes='+str(len(polynomials)), 'duplicate_products='+str(len(report['duplicate_products'])))
+    print('KECCAK_SPARSE_DAG_PASS', 'retired='+str(len(tr)), 'prefix='+str(first_two_cost), 'residual='+str(suffix_cost), 'polynomial_nodes='+str(len(polynomials)), 'duplicate_products='+str(len(report['duplicate_products'])), 'duplicate_product_orbits='+str(len(duplicate_orbits)))
 
 
 if __name__=='__main__':main()
