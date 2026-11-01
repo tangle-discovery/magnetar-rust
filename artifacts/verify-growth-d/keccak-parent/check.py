@@ -17,10 +17,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[3])
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--candidate-ref", default="a92dd3b057dff776e7c15cb941fb1a64e216fb3f")
+    ap.add_argument("--candidate-count", type=int, default=4781)
     args = ap.parse_args()
     root, out = args.repo.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
-    candidate = "a92dd3b057dff776e7c15cb941fb1a64e216fb3f"
+    candidate = args.candidate_ref
     incumbent = "fcb98c5541c7782a44e5a4944f538a75579559dd"
     model_path = root / "scripts/referee/models.py"
     spec = importlib.util.spec_from_file_location("frozen_models", model_path)
@@ -37,7 +39,7 @@ def main():
                    model_sha256=hashlib.sha256(model_path.read_bytes()).hexdigest(),
                    scope="Parent native existing-ELF finite count/output checks; zero FIPS vector and frozen commission model. No independentISA, universal equivalence, impossibility, proof-byte, or timing conclusion.",
                    rows=[])
-    for arm, ref, wanted_count in [("incumbent", incumbent, 5135), ("candidate", candidate, 4781)]:
+    for arm, ref, wanted_count in [("incumbent", incumbent, 5135), ("candidate", candidate, args.candidate_count)]:
         elf = out / (arm + ".elf")
         elf.write_bytes(subprocess.check_output(["git","-C",str(root),"show",ref+":guests/keccak-f1600.elf"]))
         for seed in seeds:
@@ -55,7 +57,8 @@ def main():
                     assert p.returncode == 0 and row["retired"] == wanted_count and p.stdout.strip() == expected
                 else:
                     assert p.returncode != 0 and "did not halt within" in p.stderr
-    print("PARENT_KECCAK_CHECK_PASS seeds=8 arms=2 incumbent5135 candidate4781 strict4096rejects both")
+        elf.unlink()
+    print(f"PARENT_KECCAK_CHECK_PASS seeds=8 arms=2 incumbent5135 candidate{args.candidate_count} strict4096rejects both")
     return 0
 
 

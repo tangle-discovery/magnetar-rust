@@ -1,0 +1,206 @@
+{
+  "scope": "Durable parent partial; fixed-ceiling guest fits and current-source full ladder remain unproved.",
+  "checked_parent_before_commit": "77428c05b2fd8b24c740956dd8e9f2e5beb072c0",
+  "original_keccak_worker": "magnetar-rust-sandbox-20261101d:s3:s1",
+  "continuation_settlement": {
+    "id": "magnetar-rust-sandbox-20261101d:s3:s4",
+    "status": "done",
+    "assignmentId": "ordinal:1",
+    "identity": {
+      "profileDigest": "sha256:d7b2d4c10d1dac060f5a211b9dfc9a0533e09c5f3b361b09ae4766c4aa91f5c6",
+      "taskDigest": "sha256:86d2bdffb7bc002a8048a339c8bf21cded2f59df517c5304b944c71e528aa0b4"
+    },
+    "materialization": {
+      "status": "known",
+      "authoredProfileDigest": "sha256:d7b2d4c10d1dac060f5a211b9dfc9a0533e09c5f3b361b09ae4766c4aa91f5c6",
+      "effectiveProfileDigest": "sha256:cd1b50bde1f9994a360749abb94283effe3d2eb940437a0dfb4735b8640d5fdb",
+      "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+      "platformAttachmentsDigest": "sha256:bc87748acf3d32b26a4734f48b0fcea029c403a81125787fa5081f62b38739f4",
+      "runtime": "tangle-sandbox",
+      "backend": "tangle-sandbox",
+      "model": {
+        "status": "known",
+        "id": "gpt-6.1-sol"
+      },
+      "execution": {
+        "kind": "environment",
+        "id": "sandbox-1fb743804677"
+      },
+      "materializer": "environment-provider-create"
+    },
+    "executionBindings": [
+      {
+        "status": "known",
+        "attemptId": "magnetar-rust-sandbox-20261101d:s3:s4:attempt:dddd79b8-ca3e-439c-80a5-de456f0d9aea",
+        "materializationReceiptDigest": "sha256:e72707a3c04797353a0666e6721b677b27ad4f7ed666d642e478e66a4a871cd7",
+        "bindingDigest": "sha256:aeecb8fe083b9bc1be0e614a04eefd482f42fb315c1b323b3aea0ae4b4b6099f",
+        "descriptor": {
+          "kind": "agent-environment",
+          "transport": "provider",
+          "backend": "tangle-sandbox",
+          "coordination": true
+        }
+      }
+    ],
+    "spent": {
+      "iterations": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "ms": 0
+    },
+    "settledAt": 1793532920338,
+    "outRef": "sha256:e2c7ee35550f18da84ec7c7d123fb09a5996c47ba8f9312827369923fbc900c5",
+    "trace": {
+      "status": "unavailable",
+      "reason": "trace-source-unavailable"
+    },
+    "events": {
+      "status": "unavailable",
+      "reason": "not-captured"
+    },
+    "output": {
+      "status": "PARTIAL_UNKNOWN",
+      "page": "pages/magnetar-rust-sandbox/work/verify-growth/keccak-d.md",
+      "checked_source_commit": "8914de6586a06378e81ec6a91c0cf7daefda96ab",
+      "retired": 4759,
+      "strict4096fit": false,
+      "universal_feasibility": "UNKNOWN",
+      "independent_output": "PASS9 official QEMU/fresh-boundary and332 native/model",
+      "proof_bytes_before_after": [
+        935480,
+        935480
+      ],
+      "pending_publication": [
+        "knowledge_record#6",
+        "knowledge_record#8",
+        "knowledge_record#9",
+        "2MB packet0 call yielded without receipt"
+      ],
+      "scope": "Thirty-minute partial; continuing cross-round representation search and Knowledge publication. Required fit remains663 instructions short; no rigorous universal lower bound and no dispute."
+    },
+    "progress": {
+      "id": "magnetar-rust-sandbox-20261101d:s3:s4",
+      "status": "done",
+      "live": false,
+      "steerable": false,
+      "startedAt": 1793530743279,
+      "lastActivityAt": 1793532841328,
+      "idleMs": 340920,
+      "stalled": false,
+      "stallAfterMs": 180000,
+      "turns": 1,
+      "tokens": {
+        "input": 0,
+        "output": 0
+      },
+      "usd": 0,
+      "pendingMessages": 0,
+      "recentActivity": [
+        {
+          "at": 1793532202684,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793532202684,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793532202684,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793532202695,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793532202707,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__knowledge_record"
+        },
+        {
+          "at": 1793532205168,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793532259626,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__knowledge_record",
+          "status": "ok"
+        },
+        {
+          "at": 1793532266522,
+          "kind": "tool",
+          "label": "bash"
+        },
+        {
+          "at": 1793532266523,
+          "kind": "tool",
+          "label": "bash",
+          "status": "ok"
+        },
+        {
+          "at": 1793532266523,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__read_journal"
+        },
+        {
+          "at": 1793532266523,
+          "kind": "tool",
+          "label": "mcp__agent-runtime-coordination__read_journal",
+          "status": "ok"
+        },
+        {
+          "at": 1793532278136,
+          "kind": "tool",
+          "label": "bash"
+        }
+      ]
+    }
+  },
+  "child_source_tip": "c66894b48062e7fd1592846a95acc166b1e8d0fe",
+  "checked_production_commit": "8914de6586a06378e81ec6a91c0cf7daefda96ab",
+  "parent_keccak_receipt": "artifacts/verify-growth-d/keccak-parent/continuation-checked/receipt.json",
+  "parent_merkle_receipt": "artifacts/verify-growth-d/merkle-parent/checked/receipt.json",
+  "parent_keccak_result": "8 seeds: incumbent5135 candidate4759; output matches model, both reject strict4096",
+  "parent_merkle_result": "8 seeds: incumbent32651-32653 candidate19042-19044; output matches model, both reject strict4096",
+  "count_scope": "Finite native count/output check, no new independent ISA, universal equivalence, lower bound, proof-byte, timing, or Merkle baseline source-to-ELF correspondence conclusion.",
+  "proof_bytes_child_reported": {
+    "keccak_before_after": [
+      935480,
+      935480
+    ],
+    "keccak_request": 8192,
+    "keccak_source_baseline": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+    "keccak_retired": 4759,
+    "keccak_halted_rows": 3433,
+    "merkle_v9_before_after": [
+      898848,
+      898848
+    ],
+    "merkle_request": 32768,
+    "merkle_retired_range": [
+      19042,
+      19044
+    ],
+    "VK_bytes": 155
+  },
+  "pending": {
+    "main_page_read": "knowledge_read#17",
+    "keccak_resume": "spawn_worker#18"
+  },
+  "manager_decision": "Resume settled Keccak lineage on cross-round linear-basis/state-representation route; no replacement of live ladder or Merkle sessions. Root alone monitors. Runtime summary may lag settled journal.",
+  "current_source_status": "Current-source true-trace verifier growth: UNKNOWN until both honest and rejection receipts complete.",
+  "rigorous_impossibility": "UNKNOWN",
+  "established_full_system_bits": 0
+}

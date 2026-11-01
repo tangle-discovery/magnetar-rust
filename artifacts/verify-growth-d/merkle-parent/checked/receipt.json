@@ -1,0 +1,554 @@
+{
+  "incumbent_commit": "fcb98c5541c7782a44e5a4944f538a75579559dd",
+  "candidate_commit": "eb52b798fe81f10055bcfb4be6bcf75108519758",
+  "parent_source": "77428c05b2fd8b24c740956dd8e9f2e5beb072c0",
+  "runner_sha256": "ea6ad5c828ff73ba4ad319ec6e00aa06da7a1fb199bdce5a48dacba15c4e44cb",
+  "model_sha256": "b0790e4331eebd366bdd52dea2467f163f37e291a90ee7401ebbc2dd0e9ac546",
+  "scope": "Parent native existing-ELF finite output/count check against frozen commission model. No independent ISA, universal equivalence, impossibility, proof-byte, timing, or baseline source-to-ELF correspondence conclusion.",
+  "rows": [
+    {
+      "arm": "incumbent",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/incumbent.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "32768"
+      ],
+      "exit": 0,
+      "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+      "stderr": "cycles: 32651\n",
+      "retired": 32651,
+      "expected_output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/incumbent.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/incumbent.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "32768"
+      ],
+      "exit": 0,
+      "stdout": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\n",
+      "stderr": "cycles: 32653\n",
+      "retired": 32653,
+      "expected_output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/incumbent.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/incumbent.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "32768"
+      ],
+      "exit": 0,
+      "stdout": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\n",
+      "stderr": "cycles: 32651\n",
+      "retired": 32651,
+      "expected_output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/incumbent.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "cf311c5c6fb14fc02c7dc398fbae8f08008377644fc6f6be0d96bb06aa18bea5",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/incumbent.elf",
+        "cf311c5c6fb14fc02c7dc398fbae8f08008377644fc6f6be0d96bb06aa18bea5",
+        "--cycles",
+        "32768"
+      ],
+      "exit": 0,
+      "stdout": "40f9b537228364a5fb68ac1a11a13db7c6a3928c1753716041380b9436c1eaae\n",
+      "stderr": "cycles: 32653\n",
+      "retired": 32653,
+      "expected_output": "40f9b537228364a5fb68ac1a11a13db7c6a3928c1753716041380b9436c1eaae"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "cf311c5c6fb14fc02c7dc398fbae8f08008377644fc6f6be0d96bb06aa18bea5",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/incumbent.elf",
+        "cf311c5c6fb14fc02c7dc398fbae8f08008377644fc6f6be0d96bb06aa18bea5",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "40f9b537228364a5fb68ac1a11a13db7c6a3928c1753716041380b9436c1eaae"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "2256b984fd4735a6cac3a9d0f89d5160bd111358858dd59e88eacabe5024b0c4",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/incumbent.elf",
+        "2256b984fd4735a6cac3a9d0f89d5160bd111358858dd59e88eacabe5024b0c4",
+        "--cycles",
+        "32768"
+      ],
+      "exit": 0,
+      "stdout": "b8c9f172bb39d79e913ad1ad6bb64739bc7522d690aef52d53958b1891f527c6\n",
+      "stderr": "cycles: 32651\n",
+      "retired": 32651,
+      "expected_output": "b8c9f172bb39d79e913ad1ad6bb64739bc7522d690aef52d53958b1891f527c6"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "2256b984fd4735a6cac3a9d0f89d5160bd111358858dd59e88eacabe5024b0c4",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/incumbent.elf",
+        "2256b984fd4735a6cac3a9d0f89d5160bd111358858dd59e88eacabe5024b0c4",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "b8c9f172bb39d79e913ad1ad6bb64739bc7522d690aef52d53958b1891f527c6"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "c8a569a6901998f345a643a1848833dbd5b24cfe7f2e6005371d5d8c941497e2",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/incumbent.elf",
+        "c8a569a6901998f345a643a1848833dbd5b24cfe7f2e6005371d5d8c941497e2",
+        "--cycles",
+        "32768"
+      ],
+      "exit": 0,
+      "stdout": "9d386b6b03014ed983f2741c7faf133d394a02aa29409d5f0ff4bdf194691671\n",
+      "stderr": "cycles: 32651\n",
+      "retired": 32651,
+      "expected_output": "9d386b6b03014ed983f2741c7faf133d394a02aa29409d5f0ff4bdf194691671"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "c8a569a6901998f345a643a1848833dbd5b24cfe7f2e6005371d5d8c941497e2",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/incumbent.elf",
+        "c8a569a6901998f345a643a1848833dbd5b24cfe7f2e6005371d5d8c941497e2",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "9d386b6b03014ed983f2741c7faf133d394a02aa29409d5f0ff4bdf194691671"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "65e5a7de001a33870c5a30f45218ab460e309ae840c54f30e05a4625d6b243e1",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/incumbent.elf",
+        "65e5a7de001a33870c5a30f45218ab460e309ae840c54f30e05a4625d6b243e1",
+        "--cycles",
+        "32768"
+      ],
+      "exit": 0,
+      "stdout": "02080044a11527cb168e1c788b2e82afe873994e0731ad3ca83a1eadf8348c44\n",
+      "stderr": "cycles: 32653\n",
+      "retired": 32653,
+      "expected_output": "02080044a11527cb168e1c788b2e82afe873994e0731ad3ca83a1eadf8348c44"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "65e5a7de001a33870c5a30f45218ab460e309ae840c54f30e05a4625d6b243e1",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/incumbent.elf",
+        "65e5a7de001a33870c5a30f45218ab460e309ae840c54f30e05a4625d6b243e1",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "02080044a11527cb168e1c788b2e82afe873994e0731ad3ca83a1eadf8348c44"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "9009ed4501b7417af51e4779fae0e96e9c22b2fb5f81c701034eb98b5eac47a1",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/incumbent.elf",
+        "9009ed4501b7417af51e4779fae0e96e9c22b2fb5f81c701034eb98b5eac47a1",
+        "--cycles",
+        "32768"
+      ],
+      "exit": 0,
+      "stdout": "1f265a3e60a6532806150cffc21d1ebb2e3b43d642bbab73176e79e95601dc72\n",
+      "stderr": "cycles: 32651\n",
+      "retired": 32651,
+      "expected_output": "1f265a3e60a6532806150cffc21d1ebb2e3b43d642bbab73176e79e95601dc72"
+    },
+    {
+      "arm": "incumbent",
+      "seed_hex": "9009ed4501b7417af51e4779fae0e96e9c22b2fb5f81c701034eb98b5eac47a1",
+      "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/incumbent.elf",
+        "9009ed4501b7417af51e4779fae0e96e9c22b2fb5f81c701034eb98b5eac47a1",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "1f265a3e60a6532806150cffc21d1ebb2e3b43d642bbab73176e79e95601dc72"
+    },
+    {
+      "arm": "candidate-v9",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/candidate-v9.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "32768"
+      ],
+      "exit": 0,
+      "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+      "stderr": "cycles: 19042\n",
+      "retired": 19042,
+      "expected_output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+    },
+    {
+      "arm": "candidate-v9",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/candidate-v9.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+    },
+    {
+      "arm": "candidate-v9",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/candidate-v9.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "32768"
+      ],
+      "exit": 0,
+      "stdout": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\n",
+      "stderr": "cycles: 19044\n",
+      "retired": 19044,
+      "expected_output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+    },
+    {
+      "arm": "candidate-v9",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/candidate-v9.elf",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+    },
+    {
+      "arm": "candidate-v9",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/candidate-v9.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "32768"
+      ],
+      "exit": 0,
+      "stdout": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\n",
+      "stderr": "cycles: 19042\n",
+      "retired": 19042,
+      "expected_output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+    },
+    {
+      "arm": "candidate-v9",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/candidate-v9.elf",
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+    },
+    {
+      "arm": "candidate-v9",
+      "seed_hex": "cf311c5c6fb14fc02c7dc398fbae8f08008377644fc6f6be0d96bb06aa18bea5",
+      "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/candidate-v9.elf",
+        "cf311c5c6fb14fc02c7dc398fbae8f08008377644fc6f6be0d96bb06aa18bea5",
+        "--cycles",
+        "32768"
+      ],
+      "exit": 0,
+      "stdout": "40f9b537228364a5fb68ac1a11a13db7c6a3928c1753716041380b9436c1eaae\n",
+      "stderr": "cycles: 19044\n",
+      "retired": 19044,
+      "expected_output": "40f9b537228364a5fb68ac1a11a13db7c6a3928c1753716041380b9436c1eaae"
+    },
+    {
+      "arm": "candidate-v9",
+      "seed_hex": "cf311c5c6fb14fc02c7dc398fbae8f08008377644fc6f6be0d96bb06aa18bea5",
+      "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/candidate-v9.elf",
+        "cf311c5c6fb14fc02c7dc398fbae8f08008377644fc6f6be0d96bb06aa18bea5",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "40f9b537228364a5fb68ac1a11a13db7c6a3928c1753716041380b9436c1eaae"
+    },
+    {
+      "arm": "candidate-v9",
+      "seed_hex": "2256b984fd4735a6cac3a9d0f89d5160bd111358858dd59e88eacabe5024b0c4",
+      "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/candidate-v9.elf",
+        "2256b984fd4735a6cac3a9d0f89d5160bd111358858dd59e88eacabe5024b0c4",
+        "--cycles",
+        "32768"
+      ],
+      "exit": 0,
+      "stdout": "b8c9f172bb39d79e913ad1ad6bb64739bc7522d690aef52d53958b1891f527c6\n",
+      "stderr": "cycles: 19042\n",
+      "retired": 19042,
+      "expected_output": "b8c9f172bb39d79e913ad1ad6bb64739bc7522d690aef52d53958b1891f527c6"
+    },
+    {
+      "arm": "candidate-v9",
+      "seed_hex": "2256b984fd4735a6cac3a9d0f89d5160bd111358858dd59e88eacabe5024b0c4",
+      "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/candidate-v9.elf",
+        "2256b984fd4735a6cac3a9d0f89d5160bd111358858dd59e88eacabe5024b0c4",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "b8c9f172bb39d79e913ad1ad6bb64739bc7522d690aef52d53958b1891f527c6"
+    },
+    {
+      "arm": "candidate-v9",
+      "seed_hex": "c8a569a6901998f345a643a1848833dbd5b24cfe7f2e6005371d5d8c941497e2",
+      "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/candidate-v9.elf",
+        "c8a569a6901998f345a643a1848833dbd5b24cfe7f2e6005371d5d8c941497e2",
+        "--cycles",
+        "32768"
+      ],
+      "exit": 0,
+      "stdout": "9d386b6b03014ed983f2741c7faf133d394a02aa29409d5f0ff4bdf194691671\n",
+      "stderr": "cycles: 19042\n",
+      "retired": 19042,
+      "expected_output": "9d386b6b03014ed983f2741c7faf133d394a02aa29409d5f0ff4bdf194691671"
+    },
+    {
+      "arm": "candidate-v9",
+      "seed_hex": "c8a569a6901998f345a643a1848833dbd5b24cfe7f2e6005371d5d8c941497e2",
+      "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/candidate-v9.elf",
+        "c8a569a6901998f345a643a1848833dbd5b24cfe7f2e6005371d5d8c941497e2",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "9d386b6b03014ed983f2741c7faf133d394a02aa29409d5f0ff4bdf194691671"
+    },
+    {
+      "arm": "candidate-v9",
+      "seed_hex": "65e5a7de001a33870c5a30f45218ab460e309ae840c54f30e05a4625d6b243e1",
+      "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/candidate-v9.elf",
+        "65e5a7de001a33870c5a30f45218ab460e309ae840c54f30e05a4625d6b243e1",
+        "--cycles",
+        "32768"
+      ],
+      "exit": 0,
+      "stdout": "02080044a11527cb168e1c788b2e82afe873994e0731ad3ca83a1eadf8348c44\n",
+      "stderr": "cycles: 19044\n",
+      "retired": 19044,
+      "expected_output": "02080044a11527cb168e1c788b2e82afe873994e0731ad3ca83a1eadf8348c44"
+    },
+    {
+      "arm": "candidate-v9",
+      "seed_hex": "65e5a7de001a33870c5a30f45218ab460e309ae840c54f30e05a4625d6b243e1",
+      "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/candidate-v9.elf",
+        "65e5a7de001a33870c5a30f45218ab460e309ae840c54f30e05a4625d6b243e1",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "02080044a11527cb168e1c788b2e82afe873994e0731ad3ca83a1eadf8348c44"
+    },
+    {
+      "arm": "candidate-v9",
+      "seed_hex": "9009ed4501b7417af51e4779fae0e96e9c22b2fb5f81c701034eb98b5eac47a1",
+      "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/candidate-v9.elf",
+        "9009ed4501b7417af51e4779fae0e96e9c22b2fb5f81c701034eb98b5eac47a1",
+        "--cycles",
+        "32768"
+      ],
+      "exit": 0,
+      "stdout": "1f265a3e60a6532806150cffc21d1ebb2e3b43d642bbab73176e79e95601dc72\n",
+      "stderr": "cycles: 19042\n",
+      "retired": 19042,
+      "expected_output": "1f265a3e60a6532806150cffc21d1ebb2e3b43d642bbab73176e79e95601dc72"
+    },
+    {
+      "arm": "candidate-v9",
+      "seed_hex": "9009ed4501b7417af51e4779fae0e96e9c22b2fb5f81c701034eb98b5eac47a1",
+      "elf_sha256": "cd99123045b4c407466ed335a09560e7b375751c02096b69a4a6e2654e9eea56",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle-parent/checked/candidate-v9.elf",
+        "9009ed4501b7417af51e4779fae0e96e9c22b2fb5f81c701034eb98b5eac47a1",
+        "--cycles",
+        "4096"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+      "retired": null,
+      "expected_output": "1f265a3e60a6532806150cffc21d1ebb2e3b43d642bbab73176e79e95601dc72"
+    }
+  ]
+}
