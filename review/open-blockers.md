@@ -106,7 +106,7 @@
   {
     "id": "runtime-team-recovery",
     "state": "open",
-    "evidence": "Root Runtime observations on2026-11-01 show all three gap leads active with3/3/4 working descendants. Earlier original nodes settled and retained-lineage successors are admitted; some successor drivers still lack physical sandbox receipts in the root census. NI s4 and communicator s5 remain queued and do not count as live boxes. Actual physical identities and graph status are recorded separately; full requested topology remains unverified."
+    "evidence": "Root Runtime observations on2026-11-01 show all three gap leads active with3/3/4 working descendants. Earlier original nodes settled and retained-lineage successors are admitted; some successor drivers still lack physical sandbox receipts in the root census. NI s4 and communicator s5 remain queued and do not count as live boxes. Actual physical identities and graph status are recorded separately; full requested topology remains unverified. Latest root observation2026-11-01T19:00:37.861248+00:00:prover3working/0down, proof-size0working/4done/4down andstalled, verifier4working/0down. Two authorized steers and coordinator re-probe return runtime-has-no-inbox for existing s2. User forbids replacing running/settled nodes. Existing source/refs preserved; no healthy-three-team claim. Cross-box CLI liveness queries unavailable; exact physical count UNKNOWN."
   },
   {
     "id": "memory-address-trace-binding",
