@@ -1,0 +1,32 @@
+[
+  {
+    "id": "dfm20",
+    "url": "https://arxiv.org/pdf/2003.05207",
+    "status": "failed",
+    "error": "[Errno 2] No such file or directory: 'pdftotext'"
+  },
+  {
+    "id": "cdhz25",
+    "url": "https://eprint.iacr.org/2025/2166.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "cms19",
+    "url": "https://eprint.iacr.org/2019/834.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "cgky25",
+    "url": "https://eprint.iacr.org/2025/902.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "magnetar",
+    "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2026/10/magnetar-1.pdf",
+    "status": "failed",
+    "error": "[Errno 2] No such file or directory: 'pdftotext'"
+  }
+]

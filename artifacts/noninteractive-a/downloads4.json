@@ -1,0 +1,20 @@
+[
+  {
+    "id": "cms19-full",
+    "url": "https://eprint.iacr.asia/2019/834.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "cdhz25-full",
+    "url": "https://eprint.iacr.asia/2025/2166.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "cgky25-full",
+    "url": "https://eprint.iacr.asia/2025/902.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  }
+]

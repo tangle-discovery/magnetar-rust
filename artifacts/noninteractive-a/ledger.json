@@ -1,0 +1,379 @@
+{
+  "schema": "magnetar.noninteractive-ledger.v1",
+  "audited_source_commit": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+  "source_files_sha256": {
+    "magnetar.json": "d012229edcf13636a0e3907e4d7b0f17aaf1b96b5db39f3aea120ddc783aba18",
+    "crates/mpcs/src/params.rs": "9f386851a90c4721f55b18b71eb3dca85306969894f000a23240abfe2d97e91f",
+    "crates/mhash/src/transcript.rs": "1c6d6c52d1229ec5517919ab685e2470cf095f87ed465c75b3318411028ab258",
+    "crates/mhash/src/merkle.rs": "5efdf05847e05a497a11a823960f78fcdbb75293546940e5ea5373e7e0287870",
+    "crates/mhash/src/sha2.rs": "768420beee65da6fafc5b7f8492b6967212fb4e2e5c1814004fb93a2423d72d3",
+    "crates/mprove/src/c3.rs": "9f6bab9556d68b62c3ffaaed9fae413f19563806f98e423ef0750715a54ab1d9",
+    "crates/mprove/src/pcs.rs": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+    "crates/mprove/src/memstages.rs": "b1ebe90fc7c6dbd889ee5c80eb6fff5135efe76842914a509f8c8b56a16f1b00",
+    "crates/mprove/src/memwire256.rs": "13e6ec43153fb2547f35c8a74c19556e057ed236ea7e28cbf2170b0cc59a3003",
+    "crates/mprove/src/memwire_stages256.rs": "bf94c2591a7cfd93b4fdfdf31a4c02a1eb2e4d1943050ea67837e012c07b7d5c",
+    "crates/mprove/src/shout_stage.rs": "5cee14ef5da8840e42418a82190a8a956c55f299486c90a5d9a714d9e520d201",
+    "crates/mprove/src/protocol3.rs": "5f8a21b008176d492bc04918df606a38fd69e63d593f027e846dffcd656bde0a",
+    "crates/mprove/src/state_continuity.rs": "85ca2852442fd37ea8d14ab5d72db06f8932f0c2d2c9a63bd008ec23d13db5f1",
+    "crates/mspartan/src/virtual.rs": "b0c24ce0e7ae883dd933cfbc8ce6b0d3d5e76a91bdd316e2be5b3eb0c4067442",
+    "crates/msumcheck/src/lib.rs": "2c28069c6c29bc052d17cc392c496f278323b2679513c8241ebd06ed1b8809fc",
+    "crates/msumcheck/src/compact.rs": "50a39c96df16cd121f66b4525a1fc28a9f2c0ff002d2a7afd9e78669b28a3ac3",
+    "crates/mpcs/src/evalarg.rs": "208a72c6537f80c38d2a3978f0314a9d1ed61409f8e6a60a84472af2af31362d",
+    "crates/mpcs/src/commit.rs": "2f10b2c6022c0a51f1dfa3672687af16cfad1d9549b3e3a4f83c5c2bc5e50bb9",
+    "crates/mpcs/src/ringswitch.rs": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+    "crates/mpcs/src/mosaic.rs": "7482062d67787960a0ea1d6c36d2e0daaa2c6a6db9b90b31e2cc7f315c5fbc43",
+    "crates/mpcs/src/rs.rs": "e9a7d6f385bdfc20aee5e93a96abd5c47586c6e2b22845c989fe6c75c3d10920",
+    "crates/mpcs/src/tower.rs": "2049e35cff355d784f7b78936473c6f4c6889e492c8dd852c059ff67015b0d8a",
+    "crates/mfield/src/lib.rs": "ed12462e603010d07079ba7f4680efb0477f0cc1c309ed3ab0db487f56bb4854",
+    "crates/mfield/src/tower256.rs": "ace8777d3bac9623f32f9bdeb6c2bea803b6ca0c6ef733f0df86065b1a3993f4",
+    "crates/marith/src/layout.rs": "b136c4af8d1ae52124b1517e41955d2fe9ce8d3b6a1913641b6d95f667ce0a61",
+    "docs/sources/magnetar-2026-2423.txt": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07",
+    "docs/sources/ligerito-2025-1187.txt": "c214d54e380a65cfb28f729ff676bf492272eee08014ddb1796b7b05cfef9df2",
+    "docs/sources/binius-pcs-2024-504.txt": "1dcf23afbc2d26bfde58039c4c3b1806ec2c050505a3dfd4ca3ba0022adb67ef"
+  },
+  "script_sha256": "fc75c30f7ccbc04ebdbc3d60fcbeaab678b5aa66e170e1a50f0b5bac9e8a3557",
+  "parameters": {
+    "queries": 149,
+    "rate": "1/8",
+    "max_partial_levels": 10,
+    "one_partial_level": {
+      "numerator": "15210164339843152887925114153565368440718188402815270719053354453152110797499897399311134017298771265361164937844221560312612525862855086062889",
+      "denominator": "259344723055062059907025491480697571938277889515152306249728583105665800713306759149981690559193987143012367913206299323899696942213235956742929677132122730441323862712594345230336",
+      "bits": 123.68117478509544,
+      "at_least_120_bits": true
+    },
+    "partial_level_union": {
+      "numerator": "76050821699215764439625570767826842203590942014076353595266772265760553987499486996555670086493856326805824689221107801563062629314275430314445",
+      "denominator": "129672361527531029953512745740348785969138944757576153124864291552832900356653379574990845279596993571506183956603149661949848471106617978371464838566061365220661931356297172615168",
+      "bits": 120.35924669020807,
+      "at_least_120_bits": true
+    },
+    "minimum_queries_per_level": 145,
+    "minimum_queries_union": 149
+  },
+  "tape_weighting": {
+    "log_t": 20,
+    "log_output_bytes": 20,
+    "tape_alloc_vars": 7,
+    "sampling_field_bits": 128,
+    "sumcheck_field_bits": 256,
+    "rows": [
+      {
+        "id": "S1v",
+        "fresh_point_dimensions": [
+          20
+        ],
+        "total_degree_budget": 20
+      },
+      {
+        "id": "S1c",
+        "fresh_point_dimensions": [
+          30
+        ],
+        "total_degree_budget": 30
+      },
+      {
+        "id": "S1t",
+        "fresh_point_dimensions": [
+          32
+        ],
+        "total_degree_budget": 32
+      },
+      {
+        "id": "S2n",
+        "fresh_point_dimensions": [
+          20
+        ],
+        "total_degree_budget": 20
+      },
+      {
+        "id": "S3n",
+        "fresh_point_dimensions": [
+          23,
+          20,
+          3
+        ],
+        "total_degree_budget": 46
+      },
+      {
+        "id": "S4b",
+        "fresh_point_dimensions": [
+          29
+        ],
+        "total_degree_budget": 29
+      },
+      {
+        "id": "S4c",
+        "fresh_point_dimensions": [
+          33
+        ],
+        "total_degree_budget": 33
+      },
+      {
+        "id": "S6",
+        "fresh_point_dimensions": [
+          20
+        ],
+        "total_degree_budget": 20
+      },
+      {
+        "id": "S7",
+        "fresh_point_dimensions": [
+          20
+        ],
+        "total_degree_budget": 20
+      },
+      {
+        "id": "D1",
+        "fresh_point_dimensions": [
+          23
+        ],
+        "total_degree_budget": 23
+      },
+      {
+        "id": "D2",
+        "fresh_point_dimensions": [
+          5
+        ],
+        "total_degree_budget": 5
+      },
+      {
+        "id": "D3",
+        "fresh_point_dimensions": [
+          5
+        ],
+        "total_degree_budget": 5
+      },
+      {
+        "id": "D4",
+        "fresh_point_dimensions": [
+          26
+        ],
+        "total_degree_budget": 26
+      }
+    ],
+    "degree_union": 309,
+    "conditional_weighting_error": {
+      "numerator": "309",
+      "denominator": "340282366920938463463374607431768211456",
+      "bits": 119.72853697209563,
+      "at_least_120_bits": false
+    },
+    "scope": "tape fresh weights and D1-D4 only; excludes F256 sumchecks, other reductions, PCS, FS"
+  },
+  "theorem_routes": [
+    {
+      "theorem": "dfm20-cor13",
+      "missing": [
+        "all_reduction_errors",
+        "canonical_mfs",
+        "quantum_interactive_aok",
+        "query_budget"
+      ],
+      "certified": false
+    },
+    {
+      "theorem": "cms19-thm8.6",
+      "missing": [
+        "all_reduction_errors",
+        "concrete_extractor_constants",
+        "oracle_game_transfer",
+        "query_budget",
+        "source_bcs_mapping",
+        "strong_rbr_knowledge"
+      ],
+      "certified": false
+    },
+    {
+      "theorem": "cdhz25",
+      "missing": [
+        "all_reduction_errors",
+        "concrete_extractor_constants",
+        "full_primary_theorem",
+        "quantum_state_restoration",
+        "query_budget",
+        "source_bcs_mapping"
+      ],
+      "certified": false
+    }
+  ],
+  "cms_database_scenarios": [
+    {
+      "total_query_budget": "1",
+      "log2_total_query_budget": 0,
+      "scope": "CMS intermediate database soundness only; assumed rbr premises, NOT full knowledge bound",
+      "bound": {
+        "numerator": "228152465097647293318876712303480526610786264510682127611063661450965072628167190862650418156690968915023256818890404370361473152902455933637991",
+        "denominator": "64836180763765514976756372870174392984569472378788076562432145776416450178326689787495422639798496785753091978301574830974924235553308989185732419283030682610330965678148586307584",
+        "bits": 117.77428418948693,
+        "at_least_120_bits": false
+      },
+      "hash_term": {
+        "numerator": "3",
+        "denominator": "14474011154664524427946373126085988481658748083205070504932198000989141204992",
+        "bits": 251.41503749927884,
+        "at_least_120_bits": true
+      },
+      "minimum_S_for_this_intermediate_budget": 152
+    },
+    {
+      "total_query_budget": "65536",
+      "log2_total_query_budget": 16,
+      "scope": "CMS intermediate database soundness only; assumed rbr premises, NOT full knowledge bound",
+      "bound": {
+        "numerator": "228152465097647293318876712303480527491476294582416521244355540593283047228379416830286961774715683304995858485641489703576312282231089927918951",
+        "denominator": "15095849699286165408966218323953075563667684881665761713504825200982496649568595408344506900710635070165873500123055379599082338519699170530245737005730784174597581307904",
+        "bits": 85.77428418948693,
+        "at_least_120_bits": false
+      },
+      "hash_term": {
+        "numerator": "3",
+        "denominator": "51422017416287688817342786954917203280710495801049370729644032",
+        "bits": 203.41503749927884,
+        "at_least_120_bits": true
+      },
+      "minimum_S_for_this_intermediate_budget": 191
+    },
+    {
+      "total_query_budget": "4294967296",
+      "log2_total_query_budget": 32,
+      "scope": "CMS intermediate database soundness only; assumed rbr premises, NOT full knowledge bound",
+      "bound": {
+        "numerator": "228152465097647293318876712303538244393287075767637672660947011544066446736820431858809512642397944549418690684769887271273491963588539124913511",
+        "denominator": "3514776401986872174070733209129673327241950873673372369609965291102998109899599898686750536018664732148375711432438199315006457855854921632037902485050909261824",
+        "bits": 53.774284189486934,
+        "at_least_120_bits": false
+      },
+      "hash_term": {
+        "numerator": "3",
+        "denominator": "182687704666362864775460604089535377456991567872",
+        "bits": 155.41503749927884,
+        "at_least_120_bits": true
+      },
+      "minimum_S_for_this_intermediate_budget": 229
+    },
+    {
+      "total_query_budget": "1099511627776",
+      "log2_total_query_budget": 40,
+      "scope": "CMS intermediate database soundness only; assumed rbr premises, NOT full knowledge bound",
+      "bound": {
+        "numerator": "228152465097647293318876712318256278934420755746833700823354171974186564188923003490147620286073714644728928046943673250271031253245311787308391",
+        "denominator": "53631231719770388398296099992823384509917463282369573510894245774887056120294187907207497192667613710760127432745944203415015531247786279785734596024336384",
+        "bits": 37.774284189486934,
+        "at_least_120_bits": false
+      },
+      "hash_term": {
+        "numerator": "3",
+        "denominator": "10889035741470030830827987437816582766592",
+        "bits": 131.41503749927884,
+        "at_least_120_bits": true
+      },
+      "minimum_S_for_this_intermediate_budget": 249
+    },
+    {
+      "total_query_budget": "18446744073709551616",
+      "log2_total_query_budget": 64,
+      "scope": "CMS intermediate database soundness only; assumed rbr premises, NOT full knowledge bound",
+      "bound": {
+        "numerator": "228152465097647293319124608291776869835379794282741349925735968553393267419730204287894912431195185735101920021578216636507034592452210050307431",
+        "denominator": "190536410541747572716161940294993060653600960856016305594430966774009505543198585212421026798308836130360530463953040948208494609331560382464",
+        "bits": -10.225715810513066,
+        "at_least_120_bits": false
+      },
+      "hash_term": {
+        "numerator": "3",
+        "denominator": "2305843009213693952",
+        "bits": 59.415037499278846,
+        "at_least_120_bits": false
+      },
+      "minimum_S_for_this_intermediate_budget": null
+    }
+  ],
+  "dfm_cor13_scenarios": [
+    {
+      "scenario_rounds": 1,
+      "oracle_queries": "4294967296",
+      "factor": {
+        "numerator": "73786976329197944836",
+        "denominator": "1",
+        "bits": -66.0000000006718,
+        "at_least_120_bits": false
+      },
+      "unclamped_bound": {
+        "numerator": "1402890045134021758999802111422342468988577386885997108689298715126098744777110998039152365107580260593313711251687681695535277140315174407775457997801243400155597",
+        "denominator": "32418090381882757488378186435087196492284736189394038281216072888208225089163344893747711319899248392876545989150787415487462117776654494592866209641515341305165482839074293153792",
+        "bits": 54.359246689536235,
+        "at_least_120_bits": false
+      },
+      "scope": "hypothetical canonical mFS; no current-source round count or interactive certificate"
+    },
+    {
+      "scenario_rounds": 2,
+      "oracle_queries": "4294967296",
+      "factor": {
+        "numerator": "5444517878340919020767866848737486700625",
+        "denominator": "2",
+        "bits": -131.0000000020154,
+        "at_least_120_bits": false
+      },
+      "unclamped_bound": {
+        "numerator": "414060058403897739733266349654768711025796732090793407694670508043154973240044990381164778325271350853804277421987936010249407733822150249521173011156785648486404410697315063954588125",
+        "denominator": "259344723055062059907025491480697571938277889515152306249728583105665800713306759149981690559193987143012367913206299323899696942213235956742929677132122730441323862712594345230336",
+        "bits": -10.640753311807316,
+        "at_least_120_bits": false
+      },
+      "scope": "hypothetical canonical mFS; no current-source round count or interactive certificate"
+    },
+    {
+      "scenario_rounds": 32,
+      "oracle_queries": "4294967296",
+      "factor": {
+        "numerator": "7630639191031308231370387057074846133891446960983948103760454477894877580729114481228336900975416755385465712913932171978125627276583072533066310910371640458445080907500336133450687497011188340609907793899594030557822555775513993854059968132522034989215749117835572354134008527077911134159027749670578153422027899886053706348511828526136382206001914569928209737077875387924913914029991411708706264460508575564857969935456078851828086035970895058043442579067461828486947084578050187581685503228536379752986496708148728064354444871197245130966194590206706267616025420179998367701128819068985727203102698013026383705437183380126953125",
+        "denominator": "3368074712751277186140390555648",
+        "bits": -1994.336736702354,
+        "at_least_120_bits": false
+      },
+      "unclamped_bound": {
+        "numerator": "121330209146486917055977752283319666421314650960635486307650799144995257378288175702169777301406469078549892537774814576465102056612380169271350564181367592136885379824825251978058517136388118211766121661579755871684229732682354908170806380977380969376827315210692950346608769139249523460897217014179328462736940884833909449940759268400053636840028752566778476513672925103323593003995453937121861414517229307716753803067568431201928103820538876930611475901989375053465568272734270028448591267974426722147467117971652748167924135667844465864285912559653015118885287001417627128987805267441592886795389302873530604824545605099816959800769529622288795824233984857941963774538636201455213128250120860467215099595181596906724440254089769641865359517396427690982818603515625",
+        "denominator": "91312781204230853403048140829670786045704122443132270397342342370581399970902995570267130025674468546441252981909824066493809771810817799773512752415392607330174835609953881889496783760707433036781715456",
+        "bits": -1873.9774956021233,
+        "at_least_120_bits": false
+      },
+      "scope": "hypothetical canonical mFS; no current-source round count or interactive certificate"
+    }
+  ],
+  "calibration": {
+    "positive_formula_controls": 4,
+    "rejected": [
+      "too_few_queries",
+      "degraded_rate",
+      "missing_queries",
+      "nan_rate",
+      "boolean_queries",
+      "coordinated_source_manifest_downgrade",
+      "unsupported_claim120",
+      "nan_declaration",
+      "blank_declaration",
+      "unnamed_additive_qrom",
+      "missing_premises_dfm20-cor13",
+      "missing_premises_cms19-thm8.6",
+      "missing_premises_cdhz25",
+      "missing_source_binding",
+      "source_drift",
+      "tape_field_falsely_lifted",
+      "nan_query_count",
+      "invalid_theorem_rounds"
+    ],
+    "negative_count": 18
+  },
+  "manifest_security_bits": 0,
+  "whole_system_bits": "UNKNOWN",
+  "missing": [
+    "source-compatible concrete quantum knowledge extractor theorem",
+    "strong round-by-round/quantum state-restoration knowledge for composed source IOP",
+    "Ligerito F256 component-split/tensor-basis proximity and extraction premises",
+    "hash-chain/query-sampling interface and all oracle overhead constants",
+    "declared adversary query/time budget and static/adaptive instance regime",
+    "complete current reduction errors; virtual discharge/single PCS/tape teams remain owners"
+  ]
+}

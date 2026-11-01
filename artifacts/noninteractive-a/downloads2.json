@@ -1,0 +1,26 @@
+[
+  {
+    "id": "cms19-published",
+    "url": "https://www.iacr.org/archive/tcc2019/11891143/11891143.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "cdhz25-institutional",
+    "url": "https://files01.core.ac.uk/download/690750245.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "cms19-eprint-query",
+    "url": "https://eprint.iacr.org/2019/834.pdf?download=1",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "cdhz25-eprint-query",
+    "url": "https://eprint.iacr.org/2025/2166.pdf?download=1",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  }
+]

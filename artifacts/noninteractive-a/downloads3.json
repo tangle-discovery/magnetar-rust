@@ -1,0 +1,28 @@
+[
+  {
+    "id": "cms19-author",
+    "url": "https://people.eecs.berkeley.edu/~alexch/docs/CMS19.pdf",
+    "status": "failed",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "cdhz25-author",
+    "url": "https://ic-people.epfl.ch/~achiesa/docs/CDHZ25.pdf",
+    "status": "failed",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "cdhz25-springer",
+    "url": "https://link.springer.com/content/pdf/10.1007/978-3-032-25336-1_14.pdf",
+    "status": "failed",
+    "error": "not PDF"
+  },
+  {
+    "id": "cms19-springer",
+    "url": "https://link.springer.com/content/pdf/10.1007/978-3-030-36033-7_1.pdf",
+    "sha256": "01865d489706d5c5e3eea5351ce1f8fe2a35717ba107d541aedc82b2fb6ebdf4",
+    "bytes": 495110,
+    "pages": 29,
+    "status": "ok"
+  }
+]

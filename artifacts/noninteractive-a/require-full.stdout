@@ -1,0 +1,12 @@
+source_commit=07ebbc0c94480111f20731ffa7e6434ba0b340ff
+queries=149; rate=1/8; partial_levels=10
+per_level_bits=123.681174785095; proximity_union_bits=120.359246690208
+tape_weight_degree_union=309; field_bits=128; conditional_bits=119.728536972096
+cms_database_scenario_logQ=0; bits=117.774284189487; required_S=152
+cms_database_scenario_logQ=16; bits=85.774284189487; required_S=191
+cms_database_scenario_logQ=32; bits=53.774284189487; required_S=229
+cms_database_scenario_logQ=40; bits=37.774284189487; required_S=249
+cms_database_scenario_logQ=64; bits=-10.225715810513; required_S=None
+negative_calibration=18/18 rejected
+whole_system_bits=UNKNOWN; missing=source-compatible concrete quantum knowledge extractor theorem; strong round-by-round/quantum state-restoration knowledge for composed source IOP; Ligerito F256 component-split/tensor-basis proximity and extraction premises; hash-chain/query-sampling interface and all oracle overhead constants; declared adversary query/time budget and static/adaptive instance regime; complete current reduction errors; virtual discharge/single PCS/tape teams remain owners
+AUDIT_PASS; FULL_SYSTEM_OPEN
