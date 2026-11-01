@@ -54,6 +54,11 @@ def main():
                                 for name in ["magnetar-verify", "magnetar-preprocess"]}}
 
     def run(argv, cwd, expected, marker=None, label=None):
+        # Another worktree must not rebuild the selected target during replay.
+        # Check both sides of every command, including calls through the barrier.
+        for name, original in report["binary_hashes"].items():
+            require(digest((bins / name).read_bytes()) == original,
+                    "native binary changed before replay command: " + name)
         argv = [str(x) for x in argv]
         start = time.monotonic()
         p = subprocess.run(argv, cwd=cwd, text=True, capture_output=True,
@@ -63,6 +68,9 @@ def main():
                "wall_seconds_diagnostic_only": time.monotonic() - start}
         report["commands"].append(rec)
         (out / "receipt.json").write_text(json.dumps(report, indent=2) + "\n")
+        for name, original in report["binary_hashes"].items():
+            require(digest((bins / name).read_bytes()) == original,
+                    "native binary changed during replay command: " + name)
         require(p.returncode == expected if isinstance(expected, int)
                 else p.returncode in expected, "unexpected exit: " + str(rec))
         if marker:
