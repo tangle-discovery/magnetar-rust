@@ -7,13 +7,12 @@ use mfield::{tower256::F256 as F, K};
 use mhash::{dom, Transcript};
 use mmem::twist::TwistTrace;
 use mpcs::{commit::{commit, EncodedMatrix, LigeritoParams}, evalarg::total as joint,
-    mosaic::{self, BatchOutput, MosaicLayout}, params::params_for_log_len,
-    ringswitch::{self, RingSwitchProof}};
+    mosaic::{self, MosaicLayout}, params::params_for_log_len,
+    ringswitch::{self}};
 use mpoly::{PolyId, VirtualClaim};
 use mprove::{address_bind::EXACT_COMPONENT, ecall_a1, memwire256 as twist, pcs,
     ram_init::SparseRam0, virtual_memory as owner};
-use msumcheck::BitTab;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::HashMap;
 
 fn point(seed: u128, n: usize) -> Vec<F> {
     (0..n).map(|i| F{lo:K(seed + 137*i as u128),hi:K(31*seed + 101*i as u128)}).collect()
@@ -198,6 +197,32 @@ fn caller_batch_memory_addresses_and_sparse_initializer_close_in_one_total_pcs()
     assert!(check(&rq,&aq,&rp,&ap,root,ram_root,&changed).is_err());
     let mut changed=total.clone();changed.top[0].rows[0][0].0^=1;
     assert!(check(&rq,&aq,&rp,&ap,root,ram_root,&changed).is_err());
+    for registers in [true,false] {
+        let original=if registers {&rp} else {&ap};
+        let rejects=|changed:&owner::MemoryProof| {
+            if registers {check(&rq,&aq,changed,&ap,root,ram_root,&total).is_err()}
+            else {check(&rq,&aq,&rp,changed,root,ram_root,&total).is_err()}
+        };
+        for i in 0..original.batch.values.len() {
+            let mut changed=original.clone();changed.batch.values[i]=changed.batch.values[i]+F::ONE;
+            assert!(rejects(&changed));
+        }
+        for a in 0..original.memory.addresses.len() {for i in 0..original.memory.addresses[a].columns.len() {
+            let mut changed=original.clone();
+            changed.memory.addresses[a].columns[i]=changed.memory.addresses[a].columns[i]+F::ONE;
+            assert!(rejects(&changed),"address {a} column {i}");
+        }}
+        for a in 0..original.memory.initial.len() {for i in 0..original.memory.initial[a].finals.len() {
+            let mut changed=original.clone();
+            changed.memory.initial[a].finals[i]=changed.memory.initial[a].finals[i]+F::ONE;
+            assert!(rejects(&changed),"initializer {a} final {i}");
+        }}
+        let mut changed=original.clone();changed.memory.addresses.clear();assert!(rejects(&changed));
+    }
+    for i in 0..ap.write_address.as_ref().unwrap().columns.len() {
+        let mut changed=ap.clone();let value=&mut changed.write_address.as_mut().unwrap().columns[i];*value=*value+F::ONE;
+        assert!(check(&rq,&aq,&rp,&changed,root,ram_root,&total).is_err());
+    }
     assert!(!joint::verify(&statements[..1],&total,&mut Transcript::new("memory-direct-composition")));
     for (i,cube) in cubes.iter().enumerate() {
         let ok=d.full.contains(&i);

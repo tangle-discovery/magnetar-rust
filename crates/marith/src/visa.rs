@@ -448,6 +448,9 @@ mod tests {
             (INC, 32),
             (RETNE, 1),
             (INCG, 1),
+            (STORE_ALIGN0, 1),
+            (STORE_ALIGN1, 1),
+            (STORE_ALIGN2, 1),
         ];
         let mut sorted = blocks.to_vec();
         sorted.sort();

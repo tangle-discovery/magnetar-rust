@@ -46,7 +46,7 @@
 //! | shift_out | 64 | routed shift result (BinaryRouter output) |
 //! | state_in | a_rom+33 | CPU state read this cycle: micro-pc[a_rom], halted[1], retired[32] (v2.1 state tape) |
 //! | state_out | a_rom+33 | CPU state written this cycle (Twist-state chains in[j+1]=out[j]) |
-//! | alu      | 1743  | bit-level temporaries per visa.rs alu_bits (A/B/RAW muxes, ripple adder M1/MACT/CARRY/SUM, logic ANDT, data-derived decodes LDSEL/WEO/RS2Z, load select LSELB/LDEXT, eq trees EQ12/EQ2Z, compare SGN/LT1/LT2, out-mux SELS + RSELG arm gate, taken TAKJ/TAKB, exit/latch EXIT93/HLATCH, RSEL B/T, pc-select JPC/JPCA, retired carries RCARRY, ecall decode KINDZ/KINDEQ, input read OFFZ/OH32/ECIN; [DIET#1] select products OFFP/TAPEP/LDSELPT/LDPT/SELT removed — select-equality rows bind the anchors; [DIET#1b] T1/T2/D1/TAKP/RSELT/WDEL/WEFFP removed too, anchors RAW/A/TAKEN/WEFF/state_out.pc/OUT bound by select-equality, +RSELG; [DIET#2] instruction-derived one-hots OPOH/CONDOH/SUBOH/LDKOH + trees moved to the public ROM row); finalized with s1/s2 |
+//! | alu      | 1746  | bit-level temporaries per visa.rs alu_bits, including three source store-alignment gates; finalized with s1/s2 |
 //! | flags    | 48    | halted/valid/ecall-oh(8)/eq/lt/ltu/taken/store_en/weff (16 used) + retired u32 @16..48; finalized with s1/s2 |
 //! | store_copy | 128 | "copy of (old RAM word, store source word)" = 2×64 |
 //! | lowbits  | 5     | "3 low address bits of stores (+ width bits)" = 3 + 2 (store size 1/2/4/8) |
