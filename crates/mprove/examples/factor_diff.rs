@@ -13,6 +13,7 @@ struct Replay {
     next: usize,
 }
 impl ChallengeSource for Replay {
+    fn absorb_bytes(&mut self, _dom: u32, _bytes: &[u8]) {}
     fn challenge_field(&mut self, _d: u32) -> K {
         K::ONE
     }
@@ -66,6 +67,14 @@ fn load(path: &str) -> (usize, Vec<F256>, Vec<Vec<CFactor>>) {
                     let pos: Vec<usize> = (0..np2).map(|_| rd_u64(&b, &mut o) as usize).collect();
                     let scalar = rd_f256(&b, &mut o);
                     prod.push(CFactor::Eq { pt, pos, scalar });
+                }
+                7 => {
+                    let n = rd_u64(&b, &mut o) as usize;
+                    let pt = (0..n).map(|_| rd_f256(&b, &mut o)).collect();
+                    let np2 = rd_u64(&b, &mut o) as usize;
+                    let pos = (0..np2).map(|_| rd_u64(&b, &mut o) as usize).collect();
+                    let scalar = rd_f256(&b, &mut o);
+                    prod.push(CFactor::Eq256 { pt, pos, scalar });
                 }
                 1 => {
                     let n = rd_u64(&b, &mut o) as usize;
@@ -161,6 +170,13 @@ fn val(cf: &CFactor, e: usize) -> F256 {
             }
             a
         }
+        CFactor::Eq256 { pt, pos, scalar } => pos.iter().enumerate().fold(*scalar, |a, (k, &p)| {
+            a * if (e >> p) & 1 == 1 {
+                pt[k]
+            } else {
+                F256::ONE + pt[k]
+            }
+        }),
         CFactor::Bits {
             pos,
             weights,
@@ -185,12 +201,9 @@ fn gather(pos: &[usize], e: usize) -> usize {
     idx
 }
 
-fn mat_k(cf: &CFactor, num_vars: usize) -> Vec<K> {
-    // values are K-embedded here (eq of K points, 0/1 bytes, K tables), so
-    // the K lattice is exact for this capture.
-    (0..(1usize << num_vars))
-        .map(|e| K(val(cf, e).lo.0 as u128))
-        .collect()
+fn mat256(cf: &CFactor, num_vars: usize) -> Vec<F256> {
+    // Keep full F256 values, including Eq256 weights in new captures.
+    (0..(1usize << num_vars)).map(|e| val(cf, e)).collect()
 }
 
 fn main() {
@@ -207,6 +220,7 @@ fn main() {
         for (fi, f) in prod.iter().enumerate() {
             let desc = match f {
                 CFactor::Eq { pt, pos, .. } => format!("Eq(pt:{}, pos:{:?})", pt.len(), pos),
+                CFactor::Eq256 { pt, pos, .. } => format!("Eq256(pt:{}, pos:{:?})", pt.len(), pos),
                 CFactor::Tab { src, pos } => format!("Tab(src:{}, pos:{:?})", src.len(), pos),
                 CFactor::Tab8 { src, pos } => {
                     let hot = src.iter().filter(|&&b| b & 1 == 1).count();
@@ -233,7 +247,7 @@ fn main() {
         };
         let (er, _) = msumcheck::prove_compact(vec![prod.clone()], nv, &mut rp, 7, 1).unwrap();
         // materialized replay
-        let mut b = SumcheckBuilder::try_new(vec![prod.iter().map(|f| mat_k(f, nv)).collect()])
+        let mut b = SumcheckBuilder::try_new256(vec![prod.iter().map(|f| mat256(f, nv)).collect()])
             .unwrap()
             .with_threads(1);
         let mut bad_round = None;
