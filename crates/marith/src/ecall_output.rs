@@ -25,7 +25,9 @@ pub fn length_rows(c: &Cols, one: u32, reg: &mut ConstraintRegistry) -> Vec<R1cs
     member.extend((0..8).map(|slot| (c.a(alu_bits::TAPEOH, slot), 1)));
     rows.push(R1csRow {
         id: reg.register(S1_ID_BASE, "tape.a1_range", "sum TAPEOH[1..=8] = emit3"),
-        a: member, b: vec![(one, 1)], c: vec![],
+        a: member,
+        b: vec![(one, 1)],
+        c: vec![],
     });
     rows
 }

@@ -57,10 +57,10 @@ def main():
     vk, proof, public = (out / p for p in ["vk.bin", "proof.bin", "public.json"])
     commands = []
 
-    def run(name, argv, honest=True):
+    def run(name, argv, honest=True, cwd=None):
         cmd = list(map(str, argv))
         start = time.monotonic()
-        p = subprocess.run(cmd, capture_output=True, cwd=out)
+        p = subprocess.run(cmd, capture_output=True, cwd=cwd or out)
         (out / (name + ".stdout")).write_bytes(p.stdout)
         (out / (name + ".stderr")).write_bytes(p.stderr)
         commands.append({"name": name, "argv": cmd, "exit_code": p.returncode,
@@ -73,12 +73,14 @@ def main():
                   "--cycles", 4096, "--proof", proof, "--public", public])
     pub = json.loads(public.read_text())
     assert bytes.fromhex(pub["output"]) == expected
+    verify_dir = out / "verify-without-program"
+    verify_dir.mkdir()
 
     def verify(name, pf=proof, instance=public, key=vk, cycles=4096, honest=False):
         run(name, [bins / "magnetar-verify", "--vk", key, "--cycles", cycles,
-                   "--proof", pf, "--public", instance], honest)
+                   "--proof", pf, "--public", instance], honest, cwd=verify_dir)
 
-    verify("honest", honest=True)  # cwd contains no guest from the repository.
+    verify("honest", honest=True)
     b = bytearray(proof.read_bytes())
     b[len(b) // 2] ^= 1
     changed = out / "modified.bin"
@@ -93,13 +95,31 @@ def main():
     run("preprocess-other", [bins / "magnetar-preprocess", "--program", other, "--vk", vk2])
     verify("modified-key", key=vk2)
     verify("modified-request", cycles=4097)
+    # Interpreter admission controls. These do not replace cryptographic
+    # authentication of the committed EC_A1 columns by the new reduction.
+    for label, value in [("zero", 0), ("nine", 9), ("bit8", 257), ("bit63", (1 << 63) | 8)]:
+        if value < 2048:
+            setup = [addi(11, 0, value)]
+        else:
+            setup = [addi(11, 0, 1), (63 << 20) | (11 << 15) | (1 << 12) | (11 << 7) | 0x13,
+                     (8 << 20) | (11 << 15) | (6 << 12) | (11 << 7) | 0x13]
+        invalid = out / ("invalid-" + label + ".elf")
+        invalid.write_bytes(elf([addi(17, 0, 3), *setup, 0x73, addi(10, 0, 0), addi(17, 0, 93), 0x73]))
+        run("invalid-length-" + label, [bins / "magnetar-prove", "--program", invalid,
+            "--input", seed, "--cycles", 4096, "--proof", out / (label + ".proof"),
+            "--public", out / (label + ".public")], honest=False)
     inventory = run("anatomy", [anatomy, vk, proof, public, 4096])
     anatomy_json = json.loads(inventory)
     (out / "anatomy.json").write_text(json.dumps(anatomy_json, indent=2) + "\n")
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+    source_files = sorted([*root.glob("crates/**/*.rs"), *root.glob("crates/**/Cargo.toml"),
+                           root / "Cargo.toml", root / "Cargo.lock", root / ".cargo/config.toml"])
+    source_hashes = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in source_files}
+    source_tree_hash = hashlib.sha256(json.dumps(source_hashes, sort_keys=True).encode()).hexdigest()
     receipt = {"kind": "evidence", "scope": "native CLI controls; third-read activation status stated separately",
                "source": source, "source_dirty": subprocess.check_output(["git", "status", "--porcelain"], cwd=root, text=True),
-               "commands": commands, "anatomy": anatomy_json,
+               "commands": commands, "anatomy": anatomy_json, "source_files": source_hashes,
+               "source_tree_sha256": source_tree_hash,
                "files": {p.name: sha(p) for p in [guest, other, seed, proof, vk, public, anatomy, Path(__file__)]},
                "binaries": {name: sha(bins / name) for name in ["magnetar-preprocess", "magnetar-prove", "magnetar-verify"]},
                "hardware": {"hostname": platform.node(), "uname": list(platform.uname()),
