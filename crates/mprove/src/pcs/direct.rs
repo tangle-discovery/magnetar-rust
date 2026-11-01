@@ -16,7 +16,9 @@ pub fn is_direct(id: SegId) -> Result<bool, String> {
     use SegId::*;
     match id {
         Alu | Flags | StoreCopy | LowBits | Tape | IncState => Ok(true),
-        Pc | Fetch | Rs1v | Rs2v | Rdv | RamR | RamWa | RamWv | ShiftOut | StateIn | StateOut => Ok(false),
+        Pc | Fetch | Rs1v | Rs2v | Rdv | RamR | RamWa | RamWv | ShiftOut | StateIn | StateOut => {
+            Ok(false)
+        }
         _ => Err("direct PCS: unknown segment commitment policy".into()),
     }
 }
@@ -43,7 +45,9 @@ impl Geometry {
         let mut lens = Vec::new();
         let mut codes = Vec::new();
         for (i, cube) in full.iter().enumerate() {
-            let id = cube.id.ok_or("direct PCS: padding in real subcube registry")?;
+            let id = cube
+                .id
+                .ok_or("direct PCS: padding in real subcube registry")?;
             if is_direct(id)? {
                 full_to_direct[i] = Some(selected.len());
                 selected.push(i);
@@ -52,8 +56,12 @@ impl Geometry {
             }
         }
         for &(code, len) in extra {
-            if code < 100 || code & crate::ecall_a1::EXACT_COMPONENT != 0
-                || codes.contains(&code) || len < 1 || len > 43 {
+            if code < 100
+                || code & crate::ecall_a1::EXACT_COMPONENT != 0
+                || codes.contains(&code)
+                || len < 1
+                || len > 43
+            {
                 return Err("direct PCS: auxiliary identity/dimension".into());
             }
             codes.push(code);
@@ -70,11 +78,21 @@ impl Geometry {
                 Err(_) => l += 1,
             }
         };
-        Ok(Self { log_t, selected, full_to_direct, layout, codes })
+        Ok(Self {
+            log_t,
+            selected,
+            full_to_direct,
+            layout,
+            codes,
+        })
     }
 
-    pub fn layout(&self) -> &MosaicLayout { &self.layout }
-    pub fn codes(&self) -> &[u32] { &self.codes }
+    pub fn layout(&self) -> &MosaicLayout {
+        &self.layout
+    }
+    pub fn codes(&self) -> &[u32] {
+        &self.codes
+    }
     pub fn full_to_direct(&self, full_index: usize) -> Option<usize> {
         self.full_to_direct.get(full_index).copied().flatten()
     }
@@ -84,15 +102,25 @@ impl Geometry {
 
     fn shapes(&self, rom_n: u32, ram_n: u32) -> Result<Vec<Statement>, String> {
         if !(6..=mpcs::params::MAX_LOG_LEN).contains(&rom_n)
-            || !(6..=mpcs::params::MAX_LOG_LEN).contains(&ram_n) {
+            || !(6..=mpcs::params::MAX_LOG_LEN).contains(&ram_n)
+        {
             return Err("direct PCS: static table parameters".into());
         }
-        Ok([self.params(), params_for_log_len_lagrange(rom_n), params_for_log_len_lagrange(ram_n)]
-            .into_iter().enumerate().map(|(label, params)| Statement {
-                label: label as u32, root: [0; 32],
-                point: vec![F256::ZERO; (params.dims[0].0 + params.dims[0].1) as usize],
-                value: F256::ZERO, params,
-            }).collect())
+        Ok([
+            self.params(),
+            params_for_log_len_lagrange(rom_n),
+            params_for_log_len_lagrange(ram_n),
+        ]
+        .into_iter()
+        .enumerate()
+        .map(|(label, params)| Statement {
+            label: label as u32,
+            root: [0; 32],
+            point: vec![F256::ZERO; (params.dims[0].0 + params.dims[0].1) as usize],
+            value: F256::ZERO,
+            params,
+        })
+        .collect())
     }
 
     /// The actual direct-witness plus ROM/RAM0 top levels and shared terminal.
@@ -119,27 +147,41 @@ impl Geometry {
 
     /// Convert caller-owned source identities exactly once. Ordinary codes
     /// must have one matching cube; repeated Alu widths require exact indices.
-    pub fn route_stages(&self, stages: &[(u32, Vec<F256>, F256)])
-        -> Result<Vec<(u32, Vec<F256>, F256)>, String>
-    {
+    pub fn route_stages(
+        &self,
+        stages: &[(u32, Vec<F256>, F256)],
+    ) -> Result<Vec<(u32, Vec<F256>, F256)>, String> {
         let mut out = Vec::with_capacity(stages.len());
         for (code, point, value) in stages {
             let index = if code & crate::ecall_a1::EXACT_COMPONENT != 0 {
                 let full = (code & !crate::ecall_a1::EXACT_COMPONENT) as usize;
-                self.full_to_direct(full).ok_or("direct PCS: exact selector is virtual or outside full registry")?
+                self.full_to_direct(full)
+                    .ok_or("direct PCS: exact selector is virtual or outside full registry")?
             } else {
-                let mut matches = self.codes.iter().enumerate().filter(|(i, c)|
-                    **c == *code && self.layout.log_len(*i) == point.len());
-                let first = matches.next().ok_or("direct PCS: stage source is absent or has wrong dimension")?.0;
+                let mut matches = self
+                    .codes
+                    .iter()
+                    .enumerate()
+                    .filter(|(i, c)| **c == *code && self.layout.log_len(*i) == point.len());
+                let first = matches
+                    .next()
+                    .ok_or("direct PCS: stage source is absent or has wrong dimension")?
+                    .0;
                 if matches.next().is_some() {
-                    return Err("direct PCS: ambiguous stage source requires exact full index".into());
+                    return Err(
+                        "direct PCS: ambiguous stage source requires exact full index".into(),
+                    );
                 }
                 first
             };
             if self.layout.log_len(index) != point.len() {
                 return Err("direct PCS: exact source dimension mismatch".into());
             }
-            out.push((crate::ecall_a1::EXACT_COMPONENT | index as u32, point.clone(), *value));
+            out.push((
+                crate::ecall_a1::EXACT_COMPONENT | index as u32,
+                point.clone(),
+                *value,
+            ));
         }
         Ok(out)
     }
@@ -151,32 +193,56 @@ pub struct Prepared {
 }
 
 impl Prepared {
-    pub fn commitment(&self) -> [u8; 32] { self.pcs.cm_g }
-    pub fn geometry(&self) -> &Geometry { &self.geometry }
+    pub fn commitment(&self) -> [u8; 32] {
+        self.pcs.cm_g
+    }
+    pub fn geometry(&self) -> &Geometry {
+        &self.geometry
+    }
 }
 
 /// Challenge-free: no transcript, claims or routing map can affect preparation.
-pub fn prepare(w: &mspartan::WitnessBits, a_rom: u32, log_t: u32,
-    extra: Vec<(u32, ExtraTab)>) -> Result<Prepared, String>
-{
-    let lens: Vec<_> = extra.iter().map(|(code, tab)| (*code, tab.log_len())).collect();
+pub fn prepare(
+    w: &mspartan::WitnessBits,
+    a_rom: u32,
+    log_t: u32,
+    extra: Vec<(u32, ExtraTab)>,
+) -> Result<Prepared, String> {
+    let lens: Vec<_> = extra
+        .iter()
+        .map(|(code, tab)| (*code, tab.log_len()))
+        .collect();
     let geometry = Geometry::new(a_rom, log_t, &lens)?;
-    let (g, codes) = build_g_selected(w, a_rom, log_t, extra, &geometry.layout, &geometry.selected)?;
-    if codes != geometry.codes { return Err("direct PCS: source registry mismatch".into()); }
+    let (g, codes) =
+        build_g_selected(w, a_rom, log_t, extra, &geometry.layout, &geometry.selected)?;
+    if codes != geometry.codes {
+        return Err("direct PCS: source registry mismatch".into());
+    }
     let params = geometry.params();
     let (cm_g, matrix) = mpcs::commit::commit(&g, &params);
-    let pcs = PreparedPcs { cm_g, g, matrix, ml: geometry.layout.clone(), codes,
-        comp_lens: (0..geometry.layout.n_components()).map(|i| geometry.layout.log_len(i)).collect(),
-        params, log_t };
+    let pcs = PreparedPcs {
+        cm_g,
+        g,
+        matrix,
+        ml: geometry.layout.clone(),
+        codes,
+        comp_lens: (0..geometry.layout.n_components())
+            .map(|i| geometry.layout.log_len(i))
+            .collect(),
+        params,
+        log_t,
+    };
     Ok(Prepared { pcs, geometry })
 }
 
 /// Outputs a residual input for the ONE total evaluation argument. The caller
 /// must already have bound commitment() before any consumer challenge.
-pub fn reduce(prepared: Prepared, vs: &[mpoly::VirtualClaim],
-    stages: &[(u32, Vec<F256>, F256)], tr: &mut Transcript)
-    -> Result<(total::WitnessReduction, ProverInput), String>
-{
+pub fn reduce(
+    prepared: Prepared,
+    vs: &[mpoly::VirtualClaim],
+    stages: &[(u32, Vec<F256>, F256)],
+    tr: &mut Transcript,
+) -> Result<(total::WitnessReduction, ProverInput), String> {
     prepared.geometry.check_vs(vs)?;
     let stages = prepared.geometry.route_stages(stages)?;
     reduce_prepared_pcs(prepared.pcs, vs, &stages, tr)
@@ -184,35 +250,62 @@ pub fn reduce(prepared: Prepared, vs: &[mpoly::VirtualClaim],
 
 /// Rebuild Geometry from verifier-owned a_rom/log_t/auxiliary dimensions.
 /// Verify this residual together with ROM/RAM0 using mpcs::evalarg::total.
-pub fn verify_reduction(geometry: &Geometry, vs: &[mpoly::VirtualClaim],
-    stages: &[(u32, Vec<F256>, F256)], proof: &total::WitnessReduction,
-    tr: &mut Transcript) -> Result<Statement, String>
-{
+pub fn verify_reduction(
+    geometry: &Geometry,
+    vs: &[mpoly::VirtualClaim],
+    stages: &[(u32, Vec<F256>, F256)],
+    proof: &total::WitnessReduction,
+    tr: &mut Transcript,
+) -> Result<Statement, String> {
     geometry.check_vs(vs)?;
     let stages = geometry.route_stages(stages)?;
-    verify_witness_reduction_in_layout(geometry.layout.clone(), geometry.codes.clone(),
-        geometry.log_t, vs, &stages, &proof.cm_g, &proof.batch, &proof.rs, tr)
+    verify_witness_reduction_in_layout(
+        geometry.layout.clone(),
+        geometry.codes.clone(),
+        geometry.log_t,
+        vs,
+        &stages,
+        &proof.cm_g,
+        &proof.batch,
+        &proof.rs,
+        tr,
+    )
 }
 
 /// Direct witness and existing preprocessed ROM/RAM0 reductions feed the same
 /// joint evaluation engine. No independent terminal PCS proofs are introduced.
-pub fn open_total(prepared: Prepared, vs: &[mpoly::VirtualClaim],
-    stages: &[(u32, Vec<F256>, F256)], rom: total::ProgramTable<'_>,
-    ram0: total::ProgramTable<'_>, tr: &mut Transcript) -> Result<total::TotalPcsProof, String>
-{
-    prepared.geometry.check_query_budget(rom.params_log_len, ram0.params_log_len)?;
+pub fn open_total(
+    prepared: Prepared,
+    vs: &[mpoly::VirtualClaim],
+    stages: &[(u32, Vec<F256>, F256)],
+    rom: total::ProgramTable<'_>,
+    ram0: total::ProgramTable<'_>,
+    tr: &mut Transcript,
+) -> Result<total::TotalPcsProof, String> {
+    prepared
+        .geometry
+        .check_query_budget(rom.params_log_len, ram0.params_log_len)?;
     let (witness, wi) = reduce(prepared, vs, stages, tr)?;
     let (rom, ri) = total::reduce_program_table(total::ROM, rom, tr)?;
     let (ram0, ai) = total::reduce_program_table(total::RAM0, ram0, tr)?;
     let evaluation = mpcs::evalarg::total::open(vec![wi, ri, ai], tr)?;
-    Ok(total::TotalPcsProof { witness, rom, ram0, evaluation })
+    Ok(total::TotalPcsProof {
+        witness,
+        rom,
+        ram0,
+        evaluation,
+    })
 }
 
-pub fn verify_total(geometry: &Geometry, vs: &[mpoly::VirtualClaim],
-    stages: &[(u32, Vec<F256>, F256)], rom: total::ProgramClaims<'_>,
-    ram0: total::ProgramClaims<'_>, proof: &total::TotalPcsProof, tr: &mut Transcript)
-    -> Result<(), String>
-{
+pub fn verify_total(
+    geometry: &Geometry,
+    vs: &[mpoly::VirtualClaim],
+    stages: &[(u32, Vec<F256>, F256)],
+    rom: total::ProgramClaims<'_>,
+    ram0: total::ProgramClaims<'_>,
+    proof: &total::TotalPcsProof,
+    tr: &mut Transcript,
+) -> Result<(), String> {
     geometry.check_query_budget(rom.params_log_len, ram0.params_log_len)?;
     let wi = verify_reduction(geometry, vs, stages, &proof.witness, tr)?;
     let ri = total::verify_program_table(total::ROM, rom, &proof.rom, tr)?;
@@ -227,15 +320,21 @@ const VERSION: &[u8; 8] = b"MPC3D001";
 
 /// Distinct version; a full-registry proof cannot be decoded as a direct proof.
 /// Root's C3 mode must choose the expected version and public geometry.
-pub fn to_bytes(proof: &total::TotalPcsProof, geometry: &Geometry, rom_n: u32, ram_n: u32)
-    -> Result<Vec<u8>, String>
-{
+pub fn to_bytes(
+    proof: &total::TotalPcsProof,
+    geometry: &Geometry,
+    rom_n: u32,
+    ram_n: u32,
+) -> Result<Vec<u8>, String> {
     total::encode_with_shapes(proof, &geometry.shapes(rom_n, ram_n)?, VERSION)
 }
 
-pub fn from_bytes(bytes: &[u8], geometry: &Geometry, rom_n: u32, ram_n: u32)
-    -> Result<total::TotalPcsProof, String>
-{
+pub fn from_bytes(
+    bytes: &[u8],
+    geometry: &Geometry,
+    rom_n: u32,
+    ram_n: u32,
+) -> Result<total::TotalPcsProof, String> {
     total::decode_with_shapes(bytes, &geometry.shapes(rom_n, ram_n)?, VERSION)
 }
 

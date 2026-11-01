@@ -8,6 +8,8 @@
 use mfield::K;
 use crate::{rs::{self, PcsBasis}, tower};
 
+pub mod certificate;
+
 fn evaluate(p: &[K], x: K) -> K {
     p.iter().rev().fold(K::ZERO, |a, &c| a * x + c)
 }
