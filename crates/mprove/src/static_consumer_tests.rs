@@ -207,6 +207,16 @@ fn mixed_static_consumers_keep_one_joint_argument_and_reject_omission_and_prefix
             changed[12..16].copy_from_slice(&99u32.to_le_bytes());
             assert!(!verify([&lists[0], &lists[1]], context, &changed));
         }
+        if rom_log == 7 && ram_log == 6 {
+            let second = 12 + 16 + 16384;
+            let mut duplicate = wire.clone();
+            duplicate[second..second + 4].copy_from_slice(&ROM.to_le_bytes());
+            assert!(!verify([&lists[0], &lists[1]], context, &duplicate));
+            let mut reordered = wire.clone();
+            reordered[12..16].copy_from_slice(&RAM0.to_le_bytes());
+            reordered[second..second + 4].copy_from_slice(&ROM.to_le_bytes());
+            assert!(!verify([&lists[0], &lists[1]], context, &reordered));
+        }
 
         // Even with correct exact direct claims, explicit partial-slot coverage
         // is mandatory and cannot be inferred from a proof-supplied table list.
@@ -219,6 +229,12 @@ fn mixed_static_consumers_keep_one_joint_argument_and_reject_omission_and_prefix
             assert!(done
                 .join_statements(statements[0].clone(), [None, None])
                 .is_err());
+            let mut slots = [
+                statements.iter().find(|s| s.label == ROM).cloned(),
+                statements.iter().find(|s| s.label == RAM0).cloned(),
+            ];
+            slots.iter_mut().flatten().next().unwrap().root[0] ^= 1;
+            assert!(done.join_statements(statements[0].clone(), slots).is_err());
         } else {
             assert!(done
                 .join_statements(statements[0].clone(), [Some(statements[0].clone()), None])
