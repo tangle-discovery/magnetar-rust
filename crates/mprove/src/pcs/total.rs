@@ -104,10 +104,13 @@ pub fn check_query_budget(
     rom_n: u32,
     ram_n: u32,
 ) -> Result<usize, String> {
-    let ss = shapes(a_rom, log_t, extra, rom_n, ram_n)?;
-    let terminal = joint::terminal_params(&ss)?;
+    check_query_budget_for_shapes(&shapes(a_rom, log_t, extra, rom_n, ram_n)?)
+}
+
+pub(super) fn check_query_budget_for_shapes(ss: &[Statement]) -> Result<usize, String> {
+    let terminal = joint::terminal_params(ss)?;
     let mut levels = mpcs::params::partial_levels(&terminal);
-    for s in &ss {
+    for s in ss {
         let (mu, _) = s.params.dims[0];
         if (s.params.queries as u64) < (1u64 << (mu + s.params.log_inv_rate)) {
             levels += 1;
@@ -320,20 +323,26 @@ pub fn to_bytes(
     ram_n: u32,
 ) -> Result<Vec<u8>, String> {
     let ss = shapes(a_rom, log_t, extra, rom_n, ram_n)?;
+    encode_with_shapes(p, &ss, SECTION_VERSION)
+}
+
+pub(super) fn encode_with_shapes(p: &TotalPcsProof, ss: &[Statement], version: &[u8; 8])
+    -> Result<Vec<u8>, String>
+{
     let mut b = p.witness.cm_g.to_vec();
-    b.extend_from_slice(SECTION_VERSION);
+    b.extend_from_slice(version);
     write_reduction(
         &mut b,
         &p.witness.batch,
         &p.witness.rs,
         ss[0].point.len() + PACK_VARS,
     )?;
-    write_reduction(&mut b, &p.rom.batch, &p.rom.rs, rom_n as usize + PACK_VARS)?;
+    write_reduction(&mut b, &p.rom.batch, &p.rom.rs, ss[1].point.len() + PACK_VARS)?;
     write_reduction(
         &mut b,
         &p.ram0.batch,
         &p.ram0.rs,
-        ram_n as usize + PACK_VARS,
+        ss[2].point.len() + PACK_VARS,
     )?;
     let e = p
         .evaluation
@@ -352,14 +361,20 @@ pub fn from_bytes(
     ram_n: u32,
 ) -> Result<TotalPcsProof, String> {
     let ss = shapes(a_rom, log_t, extra, rom_n, ram_n)?;
+    decode_with_shapes(bytes, &ss, SECTION_VERSION)
+}
+
+pub(super) fn decode_with_shapes(bytes: &[u8], ss: &[Statement], version: &[u8; 8])
+    -> Result<TotalPcsProof, String>
+{
     let mut sr = SectionReader::new(bytes);
     let cm_g = sr.take(32).map_err(|e| e.to_string())?.try_into().unwrap();
-    if sr.take(8).map_err(|e| e.to_string())? != SECTION_VERSION {
+    if sr.take(8).map_err(|e| e.to_string())? != version {
         return Err("total PCS: section version".into());
     }
     let w = read_reduction(&mut sr, ss[0].point.len() + PACK_VARS)?;
-    let rom = read_reduction(&mut sr, rom_n as usize + PACK_VARS)?;
-    let ram0 = read_reduction(&mut sr, ram_n as usize + PACK_VARS)?;
+    let rom = read_reduction(&mut sr, ss[1].point.len() + PACK_VARS)?;
+    let ram0 = read_reduction(&mut sr, ss[2].point.len() + PACK_VARS)?;
     let tail = &sr.buf[sr.pos..];
     let evaluation = TotalProof::from_bytes(tail, &ss).ok_or("total PCS: joint decode")?;
     Ok(TotalPcsProof {
