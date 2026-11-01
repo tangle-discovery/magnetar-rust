@@ -1,0 +1,93 @@
+{
+  "utc": "2026-11-01T05:08:43.210126+00:00",
+  "runtime_role": "s0:s1",
+  "run": "magnetar-rust-sandbox-20261101b",
+  "sandbox": "sandbox-92d5fe0215eb",
+  "hostname": "4273679bcbb0",
+  "branch": "runs/magnetar-rust-sandbox-20261101b/sandbox-92d5fe0215eb",
+  "incumbent": "81f26b8f0f048a07256ef926a9f65986986e3595",
+  "inherited_source": "ce1f621a6144fde29ab8d860290effbf56fdc507",
+  "native_session": {
+    "id": "retained-session-5b3cacfaa9105cb540b0506a0ac2ccf4e1b395003156fc8dd98655f3d6ba3ea8",
+    "workspaceRoot": "/home/agent/workspace",
+    "createdAt": "2026-11-01T05:05:39.334Z",
+    "lastAccessedAt": "2026-11-01T05:05:40.650Z",
+    "providerSessionId": "01a1957f-c0c8-7fb1-b1f6-589952e549de",
+    "providerSessionHome": "/home/agent/.sidecar/cli-runtime-homes/codex/e07f9248460200e96924ac22d02fb986eafb96fc132f623e71d5ca0e661c7616"
+  },
+  "declared_profile": {
+    "provider": "openai",
+    "default": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "metadata": {
+      "credentialSource": "subscription"
+    }
+  },
+  "actual_model_route": "UNKNOWN beyond configured Codex subscription model",
+  "native_action": "functions.exec -> exec_command in current sandbox",
+  "canonical_bytes": {
+    "skills/research-director/SKILL.md": {
+      "bytes": 17314,
+      "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+    },
+    "skills/be-ambitious/SKILL.md": {
+      "bytes": 3085,
+      "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+    },
+    "skills/profile-authoring/SKILL.md": {
+      "bytes": 17241,
+      "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+    },
+    "inputs/commission.md": {
+      "bytes": 37640,
+      "sha256": "80da2454ddd6696c307824a7259ef381d1db6b3add8d3d1df4766877ae98c07b"
+    },
+    "inputs/previous.md": {
+      "bytes": 3303,
+      "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8"
+    },
+    "inputs/claims.json": {
+      "bytes": 17720,
+      "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5"
+    },
+    "inputs/profile-examples/codex.json": {
+      "bytes": 1593,
+      "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+    },
+    "review/plan.md": {
+      "bytes": 18568,
+      "sha256": "83ca9391e84c2dfb6945b87008fc1718f6bc33887d5011111629745c663d1000"
+    }
+  },
+  "security_bits": 0,
+  "failed_routes": [
+    {
+      "argv": [
+        "rustc",
+        "--version"
+      ],
+      "exit": 127,
+      "error": "/bin/bash: line 1: rustc: command not found",
+      "next": "install local pinned rustup 1.90.0"
+    },
+    {
+      "tool": "knowledge_read",
+      "args": [
+        {
+          "pageId": "inputs-commission"
+        },
+        {
+          "pageId": "inputs-previous"
+        },
+        {
+          "pageId": "inputs-claims"
+        },
+        {
+          "pageId": "magnetar-rust-sandbox-work-prover-rate-b-virtual"
+        }
+      ],
+      "error": "no response before interrupted orchestration cell 4",
+      "next": "read actual mounts at /home/agent; retry publication separately"
+    }
+  ]
+}
