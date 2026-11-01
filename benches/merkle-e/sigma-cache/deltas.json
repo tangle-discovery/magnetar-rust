@@ -1,0 +1,48 @@
+{
+  "cache": {
+    "base_retired": 19644,
+    "candidate_retired": 19645,
+    "opcode_funct3_delta": {
+      "03/3": 7,
+      "13/0": -8,
+      "23/3": 2
+    },
+    "candidate_elf_sha256": "e388b159dfd3a1cf1db0696da2d50ef210ab2d98aa705e94bd61771fa170511c",
+    "function_retired": {
+      "_start": 347,
+      "_ZN4main8word_sha11seed_prefix17he87e115429ad37a1E": 265,
+      "_ZN4main8word_sha9seed_hash17h9fcc9c161383ceb0E": 8349,
+      "_ZN4main8word_sha6parent17h0a75c060ebca0bbfE": 158,
+      "_ZN4main8word_sha8compress17h340c4ad8a1505454E": 6472,
+      "_ZN4main8word_sha14parent_padding17h9648e1d6ffc0ec24E": 4054
+    }
+  },
+  "table": {
+    "base_retired": 19644,
+    "candidate_retired": 19321,
+    "opcode_funct3_delta": {
+      "03/3": 329,
+      "13/0": 9,
+      "13/1": 156,
+      "13/5": -504,
+      "13/7": 4,
+      "1b/5": -168,
+      "23/3": -17,
+      "33/0": 510,
+      "33/4": -510,
+      "33/6": -175,
+      "37/0": 43,
+      "6f/2": -2,
+      "6f/3": 2
+    },
+    "candidate_elf_sha256": "6d89fb350eb6d8cb403904eee19abcc8d5bd233a7bc309b23e26344003b56db7",
+    "function_retired": {
+      "_start": 347,
+      "_ZN4main8word_sha11seed_prefix17he87e115429ad37a1E": 265,
+      "_ZN4main8word_sha9seed_hash17h9fcc9c161383ceb0E": 8163,
+      "_ZN4main8word_sha6parent17h0a75c060ebca0bbfE": 158,
+      "_ZN4main8word_sha8compress17h340c4ad8a1505454E": 6334,
+      "_ZN4main8word_sha14parent_padding17h9648e1d6ffc0ec24E": 4054
+    }
+  }
+}

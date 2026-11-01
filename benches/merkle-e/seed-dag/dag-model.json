@@ -1,0 +1,20 @@
+{
+  "nodes_including_constants_inputs": 2750,
+  "emitted_dynamic_nodes": 2637,
+  "node_kinds": {
+    "input": 8,
+    "const": 105,
+    "small0": 96,
+    "add": 859,
+    "small1": 128,
+    "and": 519,
+    "xor": 689,
+    "big1": 173,
+    "big0": 173
+  },
+  "source_sha256": "51f403eee3859254477266821bcfa9ba0892ce49efe652c6215fdfc7b98ed76e",
+  "input_seed_words": 8,
+  "output_full_digests": 3,
+  "partial_or_seed_specific_nodes": 0,
+  "scope": "Expression-node counts, not RV64I instruction counts; constants contain only FIPS IV/K and length/padding."
+}

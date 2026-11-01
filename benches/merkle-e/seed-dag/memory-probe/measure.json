@@ -1,0 +1,108 @@
+{
+  "commit": "88b743a370653983a415650bc7e069a14ac2303b",
+  "elf_sha256": "976ed853ed81d4fbeb7ed67b078c94e4a83f2cc30f3c4a50f04543ea076a14fb",
+  "raw_sha256": "83d89bc88560e56e3302b9a3b17af64a33b11cef9812722f3d47f7938cba2b1f",
+  "runner_sha256": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+  "source_sha256": {
+    "guests/src/common/mod.rs": "23769f91426ecc19097ec2c229e0f4cfe03cd2ed78bd7cbc730c11765c0f704d",
+    "guests/src/sha256-merkle-path/main.rs": "c09851dbd60f928b0d86934e1d97af10f3f7f67c1b49a871b5cc082c1438bb0e",
+    "guests/src/sha256-merkle-path/word_sha.rs": "04893dda61a8b93cddab2c6a265053ee63670b33e08093a0f266888ca283a4c2"
+  },
+  "host": "3c3411f264a7",
+  "cpu_model": "model name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+  "cpu_max": "800000 100000",
+  "qemu_version": null,
+  "rows": [
+    {
+      "name": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "input_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "output_hex": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "expected_hex": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "retired": 20103,
+      "requested": 1048576,
+      "strict4096": false,
+      "native_command": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/benches/merkle-e/seed-dag/guest.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "native_stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+      "native_stderr": "cycles: 20103\n",
+      "function_retired": {
+        "_start": 297,
+        "_ZN4main5joint11seed_triple17h8591113ea8f3259eE": 9144,
+        "_ZN4main8word_sha6parent17h0a75c060ebca0bbfE": 158,
+        "_ZN4main8word_sha8compress17h340c4ad8a1505454E": 6450,
+        "_ZN4main8word_sha14parent_padding17h9648e1d6ffc0ec24E": 4054
+      },
+      "function_entry_segments": {
+        "_start": 4,
+        "_ZN4main5joint11seed_triple17h8591113ea8f3259eE": 1,
+        "_ZN4main8word_sha6parent17h0a75c060ebca0bbfE": 6,
+        "_ZN4main8word_sha8compress17h340c4ad8a1505454E": 2,
+        "_ZN4main8word_sha14parent_padding17h9648e1d6ffc0ec24E": 2
+      },
+      "memory_accesses": {
+        "store/stack_window": 1089,
+        "load/stack_window": 1655,
+        "load/loaded_image": 8
+      },
+      "memory_by_function": {
+        "_start": {
+          "store/stack_window": 32,
+          "load/stack_window": 24
+        },
+        "_ZN4main5joint11seed_triple17h8591113ea8f3259eE": {
+          "store/stack_window": 679,
+          "load/stack_window": 1133
+        },
+        "_ZN4main8word_sha6parent17h0a75c060ebca0bbfE": {
+          "store/stack_window": 52,
+          "load/stack_window": 52,
+          "load/loaded_image": 8
+        },
+        "_ZN4main8word_sha8compress17h340c4ad8a1505454E": {
+          "store/stack_window": 292,
+          "load/stack_window": 412
+        },
+        "_ZN4main8word_sha14parent_padding17h9648e1d6ffc0ec24E": {
+          "store/stack_window": 34,
+          "load/stack_window": 34
+        }
+      },
+      "opcode_funct3": {
+        "13/0": 590,
+        "23/3": 977,
+        "37/0": 84,
+        "73/0": 13,
+        "13/5": 4549,
+        "1b/5": 387,
+        "13/1": 1155,
+        "33/7": 1322,
+        "33/6": 1171,
+        "23/2": 112,
+        "6f/5": 5,
+        "03/6": 61,
+        "03/2": 83,
+        "37/6": 40,
+        "37/4": 41,
+        "37/7": 51,
+        "37/1": 45,
+        "37/5": 24,
+        "33/0": 3522,
+        "33/4": 4259,
+        "37/3": 46,
+        "03/3": 1519,
+        "37/2": 32,
+        "67/0": 7,
+        "13/7": 2,
+        "63/1": 2,
+        "6f/0": 2,
+        "6f/2": 2
+      }
+    }
+  ]
+}

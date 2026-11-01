@@ -1,0 +1,115 @@
+{
+  "commit": "88b743a370653983a415650bc7e069a14ac2303b",
+  "elf_sha256": "5d21c9c3b3eaf443574265933a86124019a1406c402e9099c579c1f25b2e0b4a",
+  "raw_sha256": "5a38681f244a6a1471af26780e14f31cbf45d3e19e8633413cd6af8684bea1c5",
+  "runner_sha256": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+  "source_sha256": {
+    "guests/src/common/mod.rs": "23769f91426ecc19097ec2c229e0f4cfe03cd2ed78bd7cbc730c11765c0f704d",
+    "guests/src/sha256-merkle-path/main.rs": "c09851dbd60f928b0d86934e1d97af10f3f7f67c1b49a871b5cc082c1438bb0e",
+    "guests/src/sha256-merkle-path/word_sha.rs": "04893dda61a8b93cddab2c6a265053ee63670b33e08093a0f266888ca283a4c2"
+  },
+  "host": "3c3411f264a7",
+  "cpu_model": "model name\t: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+  "cpu_max": "800000 100000",
+  "qemu_version": null,
+  "rows": [
+    {
+      "name": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "input_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "output_hex": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "expected_hex": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "retired": 19644,
+      "requested": 1048576,
+      "strict4096": false,
+      "native_command": [
+        "/home/agent/workspace/repo/target/release/rvrun",
+        "/home/agent/workspace/repo/benches/merkle-e/wide-production/guest.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "--cycles",
+        "1048576"
+      ],
+      "native_stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+      "native_stderr": "cycles: 19644\n",
+      "function_retired": {
+        "_start": 347,
+        "_ZN4main8word_sha11seed_prefix17he87e115429ad37a1E": 265,
+        "_ZN4main8word_sha9seed_hash17h9fcc9c161383ceb0E": 8370,
+        "_ZN4main8word_sha6parent17h0a75c060ebca0bbfE": 158,
+        "_ZN4main8word_sha8compress17h340c4ad8a1505454E": 6450,
+        "_ZN4main8word_sha14parent_padding17h9648e1d6ffc0ec24E": 4054
+      },
+      "function_entry_segments": {
+        "_start": 7,
+        "_ZN4main8word_sha11seed_prefix17he87e115429ad37a1E": 1,
+        "_ZN4main8word_sha9seed_hash17h9fcc9c161383ceb0E": 3,
+        "_ZN4main8word_sha6parent17h0a75c060ebca0bbfE": 6,
+        "_ZN4main8word_sha8compress17h340c4ad8a1505454E": 2,
+        "_ZN4main8word_sha14parent_padding17h9648e1d6ffc0ec24E": 2
+      },
+      "memory_accesses": {
+        "store/stack_window": 751,
+        "load/stack_window": 928,
+        "load/loaded_image": 8
+      },
+      "memory_by_function": {
+        "_start": {
+          "store/stack_window": 50,
+          "load/stack_window": 20
+        },
+        "_ZN4main8word_sha11seed_prefix17he87e115429ad37a1E": {
+          "store/stack_window": 11,
+          "load/stack_window": 11
+        },
+        "_ZN4main8word_sha9seed_hash17h9fcc9c161383ceb0E": {
+          "store/stack_window": 312,
+          "load/stack_window": 399
+        },
+        "_ZN4main8word_sha6parent17h0a75c060ebca0bbfE": {
+          "store/stack_window": 52,
+          "load/stack_window": 52,
+          "load/loaded_image": 8
+        },
+        "_ZN4main8word_sha8compress17h340c4ad8a1505454E": {
+          "store/stack_window": 292,
+          "load/stack_window": 412
+        },
+        "_ZN4main8word_sha14parent_padding17h9648e1d6ffc0ec24E": {
+          "store/stack_window": 34,
+          "load/stack_window": 34
+        }
+      },
+      "opcode_funct3": {
+        "13/0": 671,
+        "23/3": 623,
+        "37/0": 99,
+        "73/0": 13,
+        "13/5": 4660,
+        "1b/5": 413,
+        "13/1": 1206,
+        "33/7": 1328,
+        "33/6": 1216,
+        "23/2": 128,
+        "6f/5": 4,
+        "37/6": 55,
+        "37/1": 58,
+        "37/4": 47,
+        "37/7": 78,
+        "37/5": 36,
+        "37/2": 45,
+        "03/2": 91,
+        "33/0": 3590,
+        "33/4": 4354,
+        "37/3": 62,
+        "03/3": 748,
+        "67/0": 10,
+        "03/6": 97,
+        "13/7": 2,
+        "63/1": 2,
+        "6f/0": 4,
+        "6f/7": 2,
+        "6f/2": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "sigma-cache": {
+    "elf_sha256": "e388b159dfd3a1cf1db0696da2d50ef210ab2d98aa705e94bd61771fa170511c",
+    "elf_bytes": 40992,
+    "segments": [
+      {
+        "vaddr": 65536,
+        "flags": 5,
+        "filesz": 34972,
+        "memsz": 34972
+      },
+      {
+        "vaddr": 131072,
+        "flags": 6,
+        "filesz": 32,
+        "memsz": 32
+      }
+    ],
+    "retired_min": 19643,
+    "retired_max": 19645,
+    "requested": 1048576,
+    "cases": 8,
+    "fit4096": false,
+    "native_proof_status": "NOT RUN; diagnostic only",
+    "opcode_funct3_delta_from_wide_zero": {
+      "03/3": 7,
+      "13/0": -8,
+      "23/3": 2
+    }
+  },
+  "sigma-table": {
+    "elf_sha256": "6d89fb350eb6d8cb403904eee19abcc8d5bd233a7bc309b23e26344003b56db7",
+    "elf_bytes": 1089568,
+    "segments": [
+      {
+        "vaddr": 65536,
+        "flags": 5,
+        "filesz": 34448,
+        "memsz": 34448
+      },
+      {
+        "vaddr": 131072,
+        "flags": 6,
+        "filesz": 1048608,
+        "memsz": 1048608
+      }
+    ],
+    "retired_min": 19319,
+    "retired_max": 19321,
+    "requested": 1048576,
+    "cases": 8,
+    "fit4096": false,
+    "native_proof_status": "NOT RUN; diagnostic only",
+    "opcode_funct3_delta_from_wide_zero": {
+      "03/3": 329,
+      "13/0": 9,
+      "13/1": 156,
+      "13/5": -504,
+      "13/7": 4,
+      "1b/5": -168,
+      "23/3": -17,
+      "33/0": 510,
+      "33/4": -510,
+      "33/6": -175,
+      "37/0": 43,
+      "6f/2": -2,
+      "6f/3": 2
+    }
+  },
+  "seed-dag": {
+    "elf_sha256": "976ed853ed81d4fbeb7ed67b078c94e4a83f2cc30f3c4a50f04543ea076a14fb",
+    "elf_bytes": 65568,
+    "segments": [
+      {
+        "vaddr": 65536,
+        "flags": 5,
+        "filesz": 59180,
+        "memsz": 59180
+      },
+      {
+        "vaddr": 131072,
+        "flags": 6,
+        "filesz": 32,
+        "memsz": 32
+      }
+    ],
+    "retired_min": 20101,
+    "retired_max": 20103,
+    "requested": 1048576,
+    "cases": 8,
+    "fit4096": false,
+    "native_proof_status": "NOT RUN; diagnostic only",
+    "opcode_funct3_delta_from_wide_zero": {
+      "03/2": -8,
+      "03/3": 771,
+      "03/6": -36,
+      "13/0": -81,
+      "13/1": -51,
+      "13/5": -111,
+      "1b/5": -26,
+      "23/2": -16,
+      "23/3": 354,
+      "33/0": -68,
+      "33/4": -95,
+      "33/6": -45,
+      "33/7": -6,
+      "37/0": -15,
+      "37/1": -13,
+      "37/2": -13,
+      "37/3": -16,
+      "37/4": -6,
+      "37/5": -12,
+      "37/6": -15,
+      "37/7": -27,
+      "67/0": -3,
+      "6f/0": -2,
+      "6f/5": 1,
+      "6f/7": -2
+    }
+  }
+}

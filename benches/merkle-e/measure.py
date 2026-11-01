@@ -52,6 +52,8 @@ class ProfileVM(VM):
     def __init__(self, segs, entry, funcs):
         super().__init__(segs, entry, max_cycles=1 << 20)
         self.functions, self.ops, self.calls = Counter(), Counter(), Counter()
+        self.memory_accesses, self.memory_by_function = Counter(), {}
+        self.image_ranges = [(v, v+m) for v, _, _, m in segs]
         self.funcs = funcs
         self.last = None
 
@@ -64,6 +66,18 @@ class ProfileVM(VM):
             self.calls[fn] += 1
         self.last = fn
         self.ops[f"{w & 127:02x}/{w >> 12 & 7:x}"] += 1
+        op = w & 127
+        if op in (0x03, 0x23):
+            offset = w >> 20 if op == 0x03 else ((w >> 25) << 5) | ((w >> 7) & 31)
+            if offset & 2048:
+                offset -= 4096
+            address = (self.x[(w >> 15) & 31] + offset) & ((1 << 64)-1)
+            # This labels observed addresses; it does not infer stack objects.
+            region = "stack_window" if 0xfffff000-(1 << 20) <= address < 0xfffff000 else (
+                "loaded_image" if any(lo <= address < hi for lo, hi in self.image_ranges) else "other")
+            key = ("load/" if op == 0x03 else "store/") + region
+            self.memory_accesses[key] += 1
+            self.memory_by_function.setdefault(fn, Counter())[key] += 1
         super().step()
 
 
@@ -143,6 +157,8 @@ def main():
                    strict4096=vm.cycles <= 4096, native_command=cmd,
                    native_stdout=r.stdout, native_stderr=r.stderr,
                    function_retired=dict(vm.functions), function_entry_segments=dict(vm.calls),
+                   memory_accesses=dict(vm.memory_accesses),
+                   memory_by_function={k: dict(v) for k, v in vm.memory_by_function.items()},
                    opcode_funct3=dict(vm.ops))
         if args.qemu:
             # The frozen adapter has essential RSP actions inside asserts.

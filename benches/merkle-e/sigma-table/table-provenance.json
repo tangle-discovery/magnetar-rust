@@ -1,0 +1,7 @@
+{
+  "bytes": 1048576,
+  "sha256": "00f45af178b97ef8713fc6189553afcdffb69879b9646e40e157dc77094e551e",
+  "encoding": "2tables of65536 little-endian u64 values: low32sigma0/high32sigma1; firstinput=v, secondinput=v<<16",
+  "host_generation": "Full16-bit domain, not workload-specific inputs",
+  "row_count": 131072
+}
