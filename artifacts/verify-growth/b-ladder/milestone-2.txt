@@ -1,0 +1,15 @@
+Assessed partial at d465e30, refs/disco/magnetar-rust-sandbox-20261101b/sandbox-525b7827a6bd.
+Exact f1b9fcf, Rust1.91.1, fixed native verifier SHA256 5fcf235b34e00b1d0ace7934da2040f559d9beb061687c11083d32b9e54b85b6.
+AMD EPYC-Genoa,8CPUquota,16GiB,cpuset0-15.
+Real e12/e14 retired3141/11727,rows4096/16384,keys155B each,proofs537860/675044B.
+Independent warmup+median3 wall38.585739/64.203851ms,partial growth1.6639269498x.
+Full e12/e20 UNKNOWN: producer capsule pending;no duplicate large prove started.
+Honest accepts;10 modified-proof/public/key/request controls plus cross-program key reject.
+Landlock actual-program read denied;capsule read allowed;verifier cwd contains no ELF.
+Offline locked release,selfcheck14/14/no skips,current-binding regression pass.
+RouteA closed-form/materialized60trial property and Lagrange non-rank1 rival each1test pass.
+Required virtual/singlePCS/tape/NI/budget premises remain open,S149/rho1/8/security0 unchanged.
+Knowledge search#1/read#2/record#3 are deferred and should not be repeated.
+Next action: consume Knowledge receipt and producer seed/capsule,regenerate small endpoints only if seed differs,then run full independent ladder on same frozen verifier.
+Full artifact files are submitted as individual fenced Knowledge pages;binary pages use lossless gzip+base64 with original SHA256/length/mode.
+Exact incidental errors retained:initial receipt write StopIteration from wrong cwd;milestone2 first write FileNotFoundError from wrong cwd,then corrected by absolute-path patch;git author initially unset,then repository-local researcher identity configured.

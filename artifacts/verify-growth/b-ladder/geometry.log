@@ -1,0 +1,9 @@
+lt=12 argument=G packed_log=18 basis=Tensor dims=[(12, 6)] S=149 inv_rate=8 modeled_open_bytes=225280 terminal_tensor_factors=1788 terminal_lagrange_domain_points=0
+lt=12 argument=ROM packed_log=7 basis=Lagrange dims=[(1, 6)] S=149 inv_rate=8 modeled_open_bytes=171776 terminal_tensor_factors=0 terminal_lagrange_domain_points=2
+lt=12 argument=RAM0 packed_log=6 basis=Lagrange dims=[(0, 6)] S=149 inv_rate=8 modeled_open_bytes=166912 terminal_tensor_factors=0 terminal_lagrange_domain_points=1
+lt=14 argument=G packed_log=20 basis=Tensor dims=[(14, 6), (11, 3)] S=149 inv_rate=8 modeled_open_bytes=339936 terminal_tensor_factors=3725 terminal_lagrange_domain_points=0
+lt=14 argument=ROM packed_log=7 basis=Lagrange dims=[(1, 6)] S=149 inv_rate=8 modeled_open_bytes=171776 terminal_tensor_factors=0 terminal_lagrange_domain_points=2
+lt=14 argument=RAM0 packed_log=6 basis=Lagrange dims=[(0, 6)] S=149 inv_rate=8 modeled_open_bytes=166912 terminal_tensor_factors=0 terminal_lagrange_domain_points=1
+lt=20 argument=G packed_log=26 basis=Tensor dims=[(20, 6), (15, 5)] S=149 inv_rate=8 modeled_open_bytes=502624 terminal_tensor_factors=5215 terminal_lagrange_domain_points=0
+lt=20 argument=ROM packed_log=7 basis=Lagrange dims=[(1, 6)] S=149 inv_rate=8 modeled_open_bytes=171776 terminal_tensor_factors=0 terminal_lagrange_domain_points=2
+lt=20 argument=RAM0 packed_log=6 basis=Lagrange dims=[(0, 6)] S=149 inv_rate=8 modeled_open_bytes=166912 terminal_tensor_factors=0 terminal_lagrange_domain_points=1
