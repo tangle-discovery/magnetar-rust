@@ -1,0 +1,5 @@
+{
+  "knowledge_read#2": "pending; no retry",
+  "knowledge_record#3": "pending; no retry",
+  "point_order_correction": "all emitted stage claims use component columns first then cycle coordinates; VS consumer owns any conversion"
+}

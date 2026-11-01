@@ -1,0 +1,268 @@
+diff --git a/crates/mprove/src/tape_construction.rs b/crates/mprove/src/tape_construction.rs
+index 41652cc1..fe47e8fe 100644
+--- a/crates/mprove/src/tape_construction.rs
++++ b/crates/mprove/src/tape_construction.rs
+@@ -14,6 +14,7 @@ use msumcheck::CFactor;
+ use std::collections::HashMap;
+ use std::sync::Arc;
+ 
++mod intervals;
+ mod routed;
+ mod suffix;
+ #[cfg(test)]
+@@ -308,11 +309,11 @@ fn prepare(spec: &ScSpec, lt: usize) -> Option<Prepared> {
+ /// Integrate a product of affine pair values against the remaining cycle
+ /// equality. Interval sums read an O(T) prefix; no small-selector Cartesian
+ /// product is evaluated at each cycle row.
+-fn integrate(ids: &[usize], pairs: &[PairRuns], prefix: &[F256]) -> Vec<F256> {
++fn integrate(ids: &[usize], pairs: &[PairRuns], weights: &intervals::Intervals) -> Vec<F256> {
+     let mut out = vec![F256::ZERO; ids.len() + 1];
+     let mut at = vec![0; ids.len()];
+     let mut start = 0;
+-    let half = prefix.len() - 1;
++    let half = weights.len();
+     while start < half {
+         let mut end = half;
+         let mut polynomial = vec![F256::ONE];
+@@ -327,7 +328,7 @@ fn integrate(ids: &[usize], pairs: &[PairRuns], prefix: &[F256]) -> Vec<F256> {
+             }
+             polynomial = next;
+         }
+-        let weight = prefix[start].add(prefix[end]);
++        let weight = weights.weight(start, end);
+         for (dst, value) in out.iter_mut().zip(polynomial) {
+             *dst = dst.add(value.mul(weight));
+         }
+@@ -363,17 +364,26 @@ pub(crate) fn prove(spec: &ScSpec, lt: usize, ts: &mut Transcript) -> Option<(Sc
+             .iter()
+             .map(|c| pairs(c, 1 << (lt - r)))
+             .collect();
+-        let eq = mpoly::eq_table256(&prepared.cycle_point[r + 1..]);
+-        let mut prefix = Vec::with_capacity(eq.len() + 1);
+-        prefix.push(F256::ZERO);
+-        for v in eq {
+-            prefix.push(prefix.last().unwrap().add(v));
+-        }
++        let boundaries = prepared
++            .groups
++            .iter()
++            .map(|(ids, _)| {
++                ids.iter()
++                    .map(|&id| pair_runs[id].len())
++                    .sum::<usize>()
++                    .max(1)
++            })
++            .sum();
++        let weights = intervals::Intervals::new(
++            Some(&prepared.cycle_point[r + 1..]),
++            1 << (lt - r - 1),
++            boundaries,
++        );
+         let dr = prepared.degrees[r];
+         let mut polynomial = vec![F256::ZERO; dr + 1];
+         let e0 = F256::ONE.add(prepared.cycle_point[r]);
+         for (ids, weight) in &prepared.groups {
+-            let partial = integrate(ids, &pair_runs, &prefix);
++            let partial = integrate(ids, &pair_runs, &weights);
+             let w = weight.mul(equality_bound);
+             for (i, value) in partial.into_iter().enumerate() {
+                 polynomial[i] = polynomial[i].add(value.mul(w).mul(e0));
+diff --git a/crates/mprove/src/tape_construction/intervals.rs b/crates/mprove/src/tape_construction/intervals.rs
+new file mode 100644
+index 00000000..0f169d34
+--- /dev/null
++++ b/crates/mprove/src/tape_construction/intervals.rs
+@@ -0,0 +1,146 @@
++//! Exact equality-weight sums on run intervals.
++//!
++//! A full Boolean subcube sums to one, including in characteristic two.
++//! A dyadic prefix can therefore be evaluated from its high-bit path in
++//! O(log T) field operations. Dense boundaries use the existing O(T)
++//! equality table instead. This is a construction representation choice;
++//! its work estimate is not a measured field-operation counter.
++use mfield::tower256::F256;
++
++pub(super) enum Intervals {
++    Dense(Vec<F256>),
++    Dyadic { point: Vec<F256>, len: usize },
++    Parity(usize),
++}
++
++impl Intervals {
++    pub(super) fn new(point: Option<&[F256]>, len: usize, boundaries: usize) -> Self {
++        let Some(point) = point else {
++            return Self::Parity(len);
++        };
++        assert_eq!(len, 1usize << point.len());
++        // Each boundary can request two prefixes. Choose the sparse exact
++        // formula only when its structural work bound beats a dense fill.
++        let estimate = boundaries.saturating_mul(2 * point.len().max(1));
++        if estimate < len {
++            Self::Dyadic {
++                point: point.to_vec(),
++                len,
++            }
++        } else {
++            let equality = mpoly::eq_table256(point);
++            let mut prefix = Vec::with_capacity(len + 1);
++            prefix.push(F256::ZERO);
++            for value in equality {
++                prefix.push(prefix.last().unwrap().add(value));
++            }
++            Self::Dense(prefix)
++        }
++    }
++    pub(super) fn len(&self) -> usize {
++        match self {
++            Self::Dense(p) => p.len() - 1,
++            Self::Dyadic { len, .. } | Self::Parity(len) => *len,
++        }
++    }
++    fn dyadic_prefix(point: &[F256], count: usize) -> F256 {
++        if count == 0 {
++            return F256::ZERO;
++        }
++        if count == 1usize << point.len() {
++            return F256::ONE;
++        }
++        let mut sum = F256::ZERO;
++        let mut path = F256::ONE;
++        for bit in (0..point.len()).rev() {
++            let zero = F256::ONE.add(point[bit]);
++            if count >> bit & 1 == 1 {
++                // This zero branch permits every lower bit; their
++                // equality weights sum to one rather than 2^bit.
++                sum = sum.add(path.mul(zero));
++                path = path.mul(point[bit]);
++            } else {
++                path = path.mul(zero);
++            }
++        }
++        sum
++    }
++    pub(super) fn weight(&self, start: usize, end: usize) -> F256 {
++        assert!(start <= end && end <= self.len());
++        match self {
++            Self::Dense(p) => p[start].add(p[end]),
++            Self::Dyadic { point, .. } => {
++                Self::dyadic_prefix(point, start).add(Self::dyadic_prefix(point, end))
++            }
++            Self::Parity(_) => {
++                if (end - start) & 1 == 1 {
++                    F256::ONE
++                } else {
++                    F256::ZERO
++                }
++            }
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use mfield::K;
++    #[test]
++    fn dyadic_and_dense_intervals_match_full_field_boolean_cubes() {
++        for n in 0..12 {
++            for kind in 0..4 {
++                let point: Vec<_> = (0..n)
++                    .map(|i| match kind {
++                        0 => F256::ZERO,
++                        1 => F256::ONE,
++                        2 => {
++                            if i & 1 == 0 {
++                                F256::ZERO
++                            } else {
++                                F256::ONE
++                            }
++                        }
++                        _ => F256 {
++                            lo: K((i as u128 + 17).rotate_left(71)),
++                            hi: K((i as u128 + 29).rotate_left(97)),
++                        },
++                    })
++                    .collect();
++                let len = 1 << n;
++                let dense = Intervals::new(Some(&point), len, usize::MAX);
++                let sparse = Intervals::Dyadic {
++                    point: point.clone(),
++                    len,
++                };
++                let eq = mpoly::eq_table256(&point);
++                let mut reference = F256::ZERO;
++                for end in 0..=len {
++                    assert_eq!(dense.weight(0, end), reference);
++                    assert_eq!(
++                        sparse.weight(0, end),
++                        reference,
++                        "n={n} kind={kind} end={end}"
++                    );
++                    let start = end / 3;
++                    assert_eq!(sparse.weight(start, end), dense.weight(start, end));
++                    if end < len {
++                        reference = reference.add(eq[end]);
++                    }
++                }
++                assert_eq!(sparse.weight(0, len), F256::ONE);
++            }
++        }
++    }
++    #[test]
++    fn unweighted_intervals_retain_characteristic_two_parity() {
++        let weights = Intervals::new(None, 1024, 0);
++        for a in 0..32 {
++            for b in a..32 {
++                let expected = (a..b).fold(F256::ZERO, |x, _| x.add(F256::ONE));
++                assert_eq!(weights.weight(a, b), expected);
++            }
++        }
++    }
++}
+diff --git a/crates/mprove/src/tape_construction/routed.rs b/crates/mprove/src/tape_construction/routed.rs
+index 902b22db..d6afe4e9 100644
+--- a/crates/mprove/src/tape_construction/routed.rs
++++ b/crates/mprove/src/tape_construction/routed.rs
+@@ -349,15 +349,6 @@ pub(super) fn prove(spec: &ScSpec, lt: usize, ts: &mut Transcript) -> (ScProof,
+                     }
+                 }
+             }
+-            let eq = if let Some(ref point) = cycle_eq {
+-                mpoly::eq_table256(&point[1..])
+-            } else {
+-                vec![F256::ONE; half]
+-            };
+-            let mut prefix = vec![F256::ZERO];
+-            for v in eq {
+-                prefix.push(prefix.last().unwrap().add(v));
+-            }
+             let mut groups: HashMap<Vec<usize>, F256> = HashMap::new();
+             for l in 0..16 {
+                 let e = l << (start + lt);
+@@ -387,11 +378,25 @@ pub(super) fn prove(spec: &ScSpec, lt: usize, ts: &mut Transcript) -> (ScProof,
+                     .and_modify(|v| *v = v.add(weight))
+                     .or_insert(weight);
+             }
++            let boundaries = groups
++                .keys()
++                .map(|ids| {
++                    ids.iter()
++                        .map(|&id| pair_columns[id].len())
++                        .sum::<usize>()
++                        .max(1)
++                })
++                .sum();
++            let weights = super::intervals::Intervals::new(
++                cycle_eq.as_ref().map(|p| &p[1..]),
++                half,
++                boundaries,
++            );
+             for (ids, weight) in groups {
+                 if weight == F256::ZERO {
+                     continue;
+                 }
+-                let partial = integrate(&ids, &pair_columns, &prefix);
++                let partial = integrate(&ids, &pair_columns, &weights);
+                 for (i, value) in partial.into_iter().enumerate() {
+                     if let Some(ref p) = cycle_eq {
+                         polynomial[i] =

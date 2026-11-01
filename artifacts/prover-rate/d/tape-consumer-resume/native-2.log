@@ -1,0 +1,1086 @@
+warning: function `clmul64_instr` is never used
+  --> crates/mfield/src/intrinsics.rs:60:11
+   |
+60 | unsafe fn clmul64_instr(a: u64, b: u64) -> u128 {
+   |           ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `addmul_slice_vpcl` is never used
+   --> crates/mfield/src/intrinsics.rs:261:22
+    |
+261 | pub(crate) unsafe fn addmul_slice_vpcl(s: u128, src: &[crate::K], dst: &mut [crate::K]) {
+    |                      ^^^^^^^^^^^^^^^^^
+
+warning: `mfield` (lib) generated 2 warnings
+warning: function `push_complement` is never used
+   --> crates/mvm/src/virt.rs:617:4
+    |
+617 | fn push_complement(op: u8, rd: u8, rs1: u8, rs2: u8, out: &mut Vec<VInst>) {
+    |    ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `mvm` (lib) generated 1 warning
+warning: `mfield` (lib) generated 2 warnings (2 duplicates)
+warning: unnecessary parentheses around assigned value
+   --> crates/marith/src/trace.rs:805:22
+    |
+805 |                 x |= (((r[cols.state_in as usize + k as usize]
+    |                      ^
+806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
+807 |                     << k);
+    |                         ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+805 ~                 x |= ((r[cols.state_in as usize + k as usize]
+806 |                     ^ r[cols.state_out as usize + k as usize]) as u64)
+807 ~                     << k;
+    |
+
+warning: function `betas` is never used
+  --> crates/marith/src/s2.rs:21:4
+   |
+21 | fn betas(n: u32) -> Vec<(u32, u128)> {
+   |    ^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/addr.rs:30:23
+   |
+30 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `mul`
+  --> crates/mmem/src/router.rs:40:30
+   |
+40 | use crate::dep::field::{add, mul, K};
+   |                              ^^^
+
+warning: unused imports: `eq_table` and `eq`
+  --> crates/mmem/src/router.rs:41:23
+   |
+41 | use crate::dep::mle::{eq, eq_table, eval_mle};
+   |                       ^^  ^^^^^^^^
+
+warning: unnecessary parentheses around function argument
+   --> crates/mmem/src/twist.rs:252:17
+    |
+252 |                 (a + n),
+    |                 ^     ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+252 -                 (a + n),
+252 +                 a + n,
+    |
+
+warning: unused variable: `w`
+   --> crates/mmem/src/addr.rs:129:9
+    |
+129 |     let w = a / d;
+    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `w`
+   --> crates/mmem/src/addr.rs:262:9
+    |
+262 |     let w = a / d;
+    |         ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `w`
+   --> crates/mmem/src/onehot.rs:165:5
+    |
+165 |     w: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `w`
+   --> crates/mmem/src/onehot.rs:234:5
+    |
+234 |     w: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_w`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/shout.rs:206:5
+    |
+206 |     n: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: value assigned to `jt` is never read
+   --> crates/mmem/src/shout.rs:251:21
+    |
+251 |             let mut jt = col[0..(1usize << n).min(col.len())].to_vec();
+    |                     ^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` on by default
+
+warning: unused variable: `n`
+   --> crates/mmem/src/shout.rs:544:5
+    |
+544 |     n: usize,
+    |     ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/tape.rs:274:13
+    |
+274 |     let (a, n, d) = (trace.a, trace.n, comps.len());
+    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: unused variable: `r_j`
+   --> crates/mmem/src/twist.rs:494:5
+    |
+494 |     r_j: &[K],
+    |     ^^^ help: if this is intentional, prefix it with an underscore: `_r_j`
+
+warning: unused variable: `n`
+   --> crates/mmem/src/twist.rs:547:13
+    |
+547 |     let (a, n) = (trace.a, trace.n);
+    |             ^ help: if this is intentional, prefix it with an underscore: `_n`
+
+warning: value assigned to `want` is never read
+   --> crates/mmem/src/twist.rs:564:21
+    |
+564 |             let mut want: K = 0;
+    |                     ^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: `marith` (lib) generated 2 warnings (run `cargo fix --lib -p marith` to apply 1 suggestion)
+warning: `mmem` (lib) generated 15 warnings (run `cargo fix --lib -p mmem` to apply 4 suggestions)
+warning: unnecessary `unsafe` block
+   --> crates/mhash/src/shani.rs:90:13
+    |
+ 90 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+...
+182 | shani_xn!(rounds4_x2, compress_block_x2_shani, 2);
+    | ------------------------------------------------- in this macro invocation
+    |
+    = note: `#[warn(unused_unsafe)]` on by default
+    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> crates/mhash/src/shani.rs:90:13
+    |
+ 90 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+...
+184 | shani_xn!(rounds4_x4, compress_block_x4_shani, 4);
+    | ------------------------------------------------- in this macro invocation
+    |
+    = note: this warning originates in the macro `shani_xn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: `mhash` (lib) generated 2 warnings
+warning: `mvm` (lib) generated 1 warning (1 duplicate)
+warning: `mmem` (lib) generated 15 warnings (15 duplicates)
+warning: unused variable: `k`
+    --> crates/msumcheck/src/compact.rs:1492:24
+     |
+1492 |                 .map(|(k, &p)| p - r - 1)
+     |                        ^ help: if this is intentional, prefix it with an underscore: `_k`
+     |
+     = note: `#[warn(unused_variables)]` on by default
+
+warning: unused doc comment
+   --> crates/mpcs/src/commit.rs:711:1
+    |
+711 | / /// Streaming-encode threshold: codeword byte sizes above this take the
+712 | | /// column-streamed virtual-matrix path. Default 6 GiB; the knob
+713 | | /// MAGNETAR_STREAM_COLS_MB overrides (tests force it low to exercise the
+714 | | /// path at small shapes). The override is THREAD-LOCAL: the dispatch runs
+715 | | /// on the caller's thread, so tests forcing the streaming path cannot
+716 | | /// perturb concurrent tests' dispatch.
+    | |_--------------------------------------^
+    |   |
+    |   rustdoc does not generate documentation for macro invocations
+    |
+    = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion
+    = note: `#[warn(unused_doc_comments)]` on by default
+
+warning: unused import: `std::sync::Mutex`
+   --> crates/mpcs/src/mosaic.rs:482:9
+    |
+482 |     use std::sync::Mutex;
+    |         ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` on by default
+
+warning: unnecessary parentheses around pattern
+   --> crates/mpcs/src/mosaic.rs:608:17
+    |
+608 |             for ((&(st, en), res)) in ranges.iter().zip(results.iter_mut()) {
+    |                 ^                ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+608 -             for ((&(st, en), res)) in ranges.iter().zip(results.iter_mut()) {
+608 +             for (&(st, en), res) in ranges.iter().zip(results.iter_mut()) {
+    |
+
+warning: unused import: `mfield::K`
+  --> crates/mpcs/src/tower.rs:48:9
+   |
+48 |     use mfield::K;
+   |         ^^^^^^^^^
+
+warning: unused variable: `per_thread_k`
+   --> crates/mpcs/src/commit.rs:834:9
+    |
+834 |     let per_thread_k = 8 * col_len; // [DIET#16] poly/stmp/es via the dead interp scratch + 4n eval scratch
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_per_thread_k`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: variable does not need to be mutable
+   --> crates/mpcs/src/commitbench.rs:112:9
+    |
+112 |     let mut feat =
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: unused variable: `log_inv_rate`
+   --> crates/mpcs/src/commitbench.rs:654:33
+    |
+654 | fn landed_butterfly(vals: &[K], log_inv_rate: u32, out: &mut [K]) {
+    |                                 ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_log_inv_rate`
+
+warning: unused variable: `i`
+   --> crates/mpcs/src/mosaic.rs:643:25
+    |
+643 |                 .map(|&(i, ref pt, _)| {
+    |                         ^ help: if this is intentional, prefix it with an underscore: `_i`
+
+warning: unused variable: `m`
+   --> crates/mpcs/src/ringswitch.rs:830:13
+    |
+830 |         let m = 1usize << r; // bound patterns so far
+    |             ^ help: if this is intentional, prefix it with an underscore: `_m`
+
+warning: variable does not need to be mutable
+    --> crates/mpcs/src/rs.rs:1660:9
+     |
+1660 |     let mut advance_to = |w: &mut K, w_at: &mut usize, hblk: usize| {
+     |         ----^^^^^^^^^^
+     |         |
+     |         help: remove this `mut`
+
+warning: function `digest_tree_levels` is never used
+  --> crates/mpcs/src/commit.rs:19:4
+   |
+19 | fn digest_tree_levels(digests: &[[u8; 32]]) -> Vec<Vec<[u8; 32]>> {
+   |    ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `digest_tree_root` is never used
+  --> crates/mpcs/src/commit.rs:87:4
+   |
+87 | fn digest_tree_root(digests: &[[u8; 32]]) -> [u8; 32] {
+   |    ^^^^^^^^^^^^^^^^
+
+warning: function `digest_tree_open` is never used
+  --> crates/mpcs/src/commit.rs:93:4
+   |
+93 | fn digest_tree_open(digests: &[[u8; 32]], index: usize) -> Vec<[u8; 32]> {
+   |    ^^^^^^^^^^^^^^^^
+
+warning: method `at` is never used
+   --> crates/mpcs/src/mosaic.rs:432:8
+    |
+413 | impl EqFac {
+    | ---------- method in this implementation
+...
+432 |     fn at(&self, j: usize) -> F256 {
+    |        ^^
+
+warning: function `bind_var_buf256` is never used
+   --> crates/mpcs/src/ringswitch.rs:226:15
+    |
+226 | pub(crate) fn bind_var_buf256(table: &[F256], j: usize, r: F256) -> Vec<F256> {
+    |               ^^^^^^^^^^^^^^^
+
+warning: function `bind_var_bits0` is never used
+   --> crates/mpcs/src/ringswitch.rs:573:15
+    |
+573 | pub(crate) fn bind_var_bits0(bits: &[u8], j: usize, r: F256) -> Vec<F256> {
+    |               ^^^^^^^^^^^^^^
+
+warning: function `s_vector` is never used
+   --> crates/mpcs/src/ringswitch.rs:602:4
+    |
+602 | fn s_vector(g_bits: &[u8], r: &[F256]) -> Vec<F256> {
+    |    ^^^^^^^^
+
+warning: function `cmul_kind` is never used
+  --> crates/mpcs/src/rs.rs:66:15
+   |
+66 | pub(crate) fn cmul_kind(gamma: ConstKind, src: K) -> K {
+   |               ^^^^^^^^^
+
+warning: function `poly_shift` is never used
+  --> crates/mpcs/src/rs.rs:82:15
+   |
+82 | pub(crate) fn poly_shift(c: &mut [K], s: K) {
+   |               ^^^^^^^^^^
+
+warning: function `pi_cached` is never used
+    --> crates/mpcs/src/rs.rs:1021:4
+     |
+1021 | fn pi_cached(k: u32) -> &'static [u32] {
+     |    ^^^^^^^^^
+
+warning: function `eval_coset` is never used
+    --> crates/mpcs/src/rs.rs:1029:15
+     |
+1029 | pub(crate) fn eval_coset(c: &[K], a: K) -> Vec<K> {
+     |               ^^^^^^^^^^
+
+warning: constant `TAIL_D` is never used
+    --> crates/mpcs/src/rs.rs:1036:7
+     |
+1036 | const TAIL_D: u32 = 8;
+     |       ^^^^^^
+
+warning: function `tail_tables` is never used
+    --> crates/mpcs/src/rs.rs:1039:4
+     |
+1039 | fn tail_tables(dom: u32, d: u32) -> std::sync::Arc<Vec<Vec<K>>> {
+     |    ^^^^^^^^^^^
+
+warning: function `eval_deg` is never used
+    --> crates/mpcs/src/rs.rs:1083:4
+     |
+1083 | fn eval_deg(c: &[K], a: K, dom: u32) -> Vec<K> {
+     |    ^^^^^^^^
+
+warning: struct `Span` is never constructed
+  --> crates/mpcs/src/tower.rs:73:8
+   |
+73 | struct Span {
+   |        ^^^^
+
+warning: associated items `new`, `reduce`, `contains`, and `insert` are never used
+  --> crates/mpcs/src/tower.rs:78:8
+   |
+77 | impl Span {
+   | --------- associated items in this implementation
+78 |     fn new() -> Self {
+   |        ^^^
+...
+83 |     fn reduce(&self, mut v: u128) -> u128 {
+   |        ^^^^^^
+...
+93 |     fn contains(&self, v: u128) -> bool {
+   |        ^^^^^^^^
+...
+96 |     fn insert(&mut self, v: u128) {
+   |        ^^^^^^
+
+warning: function `build_tower_algo` is never used
+   --> crates/mpcs/src/tower.rs:179:4
+    |
+179 | fn build_tower_algo() -> TowerData {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: variable `T` should have a snake case name
+   --> crates/mpcs/src/commit.rs:511:48
+    |
+511 |     pub fn open_rows(&self, queries: &[usize], T: &[K]) -> Vec<(Vec<K>, Vec<[u8; 32]>)> {
+    |                                                ^ help: convert the identifier to snake case: `t`
+    |
+    = note: `#[warn(non_snake_case)]` on by default
+
+warning: variable `T` should have a snake case name
+   --> crates/mpcs/src/commit.rs:572:28
+    |
+572 |     fn virtual_rows(&self, T: &[K], queries: &[usize]) -> Vec<Vec<K>> {
+    |                            ^ help: convert the identifier to snake case: `t`
+
+warning: variable `T` should have a snake case name
+   --> crates/mpcs/src/commit.rs:753:5
+    |
+753 |     T: &[K],
+    |     ^ help: convert the identifier to snake case: `t`
+
+warning: calls to `std::mem::drop` with a value that implements `Copy` does nothing
+   --> crates/mpcs/src/commitbench.rs:130:5
+    |
+130 |     drop(feat);
+    |     ^^^^^----^
+    |          |
+    |          argument has type `{closure@crates/mpcs/src/commitbench.rs:113:9: 113:31}`
+    |
+    = note: `#[warn(dropping_copy_types)]` on by default
+help: use `let _ = ...` to ignore the expression or result
+    |
+130 -     drop(feat);
+130 +     let _ = feat;
+    |
+
+warning: variable `v_G` should have a snake case name
+    --> crates/mpcs/src/mosaic.rs:1398:13
+     |
+1398 |     let mut v_G = F256::ZERO;
+     |             ^^^ help: convert the identifier to snake case: `v_g`
+
+warning: structure field `r_G` should have a snake case name
+    --> crates/mpcs/src/mosaic.rs:1410:9
+     |
+1410 |     pub r_G: Vec<F256>,
+     |         ^^^ help: convert the identifier to snake case: `r_g`
+
+warning: structure field `v_G` should have a snake case name
+    --> crates/mpcs/src/mosaic.rs:1411:9
+     |
+1411 |     pub v_G: F256,
+     |         ^^^ help: convert the identifier to snake case: `v_g`
+
+warning: variable `v_G` should have a snake case name
+    --> crates/mpcs/src/mosaic.rs:1506:30
+     |
+1506 |     let (round_msgs, _chals, v_G) = blockwise_batch(
+     |                              ^^^ help: convert the identifier to snake case: `v_g`
+
+warning: variable `v_G` should have a snake case name
+    --> crates/mpcs/src/mosaic.rs:1530:5
+     |
+1530 |     v_G: F256,
+     |     ^^^ help: convert the identifier to snake case: `v_g`
+
+warning: variable `r_G` should have a snake case name
+    --> crates/mpcs/src/mosaic.rs:1566:13
+     |
+1566 |     let mut r_G = Vec::with_capacity(layout.l());
+     |             ^^^ help: convert the identifier to snake case: `r_g`
+
+warning: `msumcheck` (lib) generated 1 warning
+warning: `mpcs` (lib) generated 37 warnings (run `cargo fix --lib -p mpcs` to apply 5 suggestions)
+warning: `marith` (lib) generated 2 warnings (2 duplicates)
+warning: unused import: `mle_eval256`
+  --> crates/mspartan/src/simd.rs:11:68
+   |
+11 | use mpoly::{embed_table, eq_points256, eq_table256, fold_table256, mle_eval256};
+   |                                                                    ^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `eq_table256`
+  --> crates/mspartan/src/virtual.rs:11:40
+   |
+11 | use mpoly::{embed_table, eq_points256, eq_table256, fold_table256};
+   |                                        ^^^^^^^^^^^
+
+warning: variable does not need to be mutable
+    --> crates/mspartan/src/sparse_outer.rs:1523:29
+     |
+1523 |                         let mut accum = |block: usize, row: &mut [F256]| {
+     |                             ----^^^^^
+     |                             |
+     |                             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` on by default
+
+warning: function `fold_instances` is never used
+  --> crates/mspartan/src/simd.rs:47:15
+   |
+47 | pub(crate) fn fold_instances(rows: &[Vec<K>], rinst: &[F256]) -> Vec<F256> {
+   |               ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: methods `block_insts` and `materialize_w` are never used
+   --> crates/mspartan/src/zbits.rs:237:19
+    |
+202 | impl<'a> ZLazy<'a> {
+    | ------------------ methods in this implementation
+...
+237 |     pub(crate) fn block_insts(&self) -> usize {
+    |                   ^^^^^^^^^^^
+...
+337 |     pub(crate) fn materialize_w(&self, block: usize, eqw: &[F256]) -> Vec<F256> {
+    |                   ^^^^^^^^^^^^^
+
+warning: `mspartan` (lib) generated 5 warnings (run `cargo fix --lib -p mspartan` to apply 3 suggestions)
+warning: `mhash` (lib) generated 2 warnings (2 duplicates)
+warning: unused import: `TapeStageProof`
+  --> crates/mprove/src/c3.rs:22:30
+   |
+22 |     verify_tape, ShoutStage, TapeStageProof,
+   |                              ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` on by default
+
+warning: unused imports: `ShiftStageProof` and `StoreStageProof`
+  --> crates/mprove/src/c3.rs:29:5
+   |
+29 |     ShiftStageProof, StateStageProof, StoreStageProof,
+   |     ^^^^^^^^^^^^^^^                   ^^^^^^^^^^^^^^^
+
+warning: unused imports: `PcsProof`, `bit_table_opening_from_bytes`, `bit_table_opening_to_bytes`, `check_derived_proof_union`, `open_bit_table_claims`, `open_prepared_pcs`, `pcs_proof_from_bytes`, `pcs_proof_to_bytes`, `verify_bit_table_claims`, and `verify_pcs_after_commit`
+  --> crates/mprove/src/c3.rs:32:5
+   |
+32 |     bit_table_opening_from_bytes, bit_table_opening_to_bytes, check_derived_proof_union,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^
+33 |     open_bit_table_claims, open_prepared_pcs, pcs_proof_from_bytes, pcs_proof_to_bytes,
+   |     ^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+34 |     prepare_pcs, verify_bit_table_claims, verify_pcs_after_commit, PcsProof,
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^
+
+warning: unused imports: `PublicJson`, `SECTION_MOSAIC`, and `SECTION_VS`
+  --> crates/mprove/src/c3.rs:40:40
+   |
+40 |     put_u32, ProofReader, ProofWriter, PublicJson, SectionReader, Vk, SECTION_MOSAIC, SECTION_VS,
+   |                                        ^^^^^^^^^^                     ^^^^^^^^^^^^^^  ^^^^^^^^^^
+
+warning: unused import: `mfield::K`
+ --> crates/mprove/src/ledger.rs:5:5
+  |
+5 | use mfield::K;
+  |     ^^^^^^^^^
+
+warning: unused imports: `PolyId`, `mle_eval256`, and `mle_eval`
+  --> crates/mprove/src/memstages.rs:50:23
+   |
+50 | use mpoly::{eq_table, mle_eval, mle_eval256, PolyId};
+   |                       ^^^^^^^^  ^^^^^^^^^^^  ^^^^^^
+
+warning: unused import: `put_fields256`
+  --> crates/mprove/src/memwire.rs:54:33
+   |
+54 | use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
+   |                                 ^^^^^^^^^^^^^
+
+warning: unused import: `inv`
+  --> crates/mprove/src/memwire.rs:58:29
+   |
+58 | use mmem::dep::field::{add, inv, mul};
+   |                             ^^^
+
+warning: unused import: `mmem::onehot::Component`
+  --> crates/mprove/src/memwire.rs:63:5
+   |
+63 | use mmem::onehot::Component;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `ELL`
+  --> crates/mprove/src/memwire.rs:64:37
+   |
+64 | use mmem::twist::{self, TwistTrace, ELL};
+   |                                     ^^^
+
+warning: unused import: `inv`
+ --> crates/mprove/src/memwire256.rs:9:31
+  |
+9 | use crate::memshape256::{add, inv, k as field, mul};
+  |                               ^^^
+
+warning: unused import: `put_fields256`
+  --> crates/mprove/src/memwire256.rs:18:33
+   |
+18 | use crate::wire::{put_field256, put_fields256, put_u32, SectionReader};
+   |                                 ^^^^^^^^^^^^^
+
+warning: unused import: `ELL`
+  --> crates/mprove/src/memwire256.rs:22:37
+   |
+22 | use mmem::twist::{self, TwistTrace, ELL};
+   |                                     ^^^
+
+warning: unused import: `StageClaim`
+  --> crates/mprove/src/memwire_stages.rs:35:72
+   |
+35 |     absorb_fld, absorb_flds, challenge_fld, challenge_vec, eqv, fk256, StageClaim, K,
+   |                                                                        ^^^^^^^^^^
+
+warning: unused import: `StageClaim`
+  --> crates/mprove/src/memwire_stages256.rs:40:72
+   |
+40 |     absorb_fld, absorb_flds, challenge_fld, challenge_vec, eqv, fk256, StageClaim, K,
+   |                                                                        ^^^^^^^^^^
+
+warning: unused import: `mle_eval`
+  --> crates/mprove/src/regs.rs:30:23
+   |
+30 | use mpoly::{eq_table, mle_eval};
+   |                       ^^^^^^^^
+
+warning: unused imports: `Factor`, `pow2_u_i`, and `sc_verify`
+  --> crates/mprove/src/regs.rs:33:46
+   |
+33 |     as_k, expand_to, fac, fresh_point, ones, pow2_u_i, pref, rep_u, sc_prove, sc_verify, FacKind,
+   |                                              ^^^^^^^^                         ^^^^^^^^^
+34 |     Factor, ScProof, ScSpec,
+   |     ^^^^^^
+
+warning: unused import: `K`
+ --> crates/mprove/src/tape_construction/routed.rs:7:30
+  |
+7 | use mfield::{tower256::F256, K};
+  |                              ^
+
+warning: unused variable: `enc_j`
+   --> crates/mprove/src/audit.rs:431:17
+    |
+431 |             let enc_j: Vec<u8> = if j < retired {
+    |                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_enc_j`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/audit.rs:568:9
+    |
+568 |     let mut take = |sr: &mut SectionReader, n: usize| -> Result<Vec<u8>, String> {
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/c3.rs:468:13
+    |
+468 |         let mut g = LAST.lock().unwrap();
+    |             ----^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/c3.rs:654:13
+    |
+654 |         let mut claim = |cell_real: &mut std::collections::HashMap<u64, u64>,
+    |             ----^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: unused variable: `l`
+    --> crates/mprove/src/c3.rs:1579:16
+     |
+1579 |     let (_, _, l) = crate::pcs::mosaic_layout_for(a_rom, log_t, &extra)?;
+     |                ^ help: if this is intentional, prefix it with an underscore: `_l`
+
+warning: unused variable: `hi`
+   --> crates/mprove/src/memstages.rs:139:9
+    |
+139 |     let hi = n - k;
+    |         ^^ help: if this is intentional, prefix it with an underscore: `_hi`
+
+warning: unused variable: `cbits`
+   --> crates/mprove/src/memstages.rs:400:9
+    |
+400 |     let cbits = (log_t as usize + 4).next_power_of_two();
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_cbits`
+
+warning: unused variable: `tape_map`
+   --> crates/mprove/src/memstages.rs:650:5
+    |
+650 |     tape_map: Option<(u32, usize, usize, usize)>,
+    |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_tape_map`
+
+warning: unused variable: `tape_map`
+    --> crates/mprove/src/memstages.rs:1169:5
+     |
+1169 |     tape_map: Option<(u32, usize, usize, usize)>, // (seg code, lt, lq, alloc)
+     |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_tape_map`
+
+warning: variable does not need to be mutable
+    --> crates/mprove/src/memstages.rs:1225:9
+     |
+1225 |     let mut claims: Vec<(u32, Vec<F256>, F256)> = base_occ
+     |         ----^^^^^^
+     |         |
+     |         help: remove this `mut`
+
+warning: value assigned to `d4_value` is never read
+    --> crates/mprove/src/memstages.rs:1443:13
+     |
+1443 |     let mut d4_value = F256::ZERO;
+     |             ^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+     = note: `#[warn(unused_assignments)]` on by default
+
+warning: unused variable: `lt4_jl3`
+    --> crates/mprove/src/memstages.rs:2218:9
+     |
+2218 |     let lt4_jl3: Vec<usize> = (st.lq + 3..st.lq + 6)
+     |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_lt4_jl3`
+
+warning: unused variable: `lt4_jl`
+    --> crates/mprove/src/memstages.rs:2221:9
+     |
+2221 |     let lt4_jl: Vec<usize> = (s2_jq..s2_jq + 3).chain(s2_jl..s2n_cube).collect();
+     |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_lt4_jl`
+
+warning: unused variable: `s4b_jb`
+    --> crates/mprove/src/memstages.rs:2239:9
+     |
+2239 |     let s4b_jb: Vec<usize> = (st.lt..st.lt + 3).chain(kvars.iter().copied()).collect();
+     |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_s4b_jb`
+
+warning: unused variable: `claim`
+   --> crates/mprove/src/memwire.rs:535:5
+    |
+535 |     claim: K,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_claim`
+
+warning: unused variable: `claim`
+   --> crates/mprove/src/memwire.rs:825:5
+    |
+825 |     claim: K,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_claim`
+
+warning: unused variable: `claim`
+   --> crates/mprove/src/memwire.rs:972:5
+    |
+972 |     claim: K,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_claim`
+
+warning: unused variable: `g`
+   --> crates/mprove/src/memwire.rs:983:47
+    |
+983 |     let gpre: K = gamma.iter().fold(0, |acc, &g| acc); // placeholder unused
+    |                                               ^ help: if this is intentional, prefix it with an underscore: `_g`
+
+warning: unused variable: `v`
+    --> crates/mprove/src/memwire.rs:1269:22
+     |
+1269 |         if let Some((v, bits)) = &self.fresh {
+     |                      ^ help: if this is intentional, prefix it with an underscore: `_v`
+
+warning: variable does not need to be mutable
+    --> crates/mprove/src/memwire.rs:1295:13
+     |
+1295 |         let mut flip_slice = |sl: &mut [K], i: &mut usize| -> Option<()> {
+     |             ----^^^^^^^^^^
+     |             |
+     |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> crates/mprove/src/memwire.rs:1793:9
+     |
+1793 |     let mut push_comp_claim =
+     |         ----^^^^^^^^^^^^^^^
+     |         |
+     |         help: remove this `mut`
+
+warning: unused variable: `claim`
+   --> crates/mprove/src/memwire256.rs:496:5
+    |
+496 |     claim: K,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_claim`
+
+warning: unused variable: `claim`
+   --> crates/mprove/src/memwire256.rs:786:5
+    |
+786 |     claim: K,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_claim`
+
+warning: unused variable: `claim`
+   --> crates/mprove/src/memwire256.rs:933:5
+    |
+933 |     claim: K,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_claim`
+
+warning: unused variable: `g`
+   --> crates/mprove/src/memwire256.rs:944:53
+    |
+944 |     let gpre: K = gamma.iter().fold(K::ZERO, |acc, &g| acc); // placeholder unused
+    |                                                     ^ help: if this is intentional, prefix it with an underscore: `_g`
+
+warning: unused variable: `v`
+    --> crates/mprove/src/memwire256.rs:1230:22
+     |
+1230 |         if let Some((v, bits)) = &self.fresh {
+     |                      ^ help: if this is intentional, prefix it with an underscore: `_v`
+
+warning: variable does not need to be mutable
+    --> crates/mprove/src/memwire256.rs:1256:13
+     |
+1256 |         let mut flip_slice = |sl: &mut [K], i: &mut usize| -> Option<()> {
+     |             ----^^^^^^^^^^
+     |             |
+     |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> crates/mprove/src/memwire256.rs:1767:9
+     |
+1767 |     let mut push_comp_claim =
+     |         ----^^^^^^^^^^^^^^^
+     |         |
+     |         help: remove this `mut`
+
+warning: unused variable: `claim`
+   --> crates/mprove/src/memwire_stages.rs:174:9
+    |
+174 |     let claim: K = 1u128 | ((retired as u128) << 1);
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_claim`
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/memwire_stages.rs:163:9
+    |
+163 |     let mut cur: Vec<K> = (0..nc)
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: value assigned to `base` is never read
+    --> crates/mprove/src/memwire_stages.rs:1453:21
+     |
+1453 |             let mut base = mul(
+     |                     ^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: unused variable: `claim`
+    --> crates/mprove/src/memwire_stages.rs:1261:5
+     |
+1261 |     claim: K,
+     |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_claim`
+
+warning: unused variable: `claim`
+   --> crates/mprove/src/memwire_stages256.rs:175:9
+    |
+175 |     let claim: K = field(1u128 | ((retired as u128) << 1));
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_claim`
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/memwire_stages256.rs:164:9
+    |
+164 |     let mut cur: Vec<K> = (0..nc)
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: value assigned to `base` is never read
+    --> crates/mprove/src/memwire_stages256.rs:1466:21
+     |
+1466 |             let mut base = mul(
+     |                     ^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: unused variable: `claim`
+    --> crates/mprove/src/memwire_stages256.rs:1273:5
+     |
+1273 |     claim: K,
+     |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_claim`
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/pcs.rs:168:9
+    |
+168 |     let mut set = |g: &mut [K], i: usize| {
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/pcs.rs:586:13
+    |
+586 |         let mut dup_diag = |tag: &str, i: usize, pt: &[F256], v: &F256| {
+    |             ----^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/pcs.rs:967:9
+    |
+967 |     let mut take = |sr: &mut SectionReader, n: usize| -> Result<Vec<u8>, String> {
+    |         ----^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/mprove/src/protocol3.rs:915:9
+    |
+915 |     let mut entry = |c: u32, v: T, b: &mut Vec<u8>| {
+    |         ----^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: unused variable: `rs1v_base`
+  --> crates/mprove/src/regs.rs:77:5
+   |
+77 |     rs1v_base: usize,
+   |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_rs1v_base`
+
+warning: unused variable: `rs2v_base`
+  --> crates/mprove/src/regs.rs:78:5
+   |
+78 |     rs2v_base: usize,
+   |     ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_rs2v_base`
+
+warning: unused variable: `a_rom`
+   --> crates/mprove/src/regs.rs:168:5
+    |
+168 |     a_rom: u32,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_a_rom`
+
+warning: unused variable: `log_t`
+   --> crates/mprove/src/regs.rs:169:5
+    |
+169 |     log_t: u32,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_log_t`
+
+warning: unused variable: `fetch_base`
+   --> crates/mprove/src/regs.rs:173:5
+    |
+173 |     fetch_base: usize,
+    |     ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_fetch_base`
+
+warning: unused variable: `fetch_alloc_vars`
+   --> crates/mprove/src/regs.rs:174:5
+    |
+174 |     fetch_alloc_vars: usize,
+    |     ^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_fetch_alloc_vars`
+
+warning: unused variable: `fetch_code`
+   --> crates/mprove/src/regs.rs:178:5
+    |
+178 |     fetch_code: u32,
+    |     ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_fetch_code`
+
+warning: unused variable: `u`
+   --> crates/mprove/src/regs.rs:211:21
+    |
+211 |                 let u = idx & (t - 1);
+    |                     ^ help: if this is intentional, prefix it with an underscore: `_u`
+
+warning: unused variable: `j`
+   --> crates/mprove/src/regs.rs:212:21
+    |
+212 |                 let j = (idx >> lt) & 63;
+    |                     ^ help: if this is intentional, prefix it with an underscore: `_j`
+
+warning: field `extra_codes` is never read
+   --> crates/mprove/src/c3.rs:208:5
+    |
+207 | struct Assembled {
+    |        --------- field in this struct
+208 |     extra_codes: Vec<(u32, Vec<u8>)>,
+    |     ^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: function `eq_high` is never used
+   --> crates/mprove/src/memstages.rs:229:4
+    |
+229 | fn eq_high(total: usize, n: usize, point: &[K]) -> Vec<K> {
+    |    ^^^^^^^
+
+warning: function `jf_ujq` is never used
+    --> crates/mprove/src/memstages.rs:1266:4
+     |
+1266 | fn jf_ujq(cube: usize, lt: usize) -> Vec<K> {
+     |    ^^^^^^
+
+warning: function `qf_ujq` is never used
+    --> crates/mprove/src/memstages.rs:1276:4
+     |
+1276 | fn qf_ujq(cube: usize, lt: usize) -> Vec<K> {
+     |    ^^^^^^
+
+warning: function `pow2_u_pub` is never used
+    --> crates/mprove/src/memstages.rs:1291:4
+     |
+1291 | fn pow2_u_pub(cube: usize, lt: usize) -> Vec<K> {
+     |    ^^^^^^^^^^
+
+warning: function `c0_delta_tab` is never used
+    --> crates/mprove/src/memstages.rs:1331:4
+     |
+1331 | fn c0_delta_tab(cb: usize) -> Vec<K> {
+     |    ^^^^^^^^^^^^
+
+warning: methods `c_u`, `c_ui`, `c_ujq`, `c_ujqb`, `c_ujql`, and `c_qc` are never used
+    --> crates/mprove/src/memstages.rs:1410:8
+     |
+1399 | impl TapeStage {
+     | -------------- methods in this implementation
+...
+1410 |     fn c_u(&self) -> usize {
+     |        ^^^
+...
+1414 |     fn c_ui(&self, bits: usize) -> usize {
+     |        ^^^^
+...
+1417 |     fn c_ujq(&self) -> usize {
+     |        ^^^^^
+...
+1420 |     fn c_ujqb(&self) -> usize {
+     |        ^^^^^^
+...
+1423 |     fn c_ujql(&self) -> usize {
+     |        ^^^^^^
+...
+1426 |     fn c_qc(&self) -> usize {
+     |        ^^^^
+
+warning: function `regs_sc_degs` is never used
+   --> crates/mprove/src/regs.rs:471:4
+    |
+471 | fn regs_sc_degs(n: usize) -> usize {
+    |    ^^^^^^^^^^^^
+
+warning: variable `v_G` should have a snake case name
+    --> crates/mprove/src/memstages_stages.rs:4018:9
+     |
+4018 |     let v_G = r.field256()?;
+     |         ^^^ help: convert the identifier to snake case: `v_g`
+     |
+     = note: `#[warn(non_snake_case)]` on by default
+
+warning: variable `r_G` should have a snake case name
+    --> crates/mprove/src/memstages_stages.rs:4020:9
+     |
+4020 |     let r_G = r.fields256(nrg)?;
+     |         ^^^ help: convert the identifier to snake case: `r_g`
+
+warning: variable `r_G` should have a snake case name
+   --> crates/mprove/src/pcs/total.rs:285:9
+    |
+285 |     let r_G = sr.fields256(log_bits).map_err(|e| e.to_string())?;
+    |         ^^^ help: convert the identifier to snake case: `r_g`
+
+warning: variable `v_G` should have a snake case name
+   --> crates/mprove/src/pcs/total.rs:286:9
+    |
+286 |     let v_G = sr.field256().map_err(|e| e.to_string())?;
+    |         ^^^ help: convert the identifier to snake case: `v_g`
+
+warning: `mprove` (lib) generated 79 warnings (run `cargo fix --lib -p mprove` to apply 32 suggestions)
+warning: `msumcheck` (lib) generated 1 warning (1 duplicate)
+warning: `mpcs` (lib) generated 37 warnings (37 duplicates)
+warning: unused variable: `log_t`
+  --> crates/mprove/src/bin/witness-check.rs:36:13
+   |
+36 |         let log_t = (records.len() as u64).next_power_of_two().trailing_zeros();
+   |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_log_t`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: `mspartan` (lib) generated 5 warnings (5 duplicates)
+warning: `mprove` (bin "witness-check") generated 1 warning
+warning: `mprove` (lib) generated 79 warnings (79 duplicates)
+   Compiling mprove v0.1.0 (/home/agent/workspace/repo/crates/mprove)
+    Finished `release` profile [optimized] target(s) in 7.88s
+     Running tests/tape_consumer_props.rs (target/release/deps/tape_consumer_props-88ebc9f91643cc6f)
+
+running 2 tests
+test full_claim_points_roots_and_final_messages_fail_closed ... ok
+test full_domain_tape_and_exact_source_points_on_real_generated_cpu ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.82s
+

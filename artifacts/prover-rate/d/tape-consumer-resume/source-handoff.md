@@ -1,0 +1,16 @@
+---
+kind: process
+---
+# Tape consumer resume: exact source handoff
+
+Actual actor `s0:s10`, Sandbox `sandbox-b40a1a2cfc91`, fresh filesystem `b512e752-cf18-4297-88bd-94a46a7e6032`, root snapshot `7f403ca540e152127e816026129b9dec921f5fc9`. This is an explicit resume of retained s0:s7 source, not the old physical sandbox. The authored profile is Codex/openai/gpt-6.1-sol/xhigh/subscription. CLI profile provenance reports “No profile materialized (bare sandbox)”; effective model attestation is unavailable. Canonical skills and inputs were read and their hashes are in [identity](../../../artifacts/prover-rate/d/tape-consumer-resume/identity.json.md). No descendants or E20 launched. Root alone monitors and integrates.
+
+Retained restricted ref `sandbox-cebffae7e3ae`, head `a528b5875248414b50ff25c8b8148e99d3677f20`, production-source candidate `b78c9f02e9cb7b1f7e78d7812983131c7fd8b268`. Root integrated ONLY predecessor b776cd79 plus packed VS steps as 2b2a9087/b8dc4a93. The [exact b78c9f02 patch](../../../artifacts/prover-rate/d/tape-consumer-resume/retained-intervals.patch.md) is for ROOT REVIEW; this snapshot does not activate it. Existing nine tape reductions, original framing/degrees/full F256/finals and both routed supports are preserved.
+
+Retained diagnostic E16: 65,536 rows, 42,013 retired, 23,523 halted, four workers; 948,888-byte identical proof, 155-byte key. Tape wall 5.826→0.335 seconds, whole wall 50.449→45.532. This is source-local, distinct from root E16; field counts UNKNOWN. Six differential, native, source-ruler calibrated controls retained in a528b587. No rerun or reprofile.
+
+The old proposal has 32 pages and 1,187,747 bytes; its [delivery receipt](../../../artifacts/prover-rate/d/tape-consumer-resume/construction-knowledge-delivery.json.md) says NOT_SENT (no Knowledge write attempted). Its exact bytes remain in the retained commit and local resume artifact; this new small handoff does not retry it or overwrite shared code pages. A prior page read returned pending receipt knowledge_read#2; it will not be repeated.
+
+New ownership: private `crates/mprove/src/tape_consumer.rs` and its separate subdirectory. Hypothesis: a verifier-driven full-domain contraction can lower Tape128 to exact CPU/source points using packed O(T) input, without recreating selector cubes. Rival: a byte-only or host-replayed construction leaves length/valid/padding or source bindings unauthenticated. Decisive check: real generated CPU witness, independent full-domain MLE at full-high-limb F256 points, honest producer endpoint roundtrip, malformed value/length/valid/padding/source/point/missing-root rejection. The consumer will emit explicit residual roots, never treat a trusted registry as authentication, and reject unresolved production discharge.
+
+Minimal seam proposal to root/s9: component-coordinate-first Tape point has seven column coordinates followed by logT cycle coordinates (Tape128); CPU/segment claims retain the common cycle-first source point order. Register third-read owner supplies exact authenticated EC_A1[0..64] for register11 at the same row points. Root owns lib/C3 glue and transcript/PCS seam; until that premise is integrated and tested this result is a conditional reduction. Sumcheck degree/round/error will be explicit. Full-system established bits0, target120; all14 required gaps and c309bb08b9af OPEN.

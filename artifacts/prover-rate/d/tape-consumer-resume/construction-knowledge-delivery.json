@@ -1,0 +1,12 @@
+{
+  "state": "NOT_SENT",
+  "reason": "Runtime Knowledge and parent-message tools not exposed; no write attempted",
+  "proposal": "construction-knowledge-proposal.json",
+  "pages": 32,
+  "actual_actor": "magnetar-rust-sandbox-20261101d:s0:s7",
+  "actual_sandbox": "sandbox-cebffae7e3ae",
+  "source": "b78c9f02",
+  "required_claims": "OPEN",
+  "established_bits": 0,
+  "target_bits": 120
+}

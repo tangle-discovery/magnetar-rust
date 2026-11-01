@@ -1,0 +1,37 @@
+{
+  "actor": "magnetar-rust-sandbox-20261101d:s0:s10",
+  "sandbox": "sandbox-b40a1a2cfc91",
+  "filesystem_incarnation": "b512e752-cf18-4297-88bd-94a46a7e6032",
+  "filesystem_provenance": "fresh",
+  "root_snapshot": "7f403ca540e152127e816026129b9dec921f5fc9",
+  "branch": "runs/magnetar-rust-sandbox-20261101d/sandbox-b40a1a2cfc91",
+  "authored_profile": {
+    "harness": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "credentialSource": "subscription"
+  },
+  "cli_profile_query": "No profile materialized (bare sandbox).",
+  "effective_model_independently_attested": false,
+  "canonical_resources": {
+    "/home/agent/skills/research-director/SKILL.md": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3",
+    "/home/agent/skills/be-ambitious/SKILL.md": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34",
+    "/home/agent/skills/profile-authoring/SKILL.md": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9",
+    "/home/agent/inputs/commission.md": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025",
+    "/home/agent/inputs/previous.md": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8",
+    "/home/agent/inputs/claims.json": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5",
+    "/home/agent/inputs/plan.md": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d",
+    "/home/agent/inputs/approaches.md": "5e7500a88bac327fb84513fbbca34320e069739e9bbc7ab53627cf1627b6151b",
+    "/home/agent/inputs/profile-examples/codex.json": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+  },
+  "retained_actor": "magnetar-rust-sandbox-20261101d:s0:s7",
+  "retained_sandbox": "sandbox-cebffae7e3ae",
+  "retained_head": "a528b5875248414b50ff25c8b8148e99d3677f20",
+  "retained_source": "b78c9f02e9cb7b1f7e78d7812983131c7fd8b268",
+  "root_integration_status": "b776cd79 predecessor only; b78c9f02 ROOT REVIEW, not activated",
+  "full_e20_launched": 0,
+  "new_owner_path": "crates/mprove/src/tape_consumer.rs",
+  "established_bits": 0,
+  "target_bits": 120
+}

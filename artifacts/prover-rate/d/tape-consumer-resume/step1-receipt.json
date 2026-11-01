@@ -1,0 +1,58 @@
+{
+  "kind": "evidence",
+  "scope": "conditional verifier-driven reduction; no production activation or security certification",
+  "baseline": "7f403ca540e152127e816026129b9dec921f5fc9",
+  "command": [
+    "cargo",
+    "test",
+    "--release",
+    "--offline",
+    "--locked",
+    "-p",
+    "mprove",
+    "--test",
+    "tape_consumer_props",
+    "--",
+    "--nocapture"
+  ],
+  "environment": {
+    "PATH_prefix": "/opt/cache/cargo/bin",
+    "RUSTC_WRAPPER": "",
+    "MAGNETAR_THREADS": "2"
+  },
+  "native_tests": {
+    "pass": 2,
+    "fail": 0,
+    "log": "native-2.log",
+    "first_failure_log": "first-native.log",
+    "repair": "test fixture now builds witness from actual full-budget generated CPU records, preserving halted padding rather than assuming build_vs retains requested geometry"
+  },
+  "shared_files_unchanged": {
+    "crates/mprove/src/lib.rs": "2af9f4a4cff2d93024f88a7a6c0685576d81b614c123c34fd71071ab8ffdf2b3",
+    "crates/mprove/src/c3.rs": "7c2a81e58e4354698495ed5c8da2e6dc0af76e56c880cf7966fe8f42d94bd8eb",
+    "crates/mspartan/src/virtual.rs": "a40b567c137fffc9028e6e1847ef93c246ced9ca7a7e2ecd12c2a923de3b334b",
+    "crates/marith/src/s1.rs": "cab5e22691950beca189e10c0f78814f4f15a9c3256224ddb56ad0eba786809c",
+    "crates/marith/src/s2.rs": "467591e9d15fc26a1251494313391d4b7febec80460bb71d896b7c4335ab04c7",
+    "crates/marith/src/trace.rs": "2719ae41afebb9d24305c05f0ffdfa2a3426a451888f00816f45a20616bbd738",
+    "crates/mprove/src/pcs.rs": "48f124ccd125909f0375462443c3cab01701db67981411ceb2f9be4bcc80a160",
+    "crates/mfield/src/tower256.rs": "ace8777d3bac9623f32f9bdeb6c2bea803b6ca0c6ef733f0df86065b1a3993f4",
+    "crates/mhash/src/transcript.rs": "8b9aa7ba9dd1f9afa2f76780d74fc0471c8d223dc08627501039015db1196623"
+  },
+  "owned_files": {
+    "crates/mprove/src/tape_consumer.rs": "d593c4de4fa0d1c1c4826e2b2cb5a8c50d07417b6f716cfd1b5c8c544b7f5c52",
+    "crates/mprove/src/tape_consumer/relations.rs": "2178fa037082006d505dae5a64a7dd9bdfdfca804516c1ad613b77ae691cb405",
+    "crates/mprove/tests/tape_consumer_props.rs": "e4079de7a83afe6708bbcdb4933df0b9c2fafd23352eb60013bcd639b2e87bc9"
+  },
+  "source_root_semantics": "identity list binds earlier commitment roots; does not authenticate them",
+  "point_order": "all component columns LSB-first then all cycle coordinates LSB-first",
+  "new_conditional_error": "(11*logT+1)/2^256 per incoming claim before source roots, existing tape/scan, PCS, batching, NI/FS",
+  "all_required_gaps": "OPEN",
+  "established_bits": 0,
+  "target_bits": 120,
+  "full_e20_launched": 0,
+  "field_counts": "UNKNOWN",
+  "pending_knowledge": [
+    "knowledge_read#2",
+    "knowledge_record#3"
+  ]
+}
