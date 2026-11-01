@@ -57,11 +57,14 @@ def cases():
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True)
-    ap.add_argument('--bin',type=Path);ap.add_argument('--qemu',action='store_true');args=ap.parse_args()
+    ap.add_argument('--bin',type=Path);ap.add_argument('--qemu',action='store_true');ap.add_argument('--source-repo',type=Path,default=ROOT);args=ap.parse_args()
     dest=args.out.resolve();dest.mkdir(parents=True,exist_ok=True)
     seed=bytes.fromhex('00112233445566778899aabbccddeeff'*2);(dest/'seed.bin').write_bytes(seed)
-    receipt={'source':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
-             'diff_sha256':hashlib.sha256(subprocess.check_output(['git','diff'],cwd=ROOT)).hexdigest(),
+    source_repo=args.source_repo.resolve()
+    receipt={'source':subprocess.check_output(['git','rev-parse','HEAD'],cwd=source_repo,text=True).strip(),
+             'diff_sha256':hashlib.sha256(subprocess.check_output(['git','diff','--','crates','Cargo.toml','Cargo.lock'],cwd=source_repo)).hexdigest(),
+             'runner_source':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+             'binary_sha256':({name:hashlib.sha256((args.bin.resolve()/name).read_bytes()).hexdigest() for name in ['magnetar-preprocess','magnetar-prove','magnetar-verify']} if args.bin else {}),
              'seed':seed.hex(),'scope':'legitimate honest executions and rejection controls; no security certificate','cases':[]}
     def run(argv,path):
         start=time.monotonic()

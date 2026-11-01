@@ -1,0 +1,66 @@
+diff --git a/crates/mprove/src/c3.rs b/crates/mprove/src/c3.rs
+index 1357dbd4..85e59948 100644
+--- a/crates/mprove/src/c3.rs
++++ b/crates/mprove/src/c3.rs
+@@ -12,9 +12,9 @@
+ //! disclosed regime-3 load-forgery class), the halted/retired telescope
+ //! exactly, shift outputs to routed Rs1v sources + the fetch lanes, and
+ //! sub-word store increments to StoreCopy/flags/lowbits. The address
+-//! one-hots' pinning to trace columns is the disclosed B1/B2 gap
+-//! (pages/magnetar-rust/memory/blockers.md): their values are
+-//! transcript-bound here; the R1CS pinning is the vm lead's marith work.
++//! RAM address one-hots are additionally linked to all29 real word bits,
++//! the inactive sentinel and zero padding through ram_bundle's source
++//! reduction. Other disclosed virtual/consumer obligations remain open.
+ 
+ use crate::memstages::{
+     build_ohf_support, build_tape_tables, prove_tape, rom_bit_table, shout_stage_from_bytes,
+@@ -2235,9 +2235,19 @@ mod tests {
+         bad = vk.clone();
+         bad.security_bits = 119;
+         assert!(bad.check_c3().is_err());
+-        bad = vk.clone();
+-        bad.flags = 3;
+-        assert!(bad.check_c3().is_err());
++        for flags in [0u8, 1, 2, 4, 0xff] {
++            bad = vk.clone();
++            bad.flags = flags;
++            assert!(bad.check_c3().is_err(), "only sparse PCS flag3 is valid: {flags}");
++        }
++        for row_log in [7, 29] {
++            bad = vk.clone(); bad.log_words_ram = row_log;
++            assert!(bad.check_c3().is_ok(), "valid sparse row-log boundary {row_log}");
++        }
++        for row_log in [6, 30, 34] {
++            bad = vk.clone(); bad.log_words_ram = row_log;
++            assert!(bad.check_c3().is_err(), "invalid sparse row-log boundary {row_log}");
++        }
+         // Byte-level sweep over EVERY vk byte x 6 mutation values: parse
+         // never panics; any parse-Ok key must pass check_c3 un-panicked or
+         // be rejected by it (commitment bytes may legitimately parse).
+diff --git a/crates/mprove/src/wire.rs b/crates/mprove/src/wire.rs
+index d6a5046b..f9ebf2f9 100644
+--- a/crates/mprove/src/wire.rs
++++ b/crates/mprove/src/wire.rs
+@@ -74,7 +74,7 @@ impl Vk {
+         }
+         if self.security_bits != 120 {
+             return Err(format!(
+-                "vk security_bits {} != 120 (the achieved ledger level)",
++                "vk security_bits {} != 120 (the required target)",
+                 self.security_bits
+             ));
+         }
+diff --git a/scripts/check-current-binding.rs b/scripts/check-current-binding.rs
+index 1e72d7c7..ae867829 100644
+--- a/scripts/check-current-binding.rs
++++ b/scripts/check-current-binding.rs
+@@ -13,7 +13,7 @@ fn outer(ts: &mut Transcript, s: usize, m: usize, bin: &[F], fld: &[F]) {
+ fn first_challenge(vk: &wire::Vk, input: &[u8; 32], output: &[u8], p: &c3::C3Proof) -> F {
+     let extra = c3::stage_extra_lens(p.log2_t, p.log_l2, vk.log_rows_rom);
+     let rom_log = (vk.log_rows_rom + vk.cols_rom.next_power_of_two().trailing_zeros()).max(13);
+-    let opening = pcs::total::from_bytes(&p.mosaic_section, vk.log_rows_rom, p.log2_t, &extra, rom_log - 7, vk.log_words_ram - 1).unwrap();
++    let opening = pcs::total::from_bytes(&p.mosaic_section, vk.log_rows_rom, p.log2_t, &extra, rom_log - 7, vk.log_words_ram).unwrap();
+     let vs = protocol3::vs_proof_from_bytes(&p.vs_section).unwrap();
+     let (dual, _, _) = protocol3::build_dual_relation(vk.log_rows_rom, p.log2_t).unwrap();
+     let s = dual.log_q();

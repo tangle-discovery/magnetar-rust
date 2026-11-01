@@ -12,9 +12,9 @@
 //! disclosed regime-3 load-forgery class), the halted/retired telescope
 //! exactly, shift outputs to routed Rs1v sources + the fetch lanes, and
 //! sub-word store increments to StoreCopy/flags/lowbits. The address
-//! one-hots' pinning to trace columns is the disclosed B1/B2 gap
-//! (pages/magnetar-rust/memory/blockers.md): their values are
-//! transcript-bound here; the R1CS pinning is the vm lead's marith work.
+//! RAM address one-hots are additionally linked to all29 real word bits,
+//! the inactive sentinel and zero padding through ram_bundle's source
+//! reduction. Other disclosed virtual/consumer obligations remain open.
 
 use crate::memstages::{
     build_ohf_support, build_tape_tables, prove_tape, rom_bit_table, shout_stage_from_bytes,
@@ -2235,9 +2235,19 @@ mod tests {
         bad = vk.clone();
         bad.security_bits = 119;
         assert!(bad.check_c3().is_err());
-        bad = vk.clone();
-        bad.flags = 3;
-        assert!(bad.check_c3().is_err());
+        for flags in [0u8, 1, 2, 4, 0xff] {
+            bad = vk.clone();
+            bad.flags = flags;
+            assert!(bad.check_c3().is_err(), "only sparse PCS flag3 is valid: {flags}");
+        }
+        for row_log in [7, 29] {
+            bad = vk.clone(); bad.log_words_ram = row_log;
+            assert!(bad.check_c3().is_ok(), "valid sparse row-log boundary {row_log}");
+        }
+        for row_log in [6, 30, 34] {
+            bad = vk.clone(); bad.log_words_ram = row_log;
+            assert!(bad.check_c3().is_err(), "invalid sparse row-log boundary {row_log}");
+        }
         // Byte-level sweep over EVERY vk byte x 6 mutation values: parse
         // never panics; any parse-Ok key must pass check_c3 un-panicked or
         // be rejected by it (commitment bytes may legitimately parse).

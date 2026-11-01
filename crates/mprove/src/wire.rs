@@ -74,7 +74,7 @@ impl Vk {
         }
         if self.security_bits != 120 {
             return Err(format!(
-                "vk security_bits {} != 120 (the achieved ledger level)",
+                "vk security_bits {} != 120 (the required target)",
                 self.security_bits
             ));
         }
