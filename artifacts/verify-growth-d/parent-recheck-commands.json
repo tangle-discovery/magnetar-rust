@@ -1,0 +1,58 @@
+{
+  "scope": "Run from the current restricted repository checkout after fetching the pinned d refs. Each --out directory must be new. These reproduce parent finite count/output checks, not proof verification or security claims.",
+  "working_directory": "repo",
+  "checks": [
+    {
+      "argv": [
+        "python3",
+        "artifacts/verify-growth-d/keccak-parent/check.py",
+        "--candidate-ref",
+        "c66894b48062e7fd1592846a95acc166b1e8d0fe",
+        "--candidate-count",
+        "4759",
+        "--out",
+        "artifacts/verify-growth-d/keccak-parent/recheck-4759"
+      ],
+      "expect": "PARENT_KECCAK_CHECK_PASS seeds=8 arms=2 incumbent5135 candidate4759 strict4096rejects both"
+    },
+    {
+      "argv": [
+        "python3",
+        "artifacts/verify-growth-d/merkle-parent/check.py",
+        "--candidate-ref",
+        "784916853c4d9917ef870141e52429cb31f8b2b6",
+        "--candidate-path",
+        "artifacts/verify-growth-d/merkle/resume/fused.elf",
+        "--candidate-min",
+        "18278",
+        "--candidate-max",
+        "18280",
+        "--candidate-sha256",
+        "16d9b49b5b074035fb5107a11d67bf0ea617571c8ae4ac07d57d3e912932a5ed",
+        "--direction-boundaries",
+        "--out",
+        "artifacts/verify-growth-d/merkle-parent/recheck-fused"
+      ],
+      "expect": "PARENT_MERKLE_CHECK_PASS seeds=10 arms=2 incumbent32651-32653 candidate18278-18280 strict4096rejects both"
+    },
+    {
+      "argv": [
+        "python3",
+        "artifacts/verify-growth-d/ladder-parent/check-current-guests.py",
+        "--out",
+        "artifacts/verify-growth-d/ladder-parent/recheck-current"
+      ],
+      "expect": "PARENT_CURRENT_LADDER_GUEST_CHECK_PASS rungs=5 committedTrace4096-1048576 haltedMax5 halfBudgetRejects5 e20ProofUNKNOWN"
+    }
+  ],
+  "publication_recovery": {
+    "main_page_read_receipt": "knowledge_read#24",
+    "expected_digest": "sha256:b821d8db95aa62ceb3eb5d62a87f0f05daaf9deeae36641d2708980c113a02a3",
+    "failed_writes": [
+      "knowledge_record#20",
+      "knowledge_record#21"
+    ],
+    "confirmed_merkle_pages": "knowledge_record#23 succeeded",
+    "intent": "CAS rewrite the current summary and retry only pages whose transactions failed; do not repeat pending calls."
+  }
+}
