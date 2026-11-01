@@ -1,0 +1,47 @@
+[
+  {
+    "case": "honest",
+    "exit": 0,
+    "verdict": {
+      "type": "verdict",
+      "accepted": true,
+      "verifier_calls": 4
+    }
+  },
+  {
+    "case": "wrong-proof",
+    "exit": 1,
+    "verdict": {
+      "type": "verdict",
+      "accepted": false,
+      "verifier_calls": 4
+    }
+  },
+  {
+    "case": "wrong-public",
+    "exit": 1,
+    "verdict": {
+      "type": "verdict",
+      "accepted": false,
+      "verifier_calls": 4
+    }
+  },
+  {
+    "case": "wrong-key",
+    "exit": 1,
+    "verdict": {
+      "type": "verdict",
+      "accepted": false,
+      "verifier_calls": 4
+    }
+  },
+  {
+    "case": "wrong-request",
+    "exit": 1,
+    "verdict": {
+      "type": "verdict",
+      "accepted": false,
+      "verifier_calls": 4
+    }
+  }
+]
