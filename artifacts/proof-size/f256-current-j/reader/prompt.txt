@@ -1,0 +1,17 @@
+You are the reader this report was written for: Drew, not a specialist in binary fields, decides what to do next from the first screen. Below is the first screen of the report your research team sent. Read it once, as you would, and answer in exactly three short lines, using only what this text tells you:
+1. What should I do?
+2. How sure is this?
+3. What would change the answer?
+Then one line: "Stuck on:" listing every word or sentence you could not understand without help.
+
+REPORT (first screen):
+# Review the repair; keep declared security at zero
+
+Have root review the rebased repair for integration. The six repaired memory and routing paths now use the full 256-bit field for their random challenges, computations and proof values. The source code, tests and exact commit mapping are in the [engineering handoff](handoff.md).
+
+Confidence is supported by executed local checks: honest proofs verify, altered requested instruction budgets reject, and [319 changes to the upper half of proof values](measurement.json.md) reject. The same short program and input produce a proof that grows by [24 bytes](measurement.json.md), from version markers. This measures the repair's encoding cost. Large-workload results remain unknown here; the lead owns that experiment.
+
+Keep declared security at zero and the target at 120 bits. The tape argument still uses smaller-field random weighting points, and a complete security derivation remains open. The next work is to repair that dependency and complete the security audit.
+
+A checked derivation covering every reduction, its shared commitments, and the conversion to noninteractive proofs would justify reconsidering the declaration. The passing tests establish these implementation controls; they leave that mathematical obligation open.
+

@@ -1,0 +1,4 @@
+1. What should I do? Ask root to review the repair; keep declared security at zero.
+2. How sure is this? Local tests support the repair, but security and large-workload performance remain unproven.
+3. What would change the answer? Repair the remaining dependency and complete a checked security derivation.
+Stuck on: root; 256-bit field; random challenges; proof values; altered requested instruction budgets; upper half of proof values; version markers; tape argument; smaller-field random weighting points; reductions; shared commitments; conversion to noninteractive proofs.

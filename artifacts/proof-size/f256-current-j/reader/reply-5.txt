@@ -1,0 +1,4 @@
+1. Have the lead review the code; keep declared security at zero.
+2. Local tests support the repair; overall security and large-workload results remain uncertain.
+3. Repairing the tape check and checking the complete mathematical proof could change the answer.
+Stuck on: “120 bits”; “upper half of encoded proof values”; “six repaired memory and routing paths”; “tape check”; “smaller number system”; “steps bind to the same original data.”

@@ -1,0 +1,4 @@
+1. Have root review the repair for integration; keep declared security at zero and the target at 120 bits.
+2. Local tests support the repair; overall security and large-workload results remain unresolved.
+3. A complete, checked security derivation would justify reconsidering the declaration.
+Stuck on: “root”; “rebased”; “256-bit field”; “random challenges”; “upper half of proof values”; “version markers”; “tape argument”; “smaller-field random weighting points”; “every reduction”; “shared commitments”; “conversion to noninteractive proofs.”

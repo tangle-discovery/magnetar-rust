@@ -1,0 +1,4 @@
+1. Ask root to review the repair for integration; keep declared security at zero.
+2. Local tests support the repair, but large workloads and overall security remain unproven.
+3. Fix the remaining tape dependency and obtain a checked security proof covering the whole system.
+Stuck on: “root,” “rebased,” “256-bit field,” “random challenges,” “requested instruction budgets,” “upper half of proof values,” “version markers,” “tape argument,” “smaller-field random weighting points,” “reductions,” “shared commitments,” “noninteractive proofs.”

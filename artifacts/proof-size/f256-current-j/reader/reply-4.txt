@@ -1,0 +1,4 @@
+1. What should I do? Have the team lead review the repair; keep declared security at zero.
+2. How sure is this? Local tests support the repair; overall security and large-workload results remain unproven.
+3. What would change the answer? Repair the tape check and complete a checked mathematical security proof.
+Stuck on: “120 bits”; “upper half of encoded proof values”; “six repaired memory and routing paths”; “tape check”; “smaller number system”; “bind to the same original data.”

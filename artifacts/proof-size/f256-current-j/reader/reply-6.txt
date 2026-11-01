@@ -1,0 +1,4 @@
+1. Have the team lead review the repair; keep declared security at zero.
+2. Local tests support the repair, but the security proof and large-workload results remain open.
+3. Repairing the tape check and completing the mathematical security proof would justify reconsidering zero.
+Stuck on: “upper half of encoded proof values”; “six repaired memory and routing paths”; “tape check”; “how the steps bind to the same original data.”
