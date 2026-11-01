@@ -1,0 +1,18 @@
+{
+  "label": "wrong-request",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/theta-cycle-cli-controls/candidate.vk",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/theta-cycle-cli-controls/honest.proof",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/theta-cycle-cli-controls/public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/theta-cycle-cli-controls/verify-cwd",
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 5.09 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 8192; verifier requested 4096\n"
+}

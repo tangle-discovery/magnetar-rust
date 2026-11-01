@@ -1,0 +1,20 @@
+{
+  "label": "budget4096",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/theta-cycle/keccak-f1600.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/theta-cycle-cli-controls/seed.bin",
+    "--cycles",
+    "4096",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/theta-cycle-cli-controls/budget4096.proof",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/theta-cycle-cli-controls/budget4096.public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216)\n"
+}

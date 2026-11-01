@@ -1,0 +1,20 @@
+{
+  "label": "honest8192",
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/theta-cycle/keccak-f1600.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/theta-cycle-cli-controls/seed.bin",
+    "--cycles",
+    "8192",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/theta-cycle-cli-controls/honest.proof",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/keccak/theta-cycle-cli-controls/public.json"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": ""
+}
