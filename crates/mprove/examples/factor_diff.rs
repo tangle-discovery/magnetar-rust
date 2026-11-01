@@ -66,9 +66,11 @@ fn load(path: &str) -> (usize, Vec<F256>, Vec<Vec<CFactor>>) {
         for _ in 0..nf {
             let tag = rd_u8(&b, &mut o);
             match tag {
-                0 => {
+                0 | 7 => {
                     let n = rd_u64(&b, &mut o) as usize;
-                    let pt: Vec<K> = (0..n).map(|_| K(rd_u128(&b, &mut o))).collect();
+                    let pt: Vec<F256> = (0..n).map(|_| if tag == 7 {
+                        rd_f256(&b, &mut o)
+                    } else { F256::from_k(K(rd_u128(&b, &mut o))) }).collect();
                     let np2 = rd_u64(&b, &mut o) as usize;
                     let pos: Vec<usize> = (0..np2).map(|_| rd_u64(&b, &mut o) as usize).collect();
                     let scalar = rd_f256(&b, &mut o);
@@ -94,6 +96,14 @@ fn load(path: &str) -> (usize, Vec<F256>, Vec<Vec<CFactor>>) {
                         src: Arc::new(src),
                         pos,
                     });
+                }
+                6 => {
+                    let n = rd_u64(&b, &mut o) as usize;
+                    let src = Arc::new(msumcheck::BitTab::from_bytes(&b[o..o + n]));
+                    o += n;
+                    let np2 = rd_u64(&b, &mut o) as usize;
+                    let pos: Vec<usize> = (0..np2).map(|_| rd_u64(&b, &mut o) as usize).collect();
+                    prod.push(CFactor::Tab8p { src, pos });
                 }
                 3 => {
                     let np2 = rd_u64(&b, &mut o) as usize;
@@ -162,8 +172,8 @@ fn val(cf: &CFactor, e: usize) -> F256 {
             let mut a = *scalar;
             for (k, &p) in pos.iter().enumerate() {
                 let bit = (e >> p) & 1;
-                let f1 = F256::from_k(pt[k]);
-                let f0 = F256::from_k(K(1u128).add(pt[k]));
+                let f1 = pt[k];
+                let f0 = F256::ONE.add(pt[k]);
                 a = a.mul(if bit == 1 { f1 } else { f0 });
             }
             a
@@ -192,11 +202,10 @@ fn gather(pos: &[usize], e: usize) -> usize {
     idx
 }
 
-fn mat_k(cf: &CFactor, num_vars: usize) -> Vec<K> {
-    // values are K-embedded here (eq of K points, 0/1 bytes, K tables), so
-    // the K lattice is exact for this capture.
+fn mat256(cf: &CFactor, num_vars: usize) -> Vec<F256> {
+    // Full F256 materialization retains every equality coordinate.
     (0..(1usize << num_vars))
-        .map(|e| K(val(cf, e).lo.0 as u128))
+        .map(|e| val(cf, e))
         .collect()
 }
 
@@ -241,7 +250,7 @@ fn main() {
         };
         let (er, _) = msumcheck::prove_compact(vec![prod.clone()], nv, &mut rp, 7, 1).unwrap();
         // materialized replay
-        let mut b = SumcheckBuilder::try_new(vec![prod.iter().map(|f| mat_k(f, nv)).collect()])
+        let mut b = SumcheckBuilder::try_new256(vec![prod.iter().map(|f| mat256(f, nv)).collect()])
             .unwrap()
             .with_threads(1);
         let mut bad_round = None;
@@ -428,8 +437,8 @@ fn dig_sparse(prod: &[CFactor], nv: usize, rho: &[F256]) {
     let mut scalar_bound = F256::ONE;
     for (k, &p) in eqpos.iter().enumerate() {
         if p < r {
-            let f0 = F256::from_k(K(1u128).add(eqpt[k]));
-            let f1 = F256::from_k(eqpt[k]);
+            let f0 = F256::ONE.add(eqpt[k]);
+            let f1 = eqpt[k];
             scalar_bound = scalar_bound.mul(f0.add(rho[p].mul(f0.add(f1))));
         }
     }
@@ -437,12 +446,12 @@ fn dig_sparse(prod: &[CFactor], nv: usize, rho: &[F256]) {
         let mut a = scalar_bound;
         for (k, &p) in eqpos.iter().enumerate() {
             if p == r {
-                let f1 = F256::from_k(eqpt[k]);
-                let f0 = F256::from_k(K(1u128).add(eqpt[k]));
+                let f1 = eqpt[k];
+                let f0 = F256::ONE.add(eqpt[k]);
                 a = a.mul(if (e >> 0) & 1 == 1 { f1 } else { f0 });
             } else if p > r {
-                let f1 = F256::from_k(eqpt[k]);
-                let f0 = F256::from_k(K(1u128).add(eqpt[k]));
+                let f1 = eqpt[k];
+                let f0 = F256::ONE.add(eqpt[k]);
                 a = a.mul(if (e >> (p - r)) & 1 == 1 { f1 } else { f0 });
             }
         }

@@ -795,7 +795,8 @@ pub fn sc_prove(
                     for fac in prod {
                         match &fac.cf {
                             msumcheck::CFactor::Eq { pt, pos, scalar } => {
-                                f.write_all(&[0u8]).unwrap();
+                                // Tag 7 has full F256 points; legacy tag 0 used K.
+                                f.write_all(&[7u8]).unwrap();
                                 put_u64(&mut f, pt.len() as u64);
                                 for k in pt {
                                     put_f256(&mut f, *k);
