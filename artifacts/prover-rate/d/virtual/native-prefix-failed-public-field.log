@@ -1,0 +1,19 @@
+error[E0609]: no field `output` on type `PublicJson`
+  --> artifacts/prover-rate/d/virtual/native-prefix.rs:23:31
+   |
+23 |     proof.output = (0..public.output.len()).step_by(2)
+   |                               ^^^^^^ unknown field
+   |
+   = note: available fields are: `program_hex`, `input_hex`, `output_hex`
+
+error[E0609]: no field `output` on type `PublicJson`
+  --> artifacts/prover-rate/d/virtual/native-prefix.rs:24:45
+   |
+24 |         .map(|i| u8::from_str_radix(&public.output[i..i+2], 16).unwrap()).collect();
+   |                                             ^^^^^^ unknown field
+   |
+   = note: available fields are: `program_hex`, `input_hex`, `output_hex`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0609`.
