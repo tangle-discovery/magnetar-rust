@@ -12,5 +12,6 @@
     "python3 artifacts/proof-size-d/bytes/calibrate.py",
     "python3 artifacts/proof-size-d/bytes/prepare_pages.py"
   ],
-  "publication_error": "HTTP502 on oversized bulk; bounded writes succeeded; most recent knowledge_read gave no structured page; retrying without assertion"
+  "publication_error": "HTTP502 on oversized bulk; bounded writes succeeded; most recent knowledge_read gave no structured page; retrying without assertion",
+  "publication_correction": "135/170 pages submitted. The first25 writes were explicitly confirmed; later bulk results may be running receipts and need Runtime completion notices. knowledge_read#10 is pending, not failed; do not reissue that read."
 }
