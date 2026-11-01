@@ -1,0 +1,5 @@
+{"argv": ["cargo", "build", "--release", "--offline", "--locked"], "exit": 0, "elapsed_seconds": 0.13930913300009706, "log": "gate-0.log"}
+{"argv": ["bash", "scripts/selfcheck.sh"], "exit": 0, "elapsed_seconds": 4.352955831999907, "log": "gate-1.log"}
+{"argv": ["python3", "scripts/check-current-binding.py", "--out", "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/native-controls/current-binding"], "exit": 0, "elapsed_seconds": 3.3293578620000517, "log": "gate-2.log"}
+{"argv": ["python3", "scripts/reference-fips.py", "--out", "/home/agent/workspace/repo/artifacts/verify-growth/guests-a/native-controls/fips.json"], "exit": 0, "elapsed_seconds": 0.12962177000008523, "log": "gate-3.log"}
+NATIVE_RELEASE_CONTROLS_PASS
