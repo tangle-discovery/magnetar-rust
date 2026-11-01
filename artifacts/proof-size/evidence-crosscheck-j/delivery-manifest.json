@@ -49,12 +49,16 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "handoff.json": {
-      "bytes": 3403,
-      "sha256": "ada97ede304acbb19d30e3ec1172a3b4f262c49acd4552f8b84f4350efe4acca"
+      "bytes": 3579,
+      "sha256": "45dea1ff32cc5c7a32ab66b7b17df1d69e97e9330edbec744b8628208d6924d2"
     },
     "knowledge-proposal-pending.txt": {
       "bytes": 414050,
       "sha256": "00357a7d35923eecd94316c0c31dabfc8eda9d331ed661c97919861d4918bed8"
+    },
+    "knowledge-proposal-settlement.txt": {
+      "bytes": 4264,
+      "sha256": "f47f7c266eb545a11cf588e1ff2829a3d1edd1e103952fe6cb03c2fc48288ada"
     },
     "linked-pages.json": {
       "bytes": 214815,
@@ -89,8 +93,12 @@
       "sha256": "cf0f97858e3a56132c3f951597086e696a777a54c363a3877153663df16ec8b7"
     },
     "publication-inventory.json": {
-      "bytes": 6994,
-      "sha256": "43ab9cc35e15519d072cf0fbc0a70c7432fbf74dbb503756fd0a321ab5f3cf7e"
+      "bytes": 7852,
+      "sha256": "e1aa701f353a2e12e21ff8f92468e33a48716e39ee8a61e5ff944d48a391cf2d"
+    },
+    "publication-settlement.json": {
+      "bytes": 4121,
+      "sha256": "f0deca99d14260adf7a653b788c80eee9c0a3a0b6fef12be4134bb12013175e3"
     },
     "published-run-j.md": {
       "bytes": 20160,
@@ -137,9 +145,9 @@
       "sha256": "0794f777722e7edfd69d8425652f4609dcc5da4a408f98ecfb8f265333336d78"
     },
     "state.json": {
-      "bytes": 2454,
-      "sha256": "1fa75f1141e1d54062a88b0721550c2b1dbecefdc8d1df00476544ba54e1a90d"
+      "bytes": 2492,
+      "sha256": "6cf639f25f8427ac270b6a7e475e92b3922f83fe53a98ba5d5e37aa6767f2195"
     }
   },
-  "scope": "isolated audit plus exact pending proposal; root owns serialization; no new proofs/protocol changes"
+  "scope": "audit batch confirmed; exact original proposal retained unchanged; one new status proposal awaits root serialization"
 }

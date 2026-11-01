@@ -1,7 +1,7 @@
 {
   "policy": "root serializes publication; no new Knowledge calls from this leaf",
   "existing_pending_receipt": "knowledge_record#1",
-  "receipt_status": "RUNNING/UNCONFIRMED; tool explicitly said nothing failed",
+  "receipt_status": "CONFIRMED: tool-outcome eventSeq2, ok=true,35 written,no warnings",
   "retransmitted": false,
   "proposal": "artifacts/proof-size/evidence-crosscheck-j/knowledge-proposal-pending.txt",
   "proposal_sha256": "00357a7d35923eecd94316c0c31dabfc8eda9d331ed661c97919861d4918bed8",
@@ -10,147 +10,149 @@
   "pages": [
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/.gitignore.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/audit-report.json.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/audit.log.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/audit.py.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/benchmark-regime.json.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/build.log.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/calibrate.py.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/calibration.json.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/calibration.log.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/check-shout-codec-size.py.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/codec-calibration.log.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/decoder-build.log.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/delivery-manifest.json.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/handoff.json.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/linked-pages.json.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/native-e20.log.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/native-small.log.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/original-codec-current.log.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/original-codec-prebudget.log.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/proposed-codec-format.patch.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/proposed-run-j.md.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/proposed-run-j.patch.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/published-run-j.md.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/reader-prose-final.json.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/reader-prose.json.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/reader-render.json.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/reader-render.log.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/replacement-link-pages.json.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/report.md.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/rerun.sh.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/review-log.md.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/skill-application.md.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/skill-inputs.json.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/artifacts/proof-size/evidence-crosscheck-j/state.json.md",
-      "status": "pending; delivery unconfirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     },
     {
       "path": "pages/magnetar-rust-sandbox/work/proof-size/evidence-crosscheck-j.md",
-      "status": "pending new content; initial work state only previously confirmed"
+      "status": "CONFIRMED written by knowledge_record#1 eventSeq2"
     }
   ],
   "previously_read_published_inventory": "linked-pages.json:24 resolved destinations;22 verbatim artifact/Git matches;2 historical process states; replacement-link-pages.json:2 current replacements resolved",
   "scope": "complete exact UTF-8 pending proposal saved for root inventory, NOT permission to retransmit pending/failed writes",
   "source_scope": "source9a12003 repaired strict-budget large proof; later root revisions have separate byte regimes",
-  "root_policy_received_from": "read_journal rows0..1; stop-new-publication steer"
+  "root_policy_received_from": "read_journal rows0..1; stop-new-publication steer",
+  "do_not_republish": "The original pending proposal succeeded; do not retransmit it.",
+  "status_settlement": "artifacts/proof-size/evidence-crosscheck-j/publication-settlement.json"
 }

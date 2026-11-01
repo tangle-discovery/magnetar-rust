@@ -13,13 +13,13 @@
   "decisive_check": "resolve every link, hash retained proof bytes, replay raw partition, compare source trees and conditional premises; no proving",
   "target_bits": 120,
   "manifest_security_bits": 0,
-  "status": "named source checks executed; technical accounting PASS with evidence edits required",
+  "status": "technical audit complete with evidence edits proposed;35-page Knowledge batch CONFIRMED",
   "commands_executed": [
     "git -C repo fetch origin '+refs/disco/magnetar-rust-sandbox-20261031j/*:refs/disco/magnetar-rust-sandbox-20261031j/*'",
     "git -C repo worktree add --detach ../lead-audit 6b6971a",
     "git -C repo worktree add --detach ../account-audit 8ac6c20"
   ],
-  "observed_utc": "2026-11-01T00:31:46Z",
+  "observed_utc": "2026-11-01T00:37:54Z",
   "fresh_checks": [
     "offline locked release build",
     "1068 exact source-file hashes and full tree match",
@@ -32,9 +32,9 @@
   "new_proves": 0,
   "canonical_source_edits": 0,
   "lead_run_j_edits": 0,
-  "knowledge_congestion": "root policy: stop new Knowledge reads/search/writes; pending knowledge_record#1 not retransmitted",
+  "knowledge_congestion": "batch settled successfully; no further Knowledge read/record/search calls under root serialization policy",
   "next": "lead review and integration of proposed evidence/code patches; no whole-system acceptance",
-  "publication_receipt": "knowledge_record#1 running, unconfirmed",
+  "publication_receipt": "knowledge_record#1 CONFIRMED written35pages;tool-outcome eventSeq2",
   "current_root_ref_observed": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
   "measurement_scope": "905316-byte proof from9a12003, not later root production revisions"
 }
