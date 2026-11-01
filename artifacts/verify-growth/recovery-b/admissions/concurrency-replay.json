@@ -1,0 +1,23 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"blocked\":false,\"probe\":{\"tool\":\"spawn_worker\",\"ok\":true,\"result\":{\"error\":\"duplicate-key\",\"reason\":\"a worker under this key is still live; wait for it to settle, or use a different key for different work\",\"live\":3,\"freeSlots\":11}},\"guidance\":\"The call worked when the coordinator made it under your identity, so the tool is not blocked. Use this result and continue the objective.\"}"
+    }
+  ],
+  "structuredContent": {
+    "blocked": false,
+    "probe": {
+      "tool": "spawn_worker",
+      "ok": true,
+      "result": {
+        "error": "duplicate-key",
+        "reason": "a worker under this key is still live; wait for it to settle, or use a different key for different work",
+        "live": 3,
+        "freeSlots": 11
+      }
+    },
+    "guidance": "The call worked when the coordinator made it under your identity, so the tool is not blocked. Use this result and continue the objective."
+  },
+  "isError": false
+}

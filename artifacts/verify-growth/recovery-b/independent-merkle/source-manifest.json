@@ -1,0 +1,42 @@
+[
+  {
+    "source_commit": "580a3be0ddf30432f3b594d218a574e0319d193d",
+    "path": "common/mod.rs",
+    "sha256": "23769f91426ecc19097ec2c229e0f4cfe03cd2ed78bd7cbc730c11765c0f704d"
+  },
+  {
+    "source_commit": "580a3be0ddf30432f3b594d218a574e0319d193d",
+    "path": "inherited/main.rs",
+    "sha256": "50f3eab8f0ccd28d01fdadd18c4909d460372ede44654099d49f45a24f14eef3"
+  },
+  {
+    "source_commit": "580a3be0ddf30432f3b594d218a574e0319d193d",
+    "path": "inherited/sha256-merkle-path.elf",
+    "sha256": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537"
+  },
+  {
+    "source_commit": "580a3be0ddf30432f3b594d218a574e0319d193d",
+    "path": "partial-shared/main.rs",
+    "sha256": "f6a0b14c1f272579cafc50eb95528df61a833fbb1eed5ff404f5101235fdd97d"
+  },
+  {
+    "source_commit": "580a3be0ddf30432f3b594d218a574e0319d193d",
+    "path": "partial-shared/built.elf",
+    "sha256": "cb24133cdd5f5bd17fe02cff71326a40eb7973558641f83de27ad95f54aaf6c3"
+  },
+  {
+    "source_commit": "580a3be0ddf30432f3b594d218a574e0319d193d",
+    "path": "native-run.rs",
+    "sha256": "dcf410e7fc3961f23bf5dd0338446777a9f7866e3ba21f104efe78c7eaa09887"
+  },
+  {
+    "source_commit": "580a3be0ddf30432f3b594d218a574e0319d193d",
+    "path": "gen-partial.py",
+    "sha256": "de353b09b0cf9cfe103d153ed96c47faa3625c7c2b3166d91936201fadc976ad"
+  },
+  {
+    "source_commit": "580a3be0ddf30432f3b594d218a574e0319d193d",
+    "path": "inherited/gen-merkle.py",
+    "sha256": "0c2868996008aaed1819a2ec24a3ee73930ce60eb107e3cb981f334d28deadd3"
+  }
+]

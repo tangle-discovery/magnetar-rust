@@ -1,0 +1,122 @@
+{
+  "utc": "2026-11-01T04:12:04.131772+00:00",
+  "source": "a5df3abaefea57754df2856e016faddc43314876",
+  "host": "07df4cde4343",
+  "argv": [
+    "artifacts/verify-growth/recovery-b/independent-merkle/check.py"
+  ],
+  "cgroup": {
+    "cpu.max": "800000 100000",
+    "memory.max": "17179869184",
+    "cpuset.cpus.effective": "0-15"
+  },
+  "source_ref": "580a3be0ddf30432f3b594d218a574e0319d193d",
+  "commands": [
+    {
+      "argv": [
+        "rustc",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rustc",
+        "--edition",
+        "2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "target-feature=-m,-a,-c,-zmmul,-zaamo,-zalrsc,-zca,+zbb,-zbb",
+        "-C",
+        "panic=abort",
+        "-C",
+        "code-model=small",
+        "--target",
+        "riscv64imac-unknown-none-elf",
+        "-C",
+        "link-arg=-T/home/agent/workspace/repo/guests/link.ld",
+        "-C",
+        "link-arg=--build-id=none",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/main.rs",
+        "-o",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.raw.elf"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`\n  |\n  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future\n  = help: consider filing a feature request\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zaamo`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zalrsc`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: unstable feature specified for `-Ctarget-feature`: `zca`\n  |\n  = note: this feature is not stably supported; its behavior can change in the future\n\nwarning: 4 warnings emitted\n\n"
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/target/release/normalize",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.raw.elf",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "1048576"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "23417"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":true,\"retired\":23417,\"output\":\"76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "23416"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":23416,\"output\":\"76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/native-run",
+        "/home/agent/workspace/repo/artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf",
+        "0000000000000000000000000000000000000000000000000000000000000000",
+        "4096"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "exit_code": 0,
+      "stdout": "{\"halted\":false,\"retired\":4096,\"output\":\"\"}\n",
+      "stderr": ""
+    }
+  ],
+  "rows": [],
+  "hashes": {
+    "artifacts/verify-growth/recovery-b/independent-merkle/inherited/rebuilt.elf": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537",
+    "artifacts/verify-growth/recovery-b/independent-merkle/inherited/main.rs": "50f3eab8f0ccd28d01fdadd18c4909d460372ede44654099d49f45a24f14eef3",
+    "artifacts/verify-growth/recovery-b/independent-merkle/inherited/sha256-merkle-path.elf": "e8f5a3b4b367ece0894a4519d37186f881bbe7d23b22f4bc695dcca32716f537"
+  },
+  "complete": false,
+  "scope": "independent retained candidate correctness/count diagnostic"
+}
