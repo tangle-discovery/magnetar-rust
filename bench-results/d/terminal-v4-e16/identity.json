@@ -1,0 +1,13 @@
+{
+  "source": "6d6a5c584ee55bc582b336858ce01c70f4e126e7",
+  "crates_tree": "4d9305f3add6a6067c7bc882bf409329feeb8e73",
+  "binary_hashes": {
+    "magnetar-preprocess": "4b5e2b71930c1f77fbc63e9ead3c8cb173325bd021c3676be7d96e4998844af4",
+    "magnetar-prove": "fafc14efd6bb14af31f3fd85c1a7eeb3f0b3d6ac28a28396d18cc1be6683fe15",
+    "magnetar-verify": "46e772952048b16c9f1579a0825da2bb9d3a703afc6c6860f9ef495e11a4cd1b",
+    "trace-receipt": "2a67ced5d7881869a46d74b1a54eee18d55b952b6b35f268491f7a149dcd90ba"
+  },
+  "elf_sha256": "186a1deb7794876582f7586e2579e50138f38af2c6a3b4b81de72a9ba7178165",
+  "input_sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+  "cycles": 65536
+}

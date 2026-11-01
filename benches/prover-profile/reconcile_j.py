@@ -31,7 +31,7 @@ def read_json(path):
     return json.loads(path.read_text())
 
 
-def reconcile(meta, final, events, samples, trace, expected_source=SOURCE):
+def reconcile(meta, final, events, samples, trace, expected_source=SOURCE, expected_log_t=20):
     if meta["source"] != expected_source:
         raise ValueError("source differs from requested baseline")
     for item in [meta["binary"], meta["runner"], *meta["inputs"]]:
@@ -46,8 +46,10 @@ def reconcile(meta, final, events, samples, trace, expected_source=SOURCE):
     if elapsed == 0 or cpu == 0 or lifetime_peak == 0:
         raise ValueError("empty lifetime receipt")
     rows, active = number(trace["records"]), number(trace["active_micro_rows"])
-    if rows != 1 << 20 or trace["log_t"] != 20 or active <= rows / 2:
-        raise ValueError("not an active trace in the target 2^20 bucket")
+    if expected_log_t not in (16, 20):
+        raise ValueError("unsupported diagnostic bucket")
+    if rows != 1 << expected_log_t or trace["log_t"] != expected_log_t or active <= rows / 2:
+        raise ValueError(f"not an active trace in the target 2^{expected_log_t} bucket")
     if active + number(trace["halted_rows"]) != rows:
         raise ValueError("trace occupancy does not reconcile")
     if number(trace["retired_rv64i"]) == 0:
@@ -107,13 +109,15 @@ def main():
     parser.add_argument("receipt", type=Path)
     parser.add_argument("--trace", required=True, type=Path)
     parser.add_argument("--source", default=SOURCE)
+    parser.add_argument("--log-t", type=int, choices=[16, 20], default=20,
+                        help="explicit diagnostic bucket; paper-scale default remains20")
     args = parser.parse_args()
     try:
         result = reconcile(read_json(args.receipt / "meta.json"),
                            read_json(args.receipt / "final.json"),
                            [json.loads(x) for x in (args.receipt / "events.jsonl").read_text().splitlines()],
                            [json.loads(x) for x in (args.receipt / "samples.jsonl").read_text().splitlines()],
-                           read_json(args.trace), args.source)
+                           read_json(args.trace), args.source, args.log_t)
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(json.dumps({"status": "UNKNOWN", "reason": str(error)}))
         return 2

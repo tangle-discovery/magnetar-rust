@@ -28,23 +28,46 @@ def main():
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--bin-dir', type=Path, required=True)
     ap.add_argument('--probe', type=Path, required=True)
+    ap.add_argument('--freeze', type=Path, required=True, help='verified source/binary freeze receipt')
     ap.add_argument('--cycles', type=int, default=65536)
+    ap.add_argument('--resume', action='store_true', help='finalize an existing completed native run without reproving')
     args = ap.parse_args()
     out = args.out.resolve()
-    out.mkdir(parents=True, exist_ok=False)
+    if not args.resume:
+        out.mkdir(parents=True, exist_ok=False)
     program, seed, bins = args.program.resolve(), args.input.resolve(), args.bin_dir.resolve()
+    baseline = json.loads(args.freeze.read_text())
+    for name, expected in baseline['source_files'].items():
+        if name.startswith(('crates/', 'vendor/', '.cargo/')) or name in ['Cargo.toml', 'Cargo.lock']:
+            assert sha(ROOT / name) == expected, 'production source changed: ' + name
+    # The selected workload is bound separately; unrelated guest/evidence edits
+    # do not change the frozen native executable's production source.
+    logical_program = str(program.relative_to(ROOT))
+    assert sha(program) == baseline['source_files'][logical_program]
+    assert args.cycles in [65536, 1048576]
     frozen = out / 'frozen-bin'
-    frozen.mkdir()
+    frozen.mkdir(exist_ok=args.resume)
     for name in ['magnetar-preprocess', 'magnetar-prove', 'magnetar-verify']:
-        shutil.copyfile(bins / name, frozen / name)
-        (frozen / name).chmod(0o555)
-    shutil.copyfile(args.probe, frozen / 'trace-receipt')
-    (frozen / 'trace-receipt').chmod(0o555)
+        assert sha(bins / name) == baseline['frozen_binaries'][name]
+        if args.resume:
+            assert sha(frozen / name) == baseline['frozen_binaries'][name]
+        else:
+            shutil.copyfile(bins / name, frozen / name)
+            (frozen / name).chmod(0o555)
+    assert sha(args.probe) == baseline['probe']['binary_sha256']
+    if not args.resume:
+        shutil.copyfile(args.probe, frozen / 'trace-receipt')
+        (frozen / 'trace-receipt').chmod(0o555)
     identity = {'source': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
         'crates_tree': subprocess.check_output(['git', 'rev-parse', 'HEAD:crates'], cwd=ROOT, text=True).strip(),
         'binary_hashes': {p.name: sha(p) for p in frozen.iterdir()},
         'elf_sha256': sha(program), 'input_sha256': sha(seed), 'cycles': args.cycles}
-    (out / 'identity.json').write_text(json.dumps(identity, indent=2) + '\n')
+    if args.resume:
+        identity = json.loads((out / 'identity.json').read_text())
+        assert identity['elf_sha256'] == sha(program) and identity['input_sha256'] == sha(seed)
+        assert identity['cycles'] == args.cycles
+    else:
+        (out / 'identity.json').write_text(json.dumps(identity, indent=2) + '\n')
     env = dict(os.environ, MAGNETAR_THREADS='8', RAYON_NUM_THREADS='8', MAGNETAR_TIMING='1', MAGNETAR_RSS='1')
 
     def run(argv, name, cwd=ROOT, reject=False):
@@ -53,18 +76,22 @@ def main():
         assert p.returncode > 0 if reject else p.returncode == 0, (name, p.returncode)
         return (out / name).read_text()
 
-    text = run([frozen / 'trace-receipt', program, seed, args.cycles], 'trace-work.txt')
-    trace = json.loads(text.splitlines()[0])
-    (out / 'trace.json').write_text(json.dumps(trace, indent=2) + '\n')
-    run([frozen / 'magnetar-preprocess', '--program', program, '--vk', out / 'vk.bin'], 'preprocess.log')
-    run([sys.executable, ROOT / 'benches/prover-profile/native-j.py', '--out', out / 'native',
-         '--identity', program, '--identity', seed, '--identity', out / 'identity.json', '--',
-         frozen / 'magnetar-prove', '--program', program, '--input', seed, '--cycles', args.cycles,
-         '--proof', out / 'proof.bin', '--public', out / 'public.json'], 'prove.log')
+    if not args.resume:
+        text = run([frozen / 'trace-receipt', program, seed, args.cycles], 'trace-work.txt')
+        trace = json.loads(text.splitlines()[0])
+        (out / 'trace.json').write_text(json.dumps(trace, indent=2) + '\n')
+        run([frozen / 'magnetar-preprocess', '--program', program, '--vk', out / 'vk.bin'], 'preprocess.log')
+        run([sys.executable, ROOT / 'benches/prover-profile/native-j.py', '--out', out / 'native',
+             '--identity', program, '--identity', seed, '--identity', out / 'identity.json', '--',
+             frozen / 'magnetar-prove', '--program', program, '--input', seed, '--cycles', args.cycles,
+             '--proof', out / 'proof.bin', '--public', out / 'public.json'], 'prove.log')
+    final = json.loads((out / 'native/final.json').read_text())
+    assert final['complete'] and final['exit_code'] == 0
     run([sys.executable, ROOT / 'benches/prover-profile/reconcile_j.py', out / 'native',
-         '--trace', out / 'trace.json', '--source', identity['source']], 'stages.json')
+         '--trace', out / 'trace.json', '--source', identity['source'],
+         '--log-t', args.cycles.bit_length() - 1], 'stages.json')
     jail = out / 'verify-inputs'
-    jail.mkdir()
+    jail.mkdir(exist_ok=args.resume)
     for name in ['proof.bin', 'vk.bin', 'public.json']:
         shutil.copyfile(out / name, jail / name)
     verify = [frozen / 'magnetar-verify', '--vk', jail / 'vk.bin', '--cycles', args.cycles,
