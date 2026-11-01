@@ -1,0 +1,54 @@
+{
+  "source_commit": "017746a9ffdcb19e0018a2963940618de987879d",
+  "chunks": [
+    {
+      "path": "crates/mpcs/src/ringswitch.rs",
+      "sha256": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+      "first_line": 74,
+      "last_line": 80,
+      "text": "pub const PACK_VARS: usize = 7;\n/// F128 packing size (bits per committed K element).\npub const PACK_SIZE: usize = 1 << PACK_VARS; // 128\n/// log2 of the F256 packing width (protocol packing position u in [0, 2^8)).\npub const F256_PACK_VARS: usize = 8;\n/// F256 packing size (bits per F256 element).\npub const F256_PACK_SIZE: usize = 1 << F256_PACK_VARS; // 256\n"
+    },
+    {
+      "path": "crates/mpcs/src/ringswitch.rs",
+      "sha256": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+      "first_line": 515,
+      "last_line": 533,
+      "text": "impl RingSwitchProof {\n    /// Canonical serialization: s || rounds || final, 32 canonical LE bytes\n    /// (lo||hi) per F256.\n    pub fn to_bytes(&self) -> Vec<u8> {\n        let mut out = Vec::with_capacity(F256_PACK_SIZE * 32 + self.rounds.len() * 96 + 32);\n        for k in &self.s {\n            out.extend_from_slice(&k.canonical_bytes());\n        }\n        for c in &self.rounds {\n            for k in c {\n                out.extend_from_slice(&k.canonical_bytes());\n            }\n        }\n        out.extend_from_slice(&self.final_value.canonical_bytes());\n        out\n    }\n\n    /// Parse `to_bytes` output; `None` on malformed length.\n    pub fn from_bytes(bytes: &[u8]) -> Option<Self> {\n"
+    },
+    {
+      "path": "crates/mpcs/src/ringswitch.rs",
+      "sha256": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+      "first_line": 1219,
+      "last_line": 1226,
+      "text": "    assert!(l >= F256_PACK_VARS + 1, \"ringswitch needs l >= 9 (l' >= 1)\");\n    assert_eq!(\n        g.len(),\n        1usize << (l - 7),\n        \"packed table length must be 2^(l-7)\"\n    );\n    let lp = l - F256_PACK_VARS;\n\n"
+    },
+    {
+      "path": "crates/mpcs/src/ringswitch.rs",
+      "sha256": "04cdfe02c8b59acfc44bac4bdedb5df924ee3c36becd4cc5611fb51108017b30",
+      "first_line": 1690,
+      "last_line": 1705,
+      "text": "    #[test]\n    fn tamper_every_byte_rejected() {\n        let l = 10usize;\n        let mut s = 0xfeed_beef_cafeu64;\n        let g_bits = rand_bits(&mut s, 1usize << l);\n        let r: Vec<F256> = (0..l).map(|_| rand_f256(&mut s)).collect();\n        let v = mle_eval256(&bits_as_k(&g_bits), &r);\n\n        let mut tp = Transcript::new(\"ringswitch-test\");\n        let proof = prove_ringswitch(&mut tp, &g_bits, &r, v);\n        let bytes = proof.to_bytes();\n        assert_eq!(\n            bytes.len(),\n            F256_PACK_SIZE * 32 + (l - F256_PACK_VARS) * 96 + 32\n        );\n\n"
+    },
+    {
+      "path": "crates/mprove/src/pcs.rs",
+      "sha256": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+      "first_line": 883,
+      "last_line": 901,
+      "text": "pub fn pcs_proof_to_bytes(p: &PcsProof, log_t: u32, a_rom: u32, extra: &[(u32, usize)]) -> Vec<u8> {\n    let (_, _, l) = mosaic_layout_for(a_rom, log_t, extra).expect(\"layout known at encode time\");\n    let params = params_for_log_len((l - PACK_VARS) as u32);\n    let mut b = Vec::new();\n    b.extend_from_slice(&p.cm_g);\n    put_fields256(&mut b, &p.batch.r_G);\n    put_field256(&mut b, p.batch.v_G);\n    put_u32(&mut b, p.batch.round_msgs.len() as u32);\n    for m in &p.batch.round_msgs {\n        put_fields256(&mut b, m);\n    } // each is [F256; 3]\n    let rs = p.rs.to_bytes();\n    put_u32(&mut b, rs.len() as u32);\n    b.extend_from_slice(&rs);\n    let lig = p.lig.to_bytes(&params);\n    put_u32(&mut b, lig.len() as u32);\n    b.extend_from_slice(&lig);\n    b\n}\n"
+    },
+    {
+      "path": "crates/mprove/src/pcs.rs",
+      "sha256": "1f6cd4b1c97e9d5cae17a8c8e4456c146eac347a25c1cb6d36b6c1c29d0a7969",
+      "first_line": 1606,
+      "last_line": 1624,
+      "text": "pub fn bit_table_opening_to_bytes(p: &BitTableOpening, params_log_len: u32) -> Vec<u8> {\n    let params = params_for_log_len(params_log_len);\n    let mut b = Vec::new();\n    put_fields256(&mut b, &p.batch.r_G);\n    put_field256(&mut b, p.batch.v_G);\n    put_u32(&mut b, p.batch.round_msgs.len() as u32);\n    for m in &p.batch.round_msgs {\n        put_fields256(&mut b, m);\n    }\n    let rs = p.rs.to_bytes();\n    put_u32(&mut b, rs.len() as u32);\n    b.extend_from_slice(&rs);\n    let lig = p.lig.to_bytes(&params);\n    put_u32(&mut b, lig.len() as u32);\n    b.extend_from_slice(&lig);\n    b\n}\n\npub fn bit_table_opening_from_bytes(\n"
+    },
+    {
+      "path": "crates/mprove/src/c3.rs",
+      "sha256": "5e8ca75b3894c229b0ac4f29b6d7917a3365f2b581f91c77753b608654ef9385",
+      "first_line": 1158,
+      "last_line": 1170,
+      "text": "    for e in ledger.entries() {\n        let _ = e;\n    }\n    let rom_open_bytes = crate::pcs::bit_table_opening_to_bytes(&rom_open, rom_log - 7);\n    let ram0_open_bytes = crate::pcs::bit_table_opening_to_bytes(&ram0_open, ram0_log - 7);\n    let mut mosaic = pcs_proof_to_bytes(&pcs, sys.log_t, sys.a_rom, &extra_lens);\n    put_u32(&mut mosaic, rom_open_bytes.len() as u32);\n    mosaic.extend_from_slice(&rom_open_bytes);\n    mosaic.extend_from_slice(&ram0_open_bytes);\n    tmark(\"serialize\");\n    rmark(\"serialize\");\n    Ok(C3Proof {\n        requested_cycles,\n"
+    }
+  ]
+}

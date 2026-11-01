@@ -1,0 +1,45 @@
+{
+  "classification": "DESIGN/MODEL; semantic roles are not a production allocation mandate",
+  "consumer_page": "pages/magnetar-rust-sandbox/work/proof-size-d-tape-consumer.md",
+  "consumer_page_digest": "sha256:b980701ef3e99b5f8dac79b65994fd5b80e7f9684641ddffff3bed5cb1ce47da",
+  "received_event": "knowledge_read#4; operator delivery eventSeq4",
+  "baseline_source": "017746a9ffdcb19e0018a2963940618de987879d",
+  "log_t": 16,
+  "a_rom": 6,
+  "input_bytes": 32,
+  "output_bytes": 8,
+  "roles": [
+    {"name": "read_flag", "bits": 1},
+    {"name": "write_flag", "bits": 1},
+    {"name": "halt_flag", "bits": 1},
+    {"name": "a0", "bits": 64},
+    {"name": "a1", "bits": 64},
+    {"name": "read_result", "bits": 64},
+    {"name": "write_len", "bits": 4},
+    {"name": "write_bytes", "bits": 64},
+    {"name": "out_before", "bits": 21},
+    {"name": "out_after", "bits": 21}
+  ],
+  "required_semantics": [
+    "The public lookup key binds direction and index; input reads permit repeated and backward offsets.",
+    "Input ECALL2 guards a0<32 before forming lane addresses, returning zero outside the32-byte input without64-bit wrap.",
+    "ECALL3 appends1..8 low a0 bytes in lane order; integer output counters start0, link adjacent execution rows without wrap and end at exact L<=2^20.",
+    "ECALL1 returns32, successful ECALL93 requires a0=0, halted rows emit no event.",
+    "Flags, addresses, lengths, values and counters are tied to the same W/committed execution and authenticated decode; a host list or parity coverage is insufficient.",
+    "Input/output table MLEs and true lengths are verifier-computable; public byte contents do not make the per-row event public.",
+    "Every final factor is discharged to the same pre-challenge G or an explicit public MLE; necessary O(T) execution binding remains.",
+    "If Tape becomes virtual, its Virtual Spartan claim needs an explicit consumer; copying D4 after removing the committed Tape leaf leaves a gap."
+  ],
+  "unallocated_and_unpriced": [
+    "Existing W column reuse and any new role allocation",
+    "Counter carry/no-overflow witnesses and their bit widths",
+    "Address-match factor leaves, constraints and sumcheck degrees",
+    "Compact event count E and its binding to execution cycles",
+    "New stable component codes, ordering and proof codec",
+    "Actual2^16 BEFORE/AFTER full proofs, trace/stage and native honest/rejection receipts"
+  ],
+  "production_interface_confirmed": false,
+  "full_system_security_established_bits": 0,
+  "security_target_bits": 120,
+  "open_dispute": "c309bb08b9af"
+}

@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python3",
+    "repo/artifacts/proof-size-d/tape-bytes/recheck-consumer-v0.py",
+    "repo/artifacts/proof-size-d/tape-bytes"
+  ],
+  "exit": 0,
+  "stdout": "CONSUMER_V0_GEOMETRY_PASS semantic_bits=305 dyadic_bits=327 scenarios=6 G_log=29 opening_MODEL=523648 degraded=5\nSCOPE omitted_binding_costs=UNKNOWN new_Tape_codec=UNKNOWN actual_e16_pair=UNKNOWN established_bits=0 target=120\n",
+  "stderr": ""
+}
