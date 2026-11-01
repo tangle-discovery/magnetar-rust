@@ -1,0 +1,190 @@
+{
+  "profile": {
+    "name": "prover-b-joint-pcs",
+    "description": "Complete and review canonical single PCS evaluation construction",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": [
+        "You are the Complete and review canonical single PCS evaluation construction.",
+        "Do the work your spawn task names.",
+        "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens.",
+        "Read and apply canonical mounted skills/research-director, be-ambitious, profile-authoring plus inputs/commission.md, previous.md, claims.json and review/plan.md before work. Preserve exact mounted bytes and Codex gpt-6.1-sol/xhigh subscription example to every descendant. Root alone monitors Runtime. Own one distinct artifact namespace. Persist partial source/traces early; commit and git -C repo push each working step to configured refs/disco only. Publish every delivered code/artifact using knowledge_record under pages/magnetar-rust-sandbox/; code file pages have the complete file in one fenced block. Record failed routes and immediately pursue next viable route. Required regime/parameter gaps gate tuning; diagnostics and premise repairs authorized. Keep security_bits=0 until complete certificate. Report exact tool/args/error if blocked. 40min is fixed-check timeout, operator owns run deadline. This worker is an independent leaf; consume no other workers or fleet observations. At start record actual Runtime/sandbox/model/native action identity and canonical byte hashes, then first decisive data. Check in through your page promptly and submit_result when your assignment has concrete checked output; if a process remains active preserve it across turns rather than relaunching."
+      ]
+    },
+    "tools": {
+      "web_search": true,
+      "agent_runtime_coordination_knowledge_read": true,
+      "agent_runtime_coordination_knowledge_search": true,
+      "agent_runtime_coordination_knowledge_resolve": true,
+      "agent_runtime_coordination_knowledge_record": true,
+      "agent_runtime_coordination_submit_result": true,
+      "agent_runtime_coordination_report_blocked": true,
+      "agent_runtime_coordination_spawn_worker": true,
+      "agent_runtime_coordination_observe_agent": true,
+      "agent_runtime_coordination_steer_agent": true,
+      "agent_runtime_coordination_read_journal": true,
+      "agent_runtime_coordination_run_graph": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "inputs/commission.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/commission.md",
+            "path": "inputs/commission.md"
+          }
+        },
+        {
+          "path": "inputs/previous.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/previous.md",
+            "path": "inputs/previous.md"
+          }
+        },
+        {
+          "path": "inputs/claims.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/claims.json",
+            "path": "inputs/claims.json"
+          }
+        },
+        {
+          "path": "inputs/repository.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/repository.md",
+            "path": "inputs/repository.md"
+          }
+        },
+        {
+          "path": "inputs/reader-standard.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/reader-standard.json",
+            "path": "inputs/reader-standard.json"
+          }
+        },
+        {
+          "path": "inputs/profile-examples/codex.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/profile-examples/codex.json",
+            "path": "inputs/profile-examples/codex.json"
+          }
+        },
+        {
+          "path": "review/plan.md",
+          "resource": {
+            "kind": "inline",
+            "name": "review/plan.md",
+            "path": "review/plan.md"
+          }
+        },
+        {
+          "path": "inputs/sources/gaps.json.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/gaps.json.md",
+            "path": "inputs/sources/gaps.json.md"
+          }
+        },
+        {
+          "path": "inputs/sources/handoff.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/handoff.md",
+            "path": "inputs/sources/handoff.md"
+          }
+        },
+        {
+          "path": "inputs/sources/magnetar-2026-2423.txt",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/magnetar-2026-2423.txt",
+            "path": "inputs/sources/magnetar-2026-2423.txt"
+          }
+        },
+        {
+          "path": "inputs/sources/open-blockers.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/open-blockers.md",
+            "path": "inputs/sources/open-blockers.md"
+          }
+        },
+        {
+          "path": "inputs/sources/provenance.json",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/provenance.json",
+            "path": "inputs/sources/provenance.json"
+          }
+        },
+        {
+          "path": "inputs/sources/v6-battery.md",
+          "resource": {
+            "kind": "inline",
+            "name": "inputs/sources/v6-battery.md",
+            "path": "inputs/sources/v6-battery.md"
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "example": true
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "task": {
+    "instruction": "Read and apply canonical mounted skills/research-director, be-ambitious, profile-authoring plus inputs/commission.md, previous.md, claims.json and review/plan.md before work. Preserve exact mounted bytes and Codex gpt-6.1-sol/xhigh subscription example to every descendant. Root alone monitors Runtime. Own one distinct artifact namespace. Persist partial source/traces early; commit and git -C repo push each working step to configured refs/disco only. Publish every delivered code/artifact using knowledge_record under pages/magnetar-rust-sandbox/; code file pages have the complete file in one fenced block. Record failed routes and immediately pursue next viable route. Required regime/parameter gaps gate tuning; diagnostics and premise repairs authorized. Keep security_bits=0 until complete certificate. Report exact tool/args/error if blocked. 40min is fixed-check timeout, operator owns run deadline. This worker is an independent leaf; consume no other workers or fleet observations. At start record actual Runtime/sandbox/model/native action identity and canonical byte hashes, then first decisive data. Check in through your page promptly and submit_result when your assignment has concrete checked output; if a process remains active preserve it across turns rather than relaunching.\n\nOwn pages/magnetar-rust-sandbox/work/prover-rate/b-pcs.md and artifacts/prover-rate/b/pcs/. Find 02f274e lower joint PCS and root experimental worktree totalpcs combined 31042d0 refs/pages/artifacts/root-a/totalpcs. Prior 565 tests/14 native checks passed but production not integrated: reproduce rather than inherit verdict. Review multi-oracle extraction/top-codeword query/proximity premises with F128 tables/F256 challenges and actual statistical ledger. Complete faithful single evaluation argument with succinct VK and program-free verifier; real native component/root/point substitution rejections required. Root owns c3.rs integration: deliver precise patch, lower module changes belong to you, never conflicting production C3 edits. Coordinate virtual residual API through b-virtual page and parent handoff; share interfaces for proof-size team via root. No full NI-bound claim. Prior small matched proof457220->535308 B is measured SIZE COST, not gain. Checks: cargo build --release --offline --locked; relevant MPCS/MLigerito tests; native honest plus malformed/component/root/point/public/key/request rejection controls; scripts/selfcheck.sh and check-current-binding. Find exact source refs and published patches first, preserve partial construction/source/review early, then decisive experiment."
+  },
+  "key": "prover-b-joint-pcs",
+  "label": "Complete and review canonical single PCS evaluation construction",
+  "budget": {
+    "maxTokens": 500000,
+    "maxIterations": 160
+  }
+}
