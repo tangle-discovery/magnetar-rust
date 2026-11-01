@@ -1,0 +1,115 @@
+{
+  "verdict": "LEAD_CURRENT_OPENING_RECONCILED",
+  "full_source_tree": "5d4161788c3fbfeb513b9f2ea1024f366823ee94",
+  "protocol_files_sha256": "10f3a6930e5a026cbd6ce21c1bbabc46475c0dabac6f1537ddf2915a47c3e1a7",
+  "producer_source_commit": "9a12003a149c16b07badc60b36f7f4911c13152e",
+  "independent_source_commit": "e14f523c8ff03f959c0762224bd338829e1e5637",
+  "proof_bytes": 905316,
+  "proof_sha256": "79c2bb96fe57eaad3ff5596f9f8dcdbe64c21f9e35af2771415d1fd7d88d3048",
+  "Mosaic_bytes": 566152,
+  "opening_bytes": {
+    "G": 517548,
+    "ROM": 29196,
+    "RAM0": 19404
+  },
+  "opening_ranges": {
+    "G": [
+      339164,
+      856712
+    ],
+    "ROM": [
+      856716,
+      885912
+    ],
+    "RAM0": [
+      885912,
+      905316
+    ]
+  },
+  "Mosaic_categories": {
+    "hash": 198368,
+    "field256": 38016,
+    "internal_framing": 40,
+    "field128": 329728
+  },
+  "full_proof_categories": {
+    "file_framing": 60,
+    "internal_framing": 8696,
+    "field256": 368448,
+    "field128": 329744,
+    "hash": 198368
+  },
+  "native_statement_geometry": {
+    "log_t": 20,
+    "retired": 732652,
+    "requested_cycles": 1048576,
+    "g_log": 33,
+    "rom_log": 14,
+    "ram_log": 13,
+    "G": {
+      "dims": [
+        [
+          20,
+          6
+        ],
+        [
+          15,
+          5
+        ]
+      ],
+      "queries": 149,
+      "log_inv_rate": 3,
+      "native_roots": 1,
+      "native_row_fields": 19072,
+      "native_path_nodes": 6109,
+      "native_rounds": 20
+    },
+    "ROM": {
+      "dims": [
+        [
+          1,
+          6
+        ]
+      ],
+      "queries": 149,
+      "log_inv_rate": 3,
+      "native_roots": 0,
+      "native_row_fields": 1024,
+      "native_path_nodes": 64,
+      "native_rounds": 1
+    },
+    "RAM0": {
+      "dims": [
+        [
+          0,
+          6
+        ]
+      ],
+      "queries": 149,
+      "log_inv_rate": 3,
+      "native_roots": 0,
+      "native_row_fields": 512,
+      "native_path_nodes": 24,
+      "native_rounds": 0
+    },
+    "opening_ranges": {
+      "G": [
+        339164,
+        856712
+      ],
+      "ROM": [
+        856716,
+        885912
+      ],
+      "RAM0": [
+        885912,
+        905316
+      ]
+    }
+  },
+  "matching_Mosaic_leaves": 40,
+  "scope": "exact source-tree and full proof native roundtrip plus verify; lead opening-only parser independently executed, not a separate parser implementation",
+  "target_security_bits": 120,
+  "manifest_security_bits": 0,
+  "whole_system_acceptance": "UNESTABLISHED"
+}
