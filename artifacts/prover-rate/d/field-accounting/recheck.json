@@ -12,22 +12,22 @@
     {
       "control": "honest",
       "exit_code": 0,
-      "stderr": "[verify-warm] run 1/1 38.55 ms ACCEPT\n"
+      "stderr": "[verify-warm] run 1/1 60.51 ms ACCEPT\n"
     },
     {
       "control": "changed-proof",
       "exit_code": 1,
-      "stderr": "[verify-warm] run 1/1 26.70 ms REJECT\nmagnetar-verify: REJECT \u2014 total PCS joint evaluation argument rejected\n"
+      "stderr": "[verify-warm] run 1/1 36.40 ms REJECT\nmagnetar-verify: REJECT \u2014 total PCS joint evaluation argument rejected\n"
     },
     {
       "control": "changed-public",
       "exit_code": 1,
-      "stderr": "[verify-warm] run 1/1 6.70 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
+      "stderr": "[verify-warm] run 1/1 16.64 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n"
     },
     {
       "control": "changed-request",
       "exit_code": 1,
-      "stderr": "[verify-warm] run 1/1 2.27 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 65536; verifier requested 65537\n"
+      "stderr": "[verify-warm] run 1/1 4.69 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 65536; verifier requested 65537\n"
     }
   ],
   "scope": "checked diagnostic; full selfcheck UNKNOWN at e20 guard; established bits0, target120; required claims OPEN"

@@ -24,7 +24,13 @@ def page_bytes(p):
     start=next(i for i,x in enumerate(lines) if re.match(r'^`{3,}[^`\n]*\n$',x))
     fence=re.match(r'^(`+)',lines[start])[1]
     end=next(i for i in range(start+1,len(lines)) if lines[i].strip()==fence)
-    return ''.join(lines[start+1:end]).encode()
+    raw=''.join(lines[start+1:end]).encode()
+    header=''.join(lines[:start])
+    if 'file_trailing_newline: false' in header:
+        assert raw.endswith(b'\n');raw=raw[:-1]
+    match=re.search(r'^file_sha256: ([0-9a-f]{64})$',header,re.M)
+    if match:assert sha(raw)==match[1]
+    return raw
 
 def direct(name):return page_bytes(BASE/name)
 def j(name):return json.loads(direct(name))

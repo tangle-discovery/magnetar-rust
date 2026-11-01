@@ -12,3 +12,5 @@ exit2; path absent. Installer used environment-provided CARGO_HOME=/opt/cache/ca
 Native collector first command was run from workspace instead of repo; exit1, Git128 not a repository. Output preserved in native-collector-controls.log. Next attempt reused its already-created output directory; exit1 FileExistsError. Output preserved in native-collector-controls-retry.log. Eligible path native-collector-controls-eligible succeeded.
 Exploratory VS file glob targeted vs.rs and outer*.rs before source file discovery: rg missing paths; actual files are virtual.rs, sparse_outer.rs and simd.rs. No source change.
 A short exploratory Python receipt probe had an unmatched closing parenthesis and exited1 SyntaxError. It was corrected immediately; no file changed.
+reader-quality audit command exited2: audit: no Chromium found: set AUDIT_CHROMIUM or pass --chromium PATH. Rendering and cold-reader verdict remain UNKNOWN.
+The broad textual evidence git add returned1 because selfcheck-build.log matches an inherited ignore rule. Its other files were staged, checked commit0b9c5cb2 was pushed. Explicit git add -f for that single owned log repaired the omission.

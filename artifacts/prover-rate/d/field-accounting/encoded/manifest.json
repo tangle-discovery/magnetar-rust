@@ -1,0 +1,394 @@
+{
+  "format": "gzip-mtime0/base64; concatenated pieces",
+  "files": [
+    {
+      "path": "arith-controls",
+      "chunks": [
+        "encoded/arith-controls.part000.b64",
+        "encoded/arith-controls.part001.b64",
+        "encoded/arith-controls.part002.b64",
+        "encoded/arith-controls.part003.b64",
+        "encoded/arith-controls.part004.b64",
+        "encoded/arith-controls.part005.b64",
+        "encoded/arith-controls.part006.b64"
+      ],
+      "raw_bytes": 3902600,
+      "raw_sha256": "90d5a0bece670de69545b9c6d4c50c4dd13a877ef9d9561591c9aa72caac5078",
+      "gzip_sha256": "144b13b0f65e8f6001af38306a445c016868e9df4a443d9731d750c8904f8df3",
+      "executable": true
+    },
+    {
+      "path": "count/counts.jsonl",
+      "chunks": [
+        "encoded/count__counts.jsonl.part000.b64",
+        "encoded/count__counts.jsonl.part001.b64"
+      ],
+      "raw_bytes": 5705316,
+      "raw_sha256": "ac80ede5f47040c63b1517a1188316114ab0d27166ce54269b41e193ea03b0b8",
+      "gzip_sha256": "8b122223e1a48b45a5127b5f870e0ba4784a8c8de7bc29e1493d061ca549d065",
+      "executable": false
+    },
+    {
+      "path": "count/native/samples.jsonl",
+      "chunks": [
+        "encoded/count__native__samples.jsonl.part000.b64"
+      ],
+      "raw_bytes": 449070,
+      "raw_sha256": "d108a70678e0aa9e927fd087f2a6dd8b8848a40734eff91ccc7ad5718f534bfc",
+      "gzip_sha256": "969e50919ad04c42c6ab60ed1e10d51f26416ebf764283094c5594325afd7a31",
+      "executable": false
+    },
+    {
+      "path": "count/proof.bin",
+      "chunks": [
+        "encoded/count__proof.bin.part000.b64",
+        "encoded/count__proof.bin.part001.b64",
+        "encoded/count__proof.bin.part002.b64",
+        "encoded/count__proof.bin.part003.b64"
+      ],
+      "raw_bytes": 957404,
+      "raw_sha256": "a05e97f57018dc17ce444fe020f2aeec5e56a77f6a1d0df7f931f7dd17e99ccc",
+      "gzip_sha256": "bde85b737fd551ade4826498c61972942408dc9fdde342888ec61a9acc7c92c6",
+      "executable": false
+    },
+    {
+      "path": "count/verify-inputs/changed-proof.bin",
+      "chunks": [
+        "encoded/count__verify-inputs__changed-proof.bin.part000.b64",
+        "encoded/count__verify-inputs__changed-proof.bin.part001.b64",
+        "encoded/count__verify-inputs__changed-proof.bin.part002.b64",
+        "encoded/count__verify-inputs__changed-proof.bin.part003.b64"
+      ],
+      "raw_bytes": 957404,
+      "raw_sha256": "1c14f0f4dff7a5b355708bdc94b2dcbb2c11ab972092d1449b10b4b61800f546",
+      "gzip_sha256": "51152e270468cf024e41e26a1a4e6444e012aca73e228d7aa5a9cb2f38a9e10b",
+      "executable": false
+    },
+    {
+      "path": "count/verify-inputs/proof.bin",
+      "chunks": [
+        "encoded/count__proof.bin.part000.b64",
+        "encoded/count__proof.bin.part001.b64",
+        "encoded/count__proof.bin.part002.b64",
+        "encoded/count__proof.bin.part003.b64"
+      ],
+      "raw_bytes": 957404,
+      "raw_sha256": "a05e97f57018dc17ce444fe020f2aeec5e56a77f6a1d0df7f931f7dd17e99ccc",
+      "gzip_sha256": "bde85b737fd551ade4826498c61972942408dc9fdde342888ec61a9acc7c92c6",
+      "executable": false
+    },
+    {
+      "path": "count/verify-inputs/vk.bin",
+      "chunks": [
+        "encoded/count__verify-inputs__vk.bin.part000.b64"
+      ],
+      "raw_bytes": 155,
+      "raw_sha256": "a11c6cbb29e5a523377047b3ad70da6674cc18d39694a7a62b29d8bda6a744ac",
+      "gzip_sha256": "57e98b2520ca5ed731ff1db00331fa2220f9320e7b9e1c4ea425ea9792bcfb31",
+      "executable": false
+    },
+    {
+      "path": "count-bin/magnetar-prove",
+      "chunks": [
+        "encoded/count-bin__magnetar-prove.part000.b64",
+        "encoded/count-bin__magnetar-prove.part001.b64",
+        "encoded/count-bin__magnetar-prove.part002.b64",
+        "encoded/count-bin__magnetar-prove.part003.b64",
+        "encoded/count-bin__magnetar-prove.part004.b64",
+        "encoded/count-bin__magnetar-prove.part005.b64",
+        "encoded/count-bin__magnetar-prove.part006.b64",
+        "encoded/count-bin__magnetar-prove.part007.b64"
+      ],
+      "raw_bytes": 4081080,
+      "raw_sha256": "8de17d23f0672db2ac64f927d0442c38a0137571a62d7c6b093b7e1f661d976e",
+      "gzip_sha256": "04e4eda5a2448edf949c3a37bbae2a92c5992a1c081f0996ba278f1a1c7942f5",
+      "executable": true
+    },
+    {
+      "path": "count-complete/counts.jsonl",
+      "chunks": [
+        "encoded/count-complete__counts.jsonl.part000.b64",
+        "encoded/count-complete__counts.jsonl.part001.b64"
+      ],
+      "raw_bytes": 6158085,
+      "raw_sha256": "328ff9160ec7d06845a6cdc360474ba48f1393d9331fadae0d50808432175fae",
+      "gzip_sha256": "1aa42dad62ce731f360f482512b02beb5738931ab9e7d239618f1fb29427aa77",
+      "executable": false
+    },
+    {
+      "path": "count-complete/native/samples.jsonl",
+      "chunks": [
+        "encoded/count-complete__native__samples.jsonl.part000.b64"
+      ],
+      "raw_bytes": 463718,
+      "raw_sha256": "a2273b07f64bd47dc77d235ebce1e241b8a6b48c55bdafe1c28a7ed9030998cc",
+      "gzip_sha256": "315a994306a0bab9ae025ccd23eec9f0e8b22c4fd0a0f13d91ff0d223e118da6",
+      "executable": false
+    },
+    {
+      "path": "count-complete/proof.bin",
+      "chunks": [
+        "encoded/count__proof.bin.part000.b64",
+        "encoded/count__proof.bin.part001.b64",
+        "encoded/count__proof.bin.part002.b64",
+        "encoded/count__proof.bin.part003.b64"
+      ],
+      "raw_bytes": 957404,
+      "raw_sha256": "a05e97f57018dc17ce444fe020f2aeec5e56a77f6a1d0df7f931f7dd17e99ccc",
+      "gzip_sha256": "bde85b737fd551ade4826498c61972942408dc9fdde342888ec61a9acc7c92c6",
+      "executable": false
+    },
+    {
+      "path": "count-complete/verify-inputs/changed-proof.bin",
+      "chunks": [
+        "encoded/count__verify-inputs__changed-proof.bin.part000.b64",
+        "encoded/count__verify-inputs__changed-proof.bin.part001.b64",
+        "encoded/count__verify-inputs__changed-proof.bin.part002.b64",
+        "encoded/count__verify-inputs__changed-proof.bin.part003.b64"
+      ],
+      "raw_bytes": 957404,
+      "raw_sha256": "1c14f0f4dff7a5b355708bdc94b2dcbb2c11ab972092d1449b10b4b61800f546",
+      "gzip_sha256": "51152e270468cf024e41e26a1a4e6444e012aca73e228d7aa5a9cb2f38a9e10b",
+      "executable": false
+    },
+    {
+      "path": "count-complete/verify-inputs/proof.bin",
+      "chunks": [
+        "encoded/count__proof.bin.part000.b64",
+        "encoded/count__proof.bin.part001.b64",
+        "encoded/count__proof.bin.part002.b64",
+        "encoded/count__proof.bin.part003.b64"
+      ],
+      "raw_bytes": 957404,
+      "raw_sha256": "a05e97f57018dc17ce444fe020f2aeec5e56a77f6a1d0df7f931f7dd17e99ccc",
+      "gzip_sha256": "bde85b737fd551ade4826498c61972942408dc9fdde342888ec61a9acc7c92c6",
+      "executable": false
+    },
+    {
+      "path": "count-complete/verify-inputs/vk.bin",
+      "chunks": [
+        "encoded/count__verify-inputs__vk.bin.part000.b64"
+      ],
+      "raw_bytes": 155,
+      "raw_sha256": "a11c6cbb29e5a523377047b3ad70da6674cc18d39694a7a62b29d8bda6a744ac",
+      "gzip_sha256": "57e98b2520ca5ed731ff1db00331fa2220f9320e7b9e1c4ea425ea9792bcfb31",
+      "executable": false
+    },
+    {
+      "path": "count-complete-bin/magnetar-prove",
+      "chunks": [
+        "encoded/count-complete-bin__magnetar-prove.part000.b64",
+        "encoded/count-complete-bin__magnetar-prove.part001.b64",
+        "encoded/count-complete-bin__magnetar-prove.part002.b64",
+        "encoded/count-complete-bin__magnetar-prove.part003.b64",
+        "encoded/count-complete-bin__magnetar-prove.part004.b64",
+        "encoded/count-complete-bin__magnetar-prove.part005.b64",
+        "encoded/count-complete-bin__magnetar-prove.part006.b64",
+        "encoded/count-complete-bin__magnetar-prove.part007.b64"
+      ],
+      "raw_bytes": 4079488,
+      "raw_sha256": "0b7aaa16e5351b839e67bb97f791895feca493fa03200776e78984a60b246d28",
+      "gzip_sha256": "8e4a5076fc544f603e078860026b23c9f656b4a1a7d706a4790c8fecf8f7ff84",
+      "executable": true
+    },
+    {
+      "path": "current-binding/check-binding",
+      "chunks": [
+        "encoded/current-binding__check-binding.part000.b64",
+        "encoded/current-binding__check-binding.part001.b64",
+        "encoded/current-binding__check-binding.part002.b64",
+        "encoded/current-binding__check-binding.part003.b64",
+        "encoded/current-binding__check-binding.part004.b64",
+        "encoded/current-binding__check-binding.part005.b64",
+        "encoded/current-binding__check-binding.part006.b64",
+        "encoded/current-binding__check-binding.part007.b64",
+        "encoded/current-binding__check-binding.part008.b64"
+      ],
+      "raw_bytes": 5344744,
+      "raw_sha256": "884198344cc939f22d369ffb6159c1078789e7f9668a8047a52596cbafa677d2",
+      "gzip_sha256": "15177efc75f745ea425ae932b906ba3a2a908edb88738ae7d7ef9427e9098114",
+      "executable": true
+    },
+    {
+      "path": "current-binding/input.bin",
+      "chunks": [
+        "encoded/current-binding__input.bin.part000.b64"
+      ],
+      "raw_bytes": 32,
+      "raw_sha256": "461aecd8a584fc368f9d35cc80f77ae37c27e7d6588900d0ff88d361ba52a33e",
+      "gzip_sha256": "bed918883b0457e0160b6f68588d4739f38bf8ea0012dee6fe34cfabcbec024f",
+      "executable": false
+    },
+    {
+      "path": "current-binding/modified.bin",
+      "chunks": [
+        "encoded/current-binding__modified.bin.part000.b64",
+        "encoded/current-binding__modified.bin.part001.b64",
+        "encoded/current-binding__modified.bin.part002.b64"
+      ],
+      "raw_bytes": 608572,
+      "raw_sha256": "d47e941058a0c9a20330be5f0b9f71527c40929fedd2dff26b9b15add1ee78c4",
+      "gzip_sha256": "5a048e3adde2829741ba3e5d89cb002f84dca1eec423d5b0e7b8da9c4611efc6",
+      "executable": false
+    },
+    {
+      "path": "current-binding/proof.bin",
+      "chunks": [
+        "encoded/current-binding__proof.bin.part000.b64",
+        "encoded/current-binding__proof.bin.part001.b64",
+        "encoded/current-binding__proof.bin.part002.b64"
+      ],
+      "raw_bytes": 608572,
+      "raw_sha256": "a2ccf46442771a1ab2833190500b42158e6899be7d56fdab982a7d39ff3a0b13",
+      "gzip_sha256": "a9a8a117a10117eb0e313dbf4a8dbd4f8809150b3d360718be692642fb0bc2d9",
+      "executable": false
+    },
+    {
+      "path": "current-binding/vk.bin",
+      "chunks": [
+        "encoded/current-binding__vk.bin.part000.b64"
+      ],
+      "raw_bytes": 155,
+      "raw_sha256": "f32a07bb6c2034a4025282bff26395142724e773f255fbcf2edcc4bdb223b76e",
+      "gzip_sha256": "4c49322acd4a7f1f1ae900ef51c53781bdda1e08177beb5adcf86eb989646579",
+      "executable": false
+    },
+    {
+      "path": "program.elf",
+      "chunks": [
+        "encoded/program.elf.part000.b64"
+      ],
+      "raw_bytes": 4228,
+      "raw_sha256": "186a1deb7794876582f7586e2579e50138f38af2c6a3b4b81de72a9ba7178165",
+      "gzip_sha256": "3702ae7e72ec820fe38497b202921ebcd8c16e253e20ca44a45c710558d30b81",
+      "executable": false
+    },
+    {
+      "path": "release/proof.bin",
+      "chunks": [
+        "encoded/count__proof.bin.part000.b64",
+        "encoded/count__proof.bin.part001.b64",
+        "encoded/count__proof.bin.part002.b64",
+        "encoded/count__proof.bin.part003.b64"
+      ],
+      "raw_bytes": 957404,
+      "raw_sha256": "a05e97f57018dc17ce444fe020f2aeec5e56a77f6a1d0df7f931f7dd17e99ccc",
+      "gzip_sha256": "bde85b737fd551ade4826498c61972942408dc9fdde342888ec61a9acc7c92c6",
+      "executable": false
+    },
+    {
+      "path": "release/verify-inputs/changed-proof.bin",
+      "chunks": [
+        "encoded/count__verify-inputs__changed-proof.bin.part000.b64",
+        "encoded/count__verify-inputs__changed-proof.bin.part001.b64",
+        "encoded/count__verify-inputs__changed-proof.bin.part002.b64",
+        "encoded/count__verify-inputs__changed-proof.bin.part003.b64"
+      ],
+      "raw_bytes": 957404,
+      "raw_sha256": "1c14f0f4dff7a5b355708bdc94b2dcbb2c11ab972092d1449b10b4b61800f546",
+      "gzip_sha256": "51152e270468cf024e41e26a1a4e6444e012aca73e228d7aa5a9cb2f38a9e10b",
+      "executable": false
+    },
+    {
+      "path": "release/verify-inputs/proof.bin",
+      "chunks": [
+        "encoded/count__proof.bin.part000.b64",
+        "encoded/count__proof.bin.part001.b64",
+        "encoded/count__proof.bin.part002.b64",
+        "encoded/count__proof.bin.part003.b64"
+      ],
+      "raw_bytes": 957404,
+      "raw_sha256": "a05e97f57018dc17ce444fe020f2aeec5e56a77f6a1d0df7f931f7dd17e99ccc",
+      "gzip_sha256": "bde85b737fd551ade4826498c61972942408dc9fdde342888ec61a9acc7c92c6",
+      "executable": false
+    },
+    {
+      "path": "release/verify-inputs/vk.bin",
+      "chunks": [
+        "encoded/count__verify-inputs__vk.bin.part000.b64"
+      ],
+      "raw_bytes": 155,
+      "raw_sha256": "a11c6cbb29e5a523377047b3ad70da6674cc18d39694a7a62b29d8bda6a744ac",
+      "gzip_sha256": "57e98b2520ca5ed731ff1db00331fa2220f9320e7b9e1c4ea425ea9792bcfb31",
+      "executable": false
+    },
+    {
+      "path": "release-bin/magnetar-preprocess",
+      "chunks": [
+        "encoded/release-bin__magnetar-preprocess.part000.b64",
+        "encoded/release-bin__magnetar-preprocess.part001.b64",
+        "encoded/release-bin__magnetar-preprocess.part002.b64"
+      ],
+      "raw_bytes": 1359024,
+      "raw_sha256": "7081bd6f456261bec988dc829e5e05c6cc8d602b635f895b56206f1faf08b62f",
+      "gzip_sha256": "3ac9b75b1a408ada1009c3abd95c599d647f7c79f4e6723d3fa6f3854311e5ad",
+      "executable": true
+    },
+    {
+      "path": "release-bin/magnetar-prove",
+      "chunks": [
+        "encoded/release-bin__magnetar-prove.part000.b64",
+        "encoded/release-bin__magnetar-prove.part001.b64",
+        "encoded/release-bin__magnetar-prove.part002.b64",
+        "encoded/release-bin__magnetar-prove.part003.b64",
+        "encoded/release-bin__magnetar-prove.part004.b64",
+        "encoded/release-bin__magnetar-prove.part005.b64",
+        "encoded/release-bin__magnetar-prove.part006.b64",
+        "encoded/release-bin__magnetar-prove.part007.b64"
+      ],
+      "raw_bytes": 3874768,
+      "raw_sha256": "bf7500dcba011ee5c4a29f76f0ed6f7822695eeac030ea064dabfe76ca07a6a7",
+      "gzip_sha256": "c1624b58bbbbd84f71955690ff9e9053368184f5bd461a7f0bcb3c4db7226426",
+      "executable": true
+    },
+    {
+      "path": "release-bin/magnetar-verify",
+      "chunks": [
+        "encoded/release-bin__magnetar-verify.part000.b64",
+        "encoded/release-bin__magnetar-verify.part001.b64",
+        "encoded/release-bin__magnetar-verify.part002.b64",
+        "encoded/release-bin__magnetar-verify.part003.b64"
+      ],
+      "raw_bytes": 1982536,
+      "raw_sha256": "d6a1d7468b55dd280b263e41d16b95e7194352f183ca845fc2344d49dd78e935",
+      "gzip_sha256": "5ec3475bd1151a6a3c26e3823066729967232b615ab95fe903515ab1bda30b5b",
+      "executable": true
+    },
+    {
+      "path": "release-bin/trace-receipt",
+      "chunks": [
+        "encoded/release-bin__trace-receipt.part000.b64",
+        "encoded/release-bin__trace-receipt.part001.b64",
+        "encoded/release-bin__trace-receipt.part002.b64",
+        "encoded/release-bin__trace-receipt.part003.b64",
+        "encoded/release-bin__trace-receipt.part004.b64",
+        "encoded/release-bin__trace-receipt.part005.b64",
+        "encoded/release-bin__trace-receipt.part006.b64"
+      ],
+      "raw_bytes": 4127600,
+      "raw_sha256": "5200046a319c1e35129488f953a4a0a86f88b68a1894fa39e53deb500423cad5",
+      "gzip_sha256": "a7e8ca2c38a32b47376ae11d23415ae63cb43cb80ecba007316a71727e9df9e6",
+      "executable": true
+    },
+    {
+      "path": "seed.bin",
+      "chunks": [
+        "encoded/seed.bin.part000.b64"
+      ],
+      "raw_bytes": 32,
+      "raw_sha256": "5839d51368fb6e82de43e3279a40cdd915b3f6fe79dce5d6e76b8a9fce054272",
+      "gzip_sha256": "463057605e47a7490faf64e931236398026db9c923414010ee3d6f9b63d31c68",
+      "executable": false
+    },
+    {
+      "path": "vk.bin",
+      "chunks": [
+        "encoded/count__verify-inputs__vk.bin.part000.b64"
+      ],
+      "raw_bytes": 155,
+      "raw_sha256": "a11c6cbb29e5a523377047b3ad70da6674cc18d39694a7a62b29d8bda6a744ac",
+      "gzip_sha256": "57e98b2520ca5ed731ff1db00331fa2220f9320e7b9e1c4ea425ea9792bcfb31",
+      "executable": false
+    }
+  ]
+}

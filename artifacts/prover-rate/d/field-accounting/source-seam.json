@@ -1,0 +1,21 @@
+{
+  "status": "SCOPED_DIAGNOSTIC_HANDOFF",
+  "utc": "2026-11-01T13:10:11.101411+00:00",
+  "source": "e928eeb78f175168a0f96ca89fbf824ccdee9c03",
+  "owner": "retained profile author; exact Runtime actor receipt unavailable; branch sandbox-cebb62e1d5cb",
+  "changes": "only new benches/prover-profile field_* and quick_e16* support; no production crate edits on worker branch",
+  "root_owner": "C3, field, hash, transcript, evalarg, codec, parameters, VK and all production integration",
+  "vs_owner": "live s0:s6 / sandbox-51acfdecd100; mspartan/virtual.rs, sparse_outer.rs, simd.rs; 850632030 F256 calls,796576499 zero operands,13332306 unit operands at e16",
+  "tape_owner": "resumed retained PCS author; memstages.rs prove_tape and F256 sumcheck adapter;266658711 F256 calls,4316889 zero operands,107079697 unit operands",
+  "counter_proposal": "field_accounting.py installs feature-gated hooks in separate clean detached checkout; overlay-complete.json contains exact patch and Cargo.lock diagnostic-only diff",
+  "scope": "counted generic source paths, not hardware retired CLMUL instructions; no proposed kernel tuning or extrapolated e20 counts",
+  "quick_release": "40.31041991600068 wall s,130.666582CPU s,957404 proof bytes,155 VK bytes,1591776KiB kernel maxRSS",
+  "checks": "offline locked release build; fresh current-binding controls; native-j19 degraded controls; count+overflow controls; exact receipt honest+proof/public/request rejections; raw and code-page cold materialization rechecks",
+  "selfcheck": "partial exit125 at required e20 authorization guard; full UNKNOWN",
+  "rerun": [
+    "python3",
+    "artifacts/prover-rate/d/field-accounting/recheck.py",
+    "--native"
+  ],
+  "claimed_speedup": "NONE; physical host changed; paper capacity ratio conditional; full-system bits0 target120 and required claims OPEN"
+}
