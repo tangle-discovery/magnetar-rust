@@ -1,0 +1,9 @@
+{
+  "empty_capture_sentinel": "(empty output)\n",
+  "decode_to_empty_when_declared_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files": [
+    "prose.stderr",
+    "render.json"
+  ],
+  "scope": "batch3 pages use a human-readable sentinel for empty files; restore zero bytes before comparing original file SHA256; all other fenced payloads are literal UTF8"
+}

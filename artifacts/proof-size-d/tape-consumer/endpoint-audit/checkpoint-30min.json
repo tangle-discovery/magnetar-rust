@@ -1,0 +1,33 @@
+{
+  "utc": "2026-11-01T13:54:06Z",
+  "durable_checked_push": "237d690868e05db49eedd073dd58cfaea8fd360d",
+  "new_root_steer": "a209cab5; next commit changes benches/tape-publicio-endpoints.rs",
+  "candidate_source": "b776cd79b1ac8262c14a7247151e4d6a79e8a1b1",
+  "root_joint_v5_source": "6a125d0ce4a2372aa5a624a73ef3a22de7b6c8bb",
+  "latest_errors": [
+    {
+      "command": "exec_command workdir endpoint-audit/joint-v5/.candidate-source before directory creation",
+      "error": "CreateProcess: no such file or directory",
+      "repair": "create immutable extraction first, then build from its cwd"
+    },
+    {
+      "command": "rustc benches/tape-publicio-endpoints.rs with seven extern crates",
+      "error": "E0433 unlinked crate mpcs for MosaicLayout",
+      "repair": "add existing mpcs rlib to externs"
+    }
+  ],
+  "knowledge": {
+    "acknowledged": [
+      "start#4",
+      "compact result#6"
+    ],
+    "pending": [
+      "source#7",
+      "capture#8"
+    ],
+    "work_digest_read": "report_blocked coordinator retry succeeded; sha256:b980701ef3e99b5f8dac79b65994fd5b80e7f9684641ddffff3bed5cb1ce47da",
+    "old_actor_pending": "record9/read6/read7/read8 not visible; never repeated"
+  },
+  "next": "finish native Rust endpoint/CPU/affine controls on candidate b776, commit new bench executable before any other commit; no bulk publication retries; expected-digest work-page update follows",
+  "scope": "production virtual consumer DESIGN; actual current joint-v5 Tape claims checked; all required gaps/c309 open; established0 target120"
+}

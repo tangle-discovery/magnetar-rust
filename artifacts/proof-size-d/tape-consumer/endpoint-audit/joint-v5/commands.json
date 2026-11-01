@@ -1,0 +1,174 @@
+[
+  {
+    "argv": [
+      "/opt/cache/cargo/bin/rustc",
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "panic=abort",
+      "/home/agent/workspace/repo/benches/tape-publicio-endpoints.rs",
+      "-L",
+      "dependency=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/.candidate-source/target/release/deps",
+      "-o",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/native.bin",
+      "--extern",
+      "mfield=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/.candidate-source/target/release/deps/libmfield-f7c92ff9c4969fec.rlib",
+      "--extern",
+      "mhash=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/.candidate-source/target/release/deps/libmhash-ad046c072c81bc49.rlib",
+      "--extern",
+      "mprove=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/.candidate-source/target/release/deps/libmprove-aa22e30e403cd44a.rlib",
+      "--extern",
+      "mvm=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/.candidate-source/target/release/deps/libmvm-8e3e8785e0f923d0.rlib",
+      "--extern",
+      "marith=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/.candidate-source/target/release/deps/libmarith-b0cfdddfbad0d095.rlib",
+      "--extern",
+      "msumcheck=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/.candidate-source/target/release/deps/libmsumcheck-19313e9f45c54198.rlib",
+      "--extern",
+      "mpoly=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/.candidate-source/target/release/deps/libmpoly-0111543d2c556284.rlib",
+      "--extern",
+      "mpcs=/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/.candidate-source/target/release/deps/libmpcs-f767d63fb4af71b7.rlib"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 5.552355766296387,
+    "log": "probe-build.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/native.bin",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/endpoint-small.elf",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/tape.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.3248426914215088,
+    "log": "native.jsonl"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/.candidate-source/target/release/magnetar-preprocess",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/endpoint-small.elf",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/vk.bin"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.018565654754638672,
+    "log": "preprocess.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/.candidate-source/target/release/magnetar-prove",
+      "--program",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/endpoint-small.elf",
+      "--input",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/input.bin",
+      "--cycles",
+      "256",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.8913354873657227,
+    "log": "prove.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/.candidate-source/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/vk.bin",
+      "--cycles",
+      "256",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.059267282485961914,
+    "log": "verify.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/.candidate-source/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/vk.bin",
+      "--cycles",
+      "256",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/wrong-public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 1,
+    "wall_s": 0.013373136520385742,
+    "log": "wrong-output.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/.candidate-source/target/release/magnetar-verify",
+      "--vk",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/vk.bin",
+      "--cycles",
+      "256",
+      "--proof",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/bad-proof.bin",
+      "--public",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/public.json"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 1,
+    "wall_s": 0.03100895881652832,
+    "log": "bad-proof.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/native.bin",
+      "--full-controls",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/vk.bin",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/public.json",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/proof.bin",
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/endpoint-small.elf"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.0886223316192627,
+    "log": "d4-pcs-rejection.log"
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/proof-size-d/tape-consumer/endpoint-audit/joint-v5/native.bin",
+      "--require-production-virtual"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 2,
+    "wall_s": 0.006858110427856445,
+    "log": "production-virtual-required.log"
+  },
+  {
+    "argv": [
+      "/opt/cache/cargo/bin/rustc",
+      "-vV"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.023468971252441406,
+    "log": "rustc.log"
+  },
+  {
+    "argv": [
+      "lscpu"
+    ],
+    "cwd": "/home/agent/workspace/repo",
+    "exit": 0,
+    "wall_s": 0.015454530715942383,
+    "log": "hardware.log"
+  }
+]

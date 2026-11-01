@@ -1,0 +1,104 @@
+{
+  "endpoint_source_sha256": "8041efb74f258d220ce39c89aaabd1c490e82ae27052d2f632035096eaaa0637",
+  "root_joint_v5_source": "6a125d0ce4a2372aa5a624a73ef3a22de7b6c8bb",
+  "source_commit": "b776cd79b1ac8262c14a7247151e4d6a79e8a1b1",
+  "source_files": {
+    "crates/mprove/src/memstages.rs": "766396a3c09f7f57782058e5233cf68d71540e918fb0745405fd046788843a64",
+    "crates/mprove/src/c3.rs": "7c2a81e58e4354698495ed5c8da2e6dc0af76e56c880cf7966fe8f42d94bd8eb",
+    "crates/mprove/src/pcs.rs": "48f124ccd125909f0375462443c3cab01701db67981411ceb2f9be4bcc80a160",
+    "crates/mprove/src/tape_construction.rs": "e5c19fd91497dabe3ca17e5e07d4b6c8d781b99202c03db6cd08aa76a914e06d",
+    "crates/mprove/src/tape_construction/routed.rs": "e34481866ada9694a3e5947f2de9777b5dd8d4311c0f0ad800a64a425e5b910a",
+    "crates/mprove/src/tape_construction/suffix.rs": "6d063c0bea2f332780ee8273395416b8528f8decff577ba92081961a084a38be",
+    "crates/mprove/src/protocol3.rs": "5f8a21b008176d492bc04918df606a38fd69e63d593f027e846dffcd656bde0a",
+    "crates/marith/src/s1.rs": "cab5e22691950beca189e10c0f78814f4f15a9c3256224ddb56ad0eba786809c",
+    "crates/marith/src/s2.rs": "467591e9d15fc26a1251494313391d4b7febec80460bb71d896b7c4335ab04c7",
+    "crates/marith/src/layout.rs": "b136c4af8d1ae52124b1517e41955d2fe9ce8d3b6a1913641b6d95f667ce0a61",
+    "crates/marith/src/trace.rs": "2719ae41afebb9d24305c05f0ffdfa2a3426a451888f00816f45a20616bbd738",
+    "crates/marith/src/cols.rs": "8282b11b054ac6459e361980a07ee41f0bcf4933ed4bddc9c6712c8755df6f43",
+    "crates/marith/src/visa.rs": "3d7f64e5267baa091563f37f84b810f9a2ee17d1640f4811713f0de5e1947450",
+    "crates/mvm/src/micro.rs": "d663c763aa2f618ee14c69c11e5c294d33669e658175c67107b9b7350c8d440d",
+    "crates/mvm/src/virt.rs": "b3a79983604d20093148b80070aa2c19fe2e3a54361f0c17a25feb7689b3bfd8",
+    "crates/mvm/src/rom.rs": "9d57ca96697eb00e4e7cc15f5b76cb95df1eb0d874ab7369ac706b92140c6f82",
+    "crates/mvm/src/interp.rs": "fceade8289d879c8f58d3bc5ed22954dcfca8f64b49ba80ec1949c1d6b65f937"
+  },
+  "artifacts": {
+    "source-registry.rs": {
+      "sha256": "e7e373d296ddbf465649e262cc27eea4570c161f94c50cb6d103e48762bd26e6",
+      "bytes": 21096
+    },
+    "run_bench.py": {
+      "sha256": "9d47bfbb125c7d219f6ff131959c03ae2fd3519b021980e5ca1432b5aea1b97e",
+      "bytes": 8420
+    },
+    "native.bin": {
+      "sha256": "d53863dba79fbc95c7029465701f585544266796cdcd789c474be0a2ccb86675",
+      "bytes": 6242208
+    },
+    "endpoint-small.elf": {
+      "sha256": "1c6b223140702a43d2ab47eff8521dd60c38aa44ec92beaaea204ecea7bf4c86",
+      "bytes": 260
+    },
+    "input.bin": {
+      "sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "bytes": 32
+    },
+    "tape.bin": {
+      "sha256": "b80e3e77be6632f13897e0c4933560963617bb8d6e0e92c16fc3608778b82fcd",
+      "bytes": 27380
+    },
+    "proof.bin": {
+      "sha256": "762020f029dcc793641607cea18938e991cfb9819b8ca7ebc14aa3cd1b3deff5",
+      "bytes": 474564
+    },
+    "vk.bin": {
+      "sha256": "c184bac6038c31dd3fbb5295fb128e783d3a269d1017cddc608fbdb7e65e2e99",
+      "bytes": 155
+    },
+    "public.json": {
+      "sha256": "0b5854a8bbb9e3185200a2db750cc9f93b4dd57e8bf644b9fceb188c272c7bf3",
+      "bytes": 191
+    }
+  },
+  "production_binaries": {
+    "magnetar-preprocess": "967a64825bfa3d454baefa6fe73c98a414bb759905a43af54d148a46f72d66ad",
+    "magnetar-prove": "135cbc35ef09ef23410e82efad8a9bbe6bdf48e573aa82176b432adbb638e236",
+    "magnetar-verify": "d645e198b5f98b4882654a81c8c5dc5ff74a84fd6820b10a80380b237178affb"
+  },
+  "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)\nbinary: rustc\ncommit-hash: 1159e78c4747b02ef996e55082b704c09b970588\ncommit-date: 2025-09-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.90.0\nLLVM version: 20.1.8\n",
+  "hardware": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-7\nOff-line CPU(s) list:                    8-15\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC-Genoa Processor\nCPU family:                              25\nModel:                                   17\nThread(s) per core:                      1\nCore(s) per socket:                      16\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4792.79\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               512 KiB (16 instances)\nL1i cache:                               512 KiB (16 instances)\nL2 cache:                                16 MiB (16 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Mitigation; Safe RET\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP disabled; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: Clear CPU buffers attempted, no microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.41",
+  "cpu_max": "800000 100000\n",
+  "summary": {
+    "type": "summary",
+    "retired": 35,
+    "virtual_rows": 256,
+    "log_t": 8,
+    "log_l2": 4,
+    "a_rom": 6,
+    "reads": 6,
+    "writes": 3,
+    "output_hex": "21030056040000008907",
+    "base_occurrences": 60,
+    "direct": 5,
+    "public_finals": 122,
+    "native_local_rejections": 3,
+    "d4_local_accept_requires_pcs": true,
+    "source_mle_checks": 65,
+    "wire_bytes": 27380
+  },
+  "controls": {
+    "scope": "current source endpoint controls plus DESIGN integration adapter; no proof of production virtual consumption",
+    "current_honest_endpoints": 130,
+    "design_honest_factors": 22,
+    "rejected": 884,
+    "full_system_knowledge": "UNKNOWN",
+    "established_bits": 0,
+    "target": 120
+  },
+  "production_publicio": "ABSENT: optimized current tape preserves existing identities; proposed consumer DESIGN only",
+  "full_system_established_bits": 0,
+  "target_bits": 120,
+  "NI": "UNKNOWN",
+  "dispute": "c309bb08b9af OPEN",
+  "nativeSandboxID": "sandbox-63dcce7d571d"
+}

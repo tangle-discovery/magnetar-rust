@@ -1,0 +1,17 @@
+{
+  "production_source": "7a816239f4b8ff6c9ad4c972bbb1085772822aed",
+  "audit_commit": "237d690868e05db49eedd073dd58cfaea8fd360d",
+  "native_binary_sha256": "090fc306f5d3f0f5bf9786c1d719e34246601abd536a5813a4b192e182fee68f",
+  "files": {
+    "audit.py": "dca7b7f960a8a0a6f3c13b1781e3ac319e37997ee76623b2b402e889ae75be54",
+    "registry.json.gz.b64": "88191098f82ddfb029fb60bdb547bbdf49593cbf78d1dc8004fe94b93c5900d2",
+    "controls.json.gz.b64": "f6e7cf9b74d9175112984a98a5a9be0ef2675b51e9fc913eb31ad790e289b420",
+    "receipt.json": "c73d9f5aa208955b22a13fe51f5183c9587be8a73f8ebb9b3049d00e32b6a560",
+    "source-freeze.json": "ce95ce20112a07f68d1e12472874ea4a9e549cc67a2e1ce52fe02a775c644167",
+    "input-images.json": "88dde23004b68798ef79c190cb41b442a405503584f79feeb5800f64a0a53d62"
+  },
+  "unpacked": {
+    "registry.json": "670e9d8f8175a3e829e0f649c34012de1edc7ff470bac6671f8c2006cc03a352"
+  },
+  "scope": "finite captured endpoint adapter replay; native proof rerun remains run.py with frozen source/toolchain"
+}

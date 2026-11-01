@@ -1,0 +1,57 @@
+{
+  "source_commit": "7a816239f4b8ff6c9ad4c972bbb1085772822aed",
+  "source_tree": "75b9693788793e90ab8528781e4b293b1d8458eb",
+  "checked_commit": "237d690868e05db49eedd073dd58cfaea8fd360d",
+  "encoded_files": {
+    "source-anchors.json.gz.b64": {
+      "sha256": "5ccc679ff2dec9c01fec8136d01bd8badb0f0e3b81f53796b839ff7acfc5c2c5",
+      "bytes": 12201
+    },
+    "native.jsonl.gz.b64": {
+      "sha256": "3fc9c0b06904bbf64c813c4043cd5222afbb4c063d38efb0abf3cf9d77fed30d",
+      "bytes": 28921
+    },
+    "d4-pcs-rejection.log.gz.b64": {
+      "sha256": "70a7af51d480f9a45cd6d627d2402fdecd5ac6c2d0b32691eb0f8d9a58b88f00",
+      "bytes": 14877
+    },
+    "hardware.log": {
+      "sha256": "1a2e01656c14aff1401bb019db329c272bbaf7561421107f091a52b6ef98eb75",
+      "bytes": 3204
+    },
+    "rustc.log": {
+      "sha256": "938db28b83089ab88301ca425f99fa1d8b61ee66e0371babe1db6373ae9810a3",
+      "bytes": 196
+    },
+    "prose.json": {
+      "sha256": "fb3f6c213b4f0837e964ab28a014342dcf7f6c64961c01b8b88ec531ae38b5f8",
+      "bytes": 3132
+    },
+    "prose.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "render.json": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "render.stderr": {
+      "sha256": "2d2bd74413f96dbffa9c14c304585e34f62734b8c30ef77474ba3e31e27a4f69",
+      "bytes": 69
+    },
+    "toolchain-install.log": {
+      "sha256": "09ea248bed86c0919a9c3465d171110f9e1db135b45351096652f263a36e73d2",
+      "bytes": 1553
+    },
+    "knowledge-replay.log": {
+      "sha256": "38206c18ed81c1494c2e35d043598f19a2c0f656dbc94ac9886300117f1f01fd",
+      "bytes": 100
+    }
+  },
+  "native_binary_sha256": "090fc306f5d3f0f5bf9786c1d719e34246601abd536a5813a4b192e182fee68f",
+  "elf_sha256": "1c6b223140702a43d2ab47eff8521dd60c38aa44ec92beaaea204ecea7bf4c86",
+  "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "scope": "captures and exact source excerpts; proof bytes remain reproducible locally and by immutable Git source",
+  "knowledge_replay": "KNOWLEDGE ENDPOINT ADAPTER PASS current=130 design=22 rejected=884; production virtual binding OPEN",
+  "publication_status": "source/result batches queued; none repeated"
+}

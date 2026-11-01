@@ -1,0 +1,24 @@
+{
+  "source_commit": "7a816239f4b8ff6c9ad4c972bbb1085772822aed",
+  "checked_commit": "237d690868e05db49eedd073dd58cfaea8fd360d",
+  "push_acknowledged": true,
+  "push_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-63dcce7d571d",
+  "source_files": {
+    "native.rs": "73b7ffac5f16f49b22febb1cdd10f258ad9841d7006601eab0b3876412468e0c",
+    "source-registry.rs": "63d753f8eb0f5118f233219fe0278722cc69f264cc1d01c019aaadf635eae5b9",
+    "run.py": "fe858f563ee67144b86c8c9916059e2e9e1b4afd688c376b0f8b21d1f0f2fee5",
+    "graph.json": "dcdf8e5f104a8bdbee8f78dc6289f05102a6fa580932129d822666d3ac80ee08",
+    "partial.md": "a4e2c52bfa78160803276d130e94bf2c0ac17b27219863b49ace6936d2fb2cbc",
+    "process-errors.json": "5b381896918796b2ecf685904d7491da069e03f3621497c4be17bf5de0d0a5dc",
+    "mounts.json": "873104652696210c741599c1f8d7f1870ad674595f670130294cefa5ae64a80b"
+  },
+  "executed": "python3 artifacts/proof-size-d/tape-consumer/endpoint-audit/run.py",
+  "decisive_stdout": "ENDPOINT AUDIT PASS; exact current source/MLE endpoints; DESIGN consumer controls; full knowledge UNKNOWN",
+  "native_scope": "small honest/rejection C3 proof +actual65 Tape endpoints; no e20/e16 counter run",
+  "pending_at_capture": [
+    "knowledge_read#5",
+    "knowledge_record#6"
+  ],
+  "start_page_receipt": "knowledge_record#4 acknowledged in own journal row3; lockWait491398ms hold12788ms",
+  "fresh_terminal_failures": "search#1/read#2/read#3 stable-mutation-epoch timeout behind s2:s7; originals not repeated pending"
+}

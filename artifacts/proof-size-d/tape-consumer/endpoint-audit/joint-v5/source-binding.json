@@ -1,0 +1,35 @@
+{
+  "steer_label": "a209cab5 (not a locally resolved Git object); actual root joint-v5 source below",
+  "root_source": "6a125d0ce4a2372aa5a624a73ef3a22de7b6c8bb",
+  "candidate_source": "b776cd79b1ac8262c14a7247151e4d6a79e8a1b1",
+  "joint_v5_source_equality": {
+    "crates/mprove/src/c3.rs": {
+      "6a125d0ce4a2372aa5a624a73ef3a22de7b6c8bb": "7c2a81e58e4354698495ed5c8da2e6dc0af76e56c880cf7966fe8f42d94bd8eb",
+      "b776cd79b1ac8262c14a7247151e4d6a79e8a1b1": "7c2a81e58e4354698495ed5c8da2e6dc0af76e56c880cf7966fe8f42d94bd8eb"
+    },
+    "crates/mprove/src/pcs/total.rs": {
+      "6a125d0ce4a2372aa5a624a73ef3a22de7b6c8bb": "781ebb7845911c2f5dd18b82622b950a68a7df55509fd0e6f8e0334767c7e180",
+      "b776cd79b1ac8262c14a7247151e4d6a79e8a1b1": "781ebb7845911c2f5dd18b82622b950a68a7df55509fd0e6f8e0334767c7e180"
+    },
+    "crates/mpcs/src/evalarg/total.rs": {
+      "6a125d0ce4a2372aa5a624a73ef3a22de7b6c8bb": "c4f148b2359cb6b012dfbc2c26bdf76f9aad5fd2b288967cb59d0085e56a053f",
+      "b776cd79b1ac8262c14a7247151e4d6a79e8a1b1": "c4f148b2359cb6b012dfbc2c26bdf76f9aad5fd2b288967cb59d0085e56a053f"
+    }
+  },
+  "proof_before_after": {
+    "before7a": {
+      "bytes": 474564,
+      "sha256": "762020f029dcc793641607cea18938e991cfb9819b8ca7ebc14aa3cd1b3deff5"
+    },
+    "candidate_b776": {
+      "bytes": 474564,
+      "sha256": "762020f029dcc793641607cea18938e991cfb9819b8ca7ebc14aa3cd1b3deff5"
+    }
+  },
+  "comparison": "same ELF/seed/native sandbox; exact bytes and hashes only; no performance or byte-saving claim",
+  "original_base": "036cb4a71579c93fb393727659c637beeaeaea08",
+  "bench": "benches/tape-publicio-endpoints.rs",
+  "owner": "Tape consumer only; parent owns dense-q oracle, Ledger owns qfold; no shared production edits",
+  "full_system": "established0 target120; multi-oracle extraction/NI UNKNOWN; required gaps and c309bb08b9af OPEN",
+  "nativeSandboxID": "sandbox-63dcce7d571d"
+}
