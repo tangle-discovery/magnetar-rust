@@ -14,7 +14,7 @@ import math
 from pathlib import Path
 import re
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "Cargo.toml").is_file())
 spec = importlib.util.spec_from_file_location("reconcile_j", ROOT / "benches/prover-profile/reconcile_j.py")
 inherited = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(inherited)

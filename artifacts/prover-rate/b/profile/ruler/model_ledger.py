@@ -8,8 +8,8 @@ from pathlib import Path
 import re
 import subprocess
 
-ROOT = Path(__file__).resolve().parents[3]
-OUT = Path(__file__).resolve().parent
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "Cargo.toml").is_file())
+OUT = Path(__file__).resolve().parent.parent
 
 
 def identity(path):
@@ -67,7 +67,7 @@ def main():
                 ROOT / "benches/after-vsouter/stages.csv", ROOT / "benches/after-vsouter/summary.csv",
                 ROOT / "benches/c3-scale-20261020/table.md", ROOT / "CHECK-DISPUTE.md",
                 OUT / "historical-rc3-Cargo.toml", Path('/home/agent/inputs/sources/magnetar-2026-2423.txt')]
-    ledger = {"kind": "evidence", "baseline_source": "07ebbc0c94480111f20731ffa7e6434ba0b340ff",
+    ledger = {"kind": "evidence", "baseline_source": "f1b9fcf3122136e84f94ad21f80607b042316412",
         "actual_parameters": {"queries": 149, "rate": "1/8", "established_security_bits": 0,
             "per_level_query_bits_conditional": 149 * math.log2(16/9),
             "ten_level_union_bits_conditional": 149 * math.log2(16/9) - math.log2(10)},

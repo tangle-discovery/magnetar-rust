@@ -11,5 +11,18 @@
     "route": "artifacts/prover-rate/profiler",
     "error": "No such file or directory",
     "next_route": "Recovered original profile-a instruments from specified ref9061287 and independent calibrator ref846d1ee."
+  },
+  {
+    "tool": "exec_command",
+    "args": {
+      "cmd": "env RUSTC_WRAPPER= cargo build --release --offline --locked"
+    },
+    "error": "env: cargo: No such file or directory (exit 127)",
+    "next_route": "Installed project-user Rust via rustup; selected 1.90.0 to match original profiler compiler."
+  },
+  {
+    "route": "prescribed seed lookup as SHA256",
+    "error": "No 32-byte file hashes to c760a9e86a9af79306f3344b25c720e0811ec1fd4b8383fa424c2663d44c872e",
+    "next_route": "Resolved as literal seed hex from benches/v6/run/fibonacci-scale.e20/public.json; file SHA256 is 84f19d5fa6f8a87029bc41342ef314e5b529af3e3fd89803a8f148bd4d843478."
   }
 ]

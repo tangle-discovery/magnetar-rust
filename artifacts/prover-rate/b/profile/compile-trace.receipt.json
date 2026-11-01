@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "rustc",
+    "--edition=2021",
+    "-O",
+    "-C",
+    "panic=abort",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/trace_receipt.rs",
+    "--extern",
+    "mvm=target/release/libmvm.rlib",
+    "--extern",
+    "mprove=target/release/libmprove.rlib",
+    "--extern",
+    "mpcs=target/release/libmpcs.rlib",
+    "-L",
+    "dependency=target/release/deps",
+    "-o",
+    "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/bin/trace-receipt"
+  ],
+  "cwd": "/home/agent/workspace/repo",
+  "exit_code": 0,
+  "elapsed_s_controller": 0.7493480350003665,
+  "stdout": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/compile-trace.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "/home/agent/workspace/repo/artifacts/prover-rate/b/profile/compile-trace.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

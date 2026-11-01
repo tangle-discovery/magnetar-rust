@@ -1,0 +1,1 @@
+{"exit_code": 0, "argv": ["cargo", "build", "--release", "--offline", "--locked"], "RUSTUP_TOOLCHAIN": "1.90.0", "RUSTC_WRAPPER": ""}
