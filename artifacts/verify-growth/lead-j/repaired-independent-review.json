@@ -1,0 +1,176 @@
+{
+  "kind": "evidence",
+  "verdict": "INDEPENDENT_REPAIRED_PAIR_PASS",
+  "scope": "Measured frozen strict-budget source only; security/regime/theorem premises remain open.",
+  "frozen_native_source": "464ca042f9626e9634f90935f566061d1c5c75d6",
+  "worker_evidence_ref": "a859fcc508d05d2bfbcafc20954c5dfd267a598d",
+  "lead_commit_at_replay": "2bc96c891b7eb0fa16a40fb95919aeab652cd4ff",
+  "measurement_host": "922dc1b72d6d",
+  "independent_replay_host": "978fdd791b60",
+  "ratios": {
+    "wall": 0.7697281420629483,
+    "warm": 1.1617405582922824,
+    "cpu": 0.767635407937838,
+    "rss": 1.0,
+    "padded": 256,
+    "retired": 233.25437758675582
+  },
+  "rungs": [
+    {
+      "k": 12,
+      "requested": 4096,
+      "retired": 3141,
+      "padded": 4096,
+      "proof_bytes": 544960,
+      "hashes": {
+        "proof.bin": "5993fab532242aacba029c84f42919a6f396cb200c240dde98eeca58df09c09d",
+        "public.json": "d11441c1aa9679e3594f194373b9ab9682461ff976506d6409ee80fc2e242619",
+        "vk.bin": "1de744980415302407323be3cde89c39828c32bf107ce55eb4c1ccb9c5934be6",
+        "seed.bin": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942"
+      }
+    },
+    {
+      "k": 20,
+      "requested": 1048576,
+      "retired": 732652,
+      "padded": 1048576,
+      "proof_bytes": 914816,
+      "hashes": {
+        "proof.bin": "cb087303c43cf3534f9070b90aed1f2e06c9707e9cfef84cc6ae11a9ebefd40b",
+        "public.json": "17295031748b28b93d13122edc4424267bd0bd735f8ac2754a39dbaead709265",
+        "vk.bin": "7663558fae98652a5c41412264fd4f4f5b9a157b2f073e2039c15738a27a5e0b",
+        "seed.bin": "2b3601444671b661f7d5ab6f315c4a31c3cf09b3478477cda9cbe4b136e11942"
+      }
+    }
+  ],
+  "median_wall_s": {
+    "12": 0.053236183999615605,
+    "20": 0.04097738900054537
+  },
+  "median_cpu_s": {
+    "12": 0.05250799999999999,
+    "20": 0.040306999999999996
+  },
+  "median_rss_bytes": {
+    "12": 31981568,
+    "20": 31981568
+  },
+  "median_warm_ms": {
+    "12": 12.18,
+    "20": 14.15
+  },
+  "checked_source_file_count": 1064,
+  "native_binaries": {
+    "target/release/magnetar-preprocess": "e5eca5d24b699b886c60e1d1172103a535fd0be6b3a5444eeddf24d8c34251b3",
+    "target/release/magnetar-prove": "5895fca5b186ccb784338f7e464ef10672b10a3c1766272e18319cabf0a3fc34",
+    "target/release/magnetar-verify": "d5b8426b56d530b043c262fd3f8c447053e3c6010eea7e43c9c488323c64b0a4"
+  },
+  "local_control_count": 15,
+  "capsule_native_replays": 4,
+  "raw_worker_receipt_sha256": "a90cc7865107c4d0b4b70cad22ea32b826b62c01468e412360d843cfbcc451da",
+  "local_control_receipt_sha256": "238120bf9a2a422b7d939fbafe6e4a24a17fa653df772e49c7f4ad2e5f01bd7d",
+  "seed": "c8b59506d55185f43f8e46451f43e8adbf4439df7102a668a35f37edbc6af222",
+  "hardware": {
+    "cpu_max": "800000 100000",
+    "memory_max": "17179869184",
+    "cpuset": "0-11",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)\n",
+    "environment": {
+      "RUSTC_WRAPPER": "",
+      "MAGNETAR_THREADS": "6"
+    }
+  },
+  "proving_measurements": {
+    "12": {
+      "label": "e12-prove",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e12.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/e12/seed.bin",
+        "--cycles",
+        "4096",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/e12/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/bounded-v2/e12/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "environment_additions": {
+        "MAGNETAR_TIMING": "1",
+        "MAGNETAR_RSS": "1"
+      },
+      "expected_exit": 0,
+      "log": "e12-prove.log",
+      "started_utc": "2026-10-31T23:50:21Z",
+      "status": "FINISHED",
+      "pid": 26502,
+      "exit": 0,
+      "wall_s": 5.036131246000878,
+      "user_s": 9.324352,
+      "sys_s": 1.787611,
+      "cpu_s": 11.111963,
+      "peak_rss_bytes": 315383808,
+      "log_sha256": "2b54c40b7e776558c00bdb77f806c2f23b4d9553e6ebd50a91ecb6845a96f757"
+    },
+    "20": {
+      "label": "e20-prove",
+      "argv": [
+        "/home/agent/workspace/repo/target/release/magnetar-prove",
+        "--program",
+        "/home/agent/workspace/repo/guests/scale/bin/fibonacci-scale.e20.elf",
+        "--input",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/recovery/e20/seed.bin",
+        "--cycles",
+        "1048576",
+        "--proof",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/recovery/e20/proof.bin",
+        "--public",
+        "/home/agent/workspace/repo/artifacts/verify-growth/routea-repaired-j/recovery/e20/public.json"
+      ],
+      "cwd": "/home/agent/workspace/repo",
+      "environment_additions": {
+        "MAGNETAR_TIMING": "1",
+        "MAGNETAR_RSS": "1"
+      },
+      "expected_exit": 0,
+      "log": "e20-prove.log",
+      "started_utc": "2026-10-31T23:57:01Z",
+      "status": "FINISHED",
+      "pid": 36855,
+      "exit": 0,
+      "wall_s": 387.5532466650002,
+      "user_s": 1489.57901,
+      "sys_s": 44.910852,
+      "cpu_s": 1534.489862,
+      "peak_rss_bytes": 7010385920,
+      "log_sha256": "661df13121aa80f39121fc4035e7c80b3bf096e5eace1d3544246afbab8becd8"
+    }
+  },
+  "virtual_counts": {
+    "12": 3142,
+    "14": 11728,
+    "20": 732653
+  },
+  "capsule": {
+    "bytes": 2759596,
+    "sha256": "55ffe9f8f685ca40bdefd1c9d4d564df98cfde4a2aa237109af1adbc3f9b325c",
+    "index_page": "pages/magnetar-rust-sandbox/artifacts/verify-growth/routea-repaired-j/final-evidence-index.json.md"
+  }
+}
