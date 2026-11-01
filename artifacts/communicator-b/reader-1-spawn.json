@@ -1,0 +1,49 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"workerId\":\"magnetar-rust-sandbox-20261101b:s1:s0\",\"assignmentId\":\"ordinal:0\",\"identity\":{\"profileDigest\":\"sha256:114066e04720ce7e1a6332a66807d9c2fadaece3da97e7d66439ec7debcf284a\",\"taskDigest\":\"sha256:ff0571ab820797b100712b31f0f327c245bcb46b3311ff2890f6fab2af3feeda\"},\"continuity\":\"fresh\",\"status\":\"acquiring\",\"live\":1,\"queued\":0,\"freeSlots\":10,\"resourcesFromPath\":[{\"at\":\"skills[0]\",\"path\":\"skills/reader-quality/SKILL.md\",\"byteLength\":9311,\"sha256\":\"bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b\"},{\"at\":\"skills[1]\",\"path\":\"skills/profile-authoring/SKILL.md\",\"byteLength\":17241,\"sha256\":\"b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9\"},{\"at\":\"skills[2]\",\"path\":\"skills/be-ambitious/SKILL.md\",\"byteLength\":3085,\"sha256\":\"f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34\"},{\"at\":\"skills[3]\",\"path\":\"skills/research-director/SKILL.md\",\"byteLength\":17314,\"sha256\":\"65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3\"}]}"
+    }
+  ],
+  "structuredContent": {
+    "workerId": "magnetar-rust-sandbox-20261101b:s1:s0",
+    "assignmentId": "ordinal:0",
+    "identity": {
+      "profileDigest": "sha256:114066e04720ce7e1a6332a66807d9c2fadaece3da97e7d66439ec7debcf284a",
+      "taskDigest": "sha256:ff0571ab820797b100712b31f0f327c245bcb46b3311ff2890f6fab2af3feeda"
+    },
+    "continuity": "fresh",
+    "status": "acquiring",
+    "live": 1,
+    "queued": 0,
+    "freeSlots": 10,
+    "resourcesFromPath": [
+      {
+        "at": "skills[0]",
+        "path": "skills/reader-quality/SKILL.md",
+        "byteLength": 9311,
+        "sha256": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b"
+      },
+      {
+        "at": "skills[1]",
+        "path": "skills/profile-authoring/SKILL.md",
+        "byteLength": 17241,
+        "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+      },
+      {
+        "at": "skills[2]",
+        "path": "skills/be-ambitious/SKILL.md",
+        "byteLength": 3085,
+        "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+      },
+      {
+        "at": "skills[3]",
+        "path": "skills/research-director/SKILL.md",
+        "byteLength": 17314,
+        "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+      }
+    ]
+  },
+  "isError": false
+}
+

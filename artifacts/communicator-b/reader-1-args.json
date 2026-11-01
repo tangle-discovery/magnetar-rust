@@ -1,0 +1,69 @@
+{
+  "profile": {
+    "name": "magnetar-b-cold-reader-1",
+    "description": "Fresh first-screen reader",
+    "harness": "codex",
+    "model": {
+      "provider": "openai",
+      "default": "gpt-6.1-sol",
+      "reasoningEffort": "xhigh",
+      "metadata": {
+        "credentialSource": "subscription"
+      }
+    },
+    "prompt": {
+      "instructions": []
+    },
+    "tools": {
+      "web_search": false,
+      "agent_runtime_coordination_submit_result": true
+    },
+    "resources": {
+      "failOnError": true,
+      "skills": [
+        {
+          "kind": "inline",
+          "name": "reader-quality",
+          "path": "skills/reader-quality/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "profile-authoring",
+          "path": "skills/profile-authoring/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "be-ambitious",
+          "path": "skills/be-ambitious/SKILL.md"
+        },
+        {
+          "kind": "inline",
+          "name": "research-director",
+          "path": "skills/research-director/SKILL.md"
+        }
+      ]
+    },
+    "metadata": {
+      "role": "cold-reader",
+      "release": "communicator-b-initial"
+    },
+    "seats": [
+      {
+        "harness": "codex",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "selector": {
+          "kind": "all-eligible"
+        }
+      }
+    ]
+  },
+  "task": "You are the reader this report was written for: Drew, not a specialist in binary fields, decides what to do next from the first screen. Below is the first screen of the report your research team sent. Read it once, as you would, and answer in exactly three short lines, using only what this text tells you:\n1. What should I do?\n2. How sure is this?\n3. What would change the answer?\nThen one line: \"Stuck on:\" listing every word or sentence you could not understand without help.\n\nREPORT (first screen):\n# Magnetar Rust: keep it as a research prototype\n\n**Drew, keep Magnetar as a research prototype. Repair the required proof and execution claims before adopting it. In parallel, finish measuring where the current build spends its proving time; use that evidence to choose which costly stages to rebuild.** This is the order in the [current engineering plan](review/plan.md).\n\nThe goal is a compact proof that lets someone check a program's execution without receiving or rerunning the program. The implementation has working examples and reproduced rejection checks, but required security and construction claims remain open. The manifest records [0 established security bits against a target of 120](magnetar.json.md): the team has yet to justify a security bound for the whole system. Zero describes missing assurance, rather than a measured attack strength. [Current security assessment](docs/SOUNDNESS-CURRENT.md).\n\n**Confidence is high in keeping it in research. Confidence that it will meet the security and performance targets remains limited.** Successful examples and rejection tests support further engineering; the missing mathematical arguments and implementation requirements still need to be settled. [Required gaps](gaps.json.md).\n\n**What would change the recommendation:** close the required construction and security claims, establish the complete [120-bit security bound](review/plan.md), fit both over-budget programs inside the fixed instruction ceiling, and pass the withheld correctness check. An adoption decision also needs measured costs for the workloads and machine being considered. The current build's [stage profile at roughly a million execution rows is UNKNOWN and underway](work/prover-rate/b.md); older timings cannot fill that gap.\n\nThe next work has assigned owners in the [dependency plan](review/plan.md):\n\n| Owner | Next result Drew needs |\n|---|---|\n| Proving team | Measure each stage of the current build; finish checking intermediate values through the arguments that produce them; combine the separate proof checks into the single evaluation argument the paper requires. |\n| Proof-size team | Finish checking the public input/output arithmetic and encodings, and how the instruction lookup connects to the rest of the proof. |\n| Verifier team | Measure verification on longer executions; make the Keccak and SHA-256 Merkle-path programs fit the fixed instruction ceiling. |\n| Root | Complete the security argument for deriving challenges from a standard digest, account for all losses, and integrate independently checked repairs. |\n\nThe teams are staffing concurrent work. Actual running sandbox and worker counts remain **UNKNOWN pending receipts**; requested capacity is no count of running machines. [Current staffing record](work/prover-rate/b.md).\n\n## Latest execution repair\n\nThe current source is `f1b9fcf`, identified in the [run plan](review/plan.md). Its Keccak guest now uses [5,135 retired",
+  "budget": {
+    "maxTokens": 18000,
+    "maxIterations": 4,
+    "deadlineMs": 120000
+  },
+  "label": "handoff-b-reader-1"
+}
+

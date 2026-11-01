@@ -50,8 +50,8 @@ The [current profiling assignment](work/prover-rate/b.md) binds the exact source
 
 | Scale | Current build: proving rate / proof bytes / verification time / peak memory |
 |---|---|
-| About a million rows (2^20) | **UNKNOWN**; exact-source profiling is underway. |
-| About four million rows (2^22) | **UNKNOWN**; no current completed measurement is reported. |
+| [About a million rows (2^20)](work/prover-rate/b.md) | **UNKNOWN**; exact-source profiling is underway. |
+| [About four million rows (2^22)](review/plan.md) | **UNKNOWN**; no current completed measurement is reported. |
 
 Status and measurement requirements: [current assignment](work/prover-rate/b.md), [plan](review/plan.md).
 
