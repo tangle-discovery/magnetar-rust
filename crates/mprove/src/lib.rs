@@ -64,3 +64,15 @@ pub(crate) fn rayon_pool_init() {
             .build_global();
     });
 }
+
+pub mod virtual_batch;
+
+pub mod virtual_consumer;
+
+pub mod virtual_state;
+
+pub mod address_bind;
+
+pub mod memory_construction;
+
+pub mod ram_init;
