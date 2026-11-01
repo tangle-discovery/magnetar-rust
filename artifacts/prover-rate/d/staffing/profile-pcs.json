@@ -1,0 +1,219 @@
+{
+  "name": "prover-rate-d-pcs",
+  "description": "literal one total PCS evaluation argument including ROM/RAM0",
+  "harness": "codex",
+  "model": {
+    "provider": "openai",
+    "default": "gpt-6.1-sol",
+    "reasoningEffort": "xhigh",
+    "metadata": {
+      "credentialSource": "subscription"
+    }
+  },
+  "prompt": {
+    "instructions": [
+      "You are the prover-rate pcs worker: own literal one total PCS evaluation argument including ROM/RAM0.",
+      "Do the work your spawn task names.",
+      "Your work leaves the sandbox only as Knowledge pages: knowledge_record every deliverable under pages/magnetar-rust-sandbox/ (a code file is a page holding the file in one fenced block, named <file>.md, for example pages/magnetar-rust-sandbox/src/app.py.md). Read a page by its id: the path without the leading pages/ and trailing .md, slashes and underscores as hyphens.",
+      "Read and apply /home/agent/skills/research-director/SKILL.md, be-ambitious/SKILL.md, profile-authoring/SKILL.md and the full /home/agent/inputs/commission.md, previous.md, claims.json, plan.md and approaches.md before work. The canonical mounts supersede historical repair-mounts. Copy this exact Codex openai gpt-6.1-sol/xhigh/subscription profile and canonical skills through descendants if you spawn. Runtime spawn_worker uses the maintained serialized admission and each child must have its own Tangle Sandbox. Root alone monitors; consume settlements without polling. Preserve evidence; required regime/parameter gaps gate tuning. Source repairs and diagnostic measurements are authorized. One owner per primitive; root retains C3 integration authority. Commit checked steps on your existing d-run branch and push using git -C repo push. Only run root promotes candidates. Persist partial Knowledge early and within 30 minutes. Do not settle a manager with descendants live; end the turn to await Runtime settlements."
+    ]
+  },
+  "tools": {
+    "web_search": true,
+    "agent_runtime_coordination_knowledge_read": true,
+    "agent_runtime_coordination_knowledge_search": true,
+    "agent_runtime_coordination_knowledge_resolve": true,
+    "agent_runtime_coordination_knowledge_record": true,
+    "agent_runtime_coordination_submit_result": true,
+    "agent_runtime_coordination_report_blocked": true,
+    "agent_runtime_coordination_spawn_worker": true,
+    "agent_runtime_coordination_observe_agent": true,
+    "agent_runtime_coordination_steer_agent": true,
+    "agent_runtime_coordination_read_journal": true,
+    "agent_runtime_coordination_run_graph": true
+  },
+  "resources": {
+    "failOnError": true,
+    "files": [
+      {
+        "path": "/home/agent/inputs/claims.json",
+        "resource": {
+          "kind": "inline",
+          "name": "claims.json",
+          "path": "inputs/claims.json"
+        }
+      },
+      {
+        "path": "/home/agent/inputs/commission.md",
+        "resource": {
+          "kind": "inline",
+          "name": "commission.md",
+          "path": "inputs/commission.md"
+        }
+      },
+      {
+        "path": "/home/agent/inputs/directors/communicator.json",
+        "resource": {
+          "kind": "inline",
+          "name": "communicator.json",
+          "path": "inputs/directors/communicator.json"
+        }
+      },
+      {
+        "path": "/home/agent/inputs/previous.md",
+        "resource": {
+          "kind": "inline",
+          "name": "previous.md",
+          "path": "inputs/previous.md"
+        }
+      },
+      {
+        "path": "/home/agent/inputs/profile-examples/codex.json",
+        "resource": {
+          "kind": "inline",
+          "name": "codex.json",
+          "path": "inputs/profile-examples/codex.json"
+        }
+      },
+      {
+        "path": "/home/agent/inputs/reader-standard.json",
+        "resource": {
+          "kind": "inline",
+          "name": "reader-standard.json",
+          "path": "inputs/reader-standard.json"
+        }
+      },
+      {
+        "path": "/home/agent/inputs/repository.md",
+        "resource": {
+          "kind": "inline",
+          "name": "repository.md",
+          "path": "inputs/repository.md"
+        }
+      },
+      {
+        "path": "/home/agent/inputs/sources/gaps.json.md",
+        "resource": {
+          "kind": "inline",
+          "name": "gaps.json.md",
+          "path": "inputs/sources/gaps.json.md"
+        }
+      },
+      {
+        "path": "/home/agent/inputs/sources/handoff.md",
+        "resource": {
+          "kind": "inline",
+          "name": "handoff.md",
+          "path": "inputs/sources/handoff.md"
+        }
+      },
+      {
+        "path": "/home/agent/inputs/sources/magnetar-2026-2423.txt",
+        "resource": {
+          "kind": "inline",
+          "name": "magnetar-2026-2423.txt",
+          "path": "inputs/sources/magnetar-2026-2423.txt"
+        }
+      },
+      {
+        "path": "/home/agent/inputs/sources/open-blockers.md",
+        "resource": {
+          "kind": "inline",
+          "name": "open-blockers.md",
+          "path": "inputs/sources/open-blockers.md"
+        }
+      },
+      {
+        "path": "/home/agent/inputs/sources/provenance.json",
+        "resource": {
+          "kind": "inline",
+          "name": "provenance.json",
+          "path": "inputs/sources/provenance.json"
+        }
+      },
+      {
+        "path": "/home/agent/inputs/sources/v6-battery.md",
+        "resource": {
+          "kind": "inline",
+          "name": "v6-battery.md",
+          "path": "inputs/sources/v6-battery.md"
+        }
+      },
+      {
+        "path": "/home/agent/inputs/plan.md",
+        "resource": {
+          "kind": "inline",
+          "name": "plan.md",
+          "path": "workspace/repo/review/plan.md"
+        }
+      },
+      {
+        "path": "/home/agent/inputs/approaches.md",
+        "resource": {
+          "kind": "inline",
+          "name": "approaches.md",
+          "path": "workspace/repo/approaches.md"
+        }
+      },
+      {
+        "path": "/home/agent/skills/profile-authoring/references/acceptance-examples.md",
+        "resource": {
+          "kind": "inline",
+          "name": "acceptance-examples.md",
+          "path": "skills/profile-authoring/references/acceptance-examples.md"
+        }
+      },
+      {
+        "path": "/home/agent/skills/profile-authoring/references/execution-and-credentials.md",
+        "resource": {
+          "kind": "inline",
+          "name": "execution-and-credentials.md",
+          "path": "skills/profile-authoring/references/execution-and-credentials.md"
+        }
+      },
+      {
+        "path": "/home/agent/skills/profile-authoring/references/research-directors.md",
+        "resource": {
+          "kind": "inline",
+          "name": "research-directors.md",
+          "path": "skills/profile-authoring/references/research-directors.md"
+        }
+      }
+    ],
+    "skills": [
+      {
+        "kind": "inline",
+        "name": "research-director",
+        "path": "skills/research-director/SKILL.md"
+      },
+      {
+        "kind": "inline",
+        "name": "be-ambitious",
+        "path": "skills/be-ambitious/SKILL.md"
+      },
+      {
+        "kind": "inline",
+        "name": "profile-authoring",
+        "path": "skills/profile-authoring/SKILL.md"
+      },
+      {
+        "kind": "inline",
+        "name": "reader-quality",
+        "path": "skills/reader-quality/SKILL.md"
+      }
+    ]
+  },
+  "metadata": {
+    "example": true
+  },
+  "seats": [
+    {
+      "harness": "codex",
+      "provider": "openai",
+      "model": "gpt-6.1-sol",
+      "selector": {
+        "kind": "all-eligible"
+      }
+    }
+  ]
+}

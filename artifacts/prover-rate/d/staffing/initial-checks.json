@@ -1,0 +1,77 @@
+{
+  "status": "partial; native verification pending",
+  "source_base": "3d17c0b",
+  "plan": "fcb98c5",
+  "lead_sandbox": "sandbox-eb89de8bcbcb",
+  "profiles": [
+    {
+      "path": "artifacts/prover-rate/d/staffing/profile-pcs.json",
+      "sha256": "d9933a6c3c4b61e2db7eede8dcff5011fa01c09a1f4a6aaff1aaf551d6819121",
+      "skills": [
+        "skills/research-director/SKILL.md",
+        "skills/be-ambitious/SKILL.md",
+        "skills/profile-authoring/SKILL.md",
+        "skills/reader-quality/SKILL.md"
+      ]
+    },
+    {
+      "path": "artifacts/prover-rate/d/staffing/profile-profile.json",
+      "sha256": "525115647ddddb0015b8d614f7d3bc6a7d0fbee904a71c1d701f39d04c2db5af",
+      "skills": [
+        "skills/research-director/SKILL.md",
+        "skills/be-ambitious/SKILL.md",
+        "skills/profile-authoring/SKILL.md",
+        "skills/reader-quality/SKILL.md"
+      ]
+    },
+    {
+      "path": "artifacts/prover-rate/d/staffing/profile-virtual.json",
+      "sha256": "dc22c01e57bc610f91806ec2415ace37230bb414928094f843732b85a9ac71f7",
+      "skills": [
+        "skills/research-director/SKILL.md",
+        "skills/be-ambitious/SKILL.md",
+        "skills/profile-authoring/SKILL.md",
+        "skills/reader-quality/SKILL.md"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "argv": [
+        "env",
+        "-u",
+        "RUSTC_WRAPPER",
+        "cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked"
+      ],
+      "exit": 127,
+      "stdout": "env: \u2018cargo\u2019: No such file or directory"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/selfcheck.sh"
+      ],
+      "exit": 1,
+      "stdout": "FAIL offline build; cargo: command not found; PASS=0 FAIL=2 SKIP=0; CLIs missing"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/check-current-binding.py"
+      ],
+      "exit": 2,
+      "stdout": "error: the following arguments are required: --out"
+    }
+  ],
+  "next": [
+    "install previously used Rust1.90.0 in /home/agent/.cargo and /home/agent/.rustup",
+    "repeat offline release gates with --out for binding check"
+  ],
+  "production_source_changed": false,
+  "child_sandbox_identities": "UNKNOWN until execution receipts",
+  "executed_child_model_turns": "UNKNOWN"
+}
