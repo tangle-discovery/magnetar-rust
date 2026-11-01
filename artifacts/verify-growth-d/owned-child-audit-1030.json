@@ -1,0 +1,368 @@
+{
+  "purpose": "Root-requested one-time owned-child diagnostic; no ongoing fleet polling; no live sessions replaced",
+  "lead": "magnetar-rust-sandbox-20261101d:s3",
+  "leadSandbox": "sandbox-f445521deaac",
+  "records": [
+    {
+      "workerId": "magnetar-rust-sandbox-20261101d:s3:s0",
+      "observation": {
+        "id": "magnetar-rust-sandbox-20261101d:s3:s0",
+        "parent": "magnetar-rust-sandbox-20261101d:s3",
+        "label": "Current-source true-trace verifier ladder",
+        "status": "running",
+        "runtime": "driver",
+        "events": {
+          "status": "unavailable",
+          "reason": "not-captured"
+        }
+      },
+      "relay": {
+        "delivered": true,
+        "progress": {
+          "id": "magnetar-rust-sandbox-20261101d:s3:s0",
+          "status": "running",
+          "live": true,
+          "steerable": true,
+          "startedAt": 1793527273869,
+          "lastActivityAt": 1793528998597,
+          "idleMs": 7809,
+          "stalled": false,
+          "stallAfterMs": 180000,
+          "turns": 0,
+          "tokens": {
+            "input": 0,
+            "output": 0
+          },
+          "usd": 0,
+          "pendingMessages": 0,
+          "recentActivity": [
+            {
+              "at": 1793528318912,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528318915,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528318915,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528318925,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528318925,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528318927,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528318927,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528318927,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528318927,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528318927,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528318928,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528318928,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "workerId": "magnetar-rust-sandbox-20261101d:s3:s1",
+      "observation": {
+        "id": "magnetar-rust-sandbox-20261101d:s3:s1",
+        "parent": "magnetar-rust-sandbox-20261101d:s3",
+        "label": "Faithful Keccak strict4096 guest",
+        "status": "running",
+        "runtime": "driver",
+        "events": {
+          "status": "unavailable",
+          "reason": "not-captured"
+        }
+      },
+      "relay": {
+        "delivered": true,
+        "progress": {
+          "id": "magnetar-rust-sandbox-20261101d:s3:s1",
+          "status": "running",
+          "live": true,
+          "steerable": true,
+          "startedAt": 1793527312714,
+          "lastActivityAt": 1793529014566,
+          "idleMs": 1807,
+          "stalled": false,
+          "stallAfterMs": 180000,
+          "turns": 0,
+          "tokens": {
+            "input": 0,
+            "output": 0
+          },
+          "usd": 0,
+          "pendingMessages": 0,
+          "recentActivity": [
+            {
+              "at": 1793528868817,
+              "kind": "tool",
+              "label": "bash"
+            },
+            {
+              "at": 1793528868817,
+              "kind": "tool",
+              "label": "bash"
+            },
+            {
+              "at": 1793528868817,
+              "kind": "tool",
+              "label": "bash"
+            },
+            {
+              "at": 1793528868818,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528868818,
+              "kind": "tool",
+              "label": "mcp__agent-runtime-coordination__knowledge_read"
+            },
+            {
+              "at": 1793528871626,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528893993,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528920535,
+              "kind": "tool",
+              "label": "mcp__agent-runtime-coordination__knowledge_read",
+              "status": "ok"
+            },
+            {
+              "at": 1793529003549,
+              "kind": "tool",
+              "label": "bash"
+            },
+            {
+              "at": 1793529003550,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793529003550,
+              "kind": "tool",
+              "label": "bash"
+            },
+            {
+              "at": 1793529003550,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "workerId": "magnetar-rust-sandbox-20261101d:s3:s2",
+      "observation": {
+        "id": "magnetar-rust-sandbox-20261101d:s3:s2",
+        "parent": "magnetar-rust-sandbox-20261101d:s3",
+        "label": "Faithful SHA256-Merkle strict4096 guest",
+        "status": "running",
+        "runtime": "driver",
+        "events": {
+          "status": "unavailable",
+          "reason": "not-captured"
+        }
+      },
+      "relay": {
+        "delivered": true,
+        "progress": {
+          "id": "magnetar-rust-sandbox-20261101d:s3:s2",
+          "status": "running",
+          "live": true,
+          "steerable": true,
+          "startedAt": 1793527344575,
+          "lastActivityAt": 1793529019784,
+          "idleMs": 753,
+          "stalled": false,
+          "stallAfterMs": 180000,
+          "turns": 0,
+          "tokens": {
+            "input": 0,
+            "output": 0
+          },
+          "usd": 0,
+          "pendingMessages": 0,
+          "recentActivity": [
+            {
+              "at": 1793528794155,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528819411,
+              "kind": "tool",
+              "label": "file_change"
+            },
+            {
+              "at": 1793528819412,
+              "kind": "tool",
+              "label": "bash"
+            },
+            {
+              "at": 1793528821374,
+              "kind": "tool",
+              "label": "bash"
+            },
+            {
+              "at": 1793528823714,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528904242,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528909742,
+              "kind": "tool",
+              "label": "bash"
+            },
+            {
+              "at": 1793528909743,
+              "kind": "tool",
+              "label": "bash",
+              "status": "ok"
+            },
+            {
+              "at": 1793528909743,
+              "kind": "tool",
+              "label": "mcp__agent-runtime-coordination__knowledge_read"
+            },
+            {
+              "at": 1793528968603,
+              "kind": "tool",
+              "label": "mcp__agent-runtime-coordination__knowledge_read",
+              "status": "ok"
+            },
+            {
+              "at": 1793528968603,
+              "kind": "turn",
+              "label": "model output"
+            },
+            {
+              "at": 1793528991544,
+              "kind": "tool",
+              "label": "mcp__agent-runtime-coordination__knowledge_resolve"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "physicalIdentityEvidence": [
+    {
+      "workerId": "magnetar-rust-sandbox-20261101d:s3:s0",
+      "sandbox": "sandbox-b73b9e6ed736",
+      "nativeSession": "01a1968e-ed8c-7a41-9b3b-f6581be0216c",
+      "page": "work/verify-growth/ladder-d.md"
+    },
+    {
+      "workerId": "magnetar-rust-sandbox-20261101d:s3:s1",
+      "sandbox": "sandbox-de99e9a70764",
+      "nativeSession": "01a1968f-4996-7ac3-9986-38bc54cbeb62",
+      "page": "work/verify-growth/keccak-d.md"
+    },
+    {
+      "workerId": "magnetar-rust-sandbox-20261101d:s3:s2",
+      "sandbox": "sandbox-cfffecb9bddd",
+      "nativeSession": "01a19690-1949-7803-80e9-6c054b758ab8",
+      "page": "work/verify-growth/merkle-d.md"
+    }
+  ],
+  "assessment": {
+    "runtimeObservation": "All owned observe calls return running/runtime:driver/events unavailable; no underlying progress",
+    "nativeRelay": "All three steers delivered true with live=true, steerable=true, stalled=false, recent tool activity; Merkle includes model-output event",
+    "acquisition": "Not merely waiting for initial acquisition: child-published distinct native Sandbox/session identities plus recent per-child tool activity. Current physical census requires root; not inferred from runtime:driver",
+    "modelIdentity": "Admitted Codex/openai/gpt-6.1-sol/xhigh/subscription; full executed-model/billing/materialization receipt remains UNKNOWN",
+    "accounting": "turns/tokens/usd zero in relay progress conflict with recorded tool/model activity; usage UNKNOWN, not measured zero",
+    "currentWorkloadBlocker": "Initial cargo/QEMU absence was recorded; children now active. Exact current command/blocker requested in child audit pages, pending",
+    "scope": "No proof of simultaneous CPU utilization or full-system correctness; no claim for other teams"
+  },
+  "rootUpdate": {
+    "source": "442edfac066b3a0321770fbd220f60770e9b51fd",
+    "nativeCliGate": "PASS per root; all four commands",
+    "matchedProofBeforeBytes": 489492,
+    "matchedProofAfterBytes": 504564,
+    "deltaAllMosaicBytes": 15072,
+    "traceRows": 512,
+    "retired": 258,
+    "requested": 8192,
+    "vkBytes": 155,
+    "vkContents": "changed",
+    "fullSystemEstablishedBits": 0
+  },
+  "childAuditPaths": [
+    "work/verify-growth/ladder-d-audit-1030.md",
+    "work/verify-growth/keccak-d-audit-1030.md",
+    "work/verify-growth/merkle-d-audit-1030.md"
+  ]
+}
