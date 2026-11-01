@@ -4,7 +4,7 @@
 
 **Confidence is high in this recommendation. Whether Magnetar will eventually meet its security and performance targets remains uncertain.** The compiled Rust programs have working examples and checks that reject changed proofs and statements. Required construction and security arguments remain unfinished. [Current assessment](docs/SOUNDNESS-CURRENT.md).
 
-The latest source repair checks the final proof value against data fixed earlier in the proof. Local tests pass; checks of the compiled commands and the exact increase in proof size remain pending. [Repair and limits](docs/noninteractive-security-d.md).
+The source repair checks the final proof value against data fixed earlier in the proof. Its local tests and compiled Rust development checks pass. The matched small proof is larger; complete security remains open. [Repair](docs/noninteractive-security-d.md), [native checks](artifacts/root-d/post-terminal/gates-receipt.json.md), [size cost](artifacts/root-d/terminal-bytes.json.md).
 
 A complete end-to-end 120-bit bound remains open. This means the team still needs to justify the intended mathematical limit on accepting an invalid proof across the complete system. The manifest records [0 established bits against a target of 120](magnetar.json.md). Zero reports missing assurance; it gives no measured attack strength. Calculations for separate checks leave the argument connecting them unfinished. [Security obligations](docs/noninteractive-security-c.md).
 
@@ -27,7 +27,7 @@ BinarySpartan and Virtual Spartan check execution arithmetic; BinaryTwist checks
 | Required construction or security obligation | Current position |
 |---|---|
 | Virtual Spartan | Virtual segments are still committed. The required construction must discharge their values through the arguments that produce them, without those commitments. |
-| PCS terminal binding | A new source repair authenticates the final value to data fixed before the final queries and checks its evaluation independently. Local controls pass; compiled-command gates, exact full-proof byte cost and full extraction remain to establish. [Repair account](docs/noninteractive-security-d.md). |
+| PCS terminal binding | A new source repair authenticates the final value to data fixed before the final queries and checks its evaluation independently. Local and compiled-command controls pass. A matched small proof records the byte increase; full extraction and composition remain open. [Repair account](docs/noninteractive-security-d.md). |
 | One total PCS evaluation argument | Production opens the witness, program table and initial memory separately. The isolated joint construction has development evidence; production integration and its theorem remain open. |
 | Active fields and reduction errors | The public I/O tape now uses full F256 points, weights, equality factors and encoding. Complete active-support, reduction-error and consumer composition accounting remains open, including BinaryShout's exact-one selection. |
 | Extraction and Fiat–Shamir | Conditional row recovery has supporting native tests. The actual folded PCS oracles, protocol prefixes, terminal consumers and hash interface still need a source-compatible knowledge argument. |
@@ -42,7 +42,9 @@ SHA-256 supplies transcript and Merkle hashing; the source introduces no trusted
 
 ## Evidence that can be reproduced
 
-The inherited native baseline passed the offline locked build, [14 selfchecks without skips, binding controls and 34 hash-output cases](artifacts/root-c/baseline/gates-receipt.json.md). These are development checks on their recorded source and binaries. A program-free working directory does not establish an OS access-denial jail. Current-release gates must be rerun after integration. [Scope](docs/SOUNDNESS-CURRENT.md).
+The repaired source passed [all four native development gates: offline locked build, selfcheck, current binding and hash-output references](artifacts/root-d/post-terminal/gates-receipt.json.md). The receipt binds the source, binaries and Rust toolchain to an AMD EPYC-Genoa host with an [8-CPU quota and 16 GiB memory limit](artifacts/root-d/post-terminal/gates-receipt.json.md). The [earlier baseline](artifacts/root-c/baseline/gates-receipt.json.md) retains its own source attribution. A program-free working directory does not establish an OS access-denial jail. Current-release gates must be rerun after integration. [Scope](docs/SOUNDNESS-CURRENT.md).
+
+The terminal repair increased a matched control proof from [489,492 to 504,564 bytes, adding 15,072 bytes entirely in Mosaic](artifacts/root-d/terminal-bytes.json.md). Both requests use the same program, input and public instance, with [512 rows, 258 retired instructions and an 8,192-instruction request](artifacts/root-d/terminal-bytes.json.md). The key remains [155 bytes, with changed contents](artifacts/root-d/terminal-bytes.json.md). This is a small-case correctness cost, with no paper-scale speed or size claim.
 
 The integrated tape-field repair changed the matched small proof from [473,348 to 473,364 bytes, with the same 155-byte key](artifacts/root-b/tape-byte-ledger.json.md). The control has [256 rows and 178 retired instructions at an 8,192-instruction request](artifacts/root-b/tape-byte-ledger.json.md). This establishes a small-case byte cost; paper-scale size and full security remain open. Fresh existing-ELF checks on four seeds found [5,135 retired instructions for Keccak and 32,651–32,653 for SHA-256 Merkle-path](work/verify-growth-d.md); both strict requests reject. Their outputs match at a larger diagnostic budget. These counts show the present gap; they establish no impossibility result. The retained outside failure remains the acceptance evidence.
 
