@@ -56,6 +56,11 @@ def main():
                       "evaluation_arguments_total"):
             row[field] = anatomy[field]
         result["bytes"][name] = row
+    target_bytes = 599 * 1024
+    result["byte_target"] = {"target_KiB": 599, "bytes_per_KiB": 1024,
+                             "target_bytes": target_bytes,
+                             "inherited_e20_excess_bytes": result["bytes"]["e20"]["total_bytes"] - target_bytes,
+                             "basis": "User's approximately 599 KiB commission target; diagnostic arithmetic only"}
     before = result["bytes"]["before-binding"]
     after = result["bytes"]["current-binding"]
     delta = after["total_bytes"] - before["total_bytes"]

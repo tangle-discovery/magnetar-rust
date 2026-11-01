@@ -262,6 +262,13 @@
       "evaluation_arguments_total": 3
     }
   },
+  "byte_target": {
+    "target_KiB": 599,
+    "bytes_per_KiB": 1024,
+    "target_bytes": 613376,
+    "inherited_e20_excess_bytes": 291956,
+    "basis": "User's approximately 599 KiB commission target; diagnostic arithmetic only"
+  },
   "matched_repair": {
     "delta": 2784,
     "section_delta": {

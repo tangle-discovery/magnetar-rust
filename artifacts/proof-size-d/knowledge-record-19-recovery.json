@@ -1,0 +1,28 @@
+{
+  "kind": "knowledge-record-19-recovery",
+  "observedUTC": "2026-11-01T12:27:21.260760+00:00",
+  "receipt": "knowledge_record#19",
+  "ok": true,
+  "written": [
+    "pages/magnetar-rust-sandbox/artifacts/proof-size-d/explicit-successor-recovery.json.md",
+    "pages/magnetar-rust-sandbox/artifacts/proof-size-d/rc4-and-knowledge-continuation.json.md",
+    "pages/magnetar-rust-sandbox/work/proof-size-d-consolidated-checkpoint.md",
+    "pages/magnetar-rust-sandbox/work/proof-size-d-runtime-audit-20261101T1030Z.md"
+  ],
+  "timing": {
+    "lockWaitMs": 843199,
+    "lockHoldMs": 11656
+  },
+  "elapsedMs": 808995,
+  "supersededBySourceCheck": "d4cfec60907103de582ef208efde248d32a5f2db",
+  "mainRead": "knowledge_read#20 pending; do not duplicate",
+  "nativeWorkRefs": {
+    "bytes": "e8b4820062b516cd87166fa06975698f5a96038d",
+    "ledger": "c8a92e3c6f4cfb9c94dcd7c1e0de8d17f7760cb3",
+    "shout": "9b39dde4a48a1f19905ac35ddd5383436a62a167"
+  },
+  "status": "partial; descendants live; root alone monitors",
+  "establishedBits": 0,
+  "targetBits": 120,
+  "dispute": "c309bb08b9af remains open"
+}
