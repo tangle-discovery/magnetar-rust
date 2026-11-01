@@ -36,18 +36,21 @@ target/release/magnetar-verify --vk VK --cycles N --proof PROOF --public PUBLIC
 
 The receipt expands every placeholder to an absolute path and records the environment. The verifier's working directory contains statement/proof files; no OS read-denial jail was measured. [Route A source binding](routea-j.md) preserves the tensor-basis attribution: the rc4 terminal function is byte-identical, but surviving historical rung artifacts postdate rc4 and exact historical binary/host binding is unknown. Historical rc2 growth [11.51×](routea-j.md) remains above the fixed 8× bar on its different source.
 
-Requested N is an exact retirement ceiling, not a padding request. A halted execution may retire fewer instructions; the prover must reject one requiring more than N. Virtual expansion and padded geometry are separate quantities. The committed budget receipts did not record unpadded virtual counts; the active boundary followup measures them explicitly.
+Requested N is an exact retirement ceiling, not a padding request. A halted execution may retire fewer instructions; the prover must reject one requiring more than N. Virtual expansion and padded geometry are separate quantities. The original tiny/loop receipts omit unpadded virtual counts. The completed shift fixture records them explicitly; its successful virtual count includes the first halted row.
 
-| Strict-budget case | Exact N | Retirement needed | Padded rows | Prove / same-N verify | Changed verifier N |
-|---|---:|---:|---:|---|---|
-| Tiny guest over budget | [1](budget-review-j.md) | [3](budget-review-j.md) | No proof | Reject / unavailable | Unavailable |
-| Tiny guest exact bound | [3](budget-review-j.md) | [3](budget-review-j.md) | [8](budget-review-j.md) | Accept / accept | [2, 4, 12 reject](budget-review-j.md) |
-| Tiny guest below ceiling | [12](budget-review-j.md) | [3](budget-review-j.md) | [8](budget-review-j.md) | Accept / accept | [11, 13 reject](budget-review-j.md) |
-| Loop over budget | [2048](budget-review-j.md) | [2049](budget-review-j.md) | No proof | Reject / unavailable | Unavailable |
-| Loop exact bound | [2049](budget-review-j.md) | [2049](budget-review-j.md) | [4096](budget-review-j.md) | Accept / accept | [2048, 2050 reject](budget-review-j.md) |
-| Tiny guest, larger ceiling | [2049](budget-review-j.md) | [3](budget-review-j.md) | [8](budget-review-j.md) | Accept / accept | [2048, 2050 reject](budget-review-j.md) |
+| Strict-budget case | Exact N | Observed retired | Virtual rows before padding | Padded rows | Prove / same-N verify | Changed verifier N |
+|---|---:|---:|---:|---:|---|---|
+| Tiny guest needs three instructions | [1](budget-review-j.md) | Not recorded | Not recorded | No proof | Reject / unavailable | Unavailable |
+| Tiny guest exact bound | [3](budget-review-j.md) | [3](budget-review-j.md) | Not recorded | [8](budget-review-j.md) | Accept / accept | [2, 4, 12 reject](budget-review-j.md) |
+| Tiny guest below ceiling | [12](budget-review-j.md) | [3](budget-review-j.md) | Not recorded | [8](budget-review-j.md) | Accept / accept | [11, 13 reject](budget-review-j.md) |
+| Loop needs [2049 instructions](budget-review-j.md) | [2048](budget-review-j.md) | Not recorded | Not recorded | No proof | Reject / unavailable | Unavailable |
+| Loop exact bound | [2049](budget-review-j.md) | [2049](budget-review-j.md) | Not recorded | [4096](budget-review-j.md) | Accept / accept | [2048, 2050 reject](budget-review-j.md) |
+| Tiny guest, larger ceiling | [2049](budget-review-j.md) | [3](budget-review-j.md) | Not recorded | [8](budget-review-j.md) | Accept / accept | [2048, 2050 reject](budget-review-j.md) |
+| Register-shift guest over budget | [8](budget-j-expansion.md) | [8, unhalted](budget-j-expansion.md) | [14](budget-j-expansion.md) | No proof | Reject / unavailable | Unavailable |
+| Register-shift guest exact bound | [9](budget-j-expansion.md) | [9](budget-j-expansion.md) | [16](budget-j-expansion.md) | [16](budget-j-expansion.md) | Accept / accept | [8, 10 reject](budget-j-expansion.md) |
+| Register-shift guest below ceiling | [10](budget-j-expansion.md) | [9](budget-j-expansion.md) | [16](budget-j-expansion.md) | [16](budget-j-expansion.md) | Accept / accept | [8, 9 reject](budget-j-expansion.md) |
 
-Changing both the serialized request [12→13 and the verifier flag to 13](budget-j.md) rejects with `RoundSumMismatch`, demonstrating transcript binding beyond an integer comparison. [Budget repair](budget-j.md), [independent receipt review](budget-review-j.md). The lead recomputed [21 assertions and matched 12 source file digests](budget-review-j.md). Root integrated the series through `bfe2588`, independently ran its native budget table and controls, and measured the added budget frame at eight bytes. Isolated `c3.rs` commits: `236f811`, `9d04c29`.
+Changing both the serialized request [12→13 and the verifier flag to 13](budget-j.md) rejects with `RoundSumMismatch`, demonstrating transcript binding beyond an integer comparison. [Budget repair](budget-j.md), [independent receipt review](budget-review-j.md). The lead recomputed [21 assertions and matched 12 source file digests](budget-review-j.md). The lead independently replayed the shift fixture's [twelve native commands](../../artifacts/verify-growth/lead-j/expansion-review.json.md): the successful execution has [15 active rows plus one halted row](budget-j-expansion.md); the overrun already produced output but still rejects. Its [N=9 and N=10 proofs have distinct digests](../../artifacts/verify-growth/lead-j/expansion-review.json.md) and reject each other's requested N. [Independent expanded-instruction review](budget-expansion-review-j.md). Worker extension commits `d2de1d8` and `b05f89b`, lead replay `fd6c07d`, add no native protocol mutation. Root integrated the series through `bfe2588`, independently ran its native budget table and controls, and measured the added budget frame at eight bytes. Isolated `c3.rs` commits: `236f811`, `9d04c29`.
 
 | Required check on repaired source | Executed result |
 |---|---|
@@ -62,13 +65,13 @@ The completed [transcript/ISA audit](transcript-isa-j.md) reports [six independe
 
 | Active Runtime role | Actual worker | Sandbox |
 |---|---|---|
-| Budget and virtual-row boundaries | `s2:s1` | `sandbox-dcb3168e5087` |
+| Budget public-interface completeness | `s2:s5` | `sandbox-b1ce8333a218` |
 | Repaired matched pair and tensor audit | `s2:s3` | `sandbox-969005afa8b0` |
-| Faithful Keccak/Merkle cost repair | `s2:s4` | Awaiting worker registration |
+| Faithful Keccak/Merkle cost repair | `s2:s4` | `sandbox-20503f9e212d` |
 
-All actor IDs have prefix `magnetar-rust-sandbox-20261031j:`. The two followups were admitted sequentially, with three concurrent live workers confirmed in [journal row 34](../../artifacts/verify-growth/lead-j/followup-registration.json.md). Both use the mounted Codex/OpenAI/gpt-6.1-sol/xhigh/subscription profile, all inputs and canonical skills at every depth. [Followup registration](../../artifacts/verify-growth/lead-j/followup-registration.json.md). Original workers `s2:s0`/`sandbox-134ceb73ebda` and `s2:s2`/`sandbox-08ba641fa154` settled; their complete outputs were read before followups. All original children recorded state [within 15 minutes](../../artifacts/verify-growth/lead-j/registration.json.md). Root alone monitors the fleet and owns canonical shared source pages.
+All actor IDs have prefix `magnetar-rust-sandbox-20261031j:`. Followups were admitted with serialized spawn calls. After the original budget worker settled, three concurrent live workers were restored by [spawn receipt 15](../../artifacts/verify-growth/lead-j/followup-registration.json.md). All use the mounted Codex/OpenAI/gpt-6.1-sol/xhigh/subscription profile, all inputs and canonical skills at every depth. [Followup registration](../../artifacts/verify-growth/lead-j/followup-registration.json.md). All original workers settled, including `s2:s1`/`sandbox-dcb3168e5087`; each complete output was read before its followup. The budget worker confirmed all its report/code/artifact pages written. The [guest construction](guest-fit-j.md) and [interface audit](budget-interfaces-j.md) recorded early state in their actual boxes. All original children recorded state [within 15 minutes](../../artifacts/verify-growth/lead-j/registration.json.md). Root alone monitors the fleet and owns canonical shared source pages.
 
-Lead evidence commits were rebased onto `464ca04`; `82cdbf6`, `6c7bf06`, `fbd4764`, `0027482`, `1b6aa66`, `ae71e73` preserve arithmetic calibration, baseline checks, budget review and repaired diagnostics. Tool failures and unknown process exit are retained rather than converted to passes. Knowledge locks previously timed out; the [original 184-file packet](routea-j.md) is pushed, with page delivery still unconfirmed. Packet SHA-256: `4d30f4be9cc0a81e2b49f462db84b1189bcbd21dbaff118e6ca2101e749f4514`.
+Lead evidence commits were rebased onto `464ca04`; `82cdbf6`, `6c7bf06`, `fbd4764`, `0027482`, `1b6aa66`, `ae71e73`, `fa11285`, `fd6c07d` preserve arithmetic calibration, baseline checks, budget review and repaired diagnostics. Tool failures and unknown process exit are retained rather than converted to passes. Knowledge locks previously timed out; the [original 184-file packet](routea-j.md) is pushed, with page delivery still unconfirmed. Packet SHA-256: `4d30f4be9cc0a81e2b49f462db84b1189bcbd21dbaff118e6ca2101e749f4514`.
 
 Field/regime, virtual-discharge, exact-one and noninteractive theorem premises remain gated by root's ledger. No full 120-bit security, operator acceptance or cold-reader pass is claimed.
 

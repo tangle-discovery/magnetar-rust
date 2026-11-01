@@ -1,9 +1,40 @@
 {
   "kind": "process",
-  "checked_utc": "2026-10-31T23:55:00Z",
+  "checked_utc": "2026-11-01T00:04:00.627Z",
   "run": "magnetar-rust-sandbox-20261031j",
   "lead_sandbox": "sandbox-affb2d3602b8",
-  "profile": {
+  "native_main": "464ca04",
+  "active_workers": [
+    {
+      "id": "magnetar-rust-sandbox-20261031j:s2:s3",
+      "sandbox": "sandbox-969005afa8b0",
+      "role": "repaired-source matched proof pair and tensor audit",
+      "key": "magnetar-j-verify-growth-repaired-independent-recheck-464ca04",
+      "profile_digest": "sha256:78b7207eb4bf8b6ec2d1ebe4c7bb206c421cdc0ff31a0afa14b1ee62bed96989",
+      "task_digest": "sha256:6eef295b51265a0ba6586364cf7fa934fb8bebe16d869a40e66163462c8b0286",
+      "receipt": "spawn_worker#9"
+    },
+    {
+      "id": "magnetar-rust-sandbox-20261031j:s2:s4",
+      "sandbox": "sandbox-20503f9e212d",
+      "role": "faithful guest4096 fit continuation",
+      "key": "magnetar-j-verify-growth-guest-fit-keccak-merkle-464ca04",
+      "profile_digest": "sha256:db405048d3ed1c1172a37fae6e771997e86fa307b7806494c6bb41789b71e6d8",
+      "task_digest": "sha256:4861ea287fbb53f29ebc374c73826f6c0340c638b8bd2527ce677c85d4b91f72",
+      "receipt": "spawn_worker#10"
+    },
+    {
+      "id": "magnetar-rust-sandbox-20261031j:s2:s5",
+      "sandbox": "sandbox-b1ce8333a218",
+      "role": "public API/CLI exact cycle budget completeness",
+      "key": "magnetar-j-verify-growth-budget-interface-completeness-main",
+      "profile_digest": "sha256:1489cf13d4a5e1533951f8c61048c4e5e01528013741b94164ebb6050b857ec5",
+      "task_digest": "sha256:f1d6a19b9c1b65df89674106ddda7a9be617462240b6838d775b70b276a3508a",
+      "receipt": "spawn_worker#15"
+    }
+  ],
+  "method": "Sequential admissions9,10,15; s1settled and full output read before15. Three concurrent admitted workers perreceipt15. All boxes confirmed from worker-authored early state pages. Root alone monitors fleet.",
+  "profile_template": {
     "name": "example-codex-worker",
     "description": "an example child profile",
     "harness": "codex",
@@ -256,32 +287,17 @@
       }
     ]
   },
-  "native_main": "464ca04",
-  "active_workers": [
-    {
-      "id": "magnetar-rust-sandbox-20261031j:s2:s1",
-      "sandbox": "sandbox-dcb3168e5087",
-      "role": "strict budget multi-virtual-row boundary followup",
-      "original": true
-    },
-    {
-      "id": "magnetar-rust-sandbox-20261031j:s2:s3",
-      "sandbox": "sandbox-969005afa8b0",
-      "role": "repaired-source matched proof pair and tensor audit",
-      "key": "magnetar-j-verify-growth-repaired-independent-recheck-464ca04",
-      "profile_digest": "sha256:78b7207eb4bf8b6ec2d1ebe4c7bb206c421cdc0ff31a0afa14b1ee62bed96989",
-      "task_digest": "sha256:6eef295b51265a0ba6586364cf7fa934fb8bebe16d869a40e66163462c8b0286",
-      "receipt": "spawn_worker#9"
-    },
-    {
-      "id": "magnetar-rust-sandbox-20261031j:s2:s4",
-      "sandbox": "UNKNOWN pending worker registration",
-      "role": "faithful guest4096 fit continuation",
-      "key": "magnetar-j-verify-growth-guest-fit-keccak-merkle-464ca04",
-      "profile_digest": "sha256:db405048d3ed1c1172a37fae6e771997e86fa307b7806494c6bb41789b71e6d8",
-      "task_digest": "sha256:4861ea287fbb53f29ebc374c73826f6c0340c638b8bd2527ce677c85d4b91f72",
-      "receipt": "spawn_worker#10"
-    }
-  ],
-  "method": "Sequential spawn9 admitted before spawn10 call; three concurrent live workers per journalrow34; root alone monitors fleet. Settled originals0and2 fully read before followups."
+  "profile_template_note": "Unmodified mounted base capabilities/resources; authored child profiles change only name,description,prompt.instructions. Exact authored digests per worker come from Runtime admissions; the template name/prompt are not those authored child bytes.",
+  "original_budget_settlement": {
+    "worker": "magnetar-rust-sandbox-20261031j:s2:s1",
+    "sandbox": "sandbox-dcb3168e5087",
+    "outRef": "sha256:7777c51f95f393210d5cf03f2129646fb00271a51db10a0098ddd2e8a75bbb58",
+    "status": "done",
+    "output_read": true,
+    "extension_commits": [
+      "d2de1d82a24aa7096f7123773e235f242e7cf9e4",
+      "b05f89bf85d707c7c586578e290f05b88f409b3e"
+    ],
+    "all_pages_written_reported": 142
+  }
 }
