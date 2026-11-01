@@ -106,3 +106,11 @@ Read the new root source account [noninteractive-security-d.md](../../docs/nonin
 Rewrote recurring obstacles for the next release: key now identifies the program; proof-check connections and mathematical error limits replace vague owner-output phrases; Root becomes lead engineer. The required literal120-bit sentence and its assurance explanation remain. Fresh first-screen prompt: coldread-terminal-prompt.txt; prose-terminal.json measures the updated page.
 
 Fresh independent memo author s1:s14 receives only the current team source page ids, not the authored handoff or old memo. Its new memo belongs at review/communicator-d/expert-memo-terminal.md and needs a new three-reader reference. New first-screen reader1 is s1:s15. At most two transient workers are active. Current terminal-release counts and pass remain PENDING; old7/6/7 does not certify the changed first screen.
+
+## Terminal opening: first reply retained
+
+Terminal reader1 s1:s15, Sandbox47ca500cc16f, correctly states all three answers and reports4 quoted obstacles: final-value check,120-bit bound, mathematical error limits and how separate proof checks fit together. Raw reply and canonical score are reader-terminal-1.txt and score-terminal-1.json; all3 numbered answers parse. Actual listed count is4 too. This improves the wording relative to prior7/6/7; the new reference and remaining readers are still required.
+
+The next reader admission is pending receipt spawn_worker#4; do not retry it. Authored terminal-reader-2-args.json and returned pending envelope terminal-reader-2-spawn.json are durable. Reading the new independent memo is pending knowledge_read#5; do not repeat that read until its result arrives. Expert author s1:s14 remains owned and has not been replaced. The previous Knowledge publication knowledge_record#3 succeeded and wrote all announced pages. A transient unavailable read_journal function at turn start resolved after refreshing tool discovery; no mutation had run during that failed call.
+
+No pass line is claimed for the current terminal opening. Current reader counts4/PENDING/PENDING; new expert-reference counts PENDING/PENDING/PENDING. Root's gate and size updates remain independently source-bound obligations.
