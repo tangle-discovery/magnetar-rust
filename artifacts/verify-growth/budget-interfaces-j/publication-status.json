@@ -1,9 +1,26 @@
 {
-  "as_of_utc": "2026-11-01T00:20:35.724877+00:00",
-  "bounded_audit": "complete; 74 executed cases, 27 native commands; certificate passes and 4 degraded receipts reject",
-  "code_and_evidence_commit": "176ef990190fb4acb6aa156391a23d699515ad6f",
-  "initial_partial_page": "published; digest sha256:026f79db9547a05455690958bf8adf702b3af5ae75283ce9eae1e0b3ae12283f",
-  "complete_publication": "one 87-page proposal; original tool timed out after 300 seconds without definitive receipt",
-  "recovery": "single report_blocked recovery in flight; no manual resubmission",
-  "completion_boundary": "Knowledge publication confirmation remains pending; no full scientific acceptance claimed"
+  "as_of_utc": "2026-11-01T00:27:17.171496+00:00",
+  "audit": "complete; 74 cases and all requested native gates pass; no production changes",
+  "root_base": "3beff8ef0b8d29ba2d2b2c958db50aa2d28d4312",
+  "harness_commit": "9a9d3e3ce73e73e9dcdfeff98ae7d3d5c93b6fcc",
+  "evidence_commit": "176ef990190fb4acb6aa156391a23d699515ad6f",
+  "publication_status": "pending asynchronous receipt",
+  "pending_receipt": "knowledge_record#2",
+  "pending_batch": 0,
+  "pending_paths": [
+    "pages/magnetar-rust-sandbox/artifacts/verify-growth/budget-interfaces-j/code/crates/mprove/src/c3.rs.md",
+    "pages/magnetar-rust-sandbox/artifacts/verify-growth/budget-interfaces-j/code/crates/mprove/src/audit.rs.md",
+    "pages/magnetar-rust-sandbox/artifacts/verify-growth/budget-interfaces-j/code/crates/mprove/src/budget.rs.md"
+  ],
+  "confirmed_batches": [],
+  "batch_count": 21,
+  "page_count": 87,
+  "next_batch_after_confirmation": 1,
+  "batch_files": "artifacts/verify-growth/budget-interfaces-j/publication/batches/{i}.txt",
+  "resume": "Wait for knowledge_record#2; do not reissue batch 0. On success, submit remaining batches serially and await running receipts. Publish main in batch20 only after artifact batches. Main expected digest sha256:026f79db9547a05455690958bf8adf702b3af5ae75283ce9eae1e0b3ae12283f. Then submit structured result.",
+  "failures": [
+    "Initial complete proposal timed out after300s without definitive publication status",
+    "One report_blocked recovery also timed out after300s"
+  ],
+  "provider_instruction": "knowledge_record is still running; nothing failed. Do not call it again: its result arrives with receipt knowledge_record#2 when you are next woken. Continue other work, or end your turn to wait."
 }
