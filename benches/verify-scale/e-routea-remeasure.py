@@ -82,13 +82,17 @@ def main():
                 if (rec["returncode"] == 0) != accept:
                     raise RuntimeError("program-free control failed: "+label)
                 controls[label] = rec
+            calibration = routea.execute([args.readbarrier, rung/"vk.bin"] + vf, rung/"barrier-calibration", cwd=rung, env=env)
+            if calibration["returncode"] != 125 or "guest readable inside barrier" not in (rung/"barrier-calibration.stderr").read_text():
+                raise RuntimeError("read barrier failed its deliberately readable-path control")
+            result["readbarrier_calibration"] = calibration
             restricted("honest", vf, accept=True)
             data = bytearray((rung/"proof.bin").read_bytes())
             magic = data.index(b"A1R25601")
             blocks = int.from_bytes(data[magic+12:magic+16], "little")
             positions = sorted(set([0, len(data)//2, len(data)-1,
                 magic+32, magic+64, magic+48+32*blocks+16,
-                magic+48+32*blocks+160*row["proof_log_t"]+16]))
+                *[magic+48+32*blocks+160*row["proof_log_t"]+16+32*i for i in range(4)]]))
             for pos in positions:
                 bad = data.copy(); bad[pos] ^= 1
                 (rung/"barrier-bad-proof.bin").write_bytes(bad)
