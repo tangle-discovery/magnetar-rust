@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/before/vk.bin",
+    "--cycles",
+    "32768",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/before/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-fused/before/changed-public.json"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 16.49 ms REJECT\nmagnetar-verify: REJECT \u2014 vs verify: RoundSumMismatch\n",
+  "wall_s": 0.021580984997854102,
+  "user_s": 0.009119,
+  "system_s": 0.012157999999999999,
+  "peak_rss_kib": 22572
+}

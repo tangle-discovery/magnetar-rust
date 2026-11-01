@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-specialized/before/vk.bin",
+    "--cycles",
+    "32768",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-specialized/before/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/resume/proof-specialized/before/public.json"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 66.26 ms ACCEPT\n",
+  "wall_s": 0.07178431900319993,
+  "user_s": 0.049719,
+  "system_s": 0.022323,
+  "peak_rss_kib": 22412
+}

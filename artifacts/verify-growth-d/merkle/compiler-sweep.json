@@ -1,0 +1,78 @@
+[
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/rvrun",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/v6.elf",
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "--cycles",
+      "1048576"
+    ],
+    "exit": 0,
+    "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+    "stderr": "cycles: 19058\n",
+    "wall_s": 0.003642003001004923,
+    "user_s": 0.003253,
+    "system_s": 0.0,
+    "peak_rss_kib": 18304,
+    "name": "v6",
+    "elf_bytes": 42160,
+    "text_bytes": 33968
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/rvrun",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/v6-opt2.elf",
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "--cycles",
+      "1048576"
+    ],
+    "exit": 0,
+    "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+    "stderr": "cycles: 19058\n",
+    "wall_s": 0.00528131400278653,
+    "user_s": 0.0020269999999999997,
+    "system_s": 0.003041,
+    "peak_rss_kib": 18688,
+    "name": "v6-opt2",
+    "elf_bytes": 42160,
+    "text_bytes": 33968
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/rvrun",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/v6-opts.elf",
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "--cycles",
+      "1048576"
+    ],
+    "exit": 0,
+    "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+    "stderr": "cycles: 19422\n",
+    "wall_s": 0.00500458299939055,
+    "user_s": 0.0019199999999999998,
+    "system_s": 0.0028799999999999997,
+    "peak_rss_kib": 18688,
+    "name": "v6-opts",
+    "elf_bytes": 41412,
+    "text_bytes": 33220
+  },
+  {
+    "argv": [
+      "/home/agent/workspace/repo/target/release/rvrun",
+      "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/v6-optz.elf",
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "--cycles",
+      "1048576"
+    ],
+    "exit": 0,
+    "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+    "stderr": "cycles: 19493\n",
+    "wall_s": 0.004810931000974961,
+    "user_s": 0.002783,
+    "system_s": 0.0018549999999999999,
+    "peak_rss_kib": 18688,
+    "name": "v6-optz",
+    "elf_bytes": 41432,
+    "text_bytes": 33240
+  }
+]

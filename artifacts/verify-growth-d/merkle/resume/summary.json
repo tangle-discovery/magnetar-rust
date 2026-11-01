@@ -1,0 +1,46 @@
+{
+  "status": "partial diagnostic improvement; fixed strict4096 requirement still fails",
+  "source_base": "40cb0bb0da4fa2e9091805d8d4de34c1fb761c8e",
+  "best_elf_sha256": "03b922206ffeeb1deec0484aeb39bb336890370df1a7bdb95edd7632c0c2b2f2",
+  "best_retired_min": 18374,
+  "best_retired_max": 18376,
+  "strict4096fit": false,
+  "independent_output": "QEMU/Python/native/hashlib PASS eight seeds; Python/native/hashlib PASS 278 boundary seeds; reference-fips 34/34",
+  "feasibility": "UNKNOWN; no rigorous lower bound",
+  "hardware": "AMD EPYC-Genoa, 8 CPU quota,16GiB memory quota",
+  "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "requested_cycles": 32768,
+  "measurements": {
+    "before": {
+      "retired": 19042,
+      "micro_rows": 32768,
+      "active_micro_rows": 19050,
+      "halted_rows": 13718,
+      "halted_fraction": 0.41864013671875,
+      "a_rom": 13,
+      "proof_bytes": 1071520,
+      "vk_bytes": 155,
+      "prove_wall_s": 32.388837106998835,
+      "prove_cpu_s": 118.64942699999999,
+      "prove_peak_rss_kib": 1769284,
+      "verify_wall_s": 0.041552031001629075
+    },
+    "after": {
+      "retired": 18374,
+      "micro_rows": 32768,
+      "active_micro_rows": 18387,
+      "halted_rows": 14381,
+      "halted_fraction": 0.438873291015625,
+      "a_rom": 13,
+      "proof_bytes": 1071520,
+      "vk_bytes": 155,
+      "prove_wall_s": 31.96271816599983,
+      "prove_cpu_s": 115.77517999999999,
+      "prove_peak_rss_kib": 1768772,
+      "verify_wall_s": 0.06916003899823409
+    }
+  },
+  "native_gate": "honest accepts; changed proof/output/key/request reject; strict4096 prove rejects without writing proof",
+  "unavailable": "full reference-rv64i-root fails inherited Keccak fixture assertion; direct Merkle QEMU passes",
+  "next_route": "fuse pair and padding in register-scheduled core"
+}
