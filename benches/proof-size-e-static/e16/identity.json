@@ -1,7 +1,7 @@
 {
-  "source": "451575ad3391d859ae5e5a61e8c8db839ae57b73",
+  "source": "80b45407942462c71d7fd58a9686ed78e78468ee",
   "branch": "runs/magnetar-rust-sandbox-20261101e/sandbox-c27cda3caa96",
-  "crates_tree": "30a117989661f8dc3cea5c4f085f4be4f37ad8a0",
+  "crates_tree": "6dcf6b2215cc975fbce3ce87b095a8e812d305aa",
   "hostname": "e15e33a8a6cf",
   "uname": [
     "Linux",
@@ -26,10 +26,10 @@
     "benches/proof-size-e-static/e16/public.json": "ac846d6be1427dc696b6b0a293de997dcd6a990cccb812cd76aa5a042df1947b",
     "benches/proof-size-e-static/run.py": "b8445f0b9e7d1de8c86dce35c00e74341ca7d4947467fe0ad50a75200bf8a233",
     "benches/proof-size-e-static/check.py": "ec9439a0b02b0fe66d6f05776b6ae431da51be02f57c9f63ba196b08d69b21fc",
-    "target/release/magnetar-prove": "03fd6880e12fcbfa6f740ddacae4574fc9bf174c5c8c8da80ba7b482eb2a5d4a",
-    "target/release/magnetar-preprocess": "ccce7a07f0e14cd3d3d81ca07243c02509bb6e453b71ec2f49f885c43bd990b1",
-    "target/release/magnetar-verify": "8ae4c2eb6895476631cabbf7775533290a00cf20cbf1baa2f54c7ed98bf042f5",
-    "target/release/examples/canonical_merkle": "65c4501bcce1536b6648683776923d397725683bf9ba79fbda16420e2caeaa7e"
+    "target/release/magnetar-prove": "93755f5e044efacfab3bc6edae423f7f376c47366c9820e3477de795c266977f",
+    "target/release/magnetar-preprocess": "caa2c0efcbff91ab7477ae30fbe78edbd65e8ab5f788ce2e0d60e34c1f5850a2",
+    "target/release/magnetar-verify": "5b645c2d288e1ba4b6b104aa0322ad3609a45cbab2f30c28d84ffa51de9a975b",
+    "target/release/examples/canonical_merkle": "b7ed0d4a45ef46a344de6cbd082af317ff7174fa3fb4cfb8947abff239030dc0"
   },
   "assumptions": {
     "queries": 149,
