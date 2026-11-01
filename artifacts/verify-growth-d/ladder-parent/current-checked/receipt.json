@@ -1,0 +1,227 @@
+{
+  "child_commit": "5eaa270a1b21779fa5e9ccd3f946dc11c8a2c6cb",
+  "protocol_source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+  "seed_hex": "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+  "runner_sha256": "ea6ad5c828ff73ba4ad319ec6e00aa06da7a1fb199bdce5a48dacba15c4e44cb",
+  "scope": "Parent finite native count/integer-output and committed byte checks, no new proof verification, independent ISA, timing, hardware comparison or security claim.",
+  "rows": [
+    {
+      "k": 12,
+      "iterations": 813,
+      "trace": {
+        "requested_cycles": 4096,
+        "T": 4096,
+        "retired": 4091,
+        "active_micro_rows": 4091,
+        "halted_rows": 5,
+        "occupancy": 0.998779296875,
+        "a_rom": 6,
+        "output": "73b6bcb27291f042"
+      },
+      "elf_sha256": "b9f92916b8551b3de8c3b20d29c6afac547be7db72f426ced713cbfb4a924971",
+      "calls": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder-parent/current-checked/e12.elf",
+            "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+            "--cycles",
+            "4096"
+          ],
+          "exit": 0,
+          "stdout": "73b6bcb27291f042\n",
+          "stderr": "cycles: 4091\n"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder-parent/current-checked/e12.elf",
+            "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+            "--cycles",
+            "2048"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 2048 instructions\n"
+        }
+      ],
+      "proof_bytes": 667636,
+      "proof_sha256": "5414a42634355a324e26f998cdaf4225c8e4655713effc6c4db45ed18ea9d720",
+      "vk_bytes": 155
+    },
+    {
+      "k": 14,
+      "iterations": 3271,
+      "trace": {
+        "requested_cycles": 16384,
+        "T": 16384,
+        "retired": 16382,
+        "active_micro_rows": 16382,
+        "halted_rows": 2,
+        "occupancy": 0.9998779296875,
+        "a_rom": 6,
+        "output": "d35c7559245398e6"
+      },
+      "elf_sha256": "bf41134406f625fee4e6e4d485803b70203193776522274ff9b9f509564b1656",
+      "calls": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder-parent/current-checked/e14.elf",
+            "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+            "--cycles",
+            "16384"
+          ],
+          "exit": 0,
+          "stdout": "d35c7559245398e6\n",
+          "stderr": "cycles: 16382\n"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder-parent/current-checked/e14.elf",
+            "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+            "--cycles",
+            "8192"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 8192 instructions\n"
+        }
+      ],
+      "proof_bytes": 739284,
+      "proof_sha256": "c48cb0d16b4959fdaaa594eb04fed91dca792b77dc616cf4fbacbd7ffe286db7",
+      "vk_bytes": 155
+    },
+    {
+      "k": 16,
+      "iterations": 13101,
+      "trace": {
+        "requested_cycles": 65536,
+        "T": 65536,
+        "retired": 65532,
+        "active_micro_rows": 65532,
+        "halted_rows": 4,
+        "occupancy": 0.99993896484375,
+        "a_rom": 6,
+        "output": "73168cae5694daf1"
+      },
+      "elf_sha256": "349ce1214d6739d1ff7339721396ca501483c2e7f76016efde3abbb6e210093d",
+      "calls": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder-parent/current-checked/e16.elf",
+            "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+            "--cycles",
+            "65536"
+          ],
+          "exit": 0,
+          "stdout": "73168cae5694daf1\n",
+          "stderr": "cycles: 65532\n"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder-parent/current-checked/e16.elf",
+            "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 32768 instructions\n"
+        }
+      ],
+      "proof_bytes": 879988,
+      "proof_sha256": "3f11154ce06a12fcfba8fe5ae7a1b7c70d1d259bee7fd2d63aa841399a9d38ea",
+      "vk_bytes": 155
+    },
+    {
+      "k": 18,
+      "iterations": 52423,
+      "trace": {
+        "requested_cycles": 262144,
+        "T": 262144,
+        "retired": 262142,
+        "active_micro_rows": 262142,
+        "halted_rows": 2,
+        "occupancy": 0.9999923706054688,
+        "a_rom": 6,
+        "output": "d3dcc7951f4a9a36"
+      },
+      "elf_sha256": "69a76750adda187ea6b3a76423102d46b1d8b014cc550cf95ad3661f6517eabb",
+      "calls": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder-parent/current-checked/e18.elf",
+            "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+            "--cycles",
+            "262144"
+          ],
+          "exit": 0,
+          "stdout": "d3dcc7951f4a9a36\n",
+          "stderr": "cycles: 262142\n"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder-parent/current-checked/e18.elf",
+            "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+            "--cycles",
+            "131072"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 131072 instructions\n"
+        }
+      ],
+      "proof_bytes": 1124372,
+      "proof_sha256": "74c213f6457b42da4a91b90c1f4985cec2a118eea659cc1508dcfc970a2e9642",
+      "vk_bytes": 155
+    },
+    {
+      "k": 20,
+      "iterations": 209709,
+      "trace": {
+        "requested_cycles": 1048576,
+        "T": 1048576,
+        "retired": 1048572,
+        "active_micro_rows": 1048572,
+        "halted_rows": 4,
+        "occupancy": 0.9999961853027344,
+        "a_rom": 6,
+        "output": "7316824b2a5a3330"
+      },
+      "elf_sha256": "18f9243ff1e35dc53c39b0c0ae0956b7757ed8bb434a464abd81e5fa8799f6cc",
+      "calls": [
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder-parent/current-checked/e20.elf",
+            "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+            "--cycles",
+            "1048576"
+          ],
+          "exit": 0,
+          "stdout": "7316824b2a5a3330\n",
+          "stderr": "cycles: 1048572\n"
+        },
+        {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/ladder-parent/current-checked/e20.elf",
+            "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+            "--cycles",
+            "524288"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "rvrun: guest did not halt within 524288 instructions\n"
+        }
+      ],
+      "proof_receipts": "UNKNOWN in this pinned partial; e20 authorized separately by root"
+    }
+  ]
+}

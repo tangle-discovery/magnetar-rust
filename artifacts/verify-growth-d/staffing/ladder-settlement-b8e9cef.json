@@ -1,0 +1,255 @@
+{
+  "id": "magnetar-rust-sandbox-20261101d:s3:s3",
+  "status": "done",
+  "assignmentId": "ordinal:0",
+  "identity": {
+    "profileDigest": "sha256:addeea6f68c5e8e4f21fc0cdc66ba44d9e812fbc0f330f3d33eb21cd35b37bd5",
+    "taskDigest": "sha256:e6f9e4af2201cb230c7e8dddc91446d196c7618f7374b556183740156ca52e29"
+  },
+  "materialization": {
+    "status": "known",
+    "authoredProfileDigest": "sha256:addeea6f68c5e8e4f21fc0cdc66ba44d9e812fbc0f330f3d33eb21cd35b37bd5",
+    "effectiveProfileDigest": "sha256:ea4998f7fe086c786af6b90b5a0cc69a6213b2025f6671b3b496797c0c295cda",
+    "materializationPlanDigest": "sha256:f29b19343d4b911c27f9819c6abc5766ce5a7a6ab8217c45ac88adb9f5684b7a",
+    "platformAttachmentsDigest": "sha256:bc87748acf3d32b26a4734f48b0fcea029c403a81125787fa5081f62b38739f4",
+    "runtime": "tangle-sandbox",
+    "backend": "tangle-sandbox",
+    "model": {
+      "status": "known",
+      "id": "gpt-6.1-sol"
+    },
+    "execution": {
+      "kind": "environment",
+      "id": "sandbox-ba34b4fbd79c"
+    },
+    "materializer": "environment-provider-create"
+  },
+  "executionBindings": [
+    {
+      "status": "known",
+      "attemptId": "magnetar-rust-sandbox-20261101d:s3:s3:attempt:9dbc463b-dc5c-4267-8b96-78c72d545790",
+      "materializationReceiptDigest": "sha256:727ea2cd5e46d2fe813a38cadb0e5ca2daa774b3f3cc1ececc8c13a2d8f5a086",
+      "bindingDigest": "sha256:35002c76680c89bfdcc59d90a293832729682bc86c23131c6897fde520da835b",
+      "descriptor": {
+        "kind": "agent-environment",
+        "transport": "provider",
+        "backend": "tangle-sandbox",
+        "coordination": true
+      }
+    }
+  ],
+  "spent": {
+    "iterations": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "ms": 0
+  },
+  "settledAt": 1793533391658,
+  "outRef": "sha256:e4614c15ffc64c432b6ee72104c65ca2899aeeff3178c7223e6f99f12de3e924",
+  "trace": {
+    "status": "unavailable",
+    "reason": "trace-source-unavailable"
+  },
+  "events": {
+    "status": "unavailable",
+    "reason": "not-captured"
+  },
+  "output": {
+    "status": "PARTIAL_CHECKED_CHECKIN_CONTINUE",
+    "literal": "Current-source true-trace verifier growth: UNKNOWN until both honest and rejection receipts complete.",
+    "page": "pages/magnetar-rust-sandbox/work/verify-growth/ladder-d.md",
+    "checkin_page": "pages/magnetar-rust-sandbox/work/verify-growth/ladder-d-checkin-b8e9cef-30min.md",
+    "evidence_prefix": "pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/",
+    "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-ba34b4fbd79c",
+    "commit": "5eaa270a1b21779fa5e9ccd3f946dc11c8a2c6cb",
+    "protocol_source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+    "crates_tree": "4d9305f3add6a6067c7bc882bf409329feeb8e73",
+    "own_identity": {
+      "runtime_actor": "magnetar-rust-sandbox-20261101d:s3:s3",
+      "sandbox_branch_suffix": "sandbox-ba34b4fbd79c",
+      "hostname": "6997659215a4",
+      "native_provider_session": "01a196c3-7d7f-7573-83ff-508460f59712",
+      "full_effective_materialization": "UNKNOWN",
+      "quota": "cpu.max800000/100000;memory.max17179869184;affinity0-15"
+    },
+    "checked": "release offline locked PASS; selfcheck14PASS/0FAIL/0SKIP; current-binding explicit help/out/seed PASS; FIPS34PASS; QEMU rv64i output matches all5 ELFs; receipt ruler good1/degraded10reject PASS; binary restore46files PASS",
+    "rows": [
+      {
+        "k": 12,
+        "requested": 4096,
+        "T": 4096,
+        "retired": 4091,
+        "halted_rows": 5,
+        "proof_bytes": 667636,
+        "vk_bytes": 155,
+        "verify_wall_ms": 44.073083,
+        "cpu_ms": 39.891,
+        "rss_kib": 15204,
+        "honest": "PASS",
+        "rejection": "PASS"
+      },
+      {
+        "k": 14,
+        "requested": 16384,
+        "T": 16384,
+        "retired": 16382,
+        "halted_rows": 2,
+        "proof_bytes": 739284,
+        "vk_bytes": 155,
+        "verify_wall_ms": 38.799943,
+        "cpu_ms": 38.509,
+        "rss_kib": 15452,
+        "honest": "PASS",
+        "rejection": "PASS"
+      },
+      {
+        "k": 16,
+        "requested": 65536,
+        "T": 65536,
+        "retired": 65532,
+        "halted_rows": 4,
+        "proof_bytes": 879988,
+        "vk_bytes": 155,
+        "verify_wall_ms": 39.184633,
+        "cpu_ms": 38.94,
+        "rss_kib": 15848,
+        "honest": "PASS",
+        "rejection": "PASS"
+      },
+      {
+        "k": 18,
+        "requested": 262144,
+        "T": 262144,
+        "retired": 262142,
+        "halted_rows": 2,
+        "proof_bytes": 1124372,
+        "vk_bytes": 155,
+        "verify_wall_ms": 42.050823,
+        "cpu_ms": 41.269,
+        "rss_kib": 16908,
+        "honest": "PASS",
+        "rejection": "PASS"
+      },
+      {
+        "k": 20,
+        "requested": 1048576,
+        "T": 1048576,
+        "retired": 1048572,
+        "halted_rows": 4,
+        "honest": "UNKNOWN",
+        "rejection": "UNKNOWN",
+        "proof_bytes": "UNKNOWN"
+      }
+    ],
+    "verification_scope": "Each measured rung warmup+median3 separate native process trials, native wait4 child eliminates Python inherited RSS; outer timing retained; LandlockABI4 denied-program EACCES in every verifier process; modified proof/public/key/request each native REJECT exit1. Original preexec metrics retained as diagnostics. No production changes/tuning; established full-system bits0.",
+    "e20_owner_request": {
+      "source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+      "seed_hex": "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+      "elf_sha256": "18f9243ff1e35dc53c39b0c0ae0956b7757ed8bb434a464abd81e5fa8799f6cc",
+      "iters": 209709,
+      "output_hex": "7316824b2a5a3330",
+      "prover_sha256": "fafc14efd6bb14af31f3fd85c1a7eeb3f0b3d6ac28a28396d18cc1be6683fe15",
+      "verifier_sha256": "46e772952048b16c9f1579a0825da2bb9d3a703afc6c6860f9ef495e11a4cd1b",
+      "state": "UNSETTLED for post-terminal source; no genuine e20 prove launched; older2df/fcb proof cannot settle this source. Root/prover must settle matching reuse or one owner."
+    },
+    "publication": {
+      "main_ladder_page": "CAS update ACKNOWLEDGED; predecessor retained",
+      "source_text_pages": "256-page proposal pending knowledge_record#7; do not repeat",
+      "binary_transport": "9.94MB/17pages and1.80MB/3pages immediately HTTP502;600KB single page admitted as pending knowledge_record#9; remaining16chunks not submitted",
+      "resolve": "#8 failed stable mutation epoch after120s behind own#7 writer pid338326 holding368s since11:19:15UTC; report_blocked admitted retry as pending knowledge_resolve#10",
+      "checkin": "40KB/13page proposal pending knowledge_record#11; some overlap with#7 will require CAS repair if rejected",
+      "archive_sha256": "a4f1157e3cfe2026231c4d11a19c42c3f7f19a36b188ed45ee0d15f3872dcaf6",
+      "archive_restore": "46binaryfiles exact restoration PASS;17base64chunks durable in restricted Git step"
+    },
+    "next": "Resume this native session/source/ref. Drain own pending publication receipts without reissuing pending calls; finish <=600KB binary-code pages with read/CAS as needed. Settle e20 owner before proving. Then complete exact matching e20 honest/rejection warmup+median3 and checker. Current deadline is check-in, not scientific completion."
+  },
+  "progress": {
+    "id": "magnetar-rust-sandbox-20261101d:s3:s3",
+    "status": "done",
+    "live": false,
+    "steerable": false,
+    "startedAt": 1793530663545,
+    "lastActivityAt": 1793532926449,
+    "idleMs": 692655,
+    "stalled": false,
+    "stallAfterMs": 180000,
+    "turns": 1,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "usd": 0,
+    "pendingMessages": 0,
+    "recentActivity": [
+      {
+        "at": 1793532138128,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793532138136,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793532138137,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793532138145,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793532138146,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793532138185,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793532138186,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793532138246,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793532138247,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793532138247,
+        "kind": "tool",
+        "label": "bash"
+      },
+      {
+        "at": 1793532138247,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      },
+      {
+        "at": 1793532138260,
+        "kind": "tool",
+        "label": "bash",
+        "status": "ok"
+      }
+    ]
+  }
+}

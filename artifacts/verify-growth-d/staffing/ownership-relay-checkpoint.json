@@ -1,0 +1,140 @@
+{
+  "keccak_admission": {
+    "workerId": "magnetar-rust-sandbox-20261101d:s3:s6",
+    "assignmentId": "ordinal:3",
+    "identity": {
+      "profileDigest": "sha256:d7b2d4c10d1dac060f5a211b9dfc9a0533e09c5f3b361b09ae4766c4aa91f5c6",
+      "taskDigest": "sha256:4dacef63a68d4c5fe145858c259d9fba916d2c5eed0c20ded0109df4033fba19"
+    },
+    "continuity": "resume",
+    "resume": {
+      "ofWorker": "magnetar-rust-sandbox-20261101d:s3:s4",
+      "sequence": 3
+    },
+    "successorOf": "magnetar-rust-sandbox-20261101d:s3:s4",
+    "status": "acquiring",
+    "live": 3,
+    "queued": 0,
+    "freeSlots": 8,
+    "resourcesFromPath": [
+      {
+        "at": "skills[0]",
+        "path": "skills/research-director/SKILL.md",
+        "byteLength": 17314,
+        "sha256": "65600ed2c3ec98d3b6800102d8842f4c750fe209a4a0daa278181c520ae4edb3"
+      },
+      {
+        "at": "skills[1]",
+        "path": "skills/be-ambitious/SKILL.md",
+        "byteLength": 3085,
+        "sha256": "f08bcd57bbdcfbfef2359e9d37ee051ce37b0febc7ffbf0202ba21ec916c8b34"
+      },
+      {
+        "at": "skills[2]",
+        "path": "skills/profile-authoring/SKILL.md",
+        "byteLength": 17241,
+        "sha256": "b4866cd22532def17c05a10144049073b40156dd82a71791fa9f5a094e15e2f9"
+      },
+      {
+        "at": "skills[3]",
+        "path": "skills/reader-quality/SKILL.md",
+        "byteLength": 9311,
+        "sha256": "bc42d224e3d831dab8e69a45227928376f43f7ce678eaa05d3f82b276f6c9f8b"
+      },
+      {
+        "at": "files[0].resource",
+        "path": "inputs/commission.md",
+        "byteLength": 37640,
+        "sha256": "47976bad5241253158ced04bdb2d07adfba81b1e49517e6aac17db1224b3c025"
+      },
+      {
+        "at": "files[1].resource",
+        "path": "inputs/previous.md",
+        "byteLength": 3303,
+        "sha256": "a9460127a7c76208ca885ffd0ee4b272673ff09047ae36003140f9eb73f572f8"
+      },
+      {
+        "at": "files[2].resource",
+        "path": "inputs/claims.json",
+        "byteLength": 17720,
+        "sha256": "777be489d2300ed3b8653796c0ecd045be32f40f92af56ddc60e05b4876cb3e5"
+      },
+      {
+        "at": "files[3].resource",
+        "path": "inputs/repository.md",
+        "byteLength": 1583,
+        "sha256": "0fd88dc74d8d8156c4b1c5e1cf0662887fcce7fca0dadae8857d8f92a50bc6d4"
+      },
+      {
+        "at": "files[4].resource",
+        "path": "inputs/profile-examples/codex.json",
+        "byteLength": 1593,
+        "sha256": "a46c800898fd0150e8852dbce571bcb6d369773271063dddaf7cb16bd0eded69"
+      },
+      {
+        "at": "files[5].resource",
+        "path": "inputs/sources/handoff.md",
+        "byteLength": 17921,
+        "sha256": "cba48e3e18f91ab90346ad7cc675e2debe74458843a40765fc46b39a83be507a"
+      },
+      {
+        "at": "files[6].resource",
+        "path": "inputs/sources/v6-battery.md",
+        "byteLength": 5265,
+        "sha256": "0918563d72de0c3ca60d96f0d7e36794ea34af2ab28f249a132449591cd1ad55"
+      },
+      {
+        "at": "files[7].resource",
+        "path": "inputs/sources/open-blockers.md",
+        "byteLength": 1905,
+        "sha256": "8ea204a6108309893e23984be915578177162b79c38de61414b855d4b2abe75f"
+      },
+      {
+        "at": "files[8].resource",
+        "path": "inputs/sources/gaps.json.md",
+        "byteLength": 2955,
+        "sha256": "7b310b96f66131040be307299a9f05baf1068ad6b63e8f0e2152bf9ac25d017b"
+      },
+      {
+        "at": "files[9].resource",
+        "path": "inputs/sources/provenance.json",
+        "byteLength": 1007,
+        "sha256": "0e1b889265e673c1ff922720f90d697350e3a56536aadb50558253dfda0bb0a1"
+      },
+      {
+        "at": "files[10].resource",
+        "path": "inputs/sources/magnetar-2026-2423.txt",
+        "byteLength": 139274,
+        "sha256": "96825dd7fd017cdd318bc16cf2d162020ab4cee288f03e9ed7a859c1b369be07"
+      },
+      {
+        "at": "files[11].resource",
+        "path": "workspace/repo/review/plan.md",
+        "byteLength": 21022,
+        "sha256": "2549ebc3ba4136db00cae741be9b4821b69663e56ba40c53e173dbefe6a7f68d"
+      }
+    ]
+  },
+  "ladder_continuation": {
+    "receipt": "spawn_worker#19",
+    "state": "pending",
+    "successorOf": "magnetar-rust-sandbox-20261101d:s3:s3",
+    "ownership_relay": "artifacts/verify-growth-d/ladder-e20-ownership-relay.json"
+  },
+  "knowledge_read_failure": {
+    "receipt": "knowledge_read#17",
+    "tool": "knowledge_read",
+    "ok": false,
+    "error": "knowledge read could not observe a stable mutation epoch: /mnt/traces/discovery-runs/magnetar-rust-sandbox-20261101d/knowledge/runs/magnetar-rust-sandbox-20261101d/knowledge-base; waited 120 s behind knowledge_record by magnetar-rust-sandbox-20261101d:s3:s3 of pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/assessment.json.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build.log.md, pages/magnetar-rust-sandbox/artifacts/verify-growth-d/ladder/current-b8e9cef/build_guests.py.md and 253 more (pid 338326 on drew-GTR-Pro, holding since 2026-11-01T11:19:15.163Z, 1288 s); 9 writer(s) still queued",
+    "elapsedMs": 147742
+  },
+  "root_heldout_rc4": {
+    "messageId": "176e820b-dd17-4b8c-a0ae-148a2466f9b7",
+    "kind": "steer",
+    "text": "Requester's goal (their words, registered; its first sentence, the whole under # Goal in inputs/commission.md): Drew, 2026-10-26: \"the first move toward paper speed is to measure where a 2^20 prove spends its time, stage by stage, against the paper's own cost model.\n\nContract failure on magnetar-rust-sandbox-20261101d/rc4 (commit 3834738947a32bc34fa090731e4a78c4624b8d14), checked 2026-11-01T11:31:10.121Z. The check stopped at a requirement the commission's deliverable states; its line, verbatim:\nNOT SOLVED: prover for keccak-f1600 at 4096 cycles exited 1 or wrote no regular proof/public files: magnetar-prove: guest run: guest did not halt within requested --cycles 4096 (retired 4096; virtual cap 16777216) | Command exited with non-zero status 1\nThe bar, largest gap first:\n- Proving rate: not measured; target 7,200,000–8,700,000, stretch 9,500,000–12,800,000.\n- Proof size: not measured; target ≈613,376.\n- Verify time: not measured; target 11–13, stretch 8–11.\n- Peak RSS: not measured; target ≈6,291,456, stretch ≤4,194,304.\nRequired claims open: correctness-keccak-f1600, correctness-sha256-merkle-path, fiat-shamir-standard-hash, ligerito-evaluation, mosaic-pcs, reference-rv64i, router-shifts, router-subword-stores, security-bits, shout-bytecode, twist-ram, twist-registers, virtual-spartan.\nFix what it names as the deliverable states, then release again; the check reruns on the next version. Its hidden probes stay with the requester.",
+    "interrupt": false
+  },
+  "source_and_hardware_separation": "Parent baseline counts use a separate runner; no parent/child timing comparison. Repaired-source child lower rungs remain separate from pre-terminal ladder. If continuation materializes a new environment, all rung verifier trials must be collected there.",
+  "literal": "Current-source true-trace verifier growth: UNKNOWN until both honest and rejection receipts complete.",
+  "full_established_bits": 0
+}

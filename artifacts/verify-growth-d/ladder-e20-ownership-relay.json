@@ -1,0 +1,17 @@
+{
+  "owner": "ladder-d",
+  "decision": "authorized",
+  "source": "b8e9cefd5ce1e19292b0fddebd61926eec734092",
+  "seed_hex": "6a7d2e6a68361fd74917dd8db58f2c1e778acaf82dd971ff1bcb79f2323abf01",
+  "elf_sha256": "18f9243ff1e35dc53c39b0c0ae0956b7757ed8bb434a464abd81e5fa8799f6cc",
+  "iterations": 209709,
+  "retired": 1048572,
+  "halted_rows": 4,
+  "output_hex": "7316824b2a5a3330",
+  "prover_sha256": "fafc14efd6bb14af31f3fd85c1a7eeb3f0b3d6ac28a28396d18cc1be6683fe15",
+  "verifier_sha256": "46e772952048b16c9f1579a0825da2bb9d3a703afc6c6860f9ef495e11a4cd1b",
+  "authorized_worker_lineage": "magnetar-rust-sandbox-20261101d:s3:s3",
+  "authorized_sandbox": "sandbox-ba34b4fbd79c",
+  "authorization_origin": "Root lead-message e843cde8-b557-46a9-b1e2-6948bc0f8a91, journal row46",
+  "scope": "Sole genuine e20 ladder owner on this exact source/input; distinct from completed prover-profile workload. Relayed from explicit root authorization; not a copy of root JSON whose push was pending."
+}
