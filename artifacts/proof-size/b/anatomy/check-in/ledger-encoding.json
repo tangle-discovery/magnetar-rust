@@ -1,0 +1,23 @@
+[
+  {
+    "file": "ledger-old07.json.gz.base64",
+    "encoding": "gzip+base64",
+    "original_sha256": "1e03cd01f85f5ba3f2b4d2b887f22807cf7488134927a1ca9c2734b136e40062",
+    "original_bytes": 747610,
+    "original_relative_path": "ledger07/ledger.json"
+  },
+  {
+    "file": "ledger-inherited25b.json.gz.base64",
+    "encoding": "gzip+base64",
+    "original_sha256": "05dbba9fd4e87fae326ca41c8a1eceaad0aeeb21edc2e983e755331d407854e6",
+    "original_bytes": 795452,
+    "original_relative_path": "ledger25b/ledger.json"
+  },
+  {
+    "file": "ledger-current-e12.json.gz.base64",
+    "encoding": "gzip+base64",
+    "original_sha256": "23d65a156542c763757fdcdbac7d90f46301c3a4ed1ebecf6dd0a1b3d6cddc25",
+    "original_bytes": 570075,
+    "original_relative_path": "current-e12/ledger.json"
+  }
+]
