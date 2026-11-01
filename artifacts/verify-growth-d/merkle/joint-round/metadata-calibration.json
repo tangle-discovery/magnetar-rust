@@ -1,0 +1,357 @@
+{
+  "status": "MERKLE_METADATA_CALIBRATION_PASS",
+  "rows": [
+    {
+      "arm": "metadata-fold",
+      "direction": 0,
+      "honest": {
+        "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+        "retired": 16690,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+          "stderr": "cycles: 16690\n",
+          "wall_s": 0.004633069038391113,
+          "user_s": 0.001408,
+          "system_s": 0.001408,
+          "peak_rss_kib": 22236
+        }
+      },
+      "corrupt_metadata": {
+        "output": "21a9de3fd032668a39e95d634fdb5e8f5b3d668273376a868a7aecdc11cb21f8",
+        "retired": 16691,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/corrupt-fold/candidate.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "21a9de3fd032668a39e95d634fdb5e8f5b3d668273376a868a7aecdc11cb21f8\n",
+          "stderr": "cycles: 16691\n",
+          "wall_s": 0.005173586308956146,
+          "user_s": 0.0007379999999999999,
+          "system_s": 0.002215,
+          "peak_rss_kib": 23280
+        }
+      }
+    },
+    {
+      "arm": "metadata-fold",
+      "direction": 1,
+      "honest": {
+        "output": "c28e05f15b978bb17570b48efb07a3895618c534eab4ff630ec94b715d1a09e8",
+        "retired": 16692,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+            "0100000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "c28e05f15b978bb17570b48efb07a3895618c534eab4ff630ec94b715d1a09e8\n",
+          "stderr": "cycles: 16692\n",
+          "wall_s": 0.0034613683819770813,
+          "user_s": 0.000953,
+          "system_s": 0.001906,
+          "peak_rss_kib": 23332
+        }
+      },
+      "corrupt_metadata": {
+        "output": "9dcf3bb3055290a3c837b46d0e65ee21fcc95658d1f42112c4114d096eae18f5",
+        "retired": 16693,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/corrupt-fold/candidate.elf",
+            "0100000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "9dcf3bb3055290a3c837b46d0e65ee21fcc95658d1f42112c4114d096eae18f5\n",
+          "stderr": "cycles: 16693\n",
+          "wall_s": 0.00317547470331192,
+          "user_s": 0.000937,
+          "system_s": 0.001875,
+          "peak_rss_kib": 23332
+        }
+      }
+    },
+    {
+      "arm": "metadata-fold",
+      "direction": 2,
+      "honest": {
+        "output": "305ba98c8a177bed352717594280acaf389d892d04bc46df0c664125b8bd7d5c",
+        "retired": 16690,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+            "0200000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "305ba98c8a177bed352717594280acaf389d892d04bc46df0c664125b8bd7d5c\n",
+          "stderr": "cycles: 16690\n",
+          "wall_s": 0.012185700237751007,
+          "user_s": 0.002812,
+          "system_s": 0.0,
+          "peak_rss_kib": 23332
+        }
+      },
+      "corrupt_metadata": {
+        "output": "566097484f32083ba02a9dcccc539427bf302028c7b9c00bd93b7aa7ebd1fd5d",
+        "retired": 16691,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/corrupt-fold/candidate.elf",
+            "0200000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "566097484f32083ba02a9dcccc539427bf302028c7b9c00bd93b7aa7ebd1fd5d\n",
+          "stderr": "cycles: 16691\n",
+          "wall_s": 0.003526158630847931,
+          "user_s": 0.001985,
+          "system_s": 0.000992,
+          "peak_rss_kib": 23332
+        }
+      }
+    },
+    {
+      "arm": "metadata-fold",
+      "direction": 3,
+      "honest": {
+        "output": "02e5a3dfd7c7ce9611ead19aa39ee6c186c678da47bbea38a7c5caa1426a8ac7",
+        "retired": 16692,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+            "0300000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "02e5a3dfd7c7ce9611ead19aa39ee6c186c678da47bbea38a7c5caa1426a8ac7\n",
+          "stderr": "cycles: 16692\n",
+          "wall_s": 0.0035657845437526703,
+          "user_s": 0.001926,
+          "system_s": 0.000963,
+          "peak_rss_kib": 23332
+        }
+      },
+      "corrupt_metadata": {
+        "output": "0c34805b89102cecb6fb73727b0073ae5b0efb885874b8802d858696925fd6ad",
+        "retired": 16693,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/corrupt-fold/candidate.elf",
+            "0300000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "0c34805b89102cecb6fb73727b0073ae5b0efb885874b8802d858696925fd6ad\n",
+          "stderr": "cycles: 16693\n",
+          "wall_s": 0.006756920367479324,
+          "user_s": 0.0019549999999999997,
+          "system_s": 0.000977,
+          "peak_rss_kib": 23332
+        }
+      }
+    },
+    {
+      "arm": "metadata-table",
+      "direction": 0,
+      "honest": {
+        "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+        "retired": 16722,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-table/candidate.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+          "stderr": "cycles: 16722\n",
+          "wall_s": 0.005082111805677414,
+          "user_s": 0.000874,
+          "system_s": 0.001749,
+          "peak_rss_kib": 23332
+        }
+      },
+      "corrupt_metadata": {
+        "output": "21a9de3fd032668a39e95d634fdb5e8f5b3d668273376a868a7aecdc11cb21f8",
+        "retired": 16722,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/corrupt-table/candidate.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "21a9de3fd032668a39e95d634fdb5e8f5b3d668273376a868a7aecdc11cb21f8\n",
+          "stderr": "cycles: 16722\n",
+          "wall_s": 0.0038666650652885437,
+          "user_s": 0.000851,
+          "system_s": 0.0017029999999999999,
+          "peak_rss_kib": 23332
+        }
+      }
+    },
+    {
+      "arm": "metadata-table",
+      "direction": 1,
+      "honest": {
+        "output": "c28e05f15b978bb17570b48efb07a3895618c534eab4ff630ec94b715d1a09e8",
+        "retired": 16724,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-table/candidate.elf",
+            "0100000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "c28e05f15b978bb17570b48efb07a3895618c534eab4ff630ec94b715d1a09e8\n",
+          "stderr": "cycles: 16724\n",
+          "wall_s": 0.004892293363809586,
+          "user_s": 0.0008489999999999999,
+          "system_s": 0.0016979999999999999,
+          "peak_rss_kib": 23332
+        }
+      },
+      "corrupt_metadata": {
+        "output": "9dcf3bb3055290a3c837b46d0e65ee21fcc95658d1f42112c4114d096eae18f5",
+        "retired": 16724,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/corrupt-table/candidate.elf",
+            "0100000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "9dcf3bb3055290a3c837b46d0e65ee21fcc95658d1f42112c4114d096eae18f5\n",
+          "stderr": "cycles: 16724\n",
+          "wall_s": 0.004649277776479721,
+          "user_s": 0.000832,
+          "system_s": 0.001665,
+          "peak_rss_kib": 23332
+        }
+      }
+    },
+    {
+      "arm": "metadata-table",
+      "direction": 2,
+      "honest": {
+        "output": "305ba98c8a177bed352717594280acaf389d892d04bc46df0c664125b8bd7d5c",
+        "retired": 16722,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-table/candidate.elf",
+            "0200000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "305ba98c8a177bed352717594280acaf389d892d04bc46df0c664125b8bd7d5c\n",
+          "stderr": "cycles: 16722\n",
+          "wall_s": 0.005437292158603668,
+          "user_s": 0.0008399999999999999,
+          "system_s": 0.0016799999999999999,
+          "peak_rss_kib": 23332
+        }
+      },
+      "corrupt_metadata": {
+        "output": "566097484f32083ba02a9dcccc539427bf302028c7b9c00bd93b7aa7ebd1fd5d",
+        "retired": 16722,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/corrupt-table/candidate.elf",
+            "0200000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "566097484f32083ba02a9dcccc539427bf302028c7b9c00bd93b7aa7ebd1fd5d\n",
+          "stderr": "cycles: 16722\n",
+          "wall_s": 0.0034983977675437927,
+          "user_s": 0.001242,
+          "system_s": 0.001242,
+          "peak_rss_kib": 23332
+        }
+      }
+    },
+    {
+      "arm": "metadata-table",
+      "direction": 3,
+      "honest": {
+        "output": "02e5a3dfd7c7ce9611ead19aa39ee6c186c678da47bbea38a7c5caa1426a8ac7",
+        "retired": 16724,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-table/candidate.elf",
+            "0300000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "02e5a3dfd7c7ce9611ead19aa39ee6c186c678da47bbea38a7c5caa1426a8ac7\n",
+          "stderr": "cycles: 16724\n",
+          "wall_s": 0.008075464516878128,
+          "user_s": 0.002482,
+          "system_s": 0.0,
+          "peak_rss_kib": 23332
+        }
+      },
+      "corrupt_metadata": {
+        "output": "0c34805b89102cecb6fb73727b0073ae5b0efb885874b8802d858696925fd6ad",
+        "retired": 16724,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/corrupt-table/candidate.elf",
+            "0300000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "0c34805b89102cecb6fb73727b0073ae5b0efb885874b8802d858696925fd6ad\n",
+          "stderr": "cycles: 16724\n",
+          "wall_s": 0.005150739103555679,
+          "user_s": 0.000932,
+          "system_s": 0.001864,
+          "peak_rss_kib": 23332
+        }
+      }
+    }
+  ]
+}

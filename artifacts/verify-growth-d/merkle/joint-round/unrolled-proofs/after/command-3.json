@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-prove",
+    "--program",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/unrolled-batch/candidate.elf",
+    "--input",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/unrolled-proofs/seed.bin",
+    "--cycles",
+    "32768",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/unrolled-proofs/after/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/unrolled-proofs/after/public.json"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "",
+  "wall_s": 50.63398173823953,
+  "user_s": 150.774127,
+  "system_s": 5.382842,
+  "peak_rss_kib": 2231016
+}

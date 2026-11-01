@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/rerun-complete/proofs/after/vk.bin",
+    "--cycles",
+    "32767",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/rerun-complete/proofs/after/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/rerun-complete/proofs/after/public.json"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 6.97 ms REJECT\nmagnetar-verify: REJECT \u2014 proof requested --cycles 32768; verifier requested 32767\n",
+  "wall_s": 0.011243961751461029,
+  "user_s": 0.006209999999999999,
+  "system_s": 0.0031049999999999997,
+  "peak_rss_kib": 23936
+}

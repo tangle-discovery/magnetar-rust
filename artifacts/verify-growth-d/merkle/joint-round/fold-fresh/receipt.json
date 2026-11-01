@@ -1,0 +1,416 @@
+{
+  "source_commit": "b6d4d97d915292cc9b52b0eabfddc18d86876ae9",
+  "elf": "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+  "elf_sha256": "214a2c574f9910832b6756192f5fcae9593cc2316d00324bcd93df2b36860b50",
+  "runner_sha256": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486",
+  "scope": "guest outputs/counts; retired slack is not halted micro-row occupancy; larger-budget diagnostics are not strict4096 acceptance or a lower bound",
+  "hardware": {
+    "system": "Linux",
+    "node": "b59c2905ab65",
+    "release": "6.8.0-101-generic",
+    "version": "#101-Ubuntu SMP PREEMPT_DYNAMIC Mon Feb  9 10:15:05 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "cpu_max": "800000 100000",
+  "memory_max": "17179869184",
+  "qemu": {
+    "argv": [
+      "/home/agent/workspace/repo/artifacts/reference-rv64i/tools/extracted/usr/bin/qemu-system-riscv64",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)\nCopyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers\n",
+    "stderr": "",
+    "wall_s": 0.043605923652648926,
+    "user_s": 0.012676,
+    "system_s": 0.012676,
+    "peak_rss_kib": 28436
+  },
+  "rows": [
+    {
+      "label": "zero",
+      "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "python_output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "retired": 16690,
+      "halted": true,
+      "strict4096fit": false,
+      "request32768_retired_slack": 16078,
+      "request32768_retired_slack_fraction": 0.49066162109375,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+        "stderr": "cycles: 16690\n",
+        "wall_s": 0.003149189054965973,
+        "user_s": 0.001738,
+        "system_s": 0.000869,
+        "peak_rss_kib": 23068
+      },
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "0000000000000000000000000000000000000000000000000000000000000000",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+        "wall_s": 0.0024001076817512512,
+        "user_s": 0.0,
+        "system_s": 0.0018969999999999998,
+        "peak_rss_kib": 23196
+      },
+      "qemu_output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+      "qemu_ecalls": 9
+    },
+    {
+      "label": "ff",
+      "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "expected": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "python_output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "retired": 16692,
+      "halted": true,
+      "strict4096fit": false,
+      "request32768_retired_slack": 16076,
+      "request32768_retired_slack_fraction": 0.4906005859375,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "stdout": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f\n",
+        "stderr": "cycles: 16692\n",
+        "wall_s": 0.0030671097338199615,
+        "user_s": 0.001323,
+        "system_s": 0.001323,
+        "peak_rss_kib": 27320
+      },
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+        "wall_s": 0.00550374761223793,
+        "user_s": 0.0012569999999999999,
+        "system_s": 0.0012569999999999999,
+        "peak_rss_kib": 27320
+      },
+      "qemu_output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+      "qemu_ecalls": 9
+    },
+    {
+      "label": "seq",
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "expected": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "python_output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "retired": 16690,
+      "halted": true,
+      "strict4096fit": false,
+      "request32768_retired_slack": 16078,
+      "request32768_retired_slack_fraction": 0.49066162109375,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "stdout": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\n",
+        "stderr": "cycles: 16690\n",
+        "wall_s": 0.0038059093058109283,
+        "user_s": 0.002835,
+        "system_s": 0.0,
+        "peak_rss_kib": 28208
+      },
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+        "wall_s": 0.004739746451377869,
+        "user_s": 0.002254,
+        "system_s": 0.0,
+        "peak_rss_kib": 28208
+      },
+      "qemu_output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+      "qemu_ecalls": 9
+    },
+    {
+      "label": "alternating",
+      "seed_hex": "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+      "expected": "673bd8e596d960c9c47618db91141a282a98c4948483388945edcc656f5ef774",
+      "python_output": "673bd8e596d960c9c47618db91141a282a98c4948483388945edcc656f5ef774",
+      "retired": 16690,
+      "halted": true,
+      "strict4096fit": false,
+      "request32768_retired_slack": 16078,
+      "request32768_retired_slack_fraction": 0.49066162109375,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "stdout": "673bd8e596d960c9c47618db91141a282a98c4948483388945edcc656f5ef774\n",
+        "stderr": "cycles: 16690\n",
+        "wall_s": 0.004925183951854706,
+        "user_s": 0.0028929999999999997,
+        "system_s": 0.0,
+        "peak_rss_kib": 28280
+      },
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55aa55",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+        "wall_s": 0.002546161413192749,
+        "user_s": 0.000709,
+        "system_s": 0.001419,
+        "peak_rss_kib": 28280
+      },
+      "qemu_output": "673bd8e596d960c9c47618db91141a282a98c4948483388945edcc656f5ef774",
+      "qemu_ecalls": 9
+    },
+    {
+      "label": "fresh-direction-0",
+      "seed_hex": "a458d37e57312c6d9a52a0de66a40ee76d3befc43c1c7dff6697b20fa47c7b37",
+      "expected": "a6b16478982451eee640a432a317cadc9a742bd6ef39faecce15184eeb0116cd",
+      "python_output": "a6b16478982451eee640a432a317cadc9a742bd6ef39faecce15184eeb0116cd",
+      "retired": 16690,
+      "halted": true,
+      "strict4096fit": false,
+      "request32768_retired_slack": 16078,
+      "request32768_retired_slack_fraction": 0.49066162109375,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "a458d37e57312c6d9a52a0de66a40ee76d3befc43c1c7dff6697b20fa47c7b37",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "stdout": "a6b16478982451eee640a432a317cadc9a742bd6ef39faecce15184eeb0116cd\n",
+        "stderr": "cycles: 16690\n",
+        "wall_s": 0.022610828280448914,
+        "user_s": 0.0015149999999999999,
+        "system_s": 0.0015149999999999999,
+        "peak_rss_kib": 28280
+      },
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "a458d37e57312c6d9a52a0de66a40ee76d3befc43c1c7dff6697b20fa47c7b37",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+        "wall_s": 0.011945139616727829,
+        "user_s": 0.000772,
+        "system_s": 0.001545,
+        "peak_rss_kib": 28280
+      },
+      "qemu_output": "a6b16478982451eee640a432a317cadc9a742bd6ef39faecce15184eeb0116cd",
+      "qemu_ecalls": 9
+    },
+    {
+      "label": "fresh-direction-1",
+      "seed_hex": "f5b26dff09ac00d3e435037508f7b3c280d0302661cae8374a418eeb429e4136",
+      "expected": "4b75ae8d6e3e0b7c647057697373681d1d861480f2e6bbf1dee416b213452d21",
+      "python_output": "4b75ae8d6e3e0b7c647057697373681d1d861480f2e6bbf1dee416b213452d21",
+      "retired": 16692,
+      "halted": true,
+      "strict4096fit": false,
+      "request32768_retired_slack": 16076,
+      "request32768_retired_slack_fraction": 0.4906005859375,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "f5b26dff09ac00d3e435037508f7b3c280d0302661cae8374a418eeb429e4136",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "stdout": "4b75ae8d6e3e0b7c647057697373681d1d861480f2e6bbf1dee416b213452d21\n",
+        "stderr": "cycles: 16692\n",
+        "wall_s": 0.0036479011178016663,
+        "user_s": 0.0020139999999999997,
+        "system_s": 0.0010069999999999999,
+        "peak_rss_kib": 28356
+      },
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "f5b26dff09ac00d3e435037508f7b3c280d0302661cae8374a418eeb429e4136",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+        "wall_s": 0.007351089268922806,
+        "user_s": 0.001647,
+        "system_s": 0.000823,
+        "peak_rss_kib": 28356
+      },
+      "qemu_output": "4b75ae8d6e3e0b7c647057697373681d1d861480f2e6bbf1dee416b213452d21",
+      "qemu_ecalls": 9
+    },
+    {
+      "label": "fresh-direction-2",
+      "seed_hex": "7a25547ce2721d64aa03a08dc0c1cd940bd4a04eeb5c518d83f55cb519c10088",
+      "expected": "b5ad48c4d8b74dc263025e805df1ec624a35ffe75903fb364bcc11bfa7b76c67",
+      "python_output": "b5ad48c4d8b74dc263025e805df1ec624a35ffe75903fb364bcc11bfa7b76c67",
+      "retired": 16690,
+      "halted": true,
+      "strict4096fit": false,
+      "request32768_retired_slack": 16078,
+      "request32768_retired_slack_fraction": 0.49066162109375,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "7a25547ce2721d64aa03a08dc0c1cd940bd4a04eeb5c518d83f55cb519c10088",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "stdout": "b5ad48c4d8b74dc263025e805df1ec624a35ffe75903fb364bcc11bfa7b76c67\n",
+        "stderr": "cycles: 16690\n",
+        "wall_s": 0.011370595544576645,
+        "user_s": 0.001457,
+        "system_s": 0.001457,
+        "peak_rss_kib": 28356
+      },
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "7a25547ce2721d64aa03a08dc0c1cd940bd4a04eeb5c518d83f55cb519c10088",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+        "wall_s": 0.016636576503515244,
+        "user_s": 0.00125,
+        "system_s": 0.00125,
+        "peak_rss_kib": 28356
+      },
+      "qemu_output": "b5ad48c4d8b74dc263025e805df1ec624a35ffe75903fb364bcc11bfa7b76c67",
+      "qemu_ecalls": 9
+    },
+    {
+      "label": "fresh-direction-3",
+      "seed_hex": "b7562662e3293c832f259d919e6f4f8d5b5ae80f2b3b738c6bdae792c69dc751",
+      "expected": "d513b124bf0701df0dbcb976b2db020517f9c1b47e5d0eed22d196e2a747e0e3",
+      "python_output": "d513b124bf0701df0dbcb976b2db020517f9c1b47e5d0eed22d196e2a747e0e3",
+      "retired": 16692,
+      "halted": true,
+      "strict4096fit": false,
+      "request32768_retired_slack": 16076,
+      "request32768_retired_slack_fraction": 0.4906005859375,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "b7562662e3293c832f259d919e6f4f8d5b5ae80f2b3b738c6bdae792c69dc751",
+          "--cycles",
+          "1048576"
+        ],
+        "exit": 0,
+        "stdout": "d513b124bf0701df0dbcb976b2db020517f9c1b47e5d0eed22d196e2a747e0e3\n",
+        "stderr": "cycles: 16692\n",
+        "wall_s": 0.003927014768123627,
+        "user_s": 0.0019249999999999998,
+        "system_s": 0.000962,
+        "peak_rss_kib": 28436
+      },
+      "strict4096": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "b7562662e3293c832f259d919e6f4f8d5b5ae80f2b3b738c6bdae792c69dc751",
+          "--cycles",
+          "4096"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rvrun: guest did not halt within 4096 instructions\n",
+        "wall_s": 0.0027703195810317993,
+        "user_s": 0.0015329999999999999,
+        "system_s": 0.000766,
+        "peak_rss_kib": 28436
+      },
+      "qemu_output": "d513b124bf0701df0dbcb976b2db020517f9c1b47e5d0eed22d196e2a747e0e3",
+      "qemu_ecalls": 9
+    }
+  ],
+  "qemu_sha256": "5f8ec06281e48c4155a8646aa65959e0d9adc8b915c146b93cc0419b6576ba5f",
+  "dirty_state": "?? artifacts/verify-growth-d/merkle/before.elf\n?? artifacts/verify-growth-d/merkle/build-v6.sh\n?? artifacts/verify-growth-d/merkle/build.sh\n?? artifacts/verify-growth-d/merkle/candidate-src/\n?? artifacts/verify-growth-d/merkle/candidate.elf\n?? artifacts/verify-growth-d/merkle/candidate.raw.elf\n?? artifacts/verify-growth-d/merkle/compiler-sweep.json\n?? artifacts/verify-growth-d/merkle/generate.py\n?? artifacts/verify-growth-d/merkle/joint-round/batch-final-proofs/trace\n?? artifacts/verify-growth-d/merkle/joint-round/checkin-30min.json\n?? artifacts/verify-growth-d/merkle/joint-round/corrupt-fold-build.log\n?? artifacts/verify-growth-d/merkle/joint-round/corrupt-fold/\n?? artifacts/verify-growth-d/merkle/joint-round/corrupt-table-build.log\n?? artifacts/verify-growth-d/merkle/joint-round/corrupt-table/\n?? artifacts/verify-growth-d/merkle/joint-round/corrupt-unrolled-build.log\n?? artifacts/verify-growth-d/merkle/joint-round/corrupt-unrolled/\n?? artifacts/verify-growth-d/merkle/joint-round/current-binding/check-binding\n?? artifacts/verify-growth-d/merkle/joint-round/final-proofs/trace\n?? artifacts/verify-growth-d/merkle/joint-round/fips-unrolled.json\n?? artifacts/verify-growth-d/merkle/joint-round/fips-unrolled.log\n?? artifacts/verify-growth-d/merkle/joint-round/fold-fresh.log\n?? artifacts/verify-growth-d/merkle/joint-round/fold-fresh/\n?? artifacts/verify-growth-d/merkle/joint-round/fold-proofs.log\n?? artifacts/verify-growth-d/merkle/joint-round/fold-proofs/\n?? artifacts/verify-growth-d/merkle/joint-round/generated-final/\n?? artifacts/verify-growth-d/merkle/joint-round/landlock-batch-final/after/\n?? artifacts/verify-growth-d/merkle/joint-round/landlock-batch-final/before/\n?? artifacts/verify-growth-d/merkle/joint-round/landlock-split-pair/after/\n?? artifacts/verify-growth-d/merkle/joint-round/landlock-split-pair/before/\n?? artifacts/verify-growth-d/merkle/joint-round/matched-proofs/\n?? artifacts/verify-growth-d/merkle/joint-round/metadata-calibration.json\n?? artifacts/verify-growth-d/merkle/joint-round/metadata-fold-build.log\n?? artifacts/verify-growth-d/merkle/joint-round/metadata-fold-check.log\n?? artifacts/verify-growth-d/merkle/joint-round/metadata-fold-check/\n?? artifacts/verify-growth-d/merkle/joint-round/metadata-fold.py\n?? artifacts/verify-growth-d/merkle/joint-round/metadata-fold/\n?? artifacts/verify-growth-d/merkle/joint-round/metadata-table-build.log\n?? artifacts/verify-growth-d/merkle/joint-round/metadata-table-check.log\n?? artifacts/verify-growth-d/merkle/joint-round/metadata-table-check/\n?? artifacts/verify-growth-d/merkle/joint-round/metadata-table.py\n?? artifacts/verify-growth-d/merkle/joint-round/metadata-table/\n?? artifacts/verify-growth-d/merkle/joint-round/regenerated-batch/\n?? artifacts/verify-growth-d/merkle/joint-round/rerun-complete-batch/\n?? artifacts/verify-growth-d/merkle/joint-round/rerun-complete-split/\n?? artifacts/verify-growth-d/merkle/joint-round/rerun-complete.log\n?? artifacts/verify-growth-d/merkle/joint-round/rerun-complete/\n?? artifacts/verify-growth-d/merkle/joint-round/table-boundary.log\n?? artifacts/verify-growth-d/merkle/joint-round/table-boundary/\n?? artifacts/verify-growth-d/merkle/joint-round/table-fresh.log\n?? artifacts/verify-growth-d/merkle/joint-round/table-fresh/\n?? artifacts/verify-growth-d/merkle/joint-round/table-proofs.log\n?? artifacts/verify-growth-d/merkle/joint-round/table-proofs/\n?? artifacts/verify-growth-d/merkle/joint-round/unroll-batch.py\n?? artifacts/verify-growth-d/merkle/joint-round/unrolled-batch-build.log\n?? artifacts/verify-growth-d/merkle/joint-round/unrolled-batch-check.log\n?? artifacts/verify-growth-d/merkle/joint-round/unrolled-batch-check/\n?? artifacts/verify-growth-d/merkle/joint-round/unrolled-batch/\n?? artifacts/verify-growth-d/merkle/joint-round/unrolled-boundary.log\n?? artifacts/verify-growth-d/merkle/joint-round/unrolled-boundary/\n?? artifacts/verify-growth-d/merkle/joint-round/unrolled-calibration.json\n?? artifacts/verify-growth-d/merkle/joint-round/unrolled-control.json\n?? artifacts/verify-growth-d/merkle/joint-round/unrolled-control.log\n?? artifacts/verify-growth-d/merkle/joint-round/unrolled-cost.json\n?? artifacts/verify-growth-d/merkle/joint-round/unrolled-cost.log\n?? artifacts/verify-growth-d/merkle/joint-round/unrolled-fresh.log\n?? artifacts/verify-growth-d/merkle/joint-round/unrolled-fresh/\n?? artifacts/verify-growth-d/merkle/joint-round/unrolled-proofs.log\n?? artifacts/verify-growth-d/merkle/joint-round/unrolled-proofs/\n?? artifacts/verify-growth-d/merkle/link-low.ld\n?? artifacts/verify-growth-d/merkle/proof-pair.py\n?? artifacts/verify-growth-d/merkle/representation/approach-cost-ledger.json\n?? artifacts/verify-growth-d/merkle/representation/build.log\n?? artifacts/verify-growth-d/merkle/representation/checkin-30min.json\n?? artifacts/verify-growth-d/merkle/representation/checkpoint.md\n?? artifacts/verify-growth-d/merkle/representation/current-binding.log\n?? artifacts/verify-growth-d/merkle/representation/current-binding/\n?? artifacts/verify-growth-d/merkle/representation/final-summary.json\n?? artifacts/verify-growth-d/merkle/representation/fips-rotated.json\n?? artifacts/verify-growth-d/merkle/representation/fips-round8-shared.json\n?? artifacts/verify-growth-d/merkle/representation/generate-packed.py\n?? artifacts/verify-growth-d/merkle/representation/generate-packed5.py\n?? artifacts/verify-growth-d/merkle/representation/generate-rotated.py\n?? artifacts/verify-growth-d/merkle/representation/generate-round8-shared.py\n?? artifacts/verify-growth-d/merkle/representation/generate-shared-schedule.py\n?? artifacts/verify-growth-d/merkle/representation/generate-sparse-schedule.py\n?? artifacts/verify-growth-d/merkle/representation/identity-current.json\n?? artifacts/verify-growth-d/merkle/representation/identity.json\n?? artifacts/verify-growth-d/merkle/representation/incumbent-control.json\n?? artifacts/verify-growth-d/merkle/representation/incumbent-rerun.log\n?? artifacts/verify-growth-d/merkle/representation/incumbent-rerun/\n?? artifacts/verify-growth-d/merkle/representation/incumbent-same-ten.log\n?? artifacts/verify-growth-d/merkle/representation/incumbent-same-ten/\n?? artifacts/verify-growth-d/merkle/representation/packed-add-discriminator.json\n?? artifacts/verify-growth-d/merkle/representation/packed-add-discriminator.py\n?? artifacts/verify-growth-d/merkle/representation/packed-boundary.log\n?? artifacts/verify-growth-d/merkle/representation/packed-boundary/\n?? artifacts/verify-growth-d/merkle/representation/packed-build.log\n?? artifacts/verify-growth-d/merkle/representation/packed-build2.log\n?? artifacts/verify-growth-d/merkle/representation/packed-build3.log\n?? artifacts/verify-growth-d/merkle/representation/packed-check/\n?? artifacts/verify-growth-d/merkle/representation/packed-check2/\n?? artifacts/verify-growth-d/merkle/representation/packed-cost.json\n?? artifacts/verify-growth-d/merkle/representation/packed-cost.log\n?? artifacts/verify-growth-d/merkle/representation/packed-normalize2.log\n?? artifacts/verify-growth-d/merkle/representation/packed.elf\n?? artifacts/verify-growth-d/merkle/representation/packed.raw.elf\n?? artifacts/verify-growth-d/merkle/representation/packed/\n?? artifacts/verify-growth-d/merkle/representation/packed5-build.log\n?? artifacts/verify-growth-d/merkle/representation/packed5-check/\n?? artifacts/verify-growth-d/merkle/representation/packed5-cost.json\n?? artifacts/verify-growth-d/merkle/representation/packed5-cost.log\n?? artifacts/verify-growth-d/merkle/representation/packed5.elf\n?? artifacts/verify-growth-d/merkle/representation/packed5.raw.elf\n?? artifacts/verify-growth-d/merkle/representation/packed5/\n?? artifacts/verify-growth-d/merkle/representation/preserve-commit.log\n?? artifacts/verify-growth-d/merkle/representation/proof-rotated.log\n?? artifacts/verify-growth-d/merkle/representation/proof-rotated/\n?? artifacts/verify-growth-d/merkle/representation/proof-round8.log\n?? artifacts/verify-growth-d/merkle/representation/proof-round8/\n?? artifacts/verify-growth-d/merkle/representation/qemu-provision.log\n?? artifacts/verify-growth-d/merkle/representation/rerun-rotated.sh\n?? artifacts/verify-growth-d/merkle/representation/rerun.sh\n?? artifacts/verify-growth-d/merkle/representation/retired-slack-check.log\n?? artifacts/verify-growth-d/merkle/representation/retired-slack-check/\n?? artifacts/verify-growth-d/merkle/representation/rotated-boundary.log\n?? artifacts/verify-growth-d/merkle/representation/rotated-boundary/\n?? artifacts/verify-growth-d/merkle/representation/rotated-build.log\n?? artifacts/verify-growth-d/merkle/representation/rotated-check/\n?? artifacts/verify-growth-d/merkle/representation/rotated-control.json\n?? artifacts/verify-growth-d/merkle/representation/rotated-cost.json\n?? artifacts/verify-growth-d/merkle/representation/rotated-cost.log\n?? artifacts/verify-growth-d/merkle/representation/rotated-dag.elf\n?? artifacts/verify-growth-d/merkle/representation/rotated-dag.raw.elf\n?? artifacts/verify-growth-d/merkle/representation/rotated-dag/\n?? artifacts/verify-growth-d/merkle/representation/round8-same-ten.log\n?? artifacts/verify-growth-d/merkle/representation/round8-same-ten/\n?? artifacts/verify-growth-d/merkle/representation/round8-shared-boundary.log\n?? artifacts/verify-growth-d/merkle/representation/round8-shared-boundary/\n?? artifacts/verify-growth-d/merkle/representation/round8-shared-build.log\n?? artifacts/verify-growth-d/merkle/representation/round8-shared-check/\n?? artifacts/verify-growth-d/merkle/representation/round8-shared-control.json\n?? artifacts/verify-growth-d/merkle/representation/round8-shared-cost.json\n?? artifacts/verify-growth-d/merkle/representation/round8-shared-cost.log\n?? artifacts/verify-growth-d/merkle/representation/round8-shared.elf\n?? artifacts/verify-growth-d/merkle/representation/round8-shared.raw.elf\n?? artifacts/verify-growth-d/merkle/representation/round8-shared/\n?? artifacts/verify-growth-d/merkle/representation/same-ten-seeds.json\n?? artifacts/verify-growth-d/merkle/representation/selfcheck-clean.log\n?? artifacts/verify-growth-d/merkle/representation/selfcheck.log\n?? artifacts/verify-growth-d/merkle/representation/shared-schedule-build.log\n?? artifacts/verify-growth-d/merkle/representation/shared-schedule-check/\n?? artifacts/verify-growth-d/merkle/representation/shared-schedule-cost.json\n?? artifacts/verify-growth-d/merkle/representation/shared-schedule-cost.log\n?? artifacts/verify-growth-d/merkle/representation/shared-schedule-dag.json\n?? artifacts/verify-growth-d/merkle/representation/shared-schedule.elf\n?? artifacts/verify-growth-d/merkle/representation/shared-schedule.raw.elf\n?? artifacts/verify-growth-d/merkle/representation/shared-schedule/\n?? artifacts/verify-growth-d/merkle/representation/sigma-discriminator.json\n?? artifacts/verify-growth-d/merkle/representation/sigma-discriminator.py\n?? artifacts/verify-growth-d/merkle/representation/sparse-schedule-build.log\n?? artifacts/verify-growth-d/merkle/representation/sparse-schedule-check/\n?? artifacts/verify-growth-d/merkle/representation/sparse-schedule-cost.json\n?? artifacts/verify-growth-d/merkle/representation/sparse-schedule-cost.log\n?? artifacts/verify-growth-d/merkle/representation/sparse-schedule.elf\n?? artifacts/verify-growth-d/merkle/representation/sparse-schedule.raw.elf\n?? artifacts/verify-growth-d/merkle/representation/sparse-schedule/\n?? artifacts/verify-growth-d/merkle/representation/synth-calibration.elf\n?? artifacts/verify-growth-d/merkle/representation/synth-calibration.raw.elf\n?? artifacts/verify-growth-d/merkle/representation/synth-calibration/\n?? artifacts/verify-growth-d/merkle/rerun.sh\n?? artifacts/verify-growth-d/merkle/resume/\n?? artifacts/verify-growth-d/merkle/superopt/\n?? artifacts/verify-growth-d/merkle/v9-cost.json\n?? artifacts/verify-growth-d/merkle/v9.elf\n",
+  "source_hash_scope": "Current measurement workspace and private candidate source; baseline ELF provenance remains inherited, not a verified compiler correspondence.",
+  "hashes": {
+    "artifacts/verify-growth-d/merkle/representation/measure.py": "d14b61301c52e89b7e5bea0d6ad022a03ba1b27acaee1211ce9f95af90b043f2",
+    "guests/src/common/mod.rs": "23769f91426ecc19097ec2c229e0f4cfe03cd2ed78bd7cbc730c11765c0f704d",
+    "artifacts/verify-growth-d/merkle/joint-round/metadata-fold/main.rs": "aa028dcb6659547d049e90eb1ff411dd9686812c7ec9c1aaa1fd0d6e2a706d7c",
+    "artifacts/verify-growth-d/merkle/joint-round/metadata-fold/pair.S": "a261f23f524061ce35baeb92ab93ca5e05c011ff42d475477f424185fc33e7da",
+    "artifacts/verify-growth-d/merkle/joint-round/metadata-fold/words.rs": "8e1f01b5084b19efc24aedb445a69b571b691c9da76daa03fb1a9994ce66a3b3"
+  }
+}

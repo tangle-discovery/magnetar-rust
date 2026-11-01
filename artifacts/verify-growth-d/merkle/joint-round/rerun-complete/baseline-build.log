@@ -1,0 +1,234 @@
+warning: unused variable: `w8`
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:21:9
+   |
+21 | let mut w8 = 0u32;
+   |         ^^ help: if this is intentional, prefix it with an underscore: `_w8`
+   |
+   = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `w9`
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:22:9
+   |
+22 | let mut w9 = 0u32;
+   |         ^^ help: if this is intentional, prefix it with an underscore: `_w9`
+
+warning: unused variable: `w10`
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:23:9
+   |
+23 | let mut w10 = 0u32;
+   |         ^^^ help: if this is intentional, prefix it with an underscore: `_w10`
+
+warning: unused variable: `w11`
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:24:9
+   |
+24 | let mut w11 = 0u32;
+   |         ^^^ help: if this is intentional, prefix it with an underscore: `_w11`
+
+warning: unused variable: `w12`
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:25:9
+   |
+25 | let mut w12 = 0u32;
+   |         ^^^ help: if this is intentional, prefix it with an underscore: `_w12`
+
+warning: unused variable: `w13`
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:26:9
+   |
+26 | let mut w13 = 0u32;
+   |         ^^^ help: if this is intentional, prefix it with an underscore: `_w13`
+
+warning: unused variable: `w14`
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:27:9
+   |
+27 | let mut w14 = 0u32;
+   |         ^^^ help: if this is intentional, prefix it with an underscore: `_w14`
+
+warning: unused variable: `w15`
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:28:9
+   |
+28 | let mut w15 = 0u32;
+   |         ^^^ help: if this is intentional, prefix it with an underscore: `_w15`
+
+warning: unused variable: `result`
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:54:5
+   |
+54 | let result = [initial[0].wrapping_add(a),initial[1].wrapping_add(b),initial[2].wrapping_add(c),initial[3].wrapping_add(d),initial[4].wrap...
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_result`
+
+warning: variable does not need to be mutable
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:13:5
+   |
+13 | let mut w0 = seed[0];
+   |     ----^^
+   |     |
+   |     help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` on by default
+
+warning: variable does not need to be mutable
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:14:5
+   |
+14 | let mut w1 = seed[1];
+   |     ----^^
+   |     |
+   |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:15:5
+   |
+15 | let mut w2 = seed[2];
+   |     ----^^
+   |     |
+   |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:16:5
+   |
+16 | let mut w3 = seed[3];
+   |     ----^^
+   |     |
+   |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:17:5
+   |
+17 | let mut w4 = seed[4];
+   |     ----^^
+   |     |
+   |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:18:5
+   |
+18 | let mut w5 = seed[5];
+   |     ----^^
+   |     |
+   |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:19:5
+   |
+19 | let mut w6 = seed[6];
+   |     ----^^
+   |     |
+   |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:20:5
+   |
+20 | let mut w7 = seed[7];
+   |     ----^^
+   |     |
+   |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:21:5
+   |
+21 | let mut w8 = 0u32;
+   |     ----^^
+   |     |
+   |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:22:5
+   |
+22 | let mut w9 = 0u32;
+   |     ----^^
+   |     |
+   |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:23:5
+   |
+23 | let mut w10 = 0u32;
+   |     ----^^^
+   |     |
+   |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:24:5
+   |
+24 | let mut w11 = 0u32;
+   |     ----^^^
+   |     |
+   |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:25:5
+   |
+25 | let mut w12 = 0u32;
+   |     ----^^^
+   |     |
+   |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:26:5
+   |
+26 | let mut w13 = 0u32;
+   |     ----^^^
+   |     |
+   |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:27:5
+   |
+27 | let mut w14 = 0u32;
+   |     ----^^^
+   |     |
+   |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:28:5
+   |
+28 | let mut w15 = 0u32;
+   |     ----^^^
+   |     |
+   |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/main.rs:28:13
+   |
+28 |         let mut state = words::compress_pair(&pair);
+   |             ----^^^^^
+   |             |
+   |             help: remove this `mut`
+
+warning: function `small0` is never used
+ --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:8:22
+  |
+8 | #[inline(always)] fn small0(x: u32) -> u32 { let d = (x as u64) | ((x as u64) << 32); ((d>>7)^(d>>18)^((x>>3) as u64)) as u32 }
+  |                      ^^^^^^
+  |
+  = note: `#[warn(dead_code)]` on by default
+
+warning: function `small1` is never used
+ --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:9:22
+  |
+9 | #[inline(always)] fn small1(x: u32) -> u32 { let d = (x as u64) | ((x as u64) << 32); ((d>>17)^(d>>19)^((x>>10) as u64)) as u32 }
+  |                      ^^^^^^
+
+warning: function `compress_padding` is never used
+  --> artifacts/verify-growth-d/merkle/joint-round/baseline/words.rs:77:8
+   |
+77 | pub fn compress_padding(h: &mut [u32;8]) {
+   |        ^^^^^^^^^^^^^^^^
+
+warning: unknown and unstable feature specified for `-Ctarget-feature`: `zmmul`
+  |
+  = note: it is still passed through to the codegen backend, but use of this feature might be unsound and the behavior of this feature can change in the future
+  = help: consider filing a feature request
+
+warning: unstable feature specified for `-Ctarget-feature`: `zaamo`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zalrsc`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: unstable feature specified for `-Ctarget-feature`: `zca`
+  |
+  = note: this feature is not stably supported; its behavior can change in the future
+
+warning: 33 warnings emitted
+
+cd7b7040d77f13a12cc20d1698b13a114593c2dd27d807d2cb8028830e6c19b6  artifacts/verify-growth-d/merkle/joint-round/baseline/candidate.elf

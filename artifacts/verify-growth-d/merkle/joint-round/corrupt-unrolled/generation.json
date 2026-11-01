@@ -1,0 +1,7 @@
+{
+  "route": "unroll joint seed-tail frame by fixed message metadata",
+  "runtime_seed": true,
+  "precomputed_seed_or_output": false,
+  "corrupt_length": true,
+  "scope": "one measured metadata specialization; not packed or shared schedule"
+}

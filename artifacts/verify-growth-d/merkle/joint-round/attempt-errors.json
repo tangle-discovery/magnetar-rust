@@ -1,0 +1,36 @@
+{
+  "scope": "setup and prototype errors observed and corrected before checked source promotion",
+  "attempts": [
+    {
+      "command": "rustc -Vv",
+      "error": "/bin/bash: rustc: command not found",
+      "resolution": "installed exact Rust1.90.0; sourced /opt/cache/cargo/env; pinned QEMU installed locally"
+    },
+    {
+      "command": "cargo build --release --offline --locked > artifacts/verify-growth-d/merkle/joint-round/build.log (from workspace cwd)",
+      "error": "No such file or directory for output path; build not started",
+      "resolution": "ran from repo/; locked offline release PASS"
+    },
+    {
+      "command": "generate.py initial prototype",
+      "error": "assert text.count('x31') == 3; actual12 uses include8 padding loads",
+      "resolution": "corrected invariant to12; generated correct and deliberately corrupted ELFs before measured family expansion"
+    },
+    {
+      "command": "calibrate.py initial prototype",
+      "error": "TypeError: '_hashlib.HASH' object is not subscriptable",
+      "resolution": "called .digest(); ruler passes control/candidate and rejects corrupted majority"
+    },
+    {
+      "command": "git commit -m Bind retained Merkle ...",
+      "error": "Author identity unknown; unable to auto-detect email address",
+      "resolution": "configured local Codex/codex@openai.com identity; checked commit972f433a pushed with configured restricted refspec"
+    },
+    {
+      "route": "returned initialized three-hash array",
+      "error": "correct output but17575-17577 retired: regression",
+      "resolution": "kept measured loser; direct output removed memset/memcpy and improved to16770-16772"
+    }
+  ],
+  "publication": "knowledge calls remain pending/unconfirmed; no retries and no work-page CAS without delivered read digest"
+}

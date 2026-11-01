@@ -1,0 +1,177 @@
+{
+  "status": "MERKLE_UNROLLED_CALIBRATION_PASS",
+  "rows": [
+    {
+      "direction": 0,
+      "honest": {
+        "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+        "retired": 16739,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/unrolled-batch/candidate.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338\n",
+          "stderr": "cycles: 16739\n",
+          "wall_s": 0.007284771651029587,
+          "user_s": 0.000987,
+          "system_s": 0.001974,
+          "peak_rss_kib": 25364
+        }
+      },
+      "corrupt_length": {
+        "output": "1735b5e2ef8a223ce8c38eff06b41efaef79c6c469664214cba9777794d4b30a",
+        "retired": 16739,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/corrupt-unrolled/candidate.elf",
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "1735b5e2ef8a223ce8c38eff06b41efaef79c6c469664214cba9777794d4b30a\n",
+          "stderr": "cycles: 16739\n",
+          "wall_s": 0.010834679007530212,
+          "user_s": 0.002038,
+          "system_s": 0.001019,
+          "peak_rss_kib": 26448
+        }
+      }
+    },
+    {
+      "direction": 1,
+      "honest": {
+        "output": "c28e05f15b978bb17570b48efb07a3895618c534eab4ff630ec94b715d1a09e8",
+        "retired": 16741,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/unrolled-batch/candidate.elf",
+            "0100000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "c28e05f15b978bb17570b48efb07a3895618c534eab4ff630ec94b715d1a09e8\n",
+          "stderr": "cycles: 16741\n",
+          "wall_s": 0.0038016922771930695,
+          "user_s": 0.001999,
+          "system_s": 0.0009989999999999999,
+          "peak_rss_kib": 26448
+        }
+      },
+      "corrupt_length": {
+        "output": "9af466a0bbc052d4909fe31d37b6a4cb19cabe8caa70e9ca25e1e11ae297eea7",
+        "retired": 16741,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/corrupt-unrolled/candidate.elf",
+            "0100000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "9af466a0bbc052d4909fe31d37b6a4cb19cabe8caa70e9ca25e1e11ae297eea7\n",
+          "stderr": "cycles: 16741\n",
+          "wall_s": 0.007340606302022934,
+          "user_s": 0.001008,
+          "system_s": 0.002016,
+          "peak_rss_kib": 26448
+        }
+      }
+    },
+    {
+      "direction": 2,
+      "honest": {
+        "output": "305ba98c8a177bed352717594280acaf389d892d04bc46df0c664125b8bd7d5c",
+        "retired": 16739,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/unrolled-batch/candidate.elf",
+            "0200000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "305ba98c8a177bed352717594280acaf389d892d04bc46df0c664125b8bd7d5c\n",
+          "stderr": "cycles: 16739\n",
+          "wall_s": 0.007117226719856262,
+          "user_s": 0.002067,
+          "system_s": 0.0010329999999999998,
+          "peak_rss_kib": 26448
+        }
+      },
+      "corrupt_length": {
+        "output": "3d48cfd836d44525c5a60333c82ece5022a0f239944546fc90d029434a739bf8",
+        "retired": 16739,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/corrupt-unrolled/candidate.elf",
+            "0200000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "3d48cfd836d44525c5a60333c82ece5022a0f239944546fc90d029434a739bf8\n",
+          "stderr": "cycles: 16739\n",
+          "wall_s": 0.004135005176067352,
+          "user_s": 0.001008,
+          "system_s": 0.0020169999999999997,
+          "peak_rss_kib": 26464
+        }
+      }
+    },
+    {
+      "direction": 3,
+      "honest": {
+        "output": "02e5a3dfd7c7ce9611ead19aa39ee6c186c678da47bbea38a7c5caa1426a8ac7",
+        "retired": 16741,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/unrolled-batch/candidate.elf",
+            "0300000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "02e5a3dfd7c7ce9611ead19aa39ee6c186c678da47bbea38a7c5caa1426a8ac7\n",
+          "stderr": "cycles: 16741\n",
+          "wall_s": 0.0036114156246185303,
+          "user_s": 0.0020499999999999997,
+          "system_s": 0.0010249999999999999,
+          "peak_rss_kib": 26464
+        }
+      },
+      "corrupt_length": {
+        "output": "a5f6f431459adea48f1c15848c8c6bd649e89bd4118e9e457184d79784804061",
+        "retired": 16741,
+        "native": {
+          "argv": [
+            "/home/agent/workspace/repo/target/release/rvrun",
+            "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/corrupt-unrolled/candidate.elf",
+            "0300000000000000000000000000000000000000000000000000000000000000",
+            "--cycles",
+            "32768"
+          ],
+          "exit": 0,
+          "stdout": "a5f6f431459adea48f1c15848c8c6bd649e89bd4118e9e457184d79784804061\n",
+          "stderr": "cycles: 16741\n",
+          "wall_s": 0.006253160536289215,
+          "user_s": 0.001004,
+          "system_s": 0.002008,
+          "peak_rss_kib": 26464
+        }
+      }
+    }
+  ]
+}

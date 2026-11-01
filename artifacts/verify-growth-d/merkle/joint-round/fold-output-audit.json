@@ -1,0 +1,170 @@
+{
+  "status": "MERKLE_BATCH_AUDIT_PASS",
+  "scope": "four finite output/storage checks; separate control-taint audit handles input-dependent paths under its transfer rules",
+  "rows": [
+    {
+      "seed_hex": "c463c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+      "retired": 16690,
+      "written_bytes": 96,
+      "writes_per_byte": 1,
+      "read_before_write": false,
+      "output_reads_inside_batch": 0,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "c463c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+          "--cycles",
+          "32768"
+        ],
+        "exit": 0,
+        "stdout": "5b91ae0900a571cfd8cb0897d5a940906d1748e262dd3e516688adb8a3270867\n",
+        "stderr": "cycles: 16690\n",
+        "wall_s": 0.006130315363407135,
+        "user_s": 0.0019459999999999998,
+        "system_s": 0.0009729999999999999,
+        "peak_rss_kib": 23004
+      },
+      "corrupted_length_rejected": true,
+      "corrupt": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "artifacts/verify-growth-d/merkle/joint-round/corrupt-fold/candidate.elf",
+          "c463c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+          "--cycles",
+          "32768"
+        ],
+        "exit": 0,
+        "stdout": "ce40e0d03ca4ea0d41e0799118b8f9cb48a89a3a3442878864899469c765cedf\n",
+        "stderr": "cycles: 16691\n",
+        "wall_s": 0.003091912716627121,
+        "user_s": 0.002666,
+        "system_s": 0.0,
+        "peak_rss_kib": 23132
+      }
+    },
+    {
+      "seed_hex": "c563c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+      "retired": 16692,
+      "written_bytes": 96,
+      "writes_per_byte": 1,
+      "read_before_write": false,
+      "output_reads_inside_batch": 0,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "c563c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+          "--cycles",
+          "32768"
+        ],
+        "exit": 0,
+        "stdout": "95b4bf77b2da8656e5ca517fcdda4e26f880c1427fbaf7105b247b4ce7043d90\n",
+        "stderr": "cycles: 16692\n",
+        "wall_s": 0.006401747465133667,
+        "user_s": 0.000979,
+        "system_s": 0.001958,
+        "peak_rss_kib": 24216
+      },
+      "corrupted_length_rejected": true,
+      "corrupt": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "artifacts/verify-growth-d/merkle/joint-round/corrupt-fold/candidate.elf",
+          "c563c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+          "--cycles",
+          "32768"
+        ],
+        "exit": 0,
+        "stdout": "9df16bde3c2029825387c58597c67a6c4a2227e7ecf9ea0d8afe7197704d521c\n",
+        "stderr": "cycles: 16693\n",
+        "wall_s": 0.003061491996049881,
+        "user_s": 0.000906,
+        "system_s": 0.001813,
+        "peak_rss_kib": 24216
+      }
+    },
+    {
+      "seed_hex": "c663c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+      "retired": 16690,
+      "written_bytes": 96,
+      "writes_per_byte": 1,
+      "read_before_write": false,
+      "output_reads_inside_batch": 0,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "c663c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+          "--cycles",
+          "32768"
+        ],
+        "exit": 0,
+        "stdout": "f1b49d2c7596b73a6b2a83fafc0ee1f00e5ebd5815aeeaf408d4950d3e19c4e9\n",
+        "stderr": "cycles: 16690\n",
+        "wall_s": 0.004198126494884491,
+        "user_s": 0.0028599999999999997,
+        "system_s": 0.0,
+        "peak_rss_kib": 24216
+      },
+      "corrupted_length_rejected": true,
+      "corrupt": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "artifacts/verify-growth-d/merkle/joint-round/corrupt-fold/candidate.elf",
+          "c663c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+          "--cycles",
+          "32768"
+        ],
+        "exit": 0,
+        "stdout": "c75be67bbc49c45556ed3f8bcbbdf18716b1793dfe8de1d5684cba1c77534f40\n",
+        "stderr": "cycles: 16691\n",
+        "wall_s": 0.0041168853640556335,
+        "user_s": 0.002685,
+        "system_s": 0.0,
+        "peak_rss_kib": 24216
+      }
+    },
+    {
+      "seed_hex": "c763c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+      "retired": 16692,
+      "written_bytes": 96,
+      "writes_per_byte": 1,
+      "read_before_write": false,
+      "output_reads_inside_batch": 0,
+      "native": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+          "c763c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+          "--cycles",
+          "32768"
+        ],
+        "exit": 0,
+        "stdout": "bd181c2f4a23bcc82bc8a86c20f0776ea18b26b418c0f587f401f0e491457331\n",
+        "stderr": "cycles: 16692\n",
+        "wall_s": 0.004381068050861359,
+        "user_s": 0.001941,
+        "system_s": 0.0009699999999999999,
+        "peak_rss_kib": 24216
+      },
+      "corrupted_length_rejected": true,
+      "corrupt": {
+        "argv": [
+          "/home/agent/workspace/repo/target/release/rvrun",
+          "artifacts/verify-growth-d/merkle/joint-round/corrupt-fold/candidate.elf",
+          "c763c748de5b0a89dc8469519c5b206cf209ee8dcadfa14aa9890786ab225bf3",
+          "--cycles",
+          "32768"
+        ],
+        "exit": 0,
+        "stdout": "1e35649591b33260ba9aea54c5e6690e19ffc960dbca7b5a570f60d9e4f56d7b\n",
+        "stderr": "cycles: 16693\n",
+        "wall_s": 0.003160521388053894,
+        "user_s": 0.000936,
+        "system_s": 0.0018729999999999999,
+        "peak_rss_kib": 24216
+      }
+    }
+  ]
+}

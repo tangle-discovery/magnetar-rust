@@ -1,0 +1,205 @@
+{
+  "status": "checked partial; lowest-count production source promoted; compact alternative retained",
+  "utc": "2026-11-01T14:59:16.189395+00:00",
+  "production_source_commit": "71cf83fb126e7c09f6e11dce397f026906de35ba",
+  "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-7fb4d9f7ebd8",
+  "retained_best": "83f9d03f5d2e609b6cda2fabd46c2b0ecf785e6b",
+  "retained_evidence": "519871fe83659ba198a1dfe9ce87cd5b2d213585",
+  "retired": [
+    16690,
+    16692
+  ],
+  "retired_gain_from_retained": 686,
+  "strict4096fit": false,
+  "strict4096_deficit": [
+    12594,
+    12596
+  ],
+  "universal_feasibility": "UNKNOWN",
+  "best_elf_sha256": "214a2c574f9910832b6756192f5fcae9593cc2316d00324bcd93df2b36860b50",
+  "production_byte_match": true,
+  "compact_alternative": {
+    "retired": [
+      16722,
+      16724
+    ],
+    "retired_gain_from_retained": 654,
+    "elf_sha256": "5a18d364da8c0fbded0c8221757f8f0d25aacaaeed808d49693279e532c0cde7",
+    "proof_bytes": 1140008,
+    "vk_bytes": 155
+  },
+  "validation": {
+    "QEMU_native_Python_hashlib_fresh": 8,
+    "QEMU_native_Python_hashlib_boundary": 278,
+    "direction_cells": 4,
+    "FIPS": "34/34",
+    "selfcheck": "14/14",
+    "current_binding": "PASS",
+    "metadata_canary": "corrupt fold/table constants rejected4 directions each",
+    "direct_output": "all96 bytes written exactly once in4 direction cells; no read before write",
+    "control_audit": "4 direction cells with254 unfixed bits; conditional on sound abstract transfers",
+    "native_proof_controls": "honest accepts; changed proof/output/key/request reject; strict4096 rejection and no proof; Landlock ABI4 denies program reads"
+  },
+  "metrics": {
+    "fold": {
+      "source_commit": "b6d4d97d915292cc9b52b0eabfddc18d86876ae9",
+      "native_binaries": {
+        "magnetar-preprocess": "d7385ddd293247717125423ae41f2ab23745d14bbea664204edef23413ad8b34",
+        "magnetar-prove": "13fcf3a19f981d22c12f3964d948ef0624b8e513be8dbc4feb755fecae855e12",
+        "magnetar-verify": "1f078dca00e6445b567244418ea7fa924ece91cff716a84ffbc92fa7c954a695",
+        "rvrun": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486"
+      },
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "rows": {
+        "before": {
+          "elf_sha256": "f21018a078155ef2403f462c0564ea2a1d052f3ec9efbe62b669f2db0ac8e40b",
+          "T": 32768,
+          "retired": 16770,
+          "active_micro_rows": 16776,
+          "halted_rows": 15992,
+          "a_rom": 13,
+          "proof_bytes": 1140008,
+          "vk_bytes": 155,
+          "prove_wall_s": 68.78606522083282,
+          "prove_cpu_s": 137.988572,
+          "prove_peak_rss_kib": 1769592,
+          "verify_warmups": 1,
+          "verify_trials": 3,
+          "verify_median3_wall_s": 0.11257356777787209,
+          "verify_median3_cpu_s": 0.096188,
+          "verify_median3_peak_rss_kib": 23372
+        },
+        "after": {
+          "elf_sha256": "214a2c574f9910832b6756192f5fcae9593cc2316d00324bcd93df2b36860b50",
+          "T": 32768,
+          "retired": 16690,
+          "active_micro_rows": 16696,
+          "halted_rows": 16072,
+          "a_rom": 14,
+          "proof_bytes": 1156908,
+          "vk_bytes": 155,
+          "prove_wall_s": 119.38956082612276,
+          "prove_cpu_s": 161.602585,
+          "prove_peak_rss_kib": 2231708,
+          "verify_warmups": 1,
+          "verify_trials": 3,
+          "verify_median3_wall_s": 0.14922677353024483,
+          "verify_median3_cpu_s": 0.09660099999999999,
+          "verify_median3_peak_rss_kib": 23372
+        }
+      }
+    },
+    "table": {
+      "source_commit": "b6d4d97d915292cc9b52b0eabfddc18d86876ae9",
+      "native_binaries": {
+        "magnetar-preprocess": "d7385ddd293247717125423ae41f2ab23745d14bbea664204edef23413ad8b34",
+        "magnetar-prove": "13fcf3a19f981d22c12f3964d948ef0624b8e513be8dbc4feb755fecae855e12",
+        "magnetar-verify": "1f078dca00e6445b567244418ea7fa924ece91cff716a84ffbc92fa7c954a695",
+        "rvrun": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486"
+      },
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "rows": {
+        "before": {
+          "elf_sha256": "f21018a078155ef2403f462c0564ea2a1d052f3ec9efbe62b669f2db0ac8e40b",
+          "T": 32768,
+          "retired": 16770,
+          "active_micro_rows": 16776,
+          "halted_rows": 15992,
+          "a_rom": 13,
+          "proof_bytes": 1140008,
+          "vk_bytes": 155,
+          "prove_wall_s": 68.13086896389723,
+          "prove_cpu_s": 138.42383900000002,
+          "prove_peak_rss_kib": 1769296,
+          "verify_warmups": 1,
+          "verify_trials": 3,
+          "verify_median3_wall_s": 0.1314687691628933,
+          "verify_median3_cpu_s": 0.095215,
+          "verify_median3_peak_rss_kib": 23432
+        },
+        "after": {
+          "elf_sha256": "5a18d364da8c0fbded0c8221757f8f0d25aacaaeed808d49693279e532c0cde7",
+          "T": 32768,
+          "retired": 16722,
+          "active_micro_rows": 16728,
+          "halted_rows": 16040,
+          "a_rom": 13,
+          "proof_bytes": 1140008,
+          "vk_bytes": 155,
+          "prove_wall_s": 108.27127819880843,
+          "prove_cpu_s": 139.581683,
+          "prove_peak_rss_kib": 1769716,
+          "verify_warmups": 1,
+          "verify_trials": 3,
+          "verify_median3_wall_s": 0.16592833027243614,
+          "verify_median3_cpu_s": 0.09304199999999999,
+          "verify_median3_peak_rss_kib": 23432
+        }
+      }
+    },
+    "unrolled": {
+      "source_commit": "b6d4d97d915292cc9b52b0eabfddc18d86876ae9",
+      "native_binaries": {
+        "magnetar-preprocess": "d7385ddd293247717125423ae41f2ab23745d14bbea664204edef23413ad8b34",
+        "magnetar-prove": "13fcf3a19f981d22c12f3964d948ef0624b8e513be8dbc4feb755fecae855e12",
+        "magnetar-verify": "1f078dca00e6445b567244418ea7fa924ece91cff716a84ffbc92fa7c954a695",
+        "rvrun": "fded4cb0887d050af918d1d5047230dffaf6befd24683ea9d3ed405b5536f486"
+      },
+      "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "rows": {
+        "before": {
+          "elf_sha256": "f21018a078155ef2403f462c0564ea2a1d052f3ec9efbe62b669f2db0ac8e40b",
+          "T": 32768,
+          "retired": 16770,
+          "active_micro_rows": 16776,
+          "halted_rows": 15992,
+          "a_rom": 13,
+          "proof_bytes": 1140008,
+          "vk_bytes": 155,
+          "prove_wall_s": 51.72384322807193,
+          "prove_cpu_s": 135.524653,
+          "prove_peak_rss_kib": 1769288,
+          "verify_warmups": 1,
+          "verify_trials": 3,
+          "verify_median3_wall_s": 0.09280143305659294,
+          "verify_median3_cpu_s": 0.090473,
+          "verify_median3_peak_rss_kib": 23556
+        },
+        "after": {
+          "elf_sha256": "4043fe2342563756aef909da88aec46ebb5d27662e98b71b95a1fc75629beb50",
+          "T": 32768,
+          "retired": 16739,
+          "active_micro_rows": 16745,
+          "halted_rows": 16023,
+          "a_rom": 14,
+          "proof_bytes": 1156908,
+          "vk_bytes": 155,
+          "prove_wall_s": 50.63398173823953,
+          "prove_cpu_s": 156.156969,
+          "prove_peak_rss_kib": 2231016,
+          "verify_warmups": 1,
+          "verify_trials": 3,
+          "verify_median3_wall_s": 0.09935758635401726,
+          "verify_median3_cpu_s": 0.099511,
+          "verify_median3_peak_rss_kib": 23556
+        }
+      }
+    }
+  },
+  "native_source_scope": "Frozen inherited b8dc4a93 crate source; guest-source commits only. Root terminal-v5 c040dc1/6a125d0c not merged. No v4/v5 ratios or v5 byte claim. Historical matched1071520B terminal-v4 pair retained as that historical arm only.",
+  "hardware_binding": "native-binding.json; Intel i7-8700, visible12 hardware threads/6 cores, CPUquota8, memoryquota16GiB. Raw concurrent local wall/CPU/RSS; no timing speedup or normalization.",
+  "source_hashes": {
+    "guests/src/sha256-merkle-path/main.rs": "3f6975ec06836353e1572dc2166bbc9e2bdaffbaf6763c7a0e1df952100c3579",
+    "guests/src/sha256-merkle-path/words.rs": "8e1f01b5084b19efc24aedb445a69b571b691c9da76daa03fb1a9994ce66a3b3",
+    "guests/src/sha256-merkle-path/pair.S": "a261f23f524061ce35baeb92ab93ca5e05c011ff42d475477f424185fc33e7da",
+    "guests/src/sha256-merkle-path/link.ld": "6f156c49c9a236a260738d5669540fcbbdc7f2c343bf379ed8ca35f493b38909",
+    "guests/src/sha256-merkle-path/build.sh": "b6e8c4491ab31d1414af09aaba8f79e9b3b30cbe7d0df301fa66680bd78ad443"
+  },
+  "incumbents_preserved": {
+    "guests/sha256-merkle-path.elf": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+    "guests/bin/sha256-merkle-path.elf": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5"
+  },
+  "ownership_seam": "guests/build.sh root/integrator: select guests/src/sha256-merkle-path/link.ld or invoke owned build.sh. Shared build, SHA, proof, NI, PCS and profiles untouched.",
+  "knowledge": "read#1 pending/no digest, so no CAS work page write. records#2-#6 pending/unconfirmed; no retries.",
+  "literal": "Merkle retired=16690-16692; strict4096fit=FAIL; universal_feasibility=UNKNOWN"
+}

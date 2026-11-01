@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/target/release/magnetar-verify",
+    "--vk",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/fold-proofs/before/vk.bin",
+    "--cycles",
+    "32768",
+    "--proof",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/fold-proofs/before/proof.bin",
+    "--public",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/fold-proofs/before/public.json"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "[verify-warm] run 1/1 122.43 ms ACCEPT\n",
+  "wall_s": 0.13029232248663902,
+  "user_s": 0.086472,
+  "system_s": 0.009715999999999999,
+  "peak_rss_kib": 23372
+}

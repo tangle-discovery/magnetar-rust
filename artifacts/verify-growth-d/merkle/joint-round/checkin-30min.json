@@ -1,0 +1,24 @@
+{
+  "utc": "2026-11-01T14:42:03.683645+00:00",
+  "checkpoint": "30 minute partial; continue next source test",
+  "checked_source_commit": "b6d4d97d915292cc9b52b0eabfddc18d86876ae9",
+  "restricted_ref": "refs/disco/magnetar-rust-sandbox-20261101d/sandbox-7fb4d9f7ebd8",
+  "production_source": "guests/src/sha256-merkle-path",
+  "checked_retired": [
+    16770,
+    16772
+  ],
+  "checked_elf_sha256": "f21018a078155ef2403f462c0564ea2a1d052f3ec9efbe62b669f2db0ac8e40b",
+  "strict4096fit": false,
+  "universal_feasibility": "UNKNOWN",
+  "rerun": "MERKLE_JOINT_PARTIAL_PASS retired=16770-16772 strict4096fit=FAIL universal_feasibility=UNKNOWN",
+  "next_candidate": "unrolled fixed-metadata batch, code+ELF already built; initial eight cases16739-16741; complete gates pending",
+  "ownership_seam": "guests/build.sh root/integrator; owned builder+linker checked, shared script untouched",
+  "publication": {
+    "knowledge_read#1": "pending; no result/digest; no CAS work-page write",
+    "knowledge_record#2": "pending early checkpoint; no retry",
+    "knowledge_record#3": "pending production-baseline source/binding pages; no retry",
+    "knowledge_record#4": "pending checked joint source and best ELF pages; no retry"
+  },
+  "blocker": "No source/tool blocker. Publication receipts pending. New physical materialization receipt absent; inherited settlement is for old box only."
+}

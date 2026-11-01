@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/fold-proofs/trace",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/metadata-fold/candidate.elf",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/fold-proofs/seed.bin",
+    "32768"
+  ],
+  "exit": 0,
+  "stdout": "{\"retired\":16690,\"micro_rows\":32768,\"active_micro_rows\":16696,\"halted_rows\":16072,\"halted_fraction\":0.490478515625,\"a_rom\":14,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+  "stderr": "",
+  "wall_s": 0.018254276365041733,
+  "user_s": 0.003953,
+  "system_s": 0.0059299999999999995,
+  "peak_rss_kib": 23372
+}

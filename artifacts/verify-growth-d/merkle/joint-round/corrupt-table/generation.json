@@ -1,0 +1,28 @@
+{
+  "route": "fixed metadata conversion/sigma table in one joint round/state body",
+  "table": [
+    [
+      2147483648,
+      256,
+      10485761,
+      285220864,
+      4194338
+    ],
+    [
+      8388608,
+      264,
+      10813440,
+      1114144,
+      272760867
+    ],
+    [
+      25165824,
+      264,
+      10813440,
+      3342432,
+      272760867
+    ]
+  ],
+  "runtime_seed_or_output_precomputed": false,
+  "corrupt": true
+}

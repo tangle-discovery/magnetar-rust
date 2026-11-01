@@ -1,0 +1,9 @@
+MERKLE_DIAGNOSTIC_PASS cases=8 retired_min=16770 retired_max=16772 strict4096fit=False
+MERKLE_DIAGNOSTIC_PASS cases=278 retired_min=16770 retired_max=16772 strict4096fit=False
+FIPS_GUESTS_PASS cases=34 failed=0
+MERKLE_CONTROL_TAINT_PASS cells=4 retired_min=16770 retired_max=16772 unfixed_direction_canary=REJECTED
+MERKLE_NATIVE_BEFORE_PASS proof_bytes=1140008 retired=17376
+MERKLE_NATIVE_AFTER_PASS proof_bytes=1140008 retired=16770
+MERKLE_NATIVE_PAIR_PASS strict4096fit=false
+MERKLE_LANDLOCK_CONTROLS_PASS
+MERKLE_JOINT_PARTIAL_PASS retired=16770-16772 strict4096fit=FAIL universal_feasibility=UNKNOWN

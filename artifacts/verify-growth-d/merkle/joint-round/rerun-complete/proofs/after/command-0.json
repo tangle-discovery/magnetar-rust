@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/rerun-complete/proofs/trace",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/rerun-complete-batch/candidate.elf",
+    "/home/agent/workspace/repo/artifacts/verify-growth-d/merkle/joint-round/rerun-complete/proofs/seed.bin",
+    "32768"
+  ],
+  "exit": 0,
+  "stdout": "{\"retired\":16770,\"micro_rows\":32768,\"active_micro_rows\":16776,\"halted_rows\":15992,\"halted_fraction\":0.488037109375,\"a_rom\":13,\"output\":\"f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7\"}\n",
+  "stderr": "",
+  "wall_s": 0.013931047171354294,
+  "user_s": 0.002853,
+  "system_s": 0.005706999999999999,
+  "peak_rss_kib": 23424
+}

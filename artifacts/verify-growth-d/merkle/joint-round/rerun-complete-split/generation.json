@@ -1,0 +1,15 @@
+{
+  "family": "adjacent-round-majority-cache",
+  "static_sites": 127,
+  "corrupt": false,
+  "state_cache_registers": [
+    "x10",
+    "x31"
+  ],
+  "padding_pointer": "x14",
+  "message_registers": 16,
+  "unchanged_sigma": true,
+  "prefix_cache": true,
+  "split_pair": true,
+  "swap_pair_canary": false
+}

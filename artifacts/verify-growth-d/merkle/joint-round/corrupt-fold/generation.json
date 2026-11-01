@@ -1,0 +1,70 @@
+{
+  "route": "fixed metadata conversion/sigma folding inside joint cached-state batch",
+  "constant_sites": [
+    {
+      "mode": 0,
+      "round": 17,
+      "register": "x21",
+      "fixed_input": 256,
+      "sigma": 10485760
+    },
+    {
+      "mode": 0,
+      "round": 23,
+      "register": "x14",
+      "fixed_input": 2147483648,
+      "sigma": 285220864
+    },
+    {
+      "mode": 0,
+      "round": 30,
+      "register": "x21",
+      "fixed_input": 256,
+      "sigma": 4194338
+    },
+    {
+      "mode": 1,
+      "round": 17,
+      "register": "x21",
+      "fixed_input": 264,
+      "sigma": 10813440
+    },
+    {
+      "mode": 1,
+      "round": 23,
+      "register": "x14",
+      "fixed_input": 8388608,
+      "sigma": 1114144
+    },
+    {
+      "mode": 1,
+      "round": 30,
+      "register": "x21",
+      "fixed_input": 264,
+      "sigma": 272760867
+    },
+    {
+      "mode": 2,
+      "round": 17,
+      "register": "x21",
+      "fixed_input": 264,
+      "sigma": 10813440
+    },
+    {
+      "mode": 2,
+      "round": 23,
+      "register": "x14",
+      "fixed_input": 25165824,
+      "sigma": 3342432
+    },
+    {
+      "mode": 2,
+      "round": 30,
+      "register": "x21",
+      "fixed_input": 264,
+      "sigma": 272760867
+    }
+  ],
+  "corrupt": true,
+  "runtime_seed_or_output_precomputed": false
+}
