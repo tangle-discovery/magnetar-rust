@@ -28,6 +28,7 @@ def main():
                'cpu_max': pathlib.Path('/sys/fs/cgroup/cpu.max').read_text().strip(),
                'memory_max': pathlib.Path('/sys/fs/cgroup/memory.max').read_text().strip(),
                'cycles': args.cycles, 'program': args.program, 'commands': [],
+               'runner_sha256': digest(pathlib.Path(__file__).resolve()),
                'whole_budget_us': 1.6666667, 'security': 'conditional',
                'source_files': {str(p.relative_to(repo)): digest(p) for p in sorted((repo/'crates').rglob('*.rs'))},
                'binary_sha256': {name: digest(bins/name) for name in ['magnetar-preprocess','magnetar-prove','magnetar-verify']},

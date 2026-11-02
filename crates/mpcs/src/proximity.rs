@@ -15,6 +15,8 @@
 
 use crate::commit::LigeritoParams;
 
+pub mod recovery;
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct RowGeometry {
     pub message_rows: u64,
