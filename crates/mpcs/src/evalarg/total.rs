@@ -336,8 +336,9 @@ pub fn verify(statements: &[Statement], proof: &TotalProof, tr: &mut Transcript)
     }
     absorb_statements(tr, statements);
     tr.absorb_bytes(dom::PCS, &proof.folded_root);
+    crate::prof::mark("tot:setup+statements");
     let mut queries = Vec::new();
-    for (s, t) in statements.iter().zip(&proof.top) {
+    for (i, (s, t)) in statements.iter().zip(&proof.top).enumerate() {
         let qs = sample_queries(tr, codeword_rows(&s.params, 0), query_count(&s.params, 0));
         for ((row, path), &q) in t.rows.iter().zip(&t.paths).zip(&qs) {
             let rb = rows_to_bytes(row);
@@ -349,6 +350,11 @@ pub fn verify(statements: &[Statement], proof: &TotalProof, tr: &mut Transcript)
                 return false;
             }
         }
+        crate::prof::mark(&format!(
+            "tot:open{i} s={} depth={}",
+            qs.len(),
+            s.params.dims[0].0 + s.params.log_inv_rate
+        ));
         queries.push(qs);
     }
     let mut levels = Vec::new();
@@ -358,6 +364,7 @@ pub fn verify(statements: &[Statement], proof: &TotalProof, tr: &mut Transcript)
         claim = claim.add(gamma.mul(ci));
         levels.push((level, lambda, gamma));
     }
+    crate::prof::mark("tot:terms(enforced)");
     let mut r = Vec::new();
     for rp in &proof.rounds {
         if rp[0].add(rp[1]) != claim {
@@ -368,6 +375,7 @@ pub fn verify(statements: &[Statement], proof: &TotalProof, tr: &mut Transcript)
         r.push(c);
         claim = round_eval(rp, c);
     }
+    crate::prof::mark(&format!("tot:rounds l={}", proof.rounds.len()));
     let mut g_final = F256::ZERO;
     for (i, (level, lambda, gamma)) in levels.iter().enumerate() {
         let s = &statements[i];
@@ -385,12 +393,14 @@ pub fn verify(statements: &[Statement], proof: &TotalProof, tr: &mut Transcript)
             .mul(eq_points256(&s.point[nu..], &r[..mu]))
             .add(lag_level_sum(level, &r[..mu]));
         g_final = g_final.add(suffix_weight.mul(*gamma).mul(gi));
+        crate::prof::mark(&format!("tot:g{i} k={mu} {:?}", s.params.basis));
     }
     if proof.terminal_value.mul(g_final) != claim {
         return false;
     }
     tr.absorb_field256(dom::PCS, proof.terminal_value);
     let (r_eval, v_eval) = crate::ringswitch::pair_fold_claim(&r, proof.terminal_value);
+    crate::prof::mark("tot:terminal-claim");
     super::verify(
         &params,
         &proof.folded_root,

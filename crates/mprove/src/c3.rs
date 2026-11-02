@@ -1221,6 +1221,7 @@ fn verify_c3_inner(
     bytes: &[u8],
     budget: Option<crate::budget::CycleBudget>,
 ) -> Result<(), String> {
+    tmark("v_enter");
     if vk.flags & 1 != 1 {
         return Err("vk is not a Construction 3 key".into());
     }

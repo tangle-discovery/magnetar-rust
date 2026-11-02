@@ -878,6 +878,7 @@ fn verify_witness_reduction(
     rs: &RingSwitchProof,
     ts: &mut Transcript,
 ) -> Result<mpcs::evalarg::total::Statement, String> {
+    mpcs::prof::mark("vpcs:enter");
     let (ml, codes, l) = mosaic_layout_for(a_rom, log_t, extra)?;
     mpcs::prof::mark("vpcs:layout");
     let mut comp_lens = seg_comp_lens(a_rom, log_t);

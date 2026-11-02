@@ -1038,6 +1038,7 @@ pub fn shift_stage_verify(
         }],
     };
     let rho = sc_verify_bound(tr, dom::ROUTER, &inst, &proof.sc.sc)?;
+    crate::c3::tmark("shift:sc_verify");
     if rho != proof.sc.rho {
         return Err("shift rho* mismatch".into());
     }
@@ -1048,6 +1049,7 @@ pub fn shift_stage_verify(
     if r_claim != wired_rsh_mle(&rho[..21]) {
         return Err("shift R claim != public Rsh".into());
     }
+    crate::c3::tmark("shift:wired_rsh_mle");
     absorb_fld(tr, dom::ROUTER, proof.rs1v_claim);
     if x_claim != mul(add(1, rho[14]), proof.rs1v_claim) {
         return Err("shift X claim does not match Rs1v".into());

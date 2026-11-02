@@ -538,6 +538,7 @@ pub fn build_dual_relation(
     let cfg = marith::visa::MachineConfig::FULL;
     let s1 = marith::s1::build_s1(&cols, &cfg, &zc);
     let s2 = marith::s2::build_s2(&cols, &cfg, &zc);
+    crate::c3::tmark("vs:build_s1s2");
     // v2.1/v2.2 gate: both relations must be clean (no Remark-4 next_rows,
     // no bc-column refs). The gate ERRS rather than dropping constraints.
     let (n1, b1) = v22_violations(&widen_s1(&s1.mats), &zc);
@@ -552,14 +553,17 @@ pub fn build_dual_relation(
             "s2 not v2.1/v2.2-clean: {n2} next_rows, {b2} bc refs"
         ));
     }
+    crate::c3::tmark("vs:v22_checks");
     let bin = convert_marith(&widen_s1(&s1.mats), &zc)?;
     let fld = convert_marith(&s2.mats, &zc)?;
+    crate::c3::tmark("vs:convert");
     let w_vars = fld.w_vars as u32;
     let dual = DualRelations::new(
         mspartan::SimdR1cs::new(bin, log_t as usize).map_err(|e| format!("simd bin: {e:?}"))?,
         mspartan::SimdR1cs::new(fld, log_t as usize).map_err(|e| format!("simd fld: {e:?}"))?,
     )
     .map_err(|e| format!("dual: {e:?}"))?;
+    crate::c3::tmark("vs:dual_new");
     let seg = segment_layout_from(&layout)?;
     Ok((dual, seg, w_vars))
 }
@@ -680,11 +684,14 @@ pub fn verify_vs(
     ts: &mut Transcript,
 ) -> Result<Vec<VirtualClaim>, String> {
     let (dual, seg, w_vars) = build_dual_relation(a_rom, log_t)?;
+    crate::c3::tmark("vs:build_dual");
     let x = x_row(input32, w_vars as usize - 1);
     // x is uniform across instances: the verifier holds ONE row (the old
     // per-instance x_rows table was O(T·m) — 549 GiB at T=2^20).
     absorb_vs_statement(ts, a_rom, log_t, input32);
-    virtual_spartan_verify(&dual, &seg, ts, &x, proof).map_err(|e| format!("vs verify: {e:?}"))
+    let out = virtual_spartan_verify(&dual, &seg, ts, &x, proof).map_err(|e| format!("vs verify: {e:?}"));
+    crate::c3::tmark("vs:spartan_verify");
+    out
 }
 
 /// Record the VS claims in the ledger with their consuming stages.

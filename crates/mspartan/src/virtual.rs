@@ -455,6 +455,7 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
     x: &[K],
     proof: &VirtualProof,
 ) -> Result<Vec<VirtualClaim>, SpartanError> {
+    crate::vs_tmark("vsv:enter");
     let s = dual.log_q();
     let log_m = dual.log_m();
     let n = s + log_m;
@@ -507,6 +508,7 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
             rrow[1].push(rf);
         }
     }
+    crate::vs_tmark("vsv:outer_rounds");
     // Step 2 terminal identities: e_t = eq(tau_t, rinst||rrow_t)*(vA*vB - vC).
     for (t, tau) in [(0usize, &tau_bin), (1usize, &tau_fld)] {
         let mut rx = rinst.clone();
@@ -542,8 +544,10 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
     // Shared eq tables: the six matrix MLEs fold at TWO row points (bin,
     // fld) and ONE column point — build the 2^log tables once instead of
     // per matrix (the per-matrix rebuilds were the dominant VS verify term).
+    crate::vs_tmark("vsv:inner_rounds");
     let er: [Vec<F256>; 2] = [mpoly::eq_table256(&rrow[0]), mpoly::eq_table256(&rrow[1])];
     let ec = mpoly::eq_table256(&ry);
+    crate::vs_tmark("vsv:eq_tables");
     let mut matf = F256::ZERO;
     for t in [Rel::Bin, Rel::Fld] {
         let rel = dual.rel(t);
@@ -552,11 +556,13 @@ pub fn virtual_spartan_verify<S: ChallengeSource>(
             matf = matf + alpha[rt][mi] * rel.base.mat(*which).eval256_with(&er[rt], &ec);
         }
     }
+    crate::vs_tmark("vsv:matrix_evals");
     // eq(1)-style reconstruction of z_fold(ry). x is uniform across the q
     // instances, so one_x_table is ONE table and the instance fold is the
     // identity on it (each fold step of identical halves is a fixed point).
     let one_x = embed_table(&dual.bin.base.one_x_table(x));
     let vx = fold_table256(&one_x, &ry[1..]);
+    crate::vs_tmark("vsv:one_x_fold");
     let vz = (F256::ONE - ry[0]) * proof.v_w + ry[0] * vx;
     if e2 != matf * vz {
         return Err(SpartanError::InnerTerminalMismatch);
