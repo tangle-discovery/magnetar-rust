@@ -8,15 +8,15 @@ Each entry says what the word means on the [reader page](handoff.md). The team's
 | Program; guest; test program | The program whose run is proved. The check uses fifteen fixed programs, such as Keccak and the SHA-256 Merkle path, each compiled for plain RISC-V. |
 | Hash program | A test program that computes a standard digest: [Keccak](docs/keccak4712-d.md), the permutation at the core of SHA-3, and the SHA-256 Merkle path, which runs [seven SHA-256 compressions](review/plan.md). These two need the most instructions. |
 | The paper | Setty's Magnetar paper (Microsoft Research, [ePrint 2026/2423](https://eprint.iacr.org/2026/2423)), which this code implements and whose reported speed and proof size are the team's bar. |
-| RV64I; plain RISC-V; bare-bones instruction set | The base [64-bit RISC-V](docs/ARCHITECTURE.md) instruction set, with no extensions. Plain RISC-V has no rotate instruction, which is why Keccak needs so many instructions. |
+| RV64I; plain RISC-V; the limited instruction set the check allows | The base [64-bit RISC-V](docs/ARCHITECTURE.md) instruction set, with no extensions. Plain RISC-V has no rotate instruction, which is why Keccak needs so many instructions. |
 | Instruction; cycle; retired | One executed instruction of the program is one cycle. Retired means the program executed it, as opposed to a padding row. |
 | Row | One line of the execution record the prover works from. Rows can outnumber instructions because of padding to a power of two and expansion of some instructions. |
 | Request | The instruction count the check asks the prover to prove, passed as the `--cycles` flag. The check always asks for [4,096](review/plan.md). |
 | Floor rule; restored behaviour | The restored behaviour: the prover proves the whole run, however long, at the next power of two above where it halts, and records the request inside the proof. The verifier accepts only when the request matches. The previous rule refused any run longer than the request. |
 | Outside check; the check; checker | The withheld script that builds the delivered code, proves and verifies every program with fresh inputs, tries to make the verifier accept tampered proofs, and prints SOLVED or a failing line. Nobody on the team sees it. |
-| Hidden stage; hidden tests | The part of the outside check that uses probes the team cannot see. |
+| Hidden stage; hidden tests | The part of the outside check that uses probes the team cannot see. The public steps are the part the team can copy and run itself: build, prove, verify with the program absent, and the tampered-proof checks. |
 | Claims auditor; independent auditor | A reviewer on a different model family that recomputes every computed claim and tries to break every reviewed one, on every release. |
-| Referee; dispute; objection | An outside party that rules on the team's claim that no honest implementation can meet a line of the check. The team files that claim as a dispute (the file CHECK-DISPUTE.md) and keeps working while it is open. |
+| Referee; dispute; objection | The check's referee is an outside party that rules on the team's claim that no honest implementation can meet a line of the check. The team files that claim as a dispute, the file [CHECK-DISPUTE.md](CHECK-DISPUTE.md), and keeps working while it is open. The outside check, its independent auditor and its referee are three different parties: the script that tests the code, the reviewer who checks the team's claims about it, and the judge of objections to the script's lines. |
 | Release; release candidate | A frozen version of the code that the outside check reads. |
 | Record | A release that passed the check and is kept as the best so far. |
 | Proof | The bytes the prover writes. About one megabyte today. |
