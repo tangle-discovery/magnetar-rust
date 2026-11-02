@@ -25,6 +25,9 @@ pub struct RowGeometry {
     pub unique_radius: u64,
     pub queries: u64,
     pub maximum_agreeing_rows: u64,
+    /// Far branch: outside the closed radius-t ball, any codeword disagrees
+    /// on at least t+1 rows. This may differ from d-t for odd N-k (k=1).
+    pub far_maximum_agreeing_rows: u64,
 }
 
 impl RowGeometry {
@@ -38,7 +41,8 @@ impl RowGeometry {
         let t = (n - k) / 2;
         let s = u64::try_from(params.queries).map_err(|_| "proximity: query overflow")?.min(n);
         Ok(Self { message_rows: k, domain_rows: n, minimum_distance: d,
-            unique_radius: t, queries: s, maximum_agreeing_rows: n - d + t })
+            unique_radius: t, queries: s, maximum_agreeing_rows: n - d + t,
+            far_maximum_agreeing_rows: n - t - 1 })
     }
 
     /// Exact rational factors of the conditional distinct-query miss bound.
@@ -47,6 +51,14 @@ impl RowGeometry {
     pub fn miss_factors(&self) -> impl Iterator<Item = (u64, u64)> + '_ {
         (0..self.queries).map(|j|
             (self.maximum_agreeing_rows.saturating_sub(j), self.domain_rows - j))
+    }
+
+    /// Conditional far-branch row-miss factors AFTER a fresh tensor fold is
+    /// known still outside radius t. Do not reuse the sharper near-branch
+    /// distance at the k=1 parity corner. This remains <=((1+k/N)/2)^S.
+    pub fn far_miss_factors(&self) -> impl Iterator<Item = (u64, u64)> + '_ {
+        (0..self.queries).map(|j|
+            (self.far_maximum_agreeing_rows.saturating_sub(j), self.domain_rows - j))
     }
 
     /// Numerator of theta*N/|E| from unique-radius tensor proximity (CiC 1(4),
@@ -72,23 +84,27 @@ mod tests {
                 let p = LigeritoParams { dims: vec![(mu, 2)], queries: s,
                     log_inv_rate: 2, basis: PcsBasis::Tensor };
                 let g = RowGeometry::for_level(&p, 0).unwrap();
-                let (mut total, mut miss) = (0u128, 0u128);
+                let (mut total, mut miss, mut far_miss) = (0u128, 0u128, 0u128);
                 // Exhaustive unordered query sets; the first A positions are
                 // the largest possible agreement set for an incorrect fold.
                 for mask in 0u64..1u64 << g.domain_rows {
                     if mask.count_ones() as u64 != g.queries { continue; }
                     total += 1;
                     if mask >> g.maximum_agreeing_rows == 0 { miss += 1; }
+                    if mask >> g.far_maximum_agreeing_rows == 0 { far_miss += 1; }
                 }
                 let (num, den) = g.miss_factors().fold((1u128, 1u128),
                     |(a,b),(x,y)| (a*x as u128,b*y as u128));
                 assert_eq!(miss*den, total*num);
+                let (num, den) = g.far_miss_factors().fold((1u128, 1u128),
+                    |(a,b),(x,y)| (a*x as u128,b*y as u128));
+                assert_eq!(far_miss*den, total*num);
                 assert!(2*g.unique_radius < g.minimum_distance);
                 assert_eq!(g.conditional_far_units(7), Some(7*g.domain_rows as u128));
                 assert_eq!(g.conditional_far_units(0), None);
             }
         }
-        println!("EXACT_DISTINCT_QUERY_GEOMETRIES=12");
+        println!("EXACT_DISTINCT_QUERY_BRANCH_GEOMETRIES=24");
     }
 
     #[test]
