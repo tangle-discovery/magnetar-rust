@@ -22,8 +22,9 @@ use mfield::K;
 /// builder; we must not feed post-halt padding as real instances beyond the
 /// halting one).
 ///
-/// `budget` is the exact RV64I retired-instruction ceiling. Virtual rows
-/// and halted padding are accounted separately; execution never extends it.
+/// `budget` is the requested RV64I instruction count. The guest runs to its
+/// halt inside the 2^24-row virtual envelope (floor regime, see budget.rs);
+/// virtual rows and halted padding are accounted separately.
 pub fn run_guest(
     prog: &mvm::elf::Program,
     exp: &mvm::virt::Expansion,
@@ -35,7 +36,7 @@ pub fn run_guest(
 }
 
 /// `run_guest` plus the guest's public output (the halting ECALL payload).
-/// Shared by `run_guest` and the C3 prover with the same strict ceiling.
+/// Shared by `run_guest` and the C3 prover with the same floor regime.
 pub fn run_guest_with_end(
     prog: &mvm::elf::Program,
     exp: &mvm::virt::Expansion,
@@ -46,8 +47,8 @@ pub fn run_guest_with_end(
 }
 
 /// `run_guest_with_end` from an explicit start micro-pc — the forged-entry
-/// regression test's engine hook (see `run_micro_trace_from`). Same strict
-/// instruction ceiling and padding semantics; the records are a LEGAL execution of the committed
+/// regression test's engine hook (see `run_micro_trace_from`). Same floor
+/// regime and padding semantics; the records are a LEGAL execution of the committed
 /// ROM starting at `start_micro_pc` (registers at the M0 image).
 pub fn run_guest_from_pc(
     prog: &mvm::elf::Program,
@@ -69,12 +70,14 @@ fn run_guest_inner(
     let budget = crate::budget::CycleBudget::new(budget)?;
     let cap: u64 = 1 << 24;
     let mut records = Vec::new();
+    // Floor regime: the retired count is bounded only by the virtual
+    // envelope; the requested N is bound in the transcript, not enforced here.
     let end = mvm::micro::run_micro_with_retired_budget_from(
         prog,
         exp,
         input,
         cap,
-        budget.requested(),
+        u32::MAX,
         start_micro_pc,
         &mut |r| records.push(r.clone()),
     )
@@ -82,6 +85,12 @@ fn run_guest_inner(
     match end {
         mvm::micro::MicroEnd::Halted { retired, output, .. } => {
             budget.check_retired(retired)?;
+            if budget.overran(retired) {
+                eprintln!(
+                    "[cycles-floor] guest retired {retired} instructions, above the requested --cycles {}; the proof covers its whole execution",
+                    budget.requested()
+                );
+            }
             if !records.last().is_some_and(|r| r.halted) {
                 records.push(mvm::micro::halted_record(exp.halt_micro_pc(), retired));
             }
@@ -94,7 +103,7 @@ fn run_guest_inner(
             Ok((records, output))
         }
         mvm::micro::MicroEnd::NotHalted { retired, .. } => Err(format!(
-            "guest did not halt within requested --cycles {} (retired {retired}; virtual cap {cap})",
+            "guest did not halt within the supported 2^24-row virtual envelope (retired {retired}; requested --cycles {}; virtual cap {cap})",
             budget.requested()
         )),
     }

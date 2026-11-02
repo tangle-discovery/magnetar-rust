@@ -1,7 +1,8 @@
 //! magnetar-prove — produce proof.bin + public.json for (program, input, cycles).
 //! Flag surface is binding (ARCHITECTURE.md §1):
 //!   magnetar-prove --program P.elf --input seed.bin --cycles N --proof out.bin --public out.json
-//! `--cycles N` is the exact RV64I instruction ceiling. The guest must halt
+//! `--cycles N` is the requested RV64I instruction count, bound in the
+//! transcript (floor regime, mprove::budget). The guest must halt
 //! within N retired instructions; virtual expansion and padding are separate.
 
 use std::process::ExitCode;

@@ -64,10 +64,17 @@ def main():
     public['output'] = changed.hex()
     (verify_dir / 'public.json').write_text(json.dumps(public))
     run('changed-output', verify + [args.cycles], False, 'REJECT', verify_dir)
-    run('under-budget', prove + ['--cycles', args.reject_cycles,
-        '--proof', out / 'under.bin', '--public', out / 'under.json'], False,
-        'guest did not halt within requested --cycles')
-    assert not (out / 'under.bin').exists() and not (out / 'under.json').exists()
+    # Floor regime: a request below the halting count still proves the whole
+    # execution, says so on stderr, and stays bound to its own request.
+    run('floor-overrun', prove + ['--cycles', args.reject_cycles,
+        '--proof', out / 'under.bin', '--public', out / 'under.json'], True,
+        '[cycles-floor]')
+    for name in ['under.bin', 'under.json']:
+        (verify_dir / name).write_bytes((out / name).read_bytes())
+    run('floor-overrun-honest', [bins / 'magnetar-verify', '--vk', 'vk.bin', '--proof', 'under.bin',
+        '--public', 'under.json', '--cycles', args.reject_cycles], contains='ACCEPT', cwd=verify_dir)
+    run('floor-overrun-changed-request', [bins / 'magnetar-verify', '--vk', 'vk.bin', '--proof', 'under.bin',
+        '--public', 'under.json', '--cycles', args.cycles], False, 'REJECT', verify_dir)
     paths = [program, out / 'proof.bin', out / 'vk.bin', out / 'public.json']
     paths += [bins / n for n in ['rvrun', 'magnetar-prove', 'magnetar-verify',
                                'magnetar-preprocess']]

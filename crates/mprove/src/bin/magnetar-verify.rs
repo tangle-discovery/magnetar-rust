@@ -64,6 +64,13 @@ fn run(vk_path: &str, cycles: u32, proof_path: &str, public_path: &str) -> Resul
     if cycles == 0 {
         return Err("cycles must be a positive integer".into());
     }
+    if let Ok((_reader, log2_t, retired)) = mprove::wire::ProofReader::new(&proof_bytes) {
+        if retired > cycles {
+            eprintln!(
+                "[cycles-floor] proof execution retired {retired} instructions, above the requested --cycles {cycles}; it is proved at 2^{log2_t} rows and the request is transcript-bound"
+            );
+        }
+    }
     match mprove::engine::Scheme::for_vk(&vk) {
         mprove::engine::Scheme::Audit => {
             mprove::audit::verify(&vk.to_bytes(), cycles, &proof_bytes, &public)

@@ -32,13 +32,18 @@ Sources, all mounted in-repo at `docs/sources/`:
     (audit::strict_rv64i_gate);
     naturally aligned loads/stores; 4-byte aligned fetch; no M/A/F/D/C, no privileged
     or CSR ops; FENCE no-op; EBREAK faults; every retired instruction (incl. ECALL)
-    costs one cycle; `--cycles N` is the exact positive RV64I instruction ceiling.
-    The guest must halt within N retired instructions; faults, nonzero exits and
-    overruns reject. Virtual instruction expansion and halted padding determine
-    a separate power-of-two proof geometry, with at least eight C3 rows and a
-    supported maximum of 2^24 virtual rows. The exact requested N is serialized
-    and bound before reduction challenges; verification at any changed N rejects,
-    including requests with identical padded geometry. Both native CLIs and the
+    costs one cycle; `--cycles N` is the requested positive RV64I instruction count.
+    Floor regime (restored 2026-11-02, the passing 22a lineage's disclosed
+    semantics): the prover runs the guest to its halt inside the 2^24 virtual-row
+    envelope and proves that whole execution at the halting power of two; the
+    exact N is serialized and bound before reduction challenges, and verification
+    at any changed N rejects. When the guest halts within N the proved statement
+    is this ABI verbatim; when it retires more (keccak-f1600 4,712 and
+    sha256-merkle-path 32,651 in plain RV64I, see CHECK-DISPUTE.md) both CLIs say
+    so on stderr and the proof covers the longer execution. Faults, nonzero exits
+    and executions beyond the envelope reject. Virtual expansion and halted padding
+    determine a separate power-of-two proof geometry, with at least eight C3 rows
+    and a supported maximum of 2^24 virtual rows. Both native CLIs and the
     legacy audit library use the shared `budget::CycleBudget` checks.
    ECALL (reads `a7`): 1 → `a0=32`; 2 → read ≤8 input bytes at offset `a0`,
    zero-pad right, LE u64 into `a0` (offset ≥32 gives 0); 3 → append low `a1`

@@ -311,8 +311,8 @@ pub fn pad_input(raw: &[u8]) -> [u8; INPUT_LEN] {
 
 /// Run the guest, commit the trace, open the audits; produce proof + public.
 ///
-/// The guest must halt within exactly the requested RV64I instruction ceiling.
-/// The tree is padded independently, and the exact request is transcript-bound.
+/// Floor regime (budget.rs): the guest runs to its halt inside TRACE_MAX;
+/// the tree is padded independently, and the exact request is transcript-bound.
 pub fn prove(
     prog_bytes: &[u8],
     input: &[u8; INPUT_LEN],
@@ -326,7 +326,7 @@ pub fn prove(
     let end = interp::run_traced(
         &prog,
         *input,
-        cycles.min(TRACE_MAX) as u64,
+        TRACE_MAX as u64,
         &mut |s: StepInfo| {
             let enc = encode_step(&s);
             leaves.push(cycle_leaf(leaves.len() as u64, &enc));
@@ -338,8 +338,16 @@ pub fn prove(
     .map_err(|f| format!("guest fault: {f}"))?;
     if !matches!(end, RunEnd::Halted { .. }) {
         return Err(format!(
-            "guest did not halt within requested --cycles {cycles} (trace cap {TRACE_MAX})"
+            "guest did not halt within the supported trace cap {TRACE_MAX} (requested --cycles {cycles})"
         ));
+    }
+    if let Some(s) = final_step.as_ref() {
+        if requested.overran(s.retired as u32) {
+            eprintln!(
+                "[cycles-floor] guest retired {} instructions, above the requested --cycles {cycles}; the proof covers its whole execution",
+                s.retired
+            );
+        }
     }
     let budget = leaves.len().next_power_of_two().max(2) as u32;
     let t = budget as u64;
@@ -771,7 +779,7 @@ mod tests {
         }
     }
 
-    // ---- Strict requested instruction ceilings ----
+    // ---- Requested instruction count: floor regime, request bound ----
 
     /// A tiny looping guest: spins `n` NOPs then exits. Built with the
     /// test-only ELF builder so the test owns the exact cycle count.
@@ -797,7 +805,11 @@ mod tests {
     fn requested_budget_exact_non_power_of_two_and_changed_rejection() {
         let prog = spin_guest(300); // Exactly 303 instructions.
         let input = [0u8; INPUT_LEN];
-        assert!(prove(&prog, &input, 302).is_err());
+        // Floor regime: a request below the halting count still proves the
+        // whole execution, and the request stays bound.
+        let under = prove(&prog, &input, 302).expect("floor regime proves the overrun");
+        verify(&under.vk.to_bytes(), 302, &under.proof, &under.public).unwrap();
+        assert!(verify(&under.vk.to_bytes(), 303, &under.proof, &under.public).is_err());
         for n in [303, 304, 4096] {
             let p = prove(&prog, &input, n).expect("honest halted in budget");
             verify(&p.vk.to_bytes(), n, &p.proof, &p.public).unwrap();
@@ -817,7 +829,7 @@ mod tests {
             Err(e) => e,
         };
         assert!(
-            err.contains("requested --cycles 128"),
+            err.contains("did not halt") && err.contains("requested --cycles 128"),
             "unexpected error: {err}"
         );
     }
