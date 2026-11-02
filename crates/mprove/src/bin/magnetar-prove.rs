@@ -2,8 +2,10 @@
 //! Flag surface is binding (ARCHITECTURE.md §1):
 //!   magnetar-prove --program P.elf --input seed.bin --cycles N --proof out.bin --public out.json
 //! `--cycles N` is the requested RV64I instruction count, bound in the
-//! transcript (floor regime, mprove::budget). The guest must halt
-//! within N retired instructions; virtual expansion and padding are separate.
+//! transcript (floor regime, mprove::budget). The guest runs to its halt
+//! inside the 2^24-row virtual envelope; an overrun of N is reported on
+//! stderr and the proof covers the whole execution. Virtual expansion and
+//! padding are separate.
 
 use std::process::ExitCode;
 

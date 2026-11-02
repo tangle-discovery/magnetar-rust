@@ -55,6 +55,10 @@ scripts/check-all-guests.sh on the floor-regime build (binaries magnetar-prove s
 | erc20-mixed-block | 2.80 | 5.48 | 807,436 | 155 | 60.51 | within request |
 | evm-erc20-transfer | 3.04 | 6.32 | 934,832 | 155 | 54.00 | within request |
 
+## Workspace tests and the self-check
+
+On the same source: `cargo test --release --offline --locked --no-fail-fast` gives 595 passed, 0 failed, 2 ignored (the same counts as run e's main). `GUEST_ELF=guests/fibonacci.elf bash scripts/selfcheck.sh` passes 14 of 14 stages: offline build, 155-byte key, prove and verify at 4096, 123.68 provable bits from the declared parameters, jailed verify, 16 single-byte flips rejected, tampered output rejected, cross key rejected, proof growth 1.0x from 2^12 to 2^14 and verify 92 ms to 91 ms from 2^12 to 2^20 (fibonacci halts after about 200 instructions, so its trace stays at 256 rows at every request; the long-trace ladder is the verify-growth team's).
+
 ## What this does and does not settle
 
 It restores the regime under which the public stages passed before; the hidden stage's verdict on this run is the decisive observation and is reported on the release page when it arrives. It does not change any declared gap other than cycle-budget-binding, which it removes: the two correctness claims it named are proved under this regime, and the referee holds the question of the ABI line. Established full-system security stays 0 bits against the 120-bit target until the composition derivation is complete; the per-level parameter bound is 123.68 bits.
