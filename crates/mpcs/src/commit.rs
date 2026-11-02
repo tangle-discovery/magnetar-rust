@@ -675,6 +675,55 @@ pub fn verify_row(root: &[u8; 32], q: usize, row_bytes: &[u8], path: &[[u8; 32]]
     merkle_verify(root, q, row_bytes, path)
 }
 
+/// Verify every opened row of one level against its root, hashing the
+/// Merkle paths on worker threads. Each row's check is a pure function of
+/// (root, index, row bytes, path), so the result, the AND of every
+/// `verify_row`, is identical for any thread count (MAGNETAR_THREADS, else
+/// the available cores); batches under 16 rows stay on the calling thread.
+/// [verify-time] the S = 149 leaf hashes (one codeword row each) and
+/// S x (mu + 3) node hashes per level were the verifier's largest
+/// hashing term after the transcript absorbs, and they are independent of
+/// the transcript, which the caller still drives sequentially.
+pub fn verify_rows_parallel(
+    root: &[u8; 32],
+    queries: &[usize],
+    rows: &[Vec<u8>],
+    paths: &[Vec<[u8; 32]>],
+) -> bool {
+    let n = queries.len();
+    if rows.len() != n || paths.len() != n {
+        return false;
+    }
+    let threads = worker_count_pub(n).min(n).max(1);
+    if threads <= 1 || n < 16 {
+        return queries
+            .iter()
+            .zip(rows)
+            .zip(paths)
+            .all(|((&q, rb), p)| verify_row(root, q, rb, p));
+    }
+    let chunk = n.div_ceil(threads);
+    std::thread::scope(|sc| {
+        let handles: Vec<_> = (0..threads)
+            .map(|t| {
+                let lo = (t * chunk).min(n);
+                let hi = ((t + 1) * chunk).min(n);
+                let (qs, rs, ps) = (&queries[lo..hi], &rows[lo..hi], &paths[lo..hi]);
+                sc.spawn(move || {
+                    qs.iter()
+                        .zip(rs)
+                        .zip(ps)
+                        .all(|((&q, rb), p)| verify_row(root, q, rb, p))
+                })
+            })
+            .collect();
+        handles
+            .into_iter()
+            .map(|h| h.join().expect("merkle verify worker"))
+            .fold(true, |acc, ok| acc && ok)
+    })
+}
+
 /// Encode the (mu, nu) chop of T: rs_extend every column at rate
 /// 2^{-log_inv_rate}, parallel over columns in fixed chunk order, then hash
 /// all leaves (parallel) and take the mhash merkle root.

@@ -565,15 +565,17 @@ pub fn verify(
     if proof.rows[0].len() != s0 || proof.paths[0].len() != s0 {
         return false;
     }
-    for (t, &q) in q0.iter().enumerate() {
+    let mut row_bytes0 = Vec::with_capacity(s0);
+    for t in 0..s0 {
         let rb = rows_to_bytes(&proof.rows[0][t]);
         if rb.len() != matrix_cols(params, 0) * 16 {
             return false;
         }
         tr.absorb_bytes(dom::PCS, &rb);
-        if !verify_row(cm, q, &rb, &proof.paths[0][t]) {
-            return false;
-        }
+        row_bytes0.push(rb);
+    }
+    if !crate::commit::verify_rows_parallel(cm, &q0, &row_bytes0, &proof.paths[0]) {
+        return false;
     }
     crate::prof::mark("lig0:absorb+merkle");
     let alpha0 = tr.challenge_field256(dom::PCS);
@@ -646,12 +648,14 @@ pub fn verify(
         // against proof.roots[i-1].
         let root = &proof.roots[i - 1];
         crate::prof::mark(&format!("lig{i}:rounds+queries s={si}"));
-        for (t, &q) in qi.iter().enumerate() {
+        let mut row_bytes = Vec::with_capacity(si);
+        for t in 0..si {
             let rb = rows_to_bytes(&proof.rows[i][t]);
             tr.absorb_bytes(dom::PCS, &rb);
-            if !verify_row(root, q, &rb, &proof.paths[i][t]) {
-                return false;
-            }
+            row_bytes.push(rb);
+        }
+        if !crate::commit::verify_rows_parallel(root, &qi, &row_bytes, &proof.paths[i]) {
+            return false;
         }
         crate::prof::mark(&format!("lig{i}:absorb+merkle"));
         let alpha = tr.challenge_field256(dom::PCS);

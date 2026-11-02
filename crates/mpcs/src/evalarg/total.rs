@@ -340,15 +340,19 @@ pub fn verify(statements: &[Statement], proof: &TotalProof, tr: &mut Transcript)
     let mut queries = Vec::new();
     for (i, (s, t)) in statements.iter().zip(&proof.top).enumerate() {
         let qs = sample_queries(tr, codeword_rows(&s.params, 0), query_count(&s.params, 0));
-        for ((row, path), &q) in t.rows.iter().zip(&t.paths).zip(&qs) {
+        // Transcript order is unchanged: every row and path node is absorbed
+        // in sequence; the Merkle checks themselves run in parallel after.
+        let mut row_bytes = Vec::with_capacity(t.rows.len());
+        for (row, path) in t.rows.iter().zip(&t.paths) {
             let rb = rows_to_bytes(row);
             tr.absorb_bytes(dom::PCS, &rb);
             for node in path {
                 tr.absorb_bytes(dom::PCS, node);
             }
-            if !verify_row(&s.root, q, &rb, path) {
-                return false;
-            }
+            row_bytes.push(rb);
+        }
+        if !crate::commit::verify_rows_parallel(&s.root, &qs, &row_bytes, &t.paths) {
+            return false;
         }
         crate::prof::mark(&format!(
             "tot:open{i} s={} depth={}",
