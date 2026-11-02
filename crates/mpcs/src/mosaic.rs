@@ -635,6 +635,27 @@ fn bitplane_vectors(
         .collect()
 }
 
+/// [batch-merged-h] out[x] += scale * eq(point, x) for every x in
+/// {0,1}^{point.len()}, chunk-parallel with the lo x hi factorization of eq
+/// (one multiplication per entry). Used to merge every claim of a component
+/// into its dense bound h table at the materialization round.
+fn add_scaled_eq_into(out: &mut [F256], point: &[F256], scale: F256) {
+    let n = point.len();
+    debug_assert_eq!(out.len(), 1usize << n);
+    let t = n.min(12);
+    let lo = eq_table256(&point[..t]);
+    let mut hi = eq_table256(&point[t..]);
+    for h in hi.iter_mut() {
+        *h = h.mul(scale);
+    }
+    let mask = lo.len() - 1;
+    crate::commit::for_each_chunk_mut_parallel(out, |start, _end, slot| {
+        for (x, o) in (start..).zip(slot.iter_mut()) {
+            *o = o.add(lo[x & mask].mul(hi[x >> t]));
+        }
+    });
+}
+
 fn blockwise_batch(
     t: &mut Transcript,
     dom_tag: u32,
@@ -665,6 +686,10 @@ fn blockwise_batch(
     // per-component bound tables from round 2 on: Some(T) iff log_len(i) > k
     // and k >= 2 (rounds 0/1 read g_bits directly).
     let mut tabs: Vec<Option<Vec<F256>>> = vec![None; ncomp];
+    // [batch-merged-h] per-component dense h tables from the materialization
+    // round on: H_i(x) = sum_{m on i} R_m(k) eq(r_m[k..], x), so the
+    // bound-table rounds cost per component, not per claim.
+    let mut htabs: Vec<Option<Vec<F256>>> = vec![None; ncomp];
     // exhausted-component scalars living outside every active table
     let mut ext: Vec<ExtVal> = Vec::new();
 
@@ -812,7 +837,55 @@ fn blockwise_batch(
         };
         // ---- round message: c = [c0, c1, c2] ----
         let c0v = chals.first().copied().unwrap_or(F256::ZERO);
-        let mut c = {
+        let mut c = if k >= k_mat {
+            // [batch-merged-h] two-table degree-2 round over the active
+            // components: p(X) = sum_j A_j(X) B_j(X) with A_j from the bound
+            // G table and B_j from the merged h table; coefficients
+            // c0 = sum a0 b0, c2 = sum (a0+a1)(b0+b1), c1 = c0 + c2 + sum a1 b1.
+            // Every active component has both tables here: a component with
+            // l_i > k >= k_mat materialized at k_mat.
+            let mut subs: Vec<(usize, usize, usize)> = Vec::new();
+            for i in 0..ncomp {
+                if log_len(i) > k {
+                    let npairs = 1usize << (log_len(i) - k - 1);
+                    let mut j0 = 0usize;
+                    while j0 < npairs {
+                        let j1 = (j0 + PAIR_CHUNK).min(npairs);
+                        subs.push((i, j0, j1));
+                        j0 = j1;
+                    }
+                }
+            }
+            let nsub = subs.len();
+            let tot = par_pairs(nsub, &|s, e, local| {
+                for wi in s..e {
+                    let (i, jstart, jend) = subs[wi];
+                    let tab = tabs[i].as_ref().expect("active table");
+                    let ht = htabs[i].as_ref().expect("active h table");
+                    debug_assert_eq!(tab.len(), ht.len());
+                    let (mut s00, mut s11, mut s22) = ((0u128, 0u128), (0u128, 0u128), (0u128, 0u128));
+                    for j in jstart..jend {
+                        let a0 = tab[2 * j];
+                        let a1 = tab[2 * j + 1];
+                        let b0 = ht[2 * j];
+                        let b1 = ht[2 * j + 1];
+                        let p0 = a0.mul(b0);
+                        let p1 = a1.mul(b1);
+                        let p2 = a0.add(a1).mul(b0.add(b1));
+                        s00.0 ^= p0.lo.0;
+                        s00.1 ^= p0.hi.0;
+                        s11.0 ^= p1.lo.0;
+                        s11.1 ^= p1.hi.0;
+                        s22.0 ^= p2.lo.0;
+                        s22.1 ^= p2.hi.0;
+                    }
+                    local[0] = local[0].add(F256 { lo: mfield::K(s00.0), hi: mfield::K(s00.1) });
+                    local[1] = local[1].add(F256 { lo: mfield::K(s11.0), hi: mfield::K(s11.1) });
+                    local[2] = local[2].add(F256 { lo: mfield::K(s22.0), hi: mfield::K(s22.1) });
+                }
+            });
+            [tot[0], tot[0].add(tot[1]).add(tot[2]), tot[2]]
+        } else {
             // [rate-2e18] per-claim eq factors built ONCE per round and
             // shared immutably across workers: the old per-work-item
             // EqFac::new re-derived 2^t + 2^(m-t) muls per sub-chunk —
@@ -1562,12 +1635,24 @@ fn blockwise_batch(
                         });
                     }
                     tabs[i] = Some(tab);
+                    // [batch-merged-h] H_i at k_mat: every claim of the
+                    // component, scaled by its R_m(k_mat) (rscal was just
+                    // advanced to round k+1 = k_mat above).
+                    let mut ht = vec![F256::ZERO; n];
+                    for &m in &by_comp[i] {
+                        add_scaled_eq_into(&mut ht, &claims[m].1[k_mat..], rscal[m]);
+                    }
+                    htabs[i] = Some(ht);
                 } else if k + 1 > k_mat {
                     // out-of-place bind into a fresh half-size Vec (parallel)
                     let old = tabs[i].take().expect("active table");
                     let mut next = vec![F256::ZERO; old.len() / 2];
                     crate::ringswitch::mle_bind_into(&old, &mut next, r);
                     tabs[i] = Some(next);
+                    let old_h = htabs[i].take().expect("active h table");
+                    let mut next_h = vec![F256::ZERO; old_h.len() / 2];
+                    crate::ringswitch::mle_bind_into(&old_h, &mut next_h, r);
+                    htabs[i] = Some(next_h);
                 }
             } else if li == k + 1 {
                 // exhausting now: final scalar, fold into a covering table
@@ -1584,6 +1669,7 @@ fn blockwise_batch(
                         // final bound value; before the materialization
                         // round it is computed directly from the source
                         // bits (li <= k_mat, so 2^li is small)
+                        htabs[i].take();
                         match tabs[i].take() {
                             Some(old) => {
                                 debug_assert_eq!(old.len(), 2);
