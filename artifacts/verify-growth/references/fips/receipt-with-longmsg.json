@@ -1,0 +1,1760 @@
+{
+ "utc": "2026-11-02T06:37:41.040572+00:00",
+ "host": "56821a5e76ad",
+ "source": "29e4ba3b1a889443265cfe3d28a5958b9ef7096e",
+ "runner_sha256": "685091fcfa7d10516fa88abb99f123a9990570bae174a4e2f51fb9e770e962d7",
+ "oracle": {
+  "binary_sha256": "92e07fe351b5da60287857a03cdf266f8f482fed682a040bbee6ccfb16ec8f0e",
+  "source_sha256": "d744287e285df844f4f3dc01d1a616334698d5db756ff1ee4c85f0943a92a9a3",
+  "crates": {
+   "sha2": "vendor/sha2 0.11.1 (RustCrypto)",
+   "keccak": "vendor/keccak 0.2.2 (RustCrypto)"
+  },
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "openssl": "OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)",
+  "python": "3.12.14"
+ },
+ "vectors": {
+  "SHA256ShortMsg.rsp": "75e1cb83994638481808e225b9eb0c1ebd0c232d952ac42b61abce6363be283c",
+  "SHA256LongMsg.rsp": "6fac36f37360bcf74ffcf4465c18e30d6d5a04cc90885b901fc3130c16060974",
+  "KeccakF-1600-IntermediateValues.txt": "db0947545a5d91c20b2105aac75fac430deafe0ccaecb660af60044244df30d4",
+  "nist_archive_sha256": "929ef80b7b3418aca026643f6f248815913b60e01741a44bba9e118067f4c9b8",
+  "nist_archive_url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/shs/shabytetestvectors.zip",
+  "xkcp_url": "https://raw.githubusercontent.com/XKCP/XKCP/master/tests/TestVectors/KeccakF-1600-IntermediateValues.txt"
+ },
+ "fips202_constants": {
+  "round_constants": [
+   "0000000000000001",
+   "0000000000008082",
+   "800000000000808a",
+   "8000000080008000",
+   "000000000000808b",
+   "0000000080000001",
+   "8000000080008081",
+   "8000000000008009",
+   "000000000000008a",
+   "0000000000000088",
+   "0000000080008009",
+   "000000008000000a",
+   "000000008000808b",
+   "800000000000008b",
+   "8000000000008089",
+   "8000000000008003",
+   "8000000000008002",
+   "8000000000000080",
+   "000000000000800a",
+   "800000008000000a",
+   "8000000080008081",
+   "8000000000008080",
+   "0000000080000001",
+   "8000000080008008"
+  ],
+  "rho_offsets": {
+   "0,0": 0,
+   "0,1": 36,
+   "0,2": 3,
+   "0,3": 41,
+   "0,4": 18,
+   "1,0": 1,
+   "1,1": 44,
+   "1,2": 10,
+   "1,3": 45,
+   "1,4": 2,
+   "2,0": 62,
+   "2,1": 6,
+   "2,2": 43,
+   "2,3": 15,
+   "2,4": 61,
+   "3,0": 28,
+   "3,1": 55,
+   "3,2": 25,
+   "3,3": 21,
+   "3,4": 56,
+   "4,0": 27,
+   "4,1": 20,
+   "4,2": 39,
+   "4,3": 8,
+   "4,4": 14
+  }
+ },
+ "oracle_validation": {
+  "cavp_sha256": {
+   "vectors": 129,
+   "hashlib": 129,
+   "openssl": 129,
+   "rust_sha2": 129,
+   "failures": []
+  },
+  "xkcp_keccak": {
+   "examples": 2,
+   "rust_keccak": 2,
+   "fips202_python": 2,
+   "failures": []
+  },
+  "sha3_256_vs_hashlib": {
+   "messages": 4,
+   "agree": 4
+  }
+ },
+ "seeds": {
+  "zero": "0000000000000000000000000000000000000000000000000000000000000000",
+  "ones": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "ascending": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "descending": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+  "fresh0": "d49b1286b8e49c2a430af049afe986579e47f7529289f2ed3a089ac7fdde57f3",
+  "fresh1": "134278a365ca7bc76d20122229e5dae63800770088b8b8ba020d4fece6cfca51",
+  "fresh2": "b695eaea4a8f33c562679c1f0a782eead2dba96f41da3fd845ffca7db1cf9f1a",
+  "derived0": "5db9847915b2e87a82de79999d8e327400d1ebf6238909c17913cc6397755a7c",
+  "derived1": "b197d7f5bb0be069fd34670979868bc0c9941758f91a7c94c2db427b12b3281b",
+  "derived2": "42655742a96a80423ab569365fe5a98954ad4847edab4e1999fb953529dad9f5",
+  "derived3": "3b59f6122019e6b55edcfd72057a26a1dabfd938c9dfe3cfda73008076189820",
+  "derived4": "9eecc4d8429cc20057abf5ad004a101be4ef83d185cd406cf01b1c5fe8ff2d4d",
+  "derived5": "cd6860903870619c3aa085533813c118de21966ad2ebb47d779ae84392bcea74",
+  "derived6": "a303ead809a94518bbb692ce6fad9e706efc3010c879919c75d29435f017ae75",
+  "derived7": "e731413fb4bcf5b4f7c13f331d640cfbf4468ed28e4632c170d4cd76cab048ac",
+  "derived8": "9664f88029d0f441b95ec8b601228919d4c3e2f8f399cba663caeb3df69743b2",
+  "derived9": "a3a678fb36a23fc1ed6b59ba36dae4097200103fc16a8c3077a8695b17a7bc6f",
+  "derived10": "231773248fc476f677bfb2727f3bb551e4833f15e6f354f8e0ac16af64ab602b",
+  "derived11": "9006e1121d2893544187cc4b746b86e7dccfb834bfb89b2f47bb64c928a391f6",
+  "derived12": "c2e863530a2b0511db831f995b8432914012e47d4d0f25e7cfddd1cb11421dc3",
+  "derived13": "e2aaf17595a30cc6299175f9245f9935cae0ef2346e3fb439def39db594de6aa",
+  "derived14": "e63bf0c467aaf60e72b157ae71c80009aa11f11a3172e8fa8937efc1261cac52",
+  "derived15": "a59d99b8ae46edc892dfad9dbadf14784e88e29be379b18627b950b74f2d92ea"
+ },
+ "rows": [
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "09fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "4f44c1c7fbebb6f9601829f3897bfd650c56fa07844be76489076356ac1886a4",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "09fc1accc230a205e4a208e64a8f204291f581a12756392da4b8c0cf5ef02b95",
+   "vector": "NIST CAVP SHA256ShortMsg.rsp Len=256",
+   "expected": "4f44c1c7fbebb6f9601829f3897bfd650c56fa07844be76489076356ac1886a4",
+   "oracles": {
+    "openssl": "4f44c1c7fbebb6f9601829f3897bfd650c56fa07844be76489076356ac1886a4",
+    "rust_sha2": "4f44c1c7fbebb6f9601829f3897bfd650c56fa07844be76489076356ac1886a4",
+    "hashlib": "4f44c1c7fbebb6f9601829f3897bfd650c56fa07844be76489076356ac1886a4"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "0000000000000000000000000000000000000000000000000000000000000000",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "vector": "XKCP KeccakF-1600-IntermediateValues.txt: Example with the all-zero input",
+   "expected": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+   "oracles": {
+    "rust_keccak": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+    "fips202_python": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "0000000000000000000000000000000000000000000000000000000000000000",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "vector": "seed zero",
+   "expected": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+   "oracles": {
+    "openssl": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+    "hashlib": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "0000000000000000000000000000000000000000000000000000000000000000",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+   "retired": 32651,
+   "stderr": "cycles: 32651",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "vector": "seed zero",
+   "expected": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+   "oracles": {
+    "openssl": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338",
+    "hashlib": "76e8788263e3cff04658db1d7743dd8d5b9bb25c280c6a9a73b4b06bb7f16338"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "0000000000000000000000000000000000000000000000000000000000000000",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "vector": "seed zero",
+   "expected": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea",
+   "oracles": {
+    "fips202_python": "e7dde140798f25f18a47c033f9ccd584eea95aa61e2698d54d49806f304715bd57d05362054e288bd46f8e7f2da497ffc44746a4a0e5fe90762e19d60cda5b8c9c05191bf7a630ad64fc8fd0b75a933035d617233fa95aeb0321710d26e6a6a95f55cfdb167ca58126c84703cd31b8439f56a5111a2ff20161aed9215a63e505f270c98cf2febe641166c47b95703661cb0ed04f555a7cb8c832cf1c8ae83e8c14263aae22790c94e409c5a224f94118c26504e72635f5163ba1307fe944f67549a2ec5c7bfff1ea"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "vector": "seed ones",
+   "expected": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+   "oracles": {
+    "openssl": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+    "hashlib": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+   "retired": 32653,
+   "stderr": "cycles: 32653",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "vector": "seed ones",
+   "expected": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+   "oracles": {
+    "openssl": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f",
+    "hashlib": "1edf3974b9db14a1ad4504d5c5d7de7dd3fc2539c2d25964d4558f69dba37f9f"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "vector": "seed ones",
+   "expected": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8",
+   "oracles": {
+    "fips202_python": "c45eb438c812fc2a446ec90abdb4bc48d2863335d497c0b4a1fc2a18696dd731dd9426125098b75f364c140100935f402dff9eaf0aec6e56136d4affa9c956a03898df74e27ffc5c3a6b1872c6c84791f2f5965a21dbdc6b0f0d95edb1106f7bc84efe2bd94d66de1131998a5a9911d9862fe68f49384994ee511a5fd65235d2b75cb195deec552b3faff5a36013a5479330607091cfa197b4ce71bd59bd592bdcb8050ec0263a68311e7c1f13a3b69c4b640772116cc26044b28c85aefed164fe4894e6ea49b5b8"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "vector": "seed ascending",
+   "expected": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+   "oracles": {
+    "openssl": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+    "hashlib": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+   "retired": 32651,
+   "stderr": "cycles: 32651",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "vector": "seed ascending",
+   "expected": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+   "oracles": {
+    "openssl": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7",
+    "hashlib": "f3e7e32076823bd8c614d4aa75a74d4a953d116f81100a08805b5b4eaae765a7"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "vector": "seed ascending",
+   "expected": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1",
+   "oracles": {
+    "fips202_python": "e4a3bd6a324c8e301755773bd40af806ee98201832ebe4b0bcd84ff261d3ada9ff9bd42102a59f63fbd46b621f3c77cd690bf6c85e1ad0cbede7986372827bb1e188045653ba18ea8859ca71a3ccc57e09b14f982be14bb5c40a9ad3a11b395241b5f744d4a0649d68293a8fe5adb595ad331d35233329b3319e9f8681007a2eadf03d06579c621a0ce374bd2cc0aa31b22d90e8c53ce71eaaecf8b809b474a1a2980c981950c97fe1387f5bf0775d069dc214260b77509d242981fea1e5ed74ab8788eba1c428a1"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "69c55c9002eb8c7a4e75d0b49629c4cf83d12cfb56670a8cd6e2db1491a996c4",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+   "vector": "seed descending",
+   "expected": "69c55c9002eb8c7a4e75d0b49629c4cf83d12cfb56670a8cd6e2db1491a996c4",
+   "oracles": {
+    "openssl": "69c55c9002eb8c7a4e75d0b49629c4cf83d12cfb56670a8cd6e2db1491a996c4",
+    "hashlib": "69c55c9002eb8c7a4e75d0b49629c4cf83d12cfb56670a8cd6e2db1491a996c4"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "2e4980b5b3409da0a5f03c8a54ec3eb2a8afd68d9530475301dc11ebe465fcf9",
+   "retired": 32653,
+   "stderr": "cycles: 32653",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+   "vector": "seed descending",
+   "expected": "2e4980b5b3409da0a5f03c8a54ec3eb2a8afd68d9530475301dc11ebe465fcf9",
+   "oracles": {
+    "openssl": "2e4980b5b3409da0a5f03c8a54ec3eb2a8afd68d9530475301dc11ebe465fcf9",
+    "hashlib": "2e4980b5b3409da0a5f03c8a54ec3eb2a8afd68d9530475301dc11ebe465fcf9"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "a243d54cfed90185233df55d2adb426beb069e0ad1857415c2bb4962680640acebe2748572fca8be6a48640c5af7db225c6c324090c1fd426a1f26c8b5ec582d4b31db15fedfab290d3c74754876f5c47a6c1df4ef045110b30248572b621bfd0b77c4d42cf3b1e054a7210c3fdc36de7bbb86a973210ba2edce9412166c5932e5ee4b7b57d896190f1a884cd6ab7fe298ef75a09782aabdbfba7cd6ec33f6f03d64fd5980f2f2d0033040265ea0cab067d9f32fda55a0830477f051fda6d851fdfb7b1dcfbded7d",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+   "vector": "seed descending",
+   "expected": "a243d54cfed90185233df55d2adb426beb069e0ad1857415c2bb4962680640acebe2748572fca8be6a48640c5af7db225c6c324090c1fd426a1f26c8b5ec582d4b31db15fedfab290d3c74754876f5c47a6c1df4ef045110b30248572b621bfd0b77c4d42cf3b1e054a7210c3fdc36de7bbb86a973210ba2edce9412166c5932e5ee4b7b57d896190f1a884cd6ab7fe298ef75a09782aabdbfba7cd6ec33f6f03d64fd5980f2f2d0033040265ea0cab067d9f32fda55a0830477f051fda6d851fdfb7b1dcfbded7d",
+   "oracles": {
+    "fips202_python": "a243d54cfed90185233df55d2adb426beb069e0ad1857415c2bb4962680640acebe2748572fca8be6a48640c5af7db225c6c324090c1fd426a1f26c8b5ec582d4b31db15fedfab290d3c74754876f5c47a6c1df4ef045110b30248572b621bfd0b77c4d42cf3b1e054a7210c3fdc36de7bbb86a973210ba2edce9412166c5932e5ee4b7b57d896190f1a884cd6ab7fe298ef75a09782aabdbfba7cd6ec33f6f03d64fd5980f2f2d0033040265ea0cab067d9f32fda55a0830477f051fda6d851fdfb7b1dcfbded7d"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "d49b1286b8e49c2a430af049afe986579e47f7529289f2ed3a089ac7fdde57f3",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "077ff86ec2541f17c37009ff2d25fc5e7ef0153a976b389293016a062bdd4565",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "d49b1286b8e49c2a430af049afe986579e47f7529289f2ed3a089ac7fdde57f3",
+   "vector": "seed fresh0",
+   "expected": "077ff86ec2541f17c37009ff2d25fc5e7ef0153a976b389293016a062bdd4565",
+   "oracles": {
+    "openssl": "077ff86ec2541f17c37009ff2d25fc5e7ef0153a976b389293016a062bdd4565",
+    "hashlib": "077ff86ec2541f17c37009ff2d25fc5e7ef0153a976b389293016a062bdd4565"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "d49b1286b8e49c2a430af049afe986579e47f7529289f2ed3a089ac7fdde57f3",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "e76371bfbd2ac41c23e2a07dc3b87c942a14ae4a10f528e2179bd82548d83315",
+   "retired": 32651,
+   "stderr": "cycles: 32651",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "d49b1286b8e49c2a430af049afe986579e47f7529289f2ed3a089ac7fdde57f3",
+   "vector": "seed fresh0",
+   "expected": "e76371bfbd2ac41c23e2a07dc3b87c942a14ae4a10f528e2179bd82548d83315",
+   "oracles": {
+    "openssl": "e76371bfbd2ac41c23e2a07dc3b87c942a14ae4a10f528e2179bd82548d83315",
+    "hashlib": "e76371bfbd2ac41c23e2a07dc3b87c942a14ae4a10f528e2179bd82548d83315"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "d49b1286b8e49c2a430af049afe986579e47f7529289f2ed3a089ac7fdde57f3",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "20b781c6c16a18c57b18a6a6f8dbb4027483c9a387caa83e9d44495ef2f0d55aba1ee23e2648ccb410f246cc05f141e0fad1b8d57ea7a0e52e8064de0f2b70afd7e7a40dede29ecc311f6ab7fa97fe67c290e1dbdd9606b4ebacdd689c06b23a883e8f1fd0f82ab9067356fd7638eb5176c3a9baec8bdce0f1e090c0ed5647ff0fbf4e3f90f9d037e85f7baafe1a46dbaa87a2480422dd77beaf2e45b43e314691dfcbf69ee3384a037c5fb54f2b639edb0e656c787ab5a38de941d4fa8e000afd508eab64182d5c",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "d49b1286b8e49c2a430af049afe986579e47f7529289f2ed3a089ac7fdde57f3",
+   "vector": "seed fresh0",
+   "expected": "20b781c6c16a18c57b18a6a6f8dbb4027483c9a387caa83e9d44495ef2f0d55aba1ee23e2648ccb410f246cc05f141e0fad1b8d57ea7a0e52e8064de0f2b70afd7e7a40dede29ecc311f6ab7fa97fe67c290e1dbdd9606b4ebacdd689c06b23a883e8f1fd0f82ab9067356fd7638eb5176c3a9baec8bdce0f1e090c0ed5647ff0fbf4e3f90f9d037e85f7baafe1a46dbaa87a2480422dd77beaf2e45b43e314691dfcbf69ee3384a037c5fb54f2b639edb0e656c787ab5a38de941d4fa8e000afd508eab64182d5c",
+   "oracles": {
+    "fips202_python": "20b781c6c16a18c57b18a6a6f8dbb4027483c9a387caa83e9d44495ef2f0d55aba1ee23e2648ccb410f246cc05f141e0fad1b8d57ea7a0e52e8064de0f2b70afd7e7a40dede29ecc311f6ab7fa97fe67c290e1dbdd9606b4ebacdd689c06b23a883e8f1fd0f82ab9067356fd7638eb5176c3a9baec8bdce0f1e090c0ed5647ff0fbf4e3f90f9d037e85f7baafe1a46dbaa87a2480422dd77beaf2e45b43e314691dfcbf69ee3384a037c5fb54f2b639edb0e656c787ab5a38de941d4fa8e000afd508eab64182d5c"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "134278a365ca7bc76d20122229e5dae63800770088b8b8ba020d4fece6cfca51",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "03c5fae86796696b84b660c27443e469d999a23437f73fd2422c8539eb2e285f",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "134278a365ca7bc76d20122229e5dae63800770088b8b8ba020d4fece6cfca51",
+   "vector": "seed fresh1",
+   "expected": "03c5fae86796696b84b660c27443e469d999a23437f73fd2422c8539eb2e285f",
+   "oracles": {
+    "openssl": "03c5fae86796696b84b660c27443e469d999a23437f73fd2422c8539eb2e285f",
+    "hashlib": "03c5fae86796696b84b660c27443e469d999a23437f73fd2422c8539eb2e285f"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "134278a365ca7bc76d20122229e5dae63800770088b8b8ba020d4fece6cfca51",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "bbd28ad80db2e5c94be436b036fcc0ca0a520d6514bbfa6abc15345ced6f1b01",
+   "retired": 32653,
+   "stderr": "cycles: 32653",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "134278a365ca7bc76d20122229e5dae63800770088b8b8ba020d4fece6cfca51",
+   "vector": "seed fresh1",
+   "expected": "bbd28ad80db2e5c94be436b036fcc0ca0a520d6514bbfa6abc15345ced6f1b01",
+   "oracles": {
+    "openssl": "bbd28ad80db2e5c94be436b036fcc0ca0a520d6514bbfa6abc15345ced6f1b01",
+    "hashlib": "bbd28ad80db2e5c94be436b036fcc0ca0a520d6514bbfa6abc15345ced6f1b01"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "134278a365ca7bc76d20122229e5dae63800770088b8b8ba020d4fece6cfca51",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "4651c353f8fca92c799b049480e04c6392c98e582fb3728c84db89533684fc7c9fa7c112e22a6fefd7683ad4ce41cccda195aac193831852a42cd2e7b8d8282b1ca876603dbc00922e7d3862fc04f18f370f7281769b2eff855a5327e0fcf26533d3cafae98c8b9a285e7609381a9c75b924151f655479b004cb5750143709257430021c03fb943e073c443f67c13b47c27be7c8ace7821df12f36eb09cb22079dda72ae17f252ba0523bbe5f8777212928fad07afed20e65cb2d5a760d3602ebe92d4bb6907814d",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "134278a365ca7bc76d20122229e5dae63800770088b8b8ba020d4fece6cfca51",
+   "vector": "seed fresh1",
+   "expected": "4651c353f8fca92c799b049480e04c6392c98e582fb3728c84db89533684fc7c9fa7c112e22a6fefd7683ad4ce41cccda195aac193831852a42cd2e7b8d8282b1ca876603dbc00922e7d3862fc04f18f370f7281769b2eff855a5327e0fcf26533d3cafae98c8b9a285e7609381a9c75b924151f655479b004cb5750143709257430021c03fb943e073c443f67c13b47c27be7c8ace7821df12f36eb09cb22079dda72ae17f252ba0523bbe5f8777212928fad07afed20e65cb2d5a760d3602ebe92d4bb6907814d",
+   "oracles": {
+    "fips202_python": "4651c353f8fca92c799b049480e04c6392c98e582fb3728c84db89533684fc7c9fa7c112e22a6fefd7683ad4ce41cccda195aac193831852a42cd2e7b8d8282b1ca876603dbc00922e7d3862fc04f18f370f7281769b2eff855a5327e0fcf26533d3cafae98c8b9a285e7609381a9c75b924151f655479b004cb5750143709257430021c03fb943e073c443f67c13b47c27be7c8ace7821df12f36eb09cb22079dda72ae17f252ba0523bbe5f8777212928fad07afed20e65cb2d5a760d3602ebe92d4bb6907814d"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "b695eaea4a8f33c562679c1f0a782eead2dba96f41da3fd845ffca7db1cf9f1a",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "53cf5d4434f74a1c606ca942e3b8a66b2cd997f3f32bb9fc4a9d2601d8d078bc",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "b695eaea4a8f33c562679c1f0a782eead2dba96f41da3fd845ffca7db1cf9f1a",
+   "vector": "seed fresh2",
+   "expected": "53cf5d4434f74a1c606ca942e3b8a66b2cd997f3f32bb9fc4a9d2601d8d078bc",
+   "oracles": {
+    "openssl": "53cf5d4434f74a1c606ca942e3b8a66b2cd997f3f32bb9fc4a9d2601d8d078bc",
+    "hashlib": "53cf5d4434f74a1c606ca942e3b8a66b2cd997f3f32bb9fc4a9d2601d8d078bc"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "b695eaea4a8f33c562679c1f0a782eead2dba96f41da3fd845ffca7db1cf9f1a",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "5b2dc00af16cc1d8447e0ab6940fe48fddd3f5688f19342d1db59062af3578d8",
+   "retired": 32651,
+   "stderr": "cycles: 32651",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "b695eaea4a8f33c562679c1f0a782eead2dba96f41da3fd845ffca7db1cf9f1a",
+   "vector": "seed fresh2",
+   "expected": "5b2dc00af16cc1d8447e0ab6940fe48fddd3f5688f19342d1db59062af3578d8",
+   "oracles": {
+    "openssl": "5b2dc00af16cc1d8447e0ab6940fe48fddd3f5688f19342d1db59062af3578d8",
+    "hashlib": "5b2dc00af16cc1d8447e0ab6940fe48fddd3f5688f19342d1db59062af3578d8"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "b695eaea4a8f33c562679c1f0a782eead2dba96f41da3fd845ffca7db1cf9f1a",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "f5f23ed4c53f7703e03716fd7991800e1aecd87837e73484fb137d1d7eb40d9701243e432c057a916494121cca9b53039035030e692a900051a6a5bdae0fc860b2fd290965c3db9767b760f120f47b71c8f205fb9502b848b40318dbcf85ce9f27ea84c8d2252c69934d40402062dce508e6ba1f6a72f94924bd7b7555da7cf04824312a3c6030a7689a9d335ba026e1003876ce4edad4ca17d2e90edeb6070838e9155b5066b9f70cdcbe349d5e7914b9da80041dea780930f1adf5a029da3f1989c360753bf7a7",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "b695eaea4a8f33c562679c1f0a782eead2dba96f41da3fd845ffca7db1cf9f1a",
+   "vector": "seed fresh2",
+   "expected": "f5f23ed4c53f7703e03716fd7991800e1aecd87837e73484fb137d1d7eb40d9701243e432c057a916494121cca9b53039035030e692a900051a6a5bdae0fc860b2fd290965c3db9767b760f120f47b71c8f205fb9502b848b40318dbcf85ce9f27ea84c8d2252c69934d40402062dce508e6ba1f6a72f94924bd7b7555da7cf04824312a3c6030a7689a9d335ba026e1003876ce4edad4ca17d2e90edeb6070838e9155b5066b9f70cdcbe349d5e7914b9da80041dea780930f1adf5a029da3f1989c360753bf7a7",
+   "oracles": {
+    "fips202_python": "f5f23ed4c53f7703e03716fd7991800e1aecd87837e73484fb137d1d7eb40d9701243e432c057a916494121cca9b53039035030e692a900051a6a5bdae0fc860b2fd290965c3db9767b760f120f47b71c8f205fb9502b848b40318dbcf85ce9f27ea84c8d2252c69934d40402062dce508e6ba1f6a72f94924bd7b7555da7cf04824312a3c6030a7689a9d335ba026e1003876ce4edad4ca17d2e90edeb6070838e9155b5066b9f70cdcbe349d5e7914b9da80041dea780930f1adf5a029da3f1989c360753bf7a7"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "5db9847915b2e87a82de79999d8e327400d1ebf6238909c17913cc6397755a7c",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "44a61af75adb8ecdaa370229761e04d555028d2051153cbf2302595a3ace0dd8",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "5db9847915b2e87a82de79999d8e327400d1ebf6238909c17913cc6397755a7c",
+   "vector": "seed derived0",
+   "expected": "44a61af75adb8ecdaa370229761e04d555028d2051153cbf2302595a3ace0dd8",
+   "oracles": {
+    "openssl": "44a61af75adb8ecdaa370229761e04d555028d2051153cbf2302595a3ace0dd8",
+    "hashlib": "44a61af75adb8ecdaa370229761e04d555028d2051153cbf2302595a3ace0dd8"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "5db9847915b2e87a82de79999d8e327400d1ebf6238909c17913cc6397755a7c",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "44c0a647a25d846651ac79822b5a71e65959352742a277b7f537e989c705d152",
+   "retired": 32653,
+   "stderr": "cycles: 32653",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "5db9847915b2e87a82de79999d8e327400d1ebf6238909c17913cc6397755a7c",
+   "vector": "seed derived0",
+   "expected": "44c0a647a25d846651ac79822b5a71e65959352742a277b7f537e989c705d152",
+   "oracles": {
+    "openssl": "44c0a647a25d846651ac79822b5a71e65959352742a277b7f537e989c705d152",
+    "hashlib": "44c0a647a25d846651ac79822b5a71e65959352742a277b7f537e989c705d152"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "5db9847915b2e87a82de79999d8e327400d1ebf6238909c17913cc6397755a7c",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "2240c02de14ec821fdc74ce56789c727ba72f092de5eba953eef1321272442114067d9211b3f060d26e56ed01732669a6317146cb9b9b87a6bcf104b45c25b8bbd1a61f9f7fadd819c2a4541fc5a49537180fafc81bb5f4620efd265b81a078f2d12617b87f2a3418c9d7634d1a6cc148b13ee512c54d5a44550ab2fb9fcc2ed6463719eb5f61018283fc04911e9438b7bbe2c09934e434f222ec8eff1df084ad48bc4a51f58dbb7b813e96dbc0954a67f975dde326be08439887f6b435680d839bb96138b2769ce",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "5db9847915b2e87a82de79999d8e327400d1ebf6238909c17913cc6397755a7c",
+   "vector": "seed derived0",
+   "expected": "2240c02de14ec821fdc74ce56789c727ba72f092de5eba953eef1321272442114067d9211b3f060d26e56ed01732669a6317146cb9b9b87a6bcf104b45c25b8bbd1a61f9f7fadd819c2a4541fc5a49537180fafc81bb5f4620efd265b81a078f2d12617b87f2a3418c9d7634d1a6cc148b13ee512c54d5a44550ab2fb9fcc2ed6463719eb5f61018283fc04911e9438b7bbe2c09934e434f222ec8eff1df084ad48bc4a51f58dbb7b813e96dbc0954a67f975dde326be08439887f6b435680d839bb96138b2769ce",
+   "oracles": {
+    "fips202_python": "2240c02de14ec821fdc74ce56789c727ba72f092de5eba953eef1321272442114067d9211b3f060d26e56ed01732669a6317146cb9b9b87a6bcf104b45c25b8bbd1a61f9f7fadd819c2a4541fc5a49537180fafc81bb5f4620efd265b81a078f2d12617b87f2a3418c9d7634d1a6cc148b13ee512c54d5a44550ab2fb9fcc2ed6463719eb5f61018283fc04911e9438b7bbe2c09934e434f222ec8eff1df084ad48bc4a51f58dbb7b813e96dbc0954a67f975dde326be08439887f6b435680d839bb96138b2769ce"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "b197d7f5bb0be069fd34670979868bc0c9941758f91a7c94c2db427b12b3281b",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "6b2c845a6785df2e96cd050ef152ab2e0a0a4b32526bdde41e9dcf469f712442",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "b197d7f5bb0be069fd34670979868bc0c9941758f91a7c94c2db427b12b3281b",
+   "vector": "seed derived1",
+   "expected": "6b2c845a6785df2e96cd050ef152ab2e0a0a4b32526bdde41e9dcf469f712442",
+   "oracles": {
+    "openssl": "6b2c845a6785df2e96cd050ef152ab2e0a0a4b32526bdde41e9dcf469f712442",
+    "hashlib": "6b2c845a6785df2e96cd050ef152ab2e0a0a4b32526bdde41e9dcf469f712442"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "b197d7f5bb0be069fd34670979868bc0c9941758f91a7c94c2db427b12b3281b",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "433a3a57100a15750126d9540191194e71d83eb14ec94753fb7bdf816e10fd3f",
+   "retired": 32653,
+   "stderr": "cycles: 32653",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "b197d7f5bb0be069fd34670979868bc0c9941758f91a7c94c2db427b12b3281b",
+   "vector": "seed derived1",
+   "expected": "433a3a57100a15750126d9540191194e71d83eb14ec94753fb7bdf816e10fd3f",
+   "oracles": {
+    "openssl": "433a3a57100a15750126d9540191194e71d83eb14ec94753fb7bdf816e10fd3f",
+    "hashlib": "433a3a57100a15750126d9540191194e71d83eb14ec94753fb7bdf816e10fd3f"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "b197d7f5bb0be069fd34670979868bc0c9941758f91a7c94c2db427b12b3281b",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "0533e0e7386cf20a515ce34c39246b3caef41585604bd0c1fc1e62072165dc7c4892eed7de530166d366a4b96cfca22c0e31267f5b847b6f442105a33d3db9cc2a3a74238289332131f66fa153cfe179fff2bf99ed87ba8f6e78888f23edccaa1b97104bd61547427882c946ada16f0915222b1eaed902bcf75c068e9d6708ec4137e8b950154a76e68a251800915a758e5bd3ee5d8342f51fa1638af2db090e76b2b38d8451ec2a14593c17f6156f30414c581c0e086a6c504681757e0777e9fc00c26a6e9d64ef",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "b197d7f5bb0be069fd34670979868bc0c9941758f91a7c94c2db427b12b3281b",
+   "vector": "seed derived1",
+   "expected": "0533e0e7386cf20a515ce34c39246b3caef41585604bd0c1fc1e62072165dc7c4892eed7de530166d366a4b96cfca22c0e31267f5b847b6f442105a33d3db9cc2a3a74238289332131f66fa153cfe179fff2bf99ed87ba8f6e78888f23edccaa1b97104bd61547427882c946ada16f0915222b1eaed902bcf75c068e9d6708ec4137e8b950154a76e68a251800915a758e5bd3ee5d8342f51fa1638af2db090e76b2b38d8451ec2a14593c17f6156f30414c581c0e086a6c504681757e0777e9fc00c26a6e9d64ef",
+   "oracles": {
+    "fips202_python": "0533e0e7386cf20a515ce34c39246b3caef41585604bd0c1fc1e62072165dc7c4892eed7de530166d366a4b96cfca22c0e31267f5b847b6f442105a33d3db9cc2a3a74238289332131f66fa153cfe179fff2bf99ed87ba8f6e78888f23edccaa1b97104bd61547427882c946ada16f0915222b1eaed902bcf75c068e9d6708ec4137e8b950154a76e68a251800915a758e5bd3ee5d8342f51fa1638af2db090e76b2b38d8451ec2a14593c17f6156f30414c581c0e086a6c504681757e0777e9fc00c26a6e9d64ef"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "42655742a96a80423ab569365fe5a98954ad4847edab4e1999fb953529dad9f5",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "0d0d8ccd86e1917ce8804e8d0a87e5e2b0fe5e29dd3260736822630e7883e1b3",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "42655742a96a80423ab569365fe5a98954ad4847edab4e1999fb953529dad9f5",
+   "vector": "seed derived2",
+   "expected": "0d0d8ccd86e1917ce8804e8d0a87e5e2b0fe5e29dd3260736822630e7883e1b3",
+   "oracles": {
+    "openssl": "0d0d8ccd86e1917ce8804e8d0a87e5e2b0fe5e29dd3260736822630e7883e1b3",
+    "hashlib": "0d0d8ccd86e1917ce8804e8d0a87e5e2b0fe5e29dd3260736822630e7883e1b3"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "42655742a96a80423ab569365fe5a98954ad4847edab4e1999fb953529dad9f5",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "cb2de34ce5af0a38e6b006bb696b928886ea7bb350acb2fdae676aad8fb22a75",
+   "retired": 32651,
+   "stderr": "cycles: 32651",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "42655742a96a80423ab569365fe5a98954ad4847edab4e1999fb953529dad9f5",
+   "vector": "seed derived2",
+   "expected": "cb2de34ce5af0a38e6b006bb696b928886ea7bb350acb2fdae676aad8fb22a75",
+   "oracles": {
+    "openssl": "cb2de34ce5af0a38e6b006bb696b928886ea7bb350acb2fdae676aad8fb22a75",
+    "hashlib": "cb2de34ce5af0a38e6b006bb696b928886ea7bb350acb2fdae676aad8fb22a75"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "42655742a96a80423ab569365fe5a98954ad4847edab4e1999fb953529dad9f5",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "d6ae83bd3ac6fb4018345cc8acb3a22aec25739b13ae1dbc24f3651bda86f4c4e50028ed6b345b27aa04f3e54b2ee353f0ecc43fd06d0ae332fe9788d255142b6523b11369710f3651a4f140137c14f00005c4ee8f978061bb174cfac9d438a119e3ab380f83463cb96461d85b5fecd9a2dca2e811d772c640540318344957bc440065cc71f14d1ea8153afacc1bd816ed41aadade5901d67ec919809290dcd57ad5951f51a116cedc0daa52c3c7df74a3cc774649e5516e317f609a8f5b92a4a3319a5ae5897d69",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "42655742a96a80423ab569365fe5a98954ad4847edab4e1999fb953529dad9f5",
+   "vector": "seed derived2",
+   "expected": "d6ae83bd3ac6fb4018345cc8acb3a22aec25739b13ae1dbc24f3651bda86f4c4e50028ed6b345b27aa04f3e54b2ee353f0ecc43fd06d0ae332fe9788d255142b6523b11369710f3651a4f140137c14f00005c4ee8f978061bb174cfac9d438a119e3ab380f83463cb96461d85b5fecd9a2dca2e811d772c640540318344957bc440065cc71f14d1ea8153afacc1bd816ed41aadade5901d67ec919809290dcd57ad5951f51a116cedc0daa52c3c7df74a3cc774649e5516e317f609a8f5b92a4a3319a5ae5897d69",
+   "oracles": {
+    "fips202_python": "d6ae83bd3ac6fb4018345cc8acb3a22aec25739b13ae1dbc24f3651bda86f4c4e50028ed6b345b27aa04f3e54b2ee353f0ecc43fd06d0ae332fe9788d255142b6523b11369710f3651a4f140137c14f00005c4ee8f978061bb174cfac9d438a119e3ab380f83463cb96461d85b5fecd9a2dca2e811d772c640540318344957bc440065cc71f14d1ea8153afacc1bd816ed41aadade5901d67ec919809290dcd57ad5951f51a116cedc0daa52c3c7df74a3cc774649e5516e317f609a8f5b92a4a3319a5ae5897d69"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "3b59f6122019e6b55edcfd72057a26a1dabfd938c9dfe3cfda73008076189820",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "a3f9ab3f80e5c1f34f5cfaabd3487fe3bea0e7bc5beb499eac82bb53642523f4",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "3b59f6122019e6b55edcfd72057a26a1dabfd938c9dfe3cfda73008076189820",
+   "vector": "seed derived3",
+   "expected": "a3f9ab3f80e5c1f34f5cfaabd3487fe3bea0e7bc5beb499eac82bb53642523f4",
+   "oracles": {
+    "openssl": "a3f9ab3f80e5c1f34f5cfaabd3487fe3bea0e7bc5beb499eac82bb53642523f4",
+    "hashlib": "a3f9ab3f80e5c1f34f5cfaabd3487fe3bea0e7bc5beb499eac82bb53642523f4"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "3b59f6122019e6b55edcfd72057a26a1dabfd938c9dfe3cfda73008076189820",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "21a25913228c14981fca147827794b675d3b26e68b25c68379a51e4b68bbcd9d",
+   "retired": 32653,
+   "stderr": "cycles: 32653",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "3b59f6122019e6b55edcfd72057a26a1dabfd938c9dfe3cfda73008076189820",
+   "vector": "seed derived3",
+   "expected": "21a25913228c14981fca147827794b675d3b26e68b25c68379a51e4b68bbcd9d",
+   "oracles": {
+    "openssl": "21a25913228c14981fca147827794b675d3b26e68b25c68379a51e4b68bbcd9d",
+    "hashlib": "21a25913228c14981fca147827794b675d3b26e68b25c68379a51e4b68bbcd9d"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "3b59f6122019e6b55edcfd72057a26a1dabfd938c9dfe3cfda73008076189820",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "00dcad1385568d7aa06afb4ca15e180c3f28301964a7db7bb2818c8eae58896b9bc7656c2a2383d1a55e7b6be8e038f4fa88554332c238ad0572ed48dc4e6da96694b2bf5fc6ac157579d8f81d4bce42eb6361d5bc93d3b2b8dd343dd565f20cbb547004fabf1c5623e7602a752433c50ef05f9d3b9c35cdba5c45fc694be04cacf6cf13377cc9a75d285842da2226900312127e7d4ccf38bad6a48c4eb1dd5def857a77e5d0ec1ffd0349a4f55e0aff2ffa22a83d66278f4b58d41b95d156d39cfda916e6b5ab13",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "3b59f6122019e6b55edcfd72057a26a1dabfd938c9dfe3cfda73008076189820",
+   "vector": "seed derived3",
+   "expected": "00dcad1385568d7aa06afb4ca15e180c3f28301964a7db7bb2818c8eae58896b9bc7656c2a2383d1a55e7b6be8e038f4fa88554332c238ad0572ed48dc4e6da96694b2bf5fc6ac157579d8f81d4bce42eb6361d5bc93d3b2b8dd343dd565f20cbb547004fabf1c5623e7602a752433c50ef05f9d3b9c35cdba5c45fc694be04cacf6cf13377cc9a75d285842da2226900312127e7d4ccf38bad6a48c4eb1dd5def857a77e5d0ec1ffd0349a4f55e0aff2ffa22a83d66278f4b58d41b95d156d39cfda916e6b5ab13",
+   "oracles": {
+    "fips202_python": "00dcad1385568d7aa06afb4ca15e180c3f28301964a7db7bb2818c8eae58896b9bc7656c2a2383d1a55e7b6be8e038f4fa88554332c238ad0572ed48dc4e6da96694b2bf5fc6ac157579d8f81d4bce42eb6361d5bc93d3b2b8dd343dd565f20cbb547004fabf1c5623e7602a752433c50ef05f9d3b9c35cdba5c45fc694be04cacf6cf13377cc9a75d285842da2226900312127e7d4ccf38bad6a48c4eb1dd5def857a77e5d0ec1ffd0349a4f55e0aff2ffa22a83d66278f4b58d41b95d156d39cfda916e6b5ab13"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "9eecc4d8429cc20057abf5ad004a101be4ef83d185cd406cf01b1c5fe8ff2d4d",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "5a4017f7f984f90115364536d6d6cf6c7ea70fed798863367495a06699f9b029",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "9eecc4d8429cc20057abf5ad004a101be4ef83d185cd406cf01b1c5fe8ff2d4d",
+   "vector": "seed derived4",
+   "expected": "5a4017f7f984f90115364536d6d6cf6c7ea70fed798863367495a06699f9b029",
+   "oracles": {
+    "openssl": "5a4017f7f984f90115364536d6d6cf6c7ea70fed798863367495a06699f9b029",
+    "hashlib": "5a4017f7f984f90115364536d6d6cf6c7ea70fed798863367495a06699f9b029"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "9eecc4d8429cc20057abf5ad004a101be4ef83d185cd406cf01b1c5fe8ff2d4d",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "970eb612a4d738fb49f6fb0ad896980afd59e1a8e9583f58d7e51eb7ff235e55",
+   "retired": 32651,
+   "stderr": "cycles: 32651",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "9eecc4d8429cc20057abf5ad004a101be4ef83d185cd406cf01b1c5fe8ff2d4d",
+   "vector": "seed derived4",
+   "expected": "970eb612a4d738fb49f6fb0ad896980afd59e1a8e9583f58d7e51eb7ff235e55",
+   "oracles": {
+    "openssl": "970eb612a4d738fb49f6fb0ad896980afd59e1a8e9583f58d7e51eb7ff235e55",
+    "hashlib": "970eb612a4d738fb49f6fb0ad896980afd59e1a8e9583f58d7e51eb7ff235e55"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "9eecc4d8429cc20057abf5ad004a101be4ef83d185cd406cf01b1c5fe8ff2d4d",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "58254c7b0e7ebb3dfa575791ec797bff65feb4c90845e1bfc4af34bc7833a9da99c999c5eb6fa2d28213fcd13d11009c241f66e1aeb822610e88cb849c76ef095068f486534a9d79bb7c759c73451d4a8074f36ac13c6e26a67718a32a1c71274492ed1960bc732c1488a5dd1c6d57e82dd58752fa1214bce6da791d79c02d020d0236a0328cb92b353f6575a1ad621ad4f7d1d8a2e671aba913a6d3a75fe8ed9b36ff99cbf9e17a9c84618821d26898f136f79e03e1bbb4c7d14b9d746d217bba9df69c02905305",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "9eecc4d8429cc20057abf5ad004a101be4ef83d185cd406cf01b1c5fe8ff2d4d",
+   "vector": "seed derived4",
+   "expected": "58254c7b0e7ebb3dfa575791ec797bff65feb4c90845e1bfc4af34bc7833a9da99c999c5eb6fa2d28213fcd13d11009c241f66e1aeb822610e88cb849c76ef095068f486534a9d79bb7c759c73451d4a8074f36ac13c6e26a67718a32a1c71274492ed1960bc732c1488a5dd1c6d57e82dd58752fa1214bce6da791d79c02d020d0236a0328cb92b353f6575a1ad621ad4f7d1d8a2e671aba913a6d3a75fe8ed9b36ff99cbf9e17a9c84618821d26898f136f79e03e1bbb4c7d14b9d746d217bba9df69c02905305",
+   "oracles": {
+    "fips202_python": "58254c7b0e7ebb3dfa575791ec797bff65feb4c90845e1bfc4af34bc7833a9da99c999c5eb6fa2d28213fcd13d11009c241f66e1aeb822610e88cb849c76ef095068f486534a9d79bb7c759c73451d4a8074f36ac13c6e26a67718a32a1c71274492ed1960bc732c1488a5dd1c6d57e82dd58752fa1214bce6da791d79c02d020d0236a0328cb92b353f6575a1ad621ad4f7d1d8a2e671aba913a6d3a75fe8ed9b36ff99cbf9e17a9c84618821d26898f136f79e03e1bbb4c7d14b9d746d217bba9df69c02905305"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "cd6860903870619c3aa085533813c118de21966ad2ebb47d779ae84392bcea74",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "d76699bbb98bb9565fe8b2148da37bf9e86bb9471dc8c971fa5b2a03514b9314",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "cd6860903870619c3aa085533813c118de21966ad2ebb47d779ae84392bcea74",
+   "vector": "seed derived5",
+   "expected": "d76699bbb98bb9565fe8b2148da37bf9e86bb9471dc8c971fa5b2a03514b9314",
+   "oracles": {
+    "openssl": "d76699bbb98bb9565fe8b2148da37bf9e86bb9471dc8c971fa5b2a03514b9314",
+    "hashlib": "d76699bbb98bb9565fe8b2148da37bf9e86bb9471dc8c971fa5b2a03514b9314"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "cd6860903870619c3aa085533813c118de21966ad2ebb47d779ae84392bcea74",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "4426ab42bff36f7ab8bb756a88258895552ae2ae30a3f943b713075a2eeb8a18",
+   "retired": 32653,
+   "stderr": "cycles: 32653",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "cd6860903870619c3aa085533813c118de21966ad2ebb47d779ae84392bcea74",
+   "vector": "seed derived5",
+   "expected": "4426ab42bff36f7ab8bb756a88258895552ae2ae30a3f943b713075a2eeb8a18",
+   "oracles": {
+    "openssl": "4426ab42bff36f7ab8bb756a88258895552ae2ae30a3f943b713075a2eeb8a18",
+    "hashlib": "4426ab42bff36f7ab8bb756a88258895552ae2ae30a3f943b713075a2eeb8a18"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "cd6860903870619c3aa085533813c118de21966ad2ebb47d779ae84392bcea74",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "1ead8d0010203b10a266a1f0aeae51a66a318452cac94be43edfb8c704feb395551ffcf06bec9f29e4bed8ee5f1fbbd718f620b392a6d3b9e2ea0a10669d4e47bbd7f3d19de12e711d2e4b503c00abf1346b707f62192dff45eee33e76acc7783ec193f5cb8b74b5d79f1b03cd5dd6fa368d8d38f2a59f9a10e44854437d7359b1c322e0d13796182450fc3fd9f4d9e5368c4500676f88589be3b45feb67e048545d74cd7e6c2912aca72e8c9ea3e7890e7eb0ca630310a582d27687d68b3331e22f85c054c5a60e",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "cd6860903870619c3aa085533813c118de21966ad2ebb47d779ae84392bcea74",
+   "vector": "seed derived5",
+   "expected": "1ead8d0010203b10a266a1f0aeae51a66a318452cac94be43edfb8c704feb395551ffcf06bec9f29e4bed8ee5f1fbbd718f620b392a6d3b9e2ea0a10669d4e47bbd7f3d19de12e711d2e4b503c00abf1346b707f62192dff45eee33e76acc7783ec193f5cb8b74b5d79f1b03cd5dd6fa368d8d38f2a59f9a10e44854437d7359b1c322e0d13796182450fc3fd9f4d9e5368c4500676f88589be3b45feb67e048545d74cd7e6c2912aca72e8c9ea3e7890e7eb0ca630310a582d27687d68b3331e22f85c054c5a60e",
+   "oracles": {
+    "fips202_python": "1ead8d0010203b10a266a1f0aeae51a66a318452cac94be43edfb8c704feb395551ffcf06bec9f29e4bed8ee5f1fbbd718f620b392a6d3b9e2ea0a10669d4e47bbd7f3d19de12e711d2e4b503c00abf1346b707f62192dff45eee33e76acc7783ec193f5cb8b74b5d79f1b03cd5dd6fa368d8d38f2a59f9a10e44854437d7359b1c322e0d13796182450fc3fd9f4d9e5368c4500676f88589be3b45feb67e048545d74cd7e6c2912aca72e8c9ea3e7890e7eb0ca630310a582d27687d68b3331e22f85c054c5a60e"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "a303ead809a94518bbb692ce6fad9e706efc3010c879919c75d29435f017ae75",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "339027518aa4737adc1786420f2629ae124146564ae096d4167166f2be6e41c6",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "a303ead809a94518bbb692ce6fad9e706efc3010c879919c75d29435f017ae75",
+   "vector": "seed derived6",
+   "expected": "339027518aa4737adc1786420f2629ae124146564ae096d4167166f2be6e41c6",
+   "oracles": {
+    "openssl": "339027518aa4737adc1786420f2629ae124146564ae096d4167166f2be6e41c6",
+    "hashlib": "339027518aa4737adc1786420f2629ae124146564ae096d4167166f2be6e41c6"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "a303ead809a94518bbb692ce6fad9e706efc3010c879919c75d29435f017ae75",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "0f444900205ab4efe035a5e14cc6b5f69c97064fc857c33a7b6b9c9ad170a99b",
+   "retired": 32653,
+   "stderr": "cycles: 32653",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "a303ead809a94518bbb692ce6fad9e706efc3010c879919c75d29435f017ae75",
+   "vector": "seed derived6",
+   "expected": "0f444900205ab4efe035a5e14cc6b5f69c97064fc857c33a7b6b9c9ad170a99b",
+   "oracles": {
+    "openssl": "0f444900205ab4efe035a5e14cc6b5f69c97064fc857c33a7b6b9c9ad170a99b",
+    "hashlib": "0f444900205ab4efe035a5e14cc6b5f69c97064fc857c33a7b6b9c9ad170a99b"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "a303ead809a94518bbb692ce6fad9e706efc3010c879919c75d29435f017ae75",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "aaf6e201732fd787d01fa4968e2b72c18d12d8b01f0347cd1edd2b8b82d98ae772da8968e009f6de5697f5846a217efe636e1568e09aa99ce0f9b2ee8a405c90c52448738a5486c83883895d38afab4a6e05ac6cab9a29a533f945100bacf42c91ec179edfc3a085c6baf4170b69a362e26ab40515af3e744898e075f8d4699fe8e797f3e1499cc4734f803af4fa4accfce010ff724b7b545da1303188ca8e264fd5331f28c153e471eb95f7f1f3a9cebf7d9363062b14e4b075625dc8037999ffc8155b570eddf4",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "a303ead809a94518bbb692ce6fad9e706efc3010c879919c75d29435f017ae75",
+   "vector": "seed derived6",
+   "expected": "aaf6e201732fd787d01fa4968e2b72c18d12d8b01f0347cd1edd2b8b82d98ae772da8968e009f6de5697f5846a217efe636e1568e09aa99ce0f9b2ee8a405c90c52448738a5486c83883895d38afab4a6e05ac6cab9a29a533f945100bacf42c91ec179edfc3a085c6baf4170b69a362e26ab40515af3e744898e075f8d4699fe8e797f3e1499cc4734f803af4fa4accfce010ff724b7b545da1303188ca8e264fd5331f28c153e471eb95f7f1f3a9cebf7d9363062b14e4b075625dc8037999ffc8155b570eddf4",
+   "oracles": {
+    "fips202_python": "aaf6e201732fd787d01fa4968e2b72c18d12d8b01f0347cd1edd2b8b82d98ae772da8968e009f6de5697f5846a217efe636e1568e09aa99ce0f9b2ee8a405c90c52448738a5486c83883895d38afab4a6e05ac6cab9a29a533f945100bacf42c91ec179edfc3a085c6baf4170b69a362e26ab40515af3e744898e075f8d4699fe8e797f3e1499cc4734f803af4fa4accfce010ff724b7b545da1303188ca8e264fd5331f28c153e471eb95f7f1f3a9cebf7d9363062b14e4b075625dc8037999ffc8155b570eddf4"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "e731413fb4bcf5b4f7c13f331d640cfbf4468ed28e4632c170d4cd76cab048ac",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "5760b679f190dc1b7c4f45f3831b7589944559807c33f4c975de7aaef88f74f2",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "e731413fb4bcf5b4f7c13f331d640cfbf4468ed28e4632c170d4cd76cab048ac",
+   "vector": "seed derived7",
+   "expected": "5760b679f190dc1b7c4f45f3831b7589944559807c33f4c975de7aaef88f74f2",
+   "oracles": {
+    "openssl": "5760b679f190dc1b7c4f45f3831b7589944559807c33f4c975de7aaef88f74f2",
+    "hashlib": "5760b679f190dc1b7c4f45f3831b7589944559807c33f4c975de7aaef88f74f2"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "e731413fb4bcf5b4f7c13f331d640cfbf4468ed28e4632c170d4cd76cab048ac",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "d99b0673cb883dfb6370cff87b3a3bbd77d4c37376610c96806175f12526a386",
+   "retired": 32653,
+   "stderr": "cycles: 32653",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "e731413fb4bcf5b4f7c13f331d640cfbf4468ed28e4632c170d4cd76cab048ac",
+   "vector": "seed derived7",
+   "expected": "d99b0673cb883dfb6370cff87b3a3bbd77d4c37376610c96806175f12526a386",
+   "oracles": {
+    "openssl": "d99b0673cb883dfb6370cff87b3a3bbd77d4c37376610c96806175f12526a386",
+    "hashlib": "d99b0673cb883dfb6370cff87b3a3bbd77d4c37376610c96806175f12526a386"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "e731413fb4bcf5b4f7c13f331d640cfbf4468ed28e4632c170d4cd76cab048ac",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "0fe5235125b981501292bab0ec8557e0a09b122810b792af9b2a6d30630e00c46872f4555395333d4fbcfdb8dec9dbec09b61bab19223df96be9eee51834ed22f7ff31cd2ab8a302f5256cfb2ec24c7d531a17bd0b241bfcc8d55448e9d3006bcfe64664e11b61408054a2b21e110c1633432512bc3f05fb3037b3771939b7f271cc0e0efecb2c7f2c0e682710421e115eaf5eeb62b156d8fa1a9aec56b3f5451f7343db774712d2778a6be086acc97451cdda5e0013cd63f8357bbab9089140910165979048a4e3",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "e731413fb4bcf5b4f7c13f331d640cfbf4468ed28e4632c170d4cd76cab048ac",
+   "vector": "seed derived7",
+   "expected": "0fe5235125b981501292bab0ec8557e0a09b122810b792af9b2a6d30630e00c46872f4555395333d4fbcfdb8dec9dbec09b61bab19223df96be9eee51834ed22f7ff31cd2ab8a302f5256cfb2ec24c7d531a17bd0b241bfcc8d55448e9d3006bcfe64664e11b61408054a2b21e110c1633432512bc3f05fb3037b3771939b7f271cc0e0efecb2c7f2c0e682710421e115eaf5eeb62b156d8fa1a9aec56b3f5451f7343db774712d2778a6be086acc97451cdda5e0013cd63f8357bbab9089140910165979048a4e3",
+   "oracles": {
+    "fips202_python": "0fe5235125b981501292bab0ec8557e0a09b122810b792af9b2a6d30630e00c46872f4555395333d4fbcfdb8dec9dbec09b61bab19223df96be9eee51834ed22f7ff31cd2ab8a302f5256cfb2ec24c7d531a17bd0b241bfcc8d55448e9d3006bcfe64664e11b61408054a2b21e110c1633432512bc3f05fb3037b3771939b7f271cc0e0efecb2c7f2c0e682710421e115eaf5eeb62b156d8fa1a9aec56b3f5451f7343db774712d2778a6be086acc97451cdda5e0013cd63f8357bbab9089140910165979048a4e3"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "9664f88029d0f441b95ec8b601228919d4c3e2f8f399cba663caeb3df69743b2",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "b4a7887fb415b0099a4aaa310ba0aa9395e8bc73fb6632172247a2f233d410fa",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "9664f88029d0f441b95ec8b601228919d4c3e2f8f399cba663caeb3df69743b2",
+   "vector": "seed derived8",
+   "expected": "b4a7887fb415b0099a4aaa310ba0aa9395e8bc73fb6632172247a2f233d410fa",
+   "oracles": {
+    "openssl": "b4a7887fb415b0099a4aaa310ba0aa9395e8bc73fb6632172247a2f233d410fa",
+    "hashlib": "b4a7887fb415b0099a4aaa310ba0aa9395e8bc73fb6632172247a2f233d410fa"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "9664f88029d0f441b95ec8b601228919d4c3e2f8f399cba663caeb3df69743b2",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "dbc5e5385ac2d54522e8170d2284168eab26d2dd5ea780e8d807a4c7b7d46caf",
+   "retired": 32651,
+   "stderr": "cycles: 32651",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "9664f88029d0f441b95ec8b601228919d4c3e2f8f399cba663caeb3df69743b2",
+   "vector": "seed derived8",
+   "expected": "dbc5e5385ac2d54522e8170d2284168eab26d2dd5ea780e8d807a4c7b7d46caf",
+   "oracles": {
+    "openssl": "dbc5e5385ac2d54522e8170d2284168eab26d2dd5ea780e8d807a4c7b7d46caf",
+    "hashlib": "dbc5e5385ac2d54522e8170d2284168eab26d2dd5ea780e8d807a4c7b7d46caf"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "9664f88029d0f441b95ec8b601228919d4c3e2f8f399cba663caeb3df69743b2",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "e3aadf1de22aa7ae05cef5483558832ac938782cc139f39f29be0270c7ed033d102faf0ab06d750c04722a174c3e70367e408ba253ac87bc6b2a155712baea779b76fb0b4d612b55371483f09572e5addf91306a54bf66ee000e508c724d52abd9191d24877d0c7283b3df4553cdcdcb4cd327b900b8f8835070017f77b8822e24fb70bb2dad971ea30b6556f9a16163ccacae95b06c9c49cab3622de9fd62f3ef801b4ade6160e6d7116348c9b0656138b96014071527d50d372eadc64c74d1f0c206474f07953c",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "9664f88029d0f441b95ec8b601228919d4c3e2f8f399cba663caeb3df69743b2",
+   "vector": "seed derived8",
+   "expected": "e3aadf1de22aa7ae05cef5483558832ac938782cc139f39f29be0270c7ed033d102faf0ab06d750c04722a174c3e70367e408ba253ac87bc6b2a155712baea779b76fb0b4d612b55371483f09572e5addf91306a54bf66ee000e508c724d52abd9191d24877d0c7283b3df4553cdcdcb4cd327b900b8f8835070017f77b8822e24fb70bb2dad971ea30b6556f9a16163ccacae95b06c9c49cab3622de9fd62f3ef801b4ade6160e6d7116348c9b0656138b96014071527d50d372eadc64c74d1f0c206474f07953c",
+   "oracles": {
+    "fips202_python": "e3aadf1de22aa7ae05cef5483558832ac938782cc139f39f29be0270c7ed033d102faf0ab06d750c04722a174c3e70367e408ba253ac87bc6b2a155712baea779b76fb0b4d612b55371483f09572e5addf91306a54bf66ee000e508c724d52abd9191d24877d0c7283b3df4553cdcdcb4cd327b900b8f8835070017f77b8822e24fb70bb2dad971ea30b6556f9a16163ccacae95b06c9c49cab3622de9fd62f3ef801b4ade6160e6d7116348c9b0656138b96014071527d50d372eadc64c74d1f0c206474f07953c"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "a3a678fb36a23fc1ed6b59ba36dae4097200103fc16a8c3077a8695b17a7bc6f",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "6e06510aba9bbe5d5d212c38361d57c1e2b8d18e36a8359310407e4bfb0a561d",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "a3a678fb36a23fc1ed6b59ba36dae4097200103fc16a8c3077a8695b17a7bc6f",
+   "vector": "seed derived9",
+   "expected": "6e06510aba9bbe5d5d212c38361d57c1e2b8d18e36a8359310407e4bfb0a561d",
+   "oracles": {
+    "openssl": "6e06510aba9bbe5d5d212c38361d57c1e2b8d18e36a8359310407e4bfb0a561d",
+    "hashlib": "6e06510aba9bbe5d5d212c38361d57c1e2b8d18e36a8359310407e4bfb0a561d"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "a3a678fb36a23fc1ed6b59ba36dae4097200103fc16a8c3077a8695b17a7bc6f",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "490f2f8b7f137f9ea041bff73cc5e147966e0a03e49f81e30e60a334f6aca713",
+   "retired": 32653,
+   "stderr": "cycles: 32653",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "a3a678fb36a23fc1ed6b59ba36dae4097200103fc16a8c3077a8695b17a7bc6f",
+   "vector": "seed derived9",
+   "expected": "490f2f8b7f137f9ea041bff73cc5e147966e0a03e49f81e30e60a334f6aca713",
+   "oracles": {
+    "openssl": "490f2f8b7f137f9ea041bff73cc5e147966e0a03e49f81e30e60a334f6aca713",
+    "hashlib": "490f2f8b7f137f9ea041bff73cc5e147966e0a03e49f81e30e60a334f6aca713"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "a3a678fb36a23fc1ed6b59ba36dae4097200103fc16a8c3077a8695b17a7bc6f",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "7126c87559927f47c2a52096b8f5c8019ff47841ff8818b7b05f57c46387f9354fb4f30a785345a7baccacfcabff1ca9b89336b0a5edace7d43b3312282b0c0e312751e9a9799c8f9d0c6d2b078a564f1de6b2944125d9a11f0e52ab01ee9436d9a5a0dbe32450a3aec571599291cb095cf094b4a60aa9d1f5f05b130f53fd1099e72c125f7e5237eb7a33e98ead2a65a275c1f2ddffe5ba71378756735e7b490adda2b2df2c964d33323ec0395044dce915c5446255abfa1999770d83df9adbaaec4b2942848d67",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "a3a678fb36a23fc1ed6b59ba36dae4097200103fc16a8c3077a8695b17a7bc6f",
+   "vector": "seed derived9",
+   "expected": "7126c87559927f47c2a52096b8f5c8019ff47841ff8818b7b05f57c46387f9354fb4f30a785345a7baccacfcabff1ca9b89336b0a5edace7d43b3312282b0c0e312751e9a9799c8f9d0c6d2b078a564f1de6b2944125d9a11f0e52ab01ee9436d9a5a0dbe32450a3aec571599291cb095cf094b4a60aa9d1f5f05b130f53fd1099e72c125f7e5237eb7a33e98ead2a65a275c1f2ddffe5ba71378756735e7b490adda2b2df2c964d33323ec0395044dce915c5446255abfa1999770d83df9adbaaec4b2942848d67",
+   "oracles": {
+    "fips202_python": "7126c87559927f47c2a52096b8f5c8019ff47841ff8818b7b05f57c46387f9354fb4f30a785345a7baccacfcabff1ca9b89336b0a5edace7d43b3312282b0c0e312751e9a9799c8f9d0c6d2b078a564f1de6b2944125d9a11f0e52ab01ee9436d9a5a0dbe32450a3aec571599291cb095cf094b4a60aa9d1f5f05b130f53fd1099e72c125f7e5237eb7a33e98ead2a65a275c1f2ddffe5ba71378756735e7b490adda2b2df2c964d33323ec0395044dce915c5446255abfa1999770d83df9adbaaec4b2942848d67"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "231773248fc476f677bfb2727f3bb551e4833f15e6f354f8e0ac16af64ab602b",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "23d9abec1b277f4ddabe895ad753c33f9bfdc8093219bacce129129810a48f64",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "231773248fc476f677bfb2727f3bb551e4833f15e6f354f8e0ac16af64ab602b",
+   "vector": "seed derived10",
+   "expected": "23d9abec1b277f4ddabe895ad753c33f9bfdc8093219bacce129129810a48f64",
+   "oracles": {
+    "openssl": "23d9abec1b277f4ddabe895ad753c33f9bfdc8093219bacce129129810a48f64",
+    "hashlib": "23d9abec1b277f4ddabe895ad753c33f9bfdc8093219bacce129129810a48f64"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "231773248fc476f677bfb2727f3bb551e4833f15e6f354f8e0ac16af64ab602b",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "a99af7362cbafb3b8c1489ed854fa02ba574885e7bdc5cb55f234c69d998f282",
+   "retired": 32653,
+   "stderr": "cycles: 32653",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "231773248fc476f677bfb2727f3bb551e4833f15e6f354f8e0ac16af64ab602b",
+   "vector": "seed derived10",
+   "expected": "a99af7362cbafb3b8c1489ed854fa02ba574885e7bdc5cb55f234c69d998f282",
+   "oracles": {
+    "openssl": "a99af7362cbafb3b8c1489ed854fa02ba574885e7bdc5cb55f234c69d998f282",
+    "hashlib": "a99af7362cbafb3b8c1489ed854fa02ba574885e7bdc5cb55f234c69d998f282"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "231773248fc476f677bfb2727f3bb551e4833f15e6f354f8e0ac16af64ab602b",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "f3deb15d893442ad5c7ee8105a0af7fba6e24a853cbe044166a7cff478489a30807848b764c2d6fcab85e48c84b233fbe667cc45868c7346df40b218d319cd2d4ad9e3f708afd14193ec07f5a0d6e8cb1b919a9be465691e1ccca653cbabc69a462e7a0ba506e6869778fa6fe2d59bccaaff17aeabffeb8ef1f64742f06a4772c16d03bcd2b66addcabb135e7fcd061b39a633ceffdfdc47c3018f57bd67ade5987ff20e91fc62e1c10fd565bcecd2c97e991838a1475bec11047ee35b76c8d89415af73af546936",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "231773248fc476f677bfb2727f3bb551e4833f15e6f354f8e0ac16af64ab602b",
+   "vector": "seed derived10",
+   "expected": "f3deb15d893442ad5c7ee8105a0af7fba6e24a853cbe044166a7cff478489a30807848b764c2d6fcab85e48c84b233fbe667cc45868c7346df40b218d319cd2d4ad9e3f708afd14193ec07f5a0d6e8cb1b919a9be465691e1ccca653cbabc69a462e7a0ba506e6869778fa6fe2d59bccaaff17aeabffeb8ef1f64742f06a4772c16d03bcd2b66addcabb135e7fcd061b39a633ceffdfdc47c3018f57bd67ade5987ff20e91fc62e1c10fd565bcecd2c97e991838a1475bec11047ee35b76c8d89415af73af546936",
+   "oracles": {
+    "fips202_python": "f3deb15d893442ad5c7ee8105a0af7fba6e24a853cbe044166a7cff478489a30807848b764c2d6fcab85e48c84b233fbe667cc45868c7346df40b218d319cd2d4ad9e3f708afd14193ec07f5a0d6e8cb1b919a9be465691e1ccca653cbabc69a462e7a0ba506e6869778fa6fe2d59bccaaff17aeabffeb8ef1f64742f06a4772c16d03bcd2b66addcabb135e7fcd061b39a633ceffdfdc47c3018f57bd67ade5987ff20e91fc62e1c10fd565bcecd2c97e991838a1475bec11047ee35b76c8d89415af73af546936"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "9006e1121d2893544187cc4b746b86e7dccfb834bfb89b2f47bb64c928a391f6",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "cbbc2b157fc2d195a984e9fb9425f3fc69e4fd18dcd9a50b20c0e977235688bd",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "9006e1121d2893544187cc4b746b86e7dccfb834bfb89b2f47bb64c928a391f6",
+   "vector": "seed derived11",
+   "expected": "cbbc2b157fc2d195a984e9fb9425f3fc69e4fd18dcd9a50b20c0e977235688bd",
+   "oracles": {
+    "openssl": "cbbc2b157fc2d195a984e9fb9425f3fc69e4fd18dcd9a50b20c0e977235688bd",
+    "hashlib": "cbbc2b157fc2d195a984e9fb9425f3fc69e4fd18dcd9a50b20c0e977235688bd"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "9006e1121d2893544187cc4b746b86e7dccfb834bfb89b2f47bb64c928a391f6",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "b955e615c36edb0d87560e659731e1dff8622999c7305ec35ea9982cd1a94326",
+   "retired": 32651,
+   "stderr": "cycles: 32651",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "9006e1121d2893544187cc4b746b86e7dccfb834bfb89b2f47bb64c928a391f6",
+   "vector": "seed derived11",
+   "expected": "b955e615c36edb0d87560e659731e1dff8622999c7305ec35ea9982cd1a94326",
+   "oracles": {
+    "openssl": "b955e615c36edb0d87560e659731e1dff8622999c7305ec35ea9982cd1a94326",
+    "hashlib": "b955e615c36edb0d87560e659731e1dff8622999c7305ec35ea9982cd1a94326"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "9006e1121d2893544187cc4b746b86e7dccfb834bfb89b2f47bb64c928a391f6",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "41b3c751818ac086260484c1e05663feea7a069caac1fea9b803d756afc39e5a4ab29429a6b5b95dea024e53c9b86b4d9de7f1f0ffc8dd501af6237ccc5bfdb3ede0f708bb2e1292d689c7d814da89647011112187354f4750953b810271a6a176638f8e5d088104e0cb12c5713c257b9d64c121f3776ea8cb1aee237de8b9475025952b309707be6a041ec7a7630155d9c1f4f97004718c9f93a883934ee52dc17e6185b3a0d6b3de81f8630d5fb203cf99de70f1dab229ab967ef48ade7bbd421644b1ff3c487f",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "9006e1121d2893544187cc4b746b86e7dccfb834bfb89b2f47bb64c928a391f6",
+   "vector": "seed derived11",
+   "expected": "41b3c751818ac086260484c1e05663feea7a069caac1fea9b803d756afc39e5a4ab29429a6b5b95dea024e53c9b86b4d9de7f1f0ffc8dd501af6237ccc5bfdb3ede0f708bb2e1292d689c7d814da89647011112187354f4750953b810271a6a176638f8e5d088104e0cb12c5713c257b9d64c121f3776ea8cb1aee237de8b9475025952b309707be6a041ec7a7630155d9c1f4f97004718c9f93a883934ee52dc17e6185b3a0d6b3de81f8630d5fb203cf99de70f1dab229ab967ef48ade7bbd421644b1ff3c487f",
+   "oracles": {
+    "fips202_python": "41b3c751818ac086260484c1e05663feea7a069caac1fea9b803d756afc39e5a4ab29429a6b5b95dea024e53c9b86b4d9de7f1f0ffc8dd501af6237ccc5bfdb3ede0f708bb2e1292d689c7d814da89647011112187354f4750953b810271a6a176638f8e5d088104e0cb12c5713c257b9d64c121f3776ea8cb1aee237de8b9475025952b309707be6a041ec7a7630155d9c1f4f97004718c9f93a883934ee52dc17e6185b3a0d6b3de81f8630d5fb203cf99de70f1dab229ab967ef48ade7bbd421644b1ff3c487f"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "c2e863530a2b0511db831f995b8432914012e47d4d0f25e7cfddd1cb11421dc3",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "d8dabf7d1589d58a1153e52796e437d89abcb9efb9ef921ef100076e7fd0b551",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "c2e863530a2b0511db831f995b8432914012e47d4d0f25e7cfddd1cb11421dc3",
+   "vector": "seed derived12",
+   "expected": "d8dabf7d1589d58a1153e52796e437d89abcb9efb9ef921ef100076e7fd0b551",
+   "oracles": {
+    "openssl": "d8dabf7d1589d58a1153e52796e437d89abcb9efb9ef921ef100076e7fd0b551",
+    "hashlib": "d8dabf7d1589d58a1153e52796e437d89abcb9efb9ef921ef100076e7fd0b551"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "c2e863530a2b0511db831f995b8432914012e47d4d0f25e7cfddd1cb11421dc3",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "1005a7d33a3b1bbe23627bad8f871def257fcd6d6c48632c6b842860c575b197",
+   "retired": 32651,
+   "stderr": "cycles: 32651",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "c2e863530a2b0511db831f995b8432914012e47d4d0f25e7cfddd1cb11421dc3",
+   "vector": "seed derived12",
+   "expected": "1005a7d33a3b1bbe23627bad8f871def257fcd6d6c48632c6b842860c575b197",
+   "oracles": {
+    "openssl": "1005a7d33a3b1bbe23627bad8f871def257fcd6d6c48632c6b842860c575b197",
+    "hashlib": "1005a7d33a3b1bbe23627bad8f871def257fcd6d6c48632c6b842860c575b197"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "c2e863530a2b0511db831f995b8432914012e47d4d0f25e7cfddd1cb11421dc3",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "486964a67505632f3b40ffed030817dd9567c842711b284f6b67b17873e74f8e569ceffc8660ececb57fe83e730f581597c03eb5831d84c9221d794874effacdda5944972f4befb2263aa8ad3c1243bfa7de130f6a696ca252951b38b777b14cc25a2976bb2d85794fd07c0591398ca296e98ab2e07916b6e74eb78f3c52d317b6c9ab358bcf9062dfabca3eb6b125a38f57f5c5eb5e66ddf1ddee18f6cbd67f39c61d3fbb666a82f1b8bfb2c3a057a1b464c0ff599f592eeaa49f672684de737c2bd3ff7000ac4c",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "c2e863530a2b0511db831f995b8432914012e47d4d0f25e7cfddd1cb11421dc3",
+   "vector": "seed derived12",
+   "expected": "486964a67505632f3b40ffed030817dd9567c842711b284f6b67b17873e74f8e569ceffc8660ececb57fe83e730f581597c03eb5831d84c9221d794874effacdda5944972f4befb2263aa8ad3c1243bfa7de130f6a696ca252951b38b777b14cc25a2976bb2d85794fd07c0591398ca296e98ab2e07916b6e74eb78f3c52d317b6c9ab358bcf9062dfabca3eb6b125a38f57f5c5eb5e66ddf1ddee18f6cbd67f39c61d3fbb666a82f1b8bfb2c3a057a1b464c0ff599f592eeaa49f672684de737c2bd3ff7000ac4c",
+   "oracles": {
+    "fips202_python": "486964a67505632f3b40ffed030817dd9567c842711b284f6b67b17873e74f8e569ceffc8660ececb57fe83e730f581597c03eb5831d84c9221d794874effacdda5944972f4befb2263aa8ad3c1243bfa7de130f6a696ca252951b38b777b14cc25a2976bb2d85794fd07c0591398ca296e98ab2e07916b6e74eb78f3c52d317b6c9ab358bcf9062dfabca3eb6b125a38f57f5c5eb5e66ddf1ddee18f6cbd67f39c61d3fbb666a82f1b8bfb2c3a057a1b464c0ff599f592eeaa49f672684de737c2bd3ff7000ac4c"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "e2aaf17595a30cc6299175f9245f9935cae0ef2346e3fb439def39db594de6aa",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "626be5802e4848437d52eb23abe3a4797df9973d0db4c370ff8406c5e8ecbd84",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "e2aaf17595a30cc6299175f9245f9935cae0ef2346e3fb439def39db594de6aa",
+   "vector": "seed derived13",
+   "expected": "626be5802e4848437d52eb23abe3a4797df9973d0db4c370ff8406c5e8ecbd84",
+   "oracles": {
+    "openssl": "626be5802e4848437d52eb23abe3a4797df9973d0db4c370ff8406c5e8ecbd84",
+    "hashlib": "626be5802e4848437d52eb23abe3a4797df9973d0db4c370ff8406c5e8ecbd84"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "e2aaf17595a30cc6299175f9245f9935cae0ef2346e3fb439def39db594de6aa",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "75d2471d3191d7715c7fea09680f1649641131252054d2d6b7c3ee9c54fa9ed8",
+   "retired": 32651,
+   "stderr": "cycles: 32651",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "e2aaf17595a30cc6299175f9245f9935cae0ef2346e3fb439def39db594de6aa",
+   "vector": "seed derived13",
+   "expected": "75d2471d3191d7715c7fea09680f1649641131252054d2d6b7c3ee9c54fa9ed8",
+   "oracles": {
+    "openssl": "75d2471d3191d7715c7fea09680f1649641131252054d2d6b7c3ee9c54fa9ed8",
+    "hashlib": "75d2471d3191d7715c7fea09680f1649641131252054d2d6b7c3ee9c54fa9ed8"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "e2aaf17595a30cc6299175f9245f9935cae0ef2346e3fb439def39db594de6aa",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "9525eff3ffc83fca24d91617e02c8337793a08c7687a19cf5dc0656799bfa358b671a59c287b33422e7ce7cbb025554451305cad403076668fba27fe29170a00693840fc0e434e07ff4cf39f5f96dfc066423dc083ccbfcfad64539d12fd029b060ab45e10a60b0d8d290c27d634de98b696172d8cf60a61d9d35352f18071ddefe8fc2834103a9459e94bfefd151bb9321ddcc3d1a9ec7ffdfc60dc440a13c41b2ff5ac498d89bc2c60c18ff14d6f995789803af248967746090c6a85b3478c9fe27777785eced7",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "e2aaf17595a30cc6299175f9245f9935cae0ef2346e3fb439def39db594de6aa",
+   "vector": "seed derived13",
+   "expected": "9525eff3ffc83fca24d91617e02c8337793a08c7687a19cf5dc0656799bfa358b671a59c287b33422e7ce7cbb025554451305cad403076668fba27fe29170a00693840fc0e434e07ff4cf39f5f96dfc066423dc083ccbfcfad64539d12fd029b060ab45e10a60b0d8d290c27d634de98b696172d8cf60a61d9d35352f18071ddefe8fc2834103a9459e94bfefd151bb9321ddcc3d1a9ec7ffdfc60dc440a13c41b2ff5ac498d89bc2c60c18ff14d6f995789803af248967746090c6a85b3478c9fe27777785eced7",
+   "oracles": {
+    "fips202_python": "9525eff3ffc83fca24d91617e02c8337793a08c7687a19cf5dc0656799bfa358b671a59c287b33422e7ce7cbb025554451305cad403076668fba27fe29170a00693840fc0e434e07ff4cf39f5f96dfc066423dc083ccbfcfad64539d12fd029b060ab45e10a60b0d8d290c27d634de98b696172d8cf60a61d9d35352f18071ddefe8fc2834103a9459e94bfefd151bb9321ddcc3d1a9ec7ffdfc60dc440a13c41b2ff5ac498d89bc2c60c18ff14d6f995789803af248967746090c6a85b3478c9fe27777785eced7"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "e63bf0c467aaf60e72b157ae71c80009aa11f11a3172e8fa8937efc1261cac52",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "77b7f79e008690fe0d8fc63ed693e0f8f82567de74cccbee4e756e859f4fa93e",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "e63bf0c467aaf60e72b157ae71c80009aa11f11a3172e8fa8937efc1261cac52",
+   "vector": "seed derived14",
+   "expected": "77b7f79e008690fe0d8fc63ed693e0f8f82567de74cccbee4e756e859f4fa93e",
+   "oracles": {
+    "openssl": "77b7f79e008690fe0d8fc63ed693e0f8f82567de74cccbee4e756e859f4fa93e",
+    "hashlib": "77b7f79e008690fe0d8fc63ed693e0f8f82567de74cccbee4e756e859f4fa93e"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "e63bf0c467aaf60e72b157ae71c80009aa11f11a3172e8fa8937efc1261cac52",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "e84da25ed1ea877617281f869c5755c2a5628e3f0202156c41493667cdcf0c38",
+   "retired": 32651,
+   "stderr": "cycles: 32651",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "e63bf0c467aaf60e72b157ae71c80009aa11f11a3172e8fa8937efc1261cac52",
+   "vector": "seed derived14",
+   "expected": "e84da25ed1ea877617281f869c5755c2a5628e3f0202156c41493667cdcf0c38",
+   "oracles": {
+    "openssl": "e84da25ed1ea877617281f869c5755c2a5628e3f0202156c41493667cdcf0c38",
+    "hashlib": "e84da25ed1ea877617281f869c5755c2a5628e3f0202156c41493667cdcf0c38"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "e63bf0c467aaf60e72b157ae71c80009aa11f11a3172e8fa8937efc1261cac52",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "f654c5605133094950b1115c6cc5c7f015367d77cb75f7c54c3de04b6033303e71a8657e27e14a2214930155ec4f6068f0d8344e212b8fd30596a6f5efc0cc80f9842bfab27db69d1afe366f713336c788993c033b360ab8c4d859b551cf723b75e6c93bb373f61a50dd78a9507883a8acf37de3611c23bd76656559ed6209d5c599726d82ea77b911fd0f4befe1876193773156a2891c3cbc1b5ba79a24ac95c9f7c7b049b8314e0f2c8c3ee4ce28622ecf24b919dfc4e5e4078d5c1017c61ec9e3ceeca892fd3c",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "e63bf0c467aaf60e72b157ae71c80009aa11f11a3172e8fa8937efc1261cac52",
+   "vector": "seed derived14",
+   "expected": "f654c5605133094950b1115c6cc5c7f015367d77cb75f7c54c3de04b6033303e71a8657e27e14a2214930155ec4f6068f0d8344e212b8fd30596a6f5efc0cc80f9842bfab27db69d1afe366f713336c788993c033b360ab8c4d859b551cf723b75e6c93bb373f61a50dd78a9507883a8acf37de3611c23bd76656559ed6209d5c599726d82ea77b911fd0f4befe1876193773156a2891c3cbc1b5ba79a24ac95c9f7c7b049b8314e0f2c8c3ee4ce28622ecf24b919dfc4e5e4078d5c1017c61ec9e3ceeca892fd3c",
+   "oracles": {
+    "fips202_python": "f654c5605133094950b1115c6cc5c7f015367d77cb75f7c54c3de04b6033303e71a8657e27e14a2214930155ec4f6068f0d8344e212b8fd30596a6f5efc0cc80f9842bfab27db69d1afe366f713336c788993c033b360ab8c4d859b551cf723b75e6c93bb373f61a50dd78a9507883a8acf37de3611c23bd76656559ed6209d5c599726d82ea77b911fd0f4befe1876193773156a2891c3cbc1b5ba79a24ac95c9f7c7b049b8314e0f2c8c3ee4ce28622ecf24b919dfc4e5e4078d5c1017c61ec9e3ceeca892fd3c"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256.elf",
+    "a59d99b8ae46edc892dfad9dbadf14784e88e29be379b18627b950b74f2d92ea",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "d93b087ce69a81aff75b5d22467b88d791c384b0ee9f02025a6bfe77ad65ee1c",
+   "retired": 3807,
+   "stderr": "cycles: 3807",
+   "guest": "sha256",
+   "elf_sha256": "39f7bf2ac7700bccd81c56b0fdb1aaf6cf4574547ccc6ed1ef36150925b9b4f8",
+   "seed_hex": "a59d99b8ae46edc892dfad9dbadf14784e88e29be379b18627b950b74f2d92ea",
+   "vector": "seed derived15",
+   "expected": "d93b087ce69a81aff75b5d22467b88d791c384b0ee9f02025a6bfe77ad65ee1c",
+   "oracles": {
+    "openssl": "d93b087ce69a81aff75b5d22467b88d791c384b0ee9f02025a6bfe77ad65ee1c",
+    "hashlib": "d93b087ce69a81aff75b5d22467b88d791c384b0ee9f02025a6bfe77ad65ee1c"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/sha256-merkle-path.elf",
+    "a59d99b8ae46edc892dfad9dbadf14784e88e29be379b18627b950b74f2d92ea",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "b7e154ac387c1e856b48d5379e9459205ee27eb78ec2b230fb2c0275d634875c",
+   "retired": 32653,
+   "stderr": "cycles: 32653",
+   "guest": "sha256-merkle-path",
+   "elf_sha256": "1dc05be5d1e49d0352b5caefe2852840eeaf08572f3030c935eb460b3b74baf5",
+   "seed_hex": "a59d99b8ae46edc892dfad9dbadf14784e88e29be379b18627b950b74f2d92ea",
+   "vector": "seed derived15",
+   "expected": "b7e154ac387c1e856b48d5379e9459205ee27eb78ec2b230fb2c0275d634875c",
+   "oracles": {
+    "openssl": "b7e154ac387c1e856b48d5379e9459205ee27eb78ec2b230fb2c0275d634875c",
+    "hashlib": "b7e154ac387c1e856b48d5379e9459205ee27eb78ec2b230fb2c0275d634875c"
+   },
+   "pass_": true
+  },
+  {
+   "command": [
+    "/home/agent/workspace/repo/target/release/rvrun",
+    "/home/agent/workspace/repo/guests/keccak-f1600.elf",
+    "a59d99b8ae46edc892dfad9dbadf14784e88e29be379b18627b950b74f2d92ea",
+    "--cycles",
+    "1048576"
+   ],
+   "exit": 0,
+   "output": "fcb8b09794ee24ef2615e2f2f3540f72fd4344c4dd5dd9b786de0ab187ab11fdc046afa1be78112be9ace1e6eafc4927c58ebff8e1432aba6787285e2f0107bc62d7e6c5a35703ea572e697028db9c1b003e6b2273137bf07e5315ba2acbfc3e68ea09e356a0b23a98f04f01fe89ad808be656e9b18054ea622e3824df98567d79337cccf0f361fa391fc8fec1cfd314e621e103d5c48627e5ca86617354635d943fe8dfb6deb5fc50c23faa15e5b94c9c39afb5d94b18802dd2923d790758c00b29b70774edae07",
+   "retired": 4712,
+   "stderr": "cycles: 4712",
+   "guest": "keccak-f1600",
+   "elf_sha256": "1a73f739dc4c2cad783f07a8752c6f4225bbee0166a8b8c28d0f47302dc20849",
+   "seed_hex": "a59d99b8ae46edc892dfad9dbadf14784e88e29be379b18627b950b74f2d92ea",
+   "vector": "seed derived15",
+   "expected": "fcb8b09794ee24ef2615e2f2f3540f72fd4344c4dd5dd9b786de0ab187ab11fdc046afa1be78112be9ace1e6eafc4927c58ebff8e1432aba6787285e2f0107bc62d7e6c5a35703ea572e697028db9c1b003e6b2273137bf07e5315ba2acbfc3e68ea09e356a0b23a98f04f01fe89ad808be656e9b18054ea622e3824df98567d79337cccf0f361fa391fc8fec1cfd314e621e103d5c48627e5ca86617354635d943fe8dfb6deb5fc50c23faa15e5b94c9c39afb5d94b18802dd2923d790758c00b29b70774edae07",
+   "oracles": {
+    "fips202_python": "fcb8b09794ee24ef2615e2f2f3540f72fd4344c4dd5dd9b786de0ab187ab11fdc046afa1be78112be9ace1e6eafc4927c58ebff8e1432aba6787285e2f0107bc62d7e6c5a35703ea572e697028db9c1b003e6b2273137bf07e5315ba2acbfc3e68ea09e356a0b23a98f04f01fe89ad808be656e9b18054ea622e3824df98567d79337cccf0f361fa391fc8fec1cfd314e621e103d5c48627e5ca86617354635d943fe8dfb6deb5fc50c23faa15e5b94c9c39afb5d94b18802dd2923d790758c00b29b70774edae07"
+   },
+   "pass_": true
+  }
+ ],
+ "calibration": [
+  {
+   "name": "changed-output",
+   "rejected": true
+  },
+  {
+   "name": "empty-output",
+   "rejected": true
+  },
+  {
+   "name": "missing-case",
+   "rejected": true
+  },
+  {
+   "name": "failed-guest",
+   "rejected": true
+  },
+  {
+   "name": "oracle-disagrees",
+   "rejected": true
+  }
+ ],
+ "scope": "guest hash outputs against NIST/XKCP vectors and independent implementations, budget 1048576; no proof, ISA or cycle-contract conclusion"
+}

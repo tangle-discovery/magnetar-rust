@@ -1,0 +1,15 @@
+[package]
+name = "fips-oracle"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Independent SHA-256 and Keccak-f[1600] oracle over the vendored RustCrypto crates; not a workspace member"
+
+[workspace]
+
+[dependencies]
+sha2 = { path = "../../vendor/sha2", default-features = false }
+keccak = { path = "../../vendor/keccak", default-features = false }
+
+[profile.release]
+opt-level = 2
