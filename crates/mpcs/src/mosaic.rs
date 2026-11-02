@@ -470,6 +470,171 @@ struct ExtVal {
     val: F256,
 }
 
+/// [batch-bitplane] Largest bound-variable count served by the bit-plane
+/// vectors (2^12 F256 = 128 KiB per claim); claims whose pre-materialization
+/// round count exceeds it keep the per-round bit passes.
+const BITPLANE_MAX_VARS: usize = 12;
+
+/// [batch-bitplane] Per-claim bit-plane vectors for the rounds before the
+/// materialization round. For claim m on component i with l_i >= 7 let
+/// kb = min(k_mat, l_i) and split the component-local index x = (p, w) into
+/// the low kb variables p and the high l_i - kb variables w. The vector
+///     B_m[p] = sum_w eq(r_m[kb..], w) * G(base_i + (w << kb) + p)
+/// is the multilinear extension of bit-plane p at the claim's high
+/// coordinates. One pass over the component's packed words computes it
+/// (per set bit: one 32-byte XOR into the plane's accumulator; the eq
+/// weight is factorized lo x hi exactly as `EqFac`, with the hi factor
+/// applied once per block of 2^t high values). For every round k < kb the
+/// pair sums the batch needs for this claim,
+///     t_s = sum_{x>k} eq(r_m[k+1..], x) * G_k(c_0..c_{k-1}, s, x),  s in {0,1},
+/// depend on G only through B_m bound at c_0..c_{k-1}:
+///     t_s = sum_q eq(r_m[k+1..kb], q) * Bk_m[2q + s],
+/// by multilinearity of G in the low variables. The round polynomials are
+/// the same field elements as the bit-pass form (an exact identity; char-2
+/// sums reorder freely), so the transcript is unchanged; the work drops from
+/// one pass over the component's bits per claim per round to one pass per
+/// claim. Returns None for claims that keep the bit-pass path (l_i < 7 or
+/// kb > BITPLANE_MAX_VARS). XOR accumulation is order-free, so the result
+/// is identical for any thread count.
+fn bitplane_vectors(
+    layout: &MosaicLayout,
+    g: &[mfield::K],
+    claims: &[(usize, Vec<F256>, F256)],
+    k_mat: usize,
+) -> Vec<Option<Vec<F256>>> {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::Mutex;
+    struct Plan {
+        kb: usize,
+        ef: EqFac,
+        base_word: usize,
+        words: usize,
+        block_words: usize,
+    }
+    const CHUNK_WORDS: usize = 1 << 13;
+    let mut plans: Vec<Option<Plan>> = Vec::with_capacity(claims.len());
+    let mut items: Vec<(usize, usize, usize)> = Vec::new();
+    let mut kb_max = 0usize;
+    for (m, &(i, ref pt, _)) in claims.iter().enumerate() {
+        let li = layout.log_len(i);
+        let kb = k_mat.min(li);
+        if li < WORD_VARIABLES || kb > BITPLANE_MAX_VARS {
+            plans.push(None);
+            continue;
+        }
+        debug_assert_eq!(pt.len(), li);
+        debug_assert_eq!(layout.block_start(i) % 128, 0);
+        let ef = EqFac::new(&pt[kb..li]);
+        let words = 1usize << (li - 7);
+        // Without a hi factor every chunk merges into B by XOR alone, so
+        // chunks need no block alignment; with one, a chunk holds whole
+        // blocks of 2^t high values (2^(t + kb - 7) words).
+        let block_words = if ef.hi.len() == 1 {
+            words.min(CHUNK_WORDS)
+        } else {
+            1usize << (ef.t + kb - 7)
+        };
+        let item_words = block_words.max(CHUNK_WORDS).min(words);
+        debug_assert_eq!(item_words % block_words.min(item_words), 0);
+        let mut w0 = 0usize;
+        while w0 < words {
+            let w1 = (w0 + item_words).min(words);
+            items.push((m, w0, w1));
+            w0 = w1;
+        }
+        kb_max = kb_max.max(kb);
+        plans.push(Some(Plan {
+            kb,
+            ef,
+            base_word: layout.block_start(i) >> 7,
+            words,
+            block_words,
+        }));
+    }
+    let out: Vec<Option<Mutex<Vec<F256>>>> = plans
+        .iter()
+        .map(|p| p.as_ref().map(|p| Mutex::new(vec![F256::ZERO; 1usize << p.kb])))
+        .collect();
+    if !items.is_empty() {
+        let next = AtomicUsize::new(0);
+        let threads = crate::commit::worker_count_pub(items.len());
+        std::thread::scope(|sc| {
+            for _ in 0..threads {
+                let (items, plans, out, next) = (&items, &plans, &out, &next);
+                sc.spawn(move || {
+                    let n_max = 1usize << kb_max;
+                    let mut acc = vec![F256::ZERO; n_max];
+                    let mut bloc = vec![F256::ZERO; n_max];
+                    loop {
+                        let it = next.fetch_add(1, Ordering::Relaxed);
+                        if it >= items.len() {
+                            break;
+                        }
+                        let (m, w0, w1) = items[it];
+                        let plan = plans[m].as_ref().expect("planned claim");
+                        let n = 1usize << plan.kb;
+                        let shift = plan.kb - 7;
+                        let sub_mask = (1usize << shift) - 1;
+                        let lo = &plan.ef.lo;
+                        let lo_mask = lo.len() - 1;
+                        bloc[..n].fill(F256::ZERO);
+                        if plan.ef.hi.len() == 1 {
+                            for u in w0..w1 {
+                                let mut word = g[plan.base_word + u].0;
+                                if word == 0 {
+                                    continue;
+                                }
+                                let e = lo[u >> shift];
+                                let pb = (u & sub_mask) << 7;
+                                while word != 0 {
+                                    let b = word.trailing_zeros() as usize;
+                                    word &= word - 1;
+                                    bloc[pb | b] = bloc[pb | b].add(e);
+                                }
+                            }
+                        } else {
+                            debug_assert_eq!(w0 % plan.block_words, 0);
+                            let mut bs = w0;
+                            while bs < w1 {
+                                let be = (bs + plan.block_words).min(w1);
+                                acc[..n].fill(F256::ZERO);
+                                for u in bs..be {
+                                    let mut word = g[plan.base_word + u].0;
+                                    if word == 0 {
+                                        continue;
+                                    }
+                                    let e = lo[(u >> shift) & lo_mask];
+                                    let pb = (u & sub_mask) << 7;
+                                    while word != 0 {
+                                        let b = word.trailing_zeros() as usize;
+                                        word &= word - 1;
+                                        acc[pb | b] = acc[pb | b].add(e);
+                                    }
+                                }
+                                let hv = plan.ef.hi[(bs >> shift) >> plan.ef.t];
+                                for p in 0..n {
+                                    if acc[p] != F256::ZERO {
+                                        bloc[p] = bloc[p].add(hv.mul(acc[p]));
+                                    }
+                                }
+                                bs = be;
+                            }
+                        }
+                        let _ = plan.words;
+                        let mut dst = out[m].as_ref().expect("planned claim").lock().unwrap();
+                        for p in 0..n {
+                            dst[p] = dst[p].add(bloc[p]);
+                        }
+                    }
+                });
+            }
+        });
+    }
+    out.into_iter()
+        .map(|o| o.map(|mx| mx.into_inner().unwrap()))
+        .collect()
+}
+
 fn blockwise_batch(
     t: &mut Transcript,
     dom_tag: u32,
@@ -590,6 +755,12 @@ fn blockwise_batch(
     // up to 32x; the transcript and all round polynomials are unchanged.
     let k_mat = WORD_VARIABLES.max(l.saturating_sub(tab_cap_log)).min(l);
     assert!(k_mat <= 22, "eq-side table 2^k_mat too large (l={l})");
+    // [batch-bitplane] one pass per claim replaces the per-round bit passes
+    // of rounds k < kb(i) = min(k_mat, l_i) (see `bitplane_vectors`).
+    crate::commit::batch_rmark("batch:bitplanes start");
+    let mut bplanes: Vec<Option<Vec<F256>>> = bitplane_vectors(layout, g, claims, k_mat);
+    crate::commit::batch_rmark("batch:bitplanes done");
+    let kb_of = |i: usize| k_mat.min(log_len(i));
 
     // Pair-range parallel splitter: scoped threads over ceil(n/thr) chunks
     // with per-worker local accumulators combined by XOR (order-free,
@@ -660,6 +831,9 @@ fn blockwise_batch(
                 if log_len(i) > k {
                     let npairs = 1usize << (log_len(i) - k - 1);
                     for &m in &by_comp[i] {
+                        if bplanes[m].is_some() && k < kb_of(i) {
+                            continue; // closed form from the bit-plane vector below
+                        }
                         let mut j0 = 0usize;
                         while j0 < npairs {
                             let j1 = (j0 + PAIR_CHUNK).min(npairs);
@@ -1244,6 +1418,32 @@ fn blockwise_batch(
             })
         };
 
+        // [batch-bitplane] closed-form pair sums for the bit-plane claims:
+        // t_s = sum_q eq(r_m[k+1..kb], q) * Bk_m[2q + s]; then the same
+        // R_m / r_k scaling as the bit-pass work items above.
+        for (m, &(i, ref pt, _)) in claims.iter().enumerate() {
+            let Some(bk) = bplanes[m].as_ref() else { continue };
+            let kb = kb_of(i);
+            if k >= kb {
+                continue;
+            }
+            debug_assert_eq!(bk.len(), 1usize << (kb - k));
+            let eqrest = eq_table256(&pt[k + 1..kb]);
+            let (mut t0, mut t1) = (F256::ZERO, F256::ZERO);
+            for (q, &e) in eqrest.iter().enumerate() {
+                t0 = t0.add(bk[2 * q].mul(e));
+                t1 = t1.add(bk[2 * q + 1].mul(e));
+            }
+            let rk = pt[k];
+            let rscal_m = rscal[m];
+            let cc0 = rscal_m.mul(rk.add(F256::ONE)).mul(t0);
+            let cc2 = rscal_m.mul(t0.add(t1));
+            let cc1 = rscal_m.mul(rk).mul(t1).add(cc0).add(cc2);
+            c[0] = c[0].add(cc0);
+            c[1] = c[1].add(cc1);
+            c[2] = c[2].add(cc2);
+        }
+
         // exhausted components' h terms: h_m(k) = R_m(k) exactly at the
         // compressed suffix position; pair against the dense a-values there.
         for i in 0..ncomp {
@@ -1286,6 +1486,21 @@ fn blockwise_batch(
                 bit_f256(suffix(i) >> (k - li))
             };
             rscal[m] = rscal[m].mul(p.add(r).add(F256::ONE));
+        }
+        // [batch-bitplane] bind the bit-plane vectors at r (variable k is
+        // their lowest index bit): Bk[q] = Bk[2q] + r * (Bk[2q] + Bk[2q+1]).
+        for (m, &(i, _, _)) in claims.iter().enumerate() {
+            if let Some(bk) = bplanes[m].as_mut() {
+                if k < kb_of(i) {
+                    let half = bk.len() / 2;
+                    for q in 0..half {
+                        let a = bk[2 * q];
+                        let b = bk[2 * q + 1];
+                        bk[q] = a.add(b.add(a).mul(r));
+                    }
+                    bk.truncate(half);
+                }
+            }
         }
         // ext halving: (p, v) -> (p>>1, v * (1 + (p&1) + r))
         for e in ext.iter_mut() {
@@ -1760,6 +1975,74 @@ mod tests {
             }
         }
         set_encode_threads(0);
+    }
+
+    /// [batch-bitplane] the bit-plane closed form (one pass per claim, then
+    /// 2^(kb-k)-term inner products for every round before the
+    /// materialization round) is byte-identical to the materialized
+    /// reference prover and verifies, across caps that put kb below, at and
+    /// above the component width and above BITPLANE_MAX_VARS (fallback to
+    /// the bit passes), with claims on repeated components, and across
+    /// thread counts. Shape: comps [14, 9, 7, 3] in l=16: cap 18 -> k_mat 7
+    /// (kb = 7 for the three wide components); cap 6 -> k_mat 10 (li=14
+    /// materializes at 10, li=9 and li=7 exhaust before it); cap 3 ->
+    /// k_mat 13 (li=14 falls back to bit passes, li=9/7 keep kb = li).
+    #[test]
+    fn bitplane_rounds_match_materialized_reference() {
+        use crate::commit::set_encode_threads;
+        let _g = crate::commit::ENCODE_THREADS_TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let mut s = 0x5EED_B17_u64;
+        let comps = vec![14usize, 9, 7, 3];
+        let lay = MosaicLayout::with_log_len(&comps, 16).unwrap();
+        let tables: Vec<Vec<u8>> = comps
+            .iter()
+            .map(|&li| rand_bits(&mut s, 1usize << li))
+            .collect();
+        let refs: Vec<&[u8]> = tables.iter().map(|t| t.as_slice()).collect();
+        let g = build_g(&lay, &refs);
+        let mut claims: Vec<(usize, Vec<F256>, F256)> = Vec::new();
+        for (i, &li) in comps.iter().enumerate() {
+            let ncl = if li == 14 { 3 } else { 2 };
+            for _ in 0..ncl {
+                let r_i: Vec<F256> = (0..li).map(|_| rand_f256(&mut s)).collect();
+                let pk: Vec<K> = tables[i].iter().map(|&b| K((b & 1) as u128)).collect();
+                let v_i = mpoly::mle_eval256(&pk, &r_i);
+                claims.push((i, r_i, v_i));
+            }
+        }
+        // materialized reference (independent of the blockwise engine)
+        let mut tr = Transcript::new("bw-bitplane");
+        absorb_statement(&mut tr, &claims);
+        let alphas: Vec<F256> = claims
+            .iter()
+            .map(|_| tr.challenge_field256(dom::MOSAIC))
+            .collect();
+        let mut h = h_table(&lay, &claims, &alphas);
+        let (ref_msgs, ref_chals, ref_v) =
+            crate::ringswitch::sumcheck2_prove_bits_a(&mut tr, dom::MOSAIC, &g, &mut h);
+        let mut cases = 0;
+        for &nthreads in &[1usize, 8] {
+            set_encode_threads(nthreads);
+            for &cap in &[18usize, 6, 3] {
+                let mut tc = Transcript::new("bw-bitplane");
+                absorb_statement(&mut tc, &claims);
+                let got = prove_batch_with_cap(&mut tc, &lay, &g, &claims, cap);
+                assert_eq!(ref_msgs, got.round_msgs, "msgs cap={cap} thr={nthreads}");
+                assert_eq!(ref_chals, got.r_G, "chals cap={cap} thr={nthreads}");
+                assert_eq!(ref_v, got.v_G, "v_G cap={cap} thr={nthreads}");
+                let mut tv = Transcript::new("bw-bitplane");
+                absorb_statement(&mut tv, &claims);
+                assert!(
+                    verify_batch(&mut tv, &lay, &claims, &got.round_msgs, got.v_G).is_ok(),
+                    "verify cap={cap} thr={nthreads}"
+                );
+                cases += 1;
+            }
+        }
+        set_encode_threads(0);
+        println!("BITPLANE_BATCH_CASES={cases}");
     }
 
     /// [scale-memory] capped-tab engine (streaming rounds + delayed
