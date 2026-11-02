@@ -403,7 +403,54 @@ pub fn route_pub(kind: usize, m: usize, o: usize) -> usize {
     route_source(kind, m, o)
 }
 
+/// Tabulated evaluation of the same multilinear extension: the four eq
+/// factors live on disjoint coordinate blocks (lo 4, hi 4, u 7, o 6), so
+/// each block's factor is built once as a table (16 + 16 + 128 + 64
+/// products) and every one of the 16,384 routing entries then costs one
+/// multiplication and one addition. The sum is only regrouped (the field
+/// is commutative and associative), so the value equals
+/// `wired_rsh_mle_reference` exactly; `wired_rsh_mle_tabulated_matches_reference`
+/// pins that on random and Boolean points. The reference form cost about
+/// 230,000 multiplications, 5 ms of every verify (the whole v_shift mark).
 pub fn wired_rsh_mle(pt: &[K]) -> K {
+    fn eq_block(pt: &[K]) -> Vec<K> {
+        let n = pt.len();
+        let mut tab = vec![K::ONE; 1 << n];
+        for (idx, slot) in tab.iter_mut().enumerate() {
+            let mut e: K = K::ONE;
+            for t in 0..n {
+                e = mul(e, add(add(1, pt[t]), ((idx >> t) & 1) as u128));
+            }
+            *slot = e;
+        }
+        tab
+    }
+    let eq_lo = eq_block(&pt[0..4]);
+    let eq_hi = eq_block(&pt[4..8]);
+    let eq_u = eq_block(&pt[8..15]);
+    let eq_o = eq_block(&pt[15..21]);
+    let mut acc: K = K::ZERO;
+    for kind in 1..=4usize {
+        for m in 0..64usize {
+            let (l_lo, l_hi) = lanes_of(kind, m);
+            let mut inner: K = K::ZERO;
+            for o in 0..64usize {
+                let u = route_source(kind, m, o);
+                if u == 64 {
+                    continue;
+                }
+                inner = add(inner, mul(eq_o[o], eq_u[u]));
+            }
+            acc = add(acc, mul(mul(eq_lo[l_lo], eq_hi[l_hi]), inner));
+        }
+    }
+    acc
+}
+
+/// The brute-force form of `wired_rsh_mle` (one product of fourteen eq
+/// factors per routing entry); kept as the reference the tabulated form is
+/// pinned against.
+pub fn wired_rsh_mle_reference(pt: &[K]) -> K {
     let mut acc: K = K::ZERO;
     for kind in 1..=4usize {
         for m in 0..64usize {
@@ -1781,6 +1828,37 @@ pub fn store_stage_from_bytes(bytes: &[u8]) -> Result<StoreStageProof, String> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn wired_rsh_mle_tabulated_matches_reference() {
+        use super::{wired_rsh_mle, wired_rsh_mle_reference, K};
+        fn splitmix(s: &mut u64) -> u64 {
+            *s = s.wrapping_add(0x9E37_79B9_7F4A_7C15);
+            let mut z = *s;
+            z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+            z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+            z ^ (z >> 31)
+        }
+        let mut seed = 0x5157_2026_1102u64;
+        let rand_k = |seed: &mut u64| -> K {
+            let lo = ((splitmix(seed) as u128) << 64) | splitmix(seed) as u128;
+            let hi = ((splitmix(seed) as u128) << 64) | splitmix(seed) as u128;
+            K { lo: mfield::K(lo), hi: mfield::K(hi) }
+        };
+        for _ in 0..8 {
+            let pt: Vec<K> = (0..21).map(|_| rand_k(&mut seed)).collect();
+            assert_eq!(wired_rsh_mle(&pt), wired_rsh_mle_reference(&pt));
+        }
+        // Boolean points: the MLE is the table entry itself (0 or 1).
+        for idx in [0u32, 1, 0x1F_FFFF, 0x0A_5A5A, 0x15_3C3C, 0x07_8181] {
+            let pt: Vec<K> = (0..21)
+                .map(|t| if (idx >> t) & 1 == 1 { K::ONE } else { K::ZERO })
+                .collect();
+            let v = wired_rsh_mle(&pt);
+            assert_eq!(v, wired_rsh_mle_reference(&pt));
+            assert!(v == K::ZERO || v == K::ONE);
+        }
+    }
+
     use super::*;
 
     /// [keccak-memory DIET#18 pin] the half-lazy u-round fold is EXACTLY
