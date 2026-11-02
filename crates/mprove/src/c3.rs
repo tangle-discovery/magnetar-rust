@@ -451,7 +451,7 @@ pub(crate) fn tmark(label: &str) {
         let mut g = LAST.lock().unwrap();
         match *g {
             Some(t) => eprintln!(
-                "[c3-timing] {:>16} {:>9.3} s",
+                "[c3-timing] {:>16} {:>12.6} s",
                 label,
                 now.duration_since(t).as_secs_f64()
             ),

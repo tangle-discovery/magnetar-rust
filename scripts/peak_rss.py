@@ -6,6 +6,7 @@ Usage: peak_rss.py <command> [args...]
 Prints on stdout (the child's own stdout/stderr pass through):
     PEAK_RSS_BYTES <int>   max VmHWM observed in /proc/<pid>/status, bytes
     WALL_MS <int>          wall-clock milliseconds the command ran
+    WALL_US <int>          the same wall in microseconds (ms-scale verifies)
     EXIT <int>             child exit status
 
 VmHWM is the kernel's own monotonic high-water mark of resident set size,
@@ -62,6 +63,7 @@ def main():
     cpu_ms = int((ru.ru_utime + ru.ru_stime) * 1000)
     print(f"PEAK_RSS_BYTES {peak}")
     print(f"WALL_MS {int((t1 - t0) * 1000)}")
+    print(f"WALL_US {int((t1 - t0) * 1_000_000)}")
     print(f"CPU_MS {cpu_ms}")
     print(f"EXIT {proc.returncode}")
     return proc.returncode

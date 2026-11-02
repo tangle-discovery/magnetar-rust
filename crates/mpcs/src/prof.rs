@@ -29,7 +29,7 @@ pub fn mark(label: &str) {
     let mut g = LAST.lock().unwrap();
     if let Some(t) = *g {
         eprintln!(
-            "[mpcs-timing] {:>24} {:>9.3} s",
+            "[mpcs-timing] {:>24} {:>12.6} s",
             label,
             now.duration_since(t).as_secs_f64()
         );
