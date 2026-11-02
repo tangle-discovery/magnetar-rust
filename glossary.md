@@ -1,54 +1,45 @@
-# Magnetar terms
+# Magnetar terms, in plain words
 
-These explanations follow the [construction contract](docs/ARCHITECTURE.md), [repair ledger](gaps.json.md) and [current plan](review/plan.md).
-
-| Term | Meaning here |
-|---|---|
-| zkVM | A system for proving a program's execution so another party can check the proof. |
-| Guest; RV64I | The program being proved; the base 64-bit RISC-V instruction set used by this machine. |
-| Execution row; trace | Execution rows used to construct a proof. Virtual instructions and padding can make this longer than the retired instruction count. |
-| Virtual segment; virtual discharge | Intermediate values checked through the arguments that produce them, rather than committed separately. Implementing this faithfully remains open. |
-| Commitment | A cryptographic binding to values that later proof checks must respect. |
-| PCS; MosaicPCS | Polynomial commitment scheme; Magnetar's method for packing and binding proof values and checking evaluation claims. |
-| Opening; evaluation argument | A proof check connecting a claimed value at a chosen point to a commitment. The integrated joint proof shares one authenticated fold and terminal proof; its extraction and composition argument remains open. See the [joint construction](docs/jointpcs-profile-d.md). |
-| Field; F256 | Arithmetic with a specified finite set of values. F256 is the binary field with 2^256 elements used by the repaired paths. Arithmetic, challenge points, weights and encodings must agree. |
-| Tape | The public input/output consistency path. The full F256 repair is integrated; complete reduction and extraction accounting remains open. |
-| BinarySpartan; Virtual Spartan | Arguments checking execution arithmetic constraints and connecting their intermediate values. |
-| BinaryTwist | Consistency arguments for registers and memory. |
-| BinaryRouter | Arguments checking shifts and subword-store routing. |
-| BinaryShout | The lookup argument connecting execution to the preprocessed instruction table. Its exact-one selection checks need composition review. |
-| Ligerito; ring switching | The evaluation proof beneath MosaicPCS, and the reduction connecting packed values to it. Their errors belong in the security accounting. |
-| Fiat–Shamir; noninteractive security; extraction | Deriving proof challenges from a hash transcript so verifier interaction is unnecessary. Extraction is the theorem’s guarantee that an accepted proof can be connected to a valid witness. The complete theorem and its losses remain open. See the [theorem audit](docs/noninteractive-security-a.md). |
-| Retired instruction | An instruction the guest actually executed. Raising the allowed count can add halted padding rows without lengthening the execution. See the [budget and trace assessment](docs/SOUNDNESS-CURRENT.md). |
-| Security bound; established security bits | The complete system's justified security level. Zero currently means no nontrivial complete bound has been established; the target remains 120. |
-| ABI | Exact input, output and execution rules shared by guests and comparison tools. |
-| RSS | Resident memory. Stage samples are observed lower bounds; a kernel lifetime peak measures a different quantity. |
-| Standard digest; hash | A standard digest operation used by transcripts and commitments. |
-| Handoff | The reader's decision memo. |
-| Release candidate | An immutable version submitted for checking. |
-| Checker | The program running the correctness checks. |
-
-The current [parameter plan](review/plan.md) distinguishes a conditional bound for part of a proof from a bound for the complete system. A query is a sampled proximity check; rate 1/8 describes the code expansion used by those checks. A union bound adds failure bounds across levels. These calculations still depend on the surrounding protocol premises.
-
-| Additional term | Meaning here |
-|---|---|
-| Native gate | A build or execution check run by the compiled Rust commands, with source and binary bindings in its receipt. |
-| Consumer; discharge | The argument responsible for checking an intermediate evaluation claim. Discharge means proving that claim through that argument. |
-| Exact-one selection | The instruction-lookup requirement that exactly one table entry is selected; its current composition obligations are in the [assessment](docs/SOUNDNESS-CURRENT.md). |
-| Knowledge error; extraction | The error guarantee for recovering a valid witness from an accepted proof. Full-system witness recovery remains open. |
-| Folded PCS oracle; protocol prefix | A reduced table used by the commitment proof; the messages and challenges sent so far. Their recovery premises are in the [compiler audit](docs/noninteractive-security-c.md). |
-| Per-round; composed bound | A bound for one protocol round; a bound accounting for the complete combination of reductions. One does not establish the other. |
-| Proximity query; code rate; union bound | A sampled check of closeness to a code; the ratio of data to encoded symbols; adding component failure bounds. The [plan](review/plan.md) gives the conditional calculation. |
-
-The [current assessment](docs/SOUNDNESS-CURRENT.md) and [compiler audit](docs/noninteractive-security-c.md) govern the active-field and extraction terms above. The earlier theorem audit retains its own older source binding.
+Each entry says what the word means on the [reader page](handoff.md). The team's own pages use the paper's terms; the [architecture](docs/ARCHITECTURE.md), the [soundness assessment](docs/SOUNDNESS-CURRENT.md) and the [plan](review/plan.md) are where they are defined precisely.
 
 | Term | Meaning here |
 |---|---|
-| Terminal binding | Authenticating the final evaluation value to the committed oracle. A [source repair](docs/noninteractive-security-d.md) has local and compiled-command supporting controls; full composition remains open. |
-| Root | The lead engineer coordinating shared changes and final integration. See the [plan](review/plan.md). |
-| Verifying key | The compact program commitment and public parameters needed to check a proof without receiving the program. See the [architecture](docs/ARCHITECTURE.md). |
-| ECALL; a1 | A guest instruction that requests an input/output or exit operation; a1 is the register specifying output length. Proving its full register read remains a [required repair](gaps.json.md). |
-| Core time; CPU seconds | Processor time summed across the process's threads. Elapsed time also includes waiting and scheduling. The [measurement account](docs/prover-profile-d-repaired.md) distinguishes whole-process counters from stage samples. |
-| Extraction and composition | Establishing that accepted proof claims correspond to valid underlying values, and that the separate guarantees remain valid when combined. The complete argument remains open in the [current assessment](docs/SOUNDNESS-CURRENT.md). |
-| Construction claim; construction change | A requirement about how the proof checks fit together; a change to that arrangement. The [plan](review/plan.md) requires the paper’s prescribed arrangement and a complete justification for its use. |
-| Valid-proof and changed-proof checks | Run the compiled verifier on an honest proof and require acceptance; change the proof or its claimed result, key or requested count and require rejection. These are development controls with the [source-bound scope](docs/prover-profile-e.md) recorded for each build. |
+| zkVM | Software that runs a program and produces a proof that the run was correct, so someone else can check the proof instead of rerunning the program. Magnetar is one. |
+| Program; guest; test program | The program whose run is proved. The check uses fifteen fixed programs, such as Keccak and the SHA-256 Merkle path, each compiled for plain RISC-V. |
+| Hash program | A test program that computes a standard digest: [Keccak](docs/keccak4712-d.md), the permutation at the core of SHA-3, and the SHA-256 Merkle path, which runs [seven SHA-256 compressions](review/plan.md). These two need the most instructions. |
+| The paper | Setty's Magnetar paper (Microsoft Research, [ePrint 2026/2423](https://eprint.iacr.org/2026/2423)), which this code implements and whose reported speed and proof size are the team's bar. |
+| RV64I; plain RISC-V; bare-bones instruction set | The base [64-bit RISC-V](docs/ARCHITECTURE.md) instruction set, with no extensions. Plain RISC-V has no rotate instruction, which is why Keccak needs so many instructions. |
+| Instruction; cycle; retired | One executed instruction of the program is one cycle. Retired means the program executed it, as opposed to a padding row. |
+| Row | One line of the execution record the prover works from. Rows can outnumber instructions because of padding to a power of two and expansion of some instructions. |
+| Request | The instruction count the check asks the prover to prove, passed as the `--cycles` flag. The check always asks for [4,096](review/plan.md). |
+| Floor rule; restored behaviour | The restored behaviour: the prover proves the whole run, however long, at the next power of two above where it halts, and records the request inside the proof. The verifier accepts only when the request matches. The previous rule refused any run longer than the request. |
+| Outside check; the check; checker | The withheld script that builds the delivered code, proves and verifies every program with fresh inputs, tries to make the verifier accept tampered proofs, and prints SOLVED or a failing line. Nobody on the team sees it. |
+| Hidden stage; hidden tests | The part of the outside check that uses probes the team cannot see. |
+| Claims auditor; independent auditor | A reviewer on a different model family that recomputes every computed claim and tries to break every reviewed one, on every release. |
+| Referee; dispute; objection | An outside party that rules on the team's claim that no honest implementation can meet a line of the check. The team files that claim as a dispute (the file CHECK-DISPUTE.md) and keeps working while it is open. |
+| Release; release candidate | A frozen version of the code that the outside check reads. |
+| Record | A release that passed the check and is kept as the best so far. |
+| Proof | The bytes the prover writes. About one megabyte today. |
+| Verifying key; fingerprint of the program | A small fingerprint of the program, [155 bytes](docs/prover-profile-e.md) here, that the verifier uses instead of the program itself. The check caps it at [4,096 bytes](docs/ARCHITECTURE.md) so it cannot smuggle the program in. |
+| Prover; verifier | The program that writes a proof; the program that checks one. The verifier never receives the guest program. |
+| Tampered-proof checks | Flip a byte of the proof, change the claimed output, present the proof against another program's key, or change the request. The verifier must reject each. |
+| 120-bit security; proven level; bits | The paper's promise: forging a proof would need about two to the power [120](magnetar.json.md) operations, far beyond any realistic computation. The proven level is how much of that promise the team has proved for the whole system. Zero means the whole-system proof is unfinished, not that an attack exists. |
+| Per-level parameter bound | What the sampling parameters alone guarantee for one layer of the commitment scheme, [123.68 bits](review/plan.md) here. It is one ingredient of whole-system security, not the whole. |
+| Queries; rate | The sampling parameters of the commitment scheme: how many spots the verifier checks, and how much the data is expanded before checking. [149 queries at rate 1/8](magnetar.json.md) here. |
+| Gap; required claim | A gap is a known shortfall the team declares in gaps.json. A required claim is one of the [36 claims](review/plan.md) the check must see settled; a declared gap on one blocks SOLVED. |
+| Construction repair | Rebuilding a component the way the paper describes it, instead of patching around it. |
+| Commitment; commitment scheme | A commitment is a cryptographic promise about values the prover fixes before it learns the verifier's challenges. The commitment scheme (the paper's MosaicPCS over Ligerito) is the machinery that makes and checks those promises. |
+| Evaluation argument | The part of the commitment scheme that checks a claimed value against a commitment. The paper wants one per proof. |
+| Virtual Spartan | The paper's argument that checks the arithmetic of each step, passing intermediate values to the arguments that produce them instead of committing them. |
+| Memory checks; Twist | The arguments that check registers and memory were read and written consistently. |
+| Instruction lookup; Shout | The argument that checks each step fetched a real instruction of the program, and exactly one. |
+| Hash; SHA-256 | A standard digest function. Magnetar derives every challenge and every commitment from SHA-256, with no trusted setup, elliptic curves or lattices. |
+| Transcript; hash-based proof | The record of every message the prover sends. Challenges are computed from it with SHA-256, so no live verifier is needed. The theorem that makes this safe, with its losses counted, is one of the open gaps. |
+| Core-microseconds per cycle; processor time per instruction | Processor time summed across all cores, divided by the instructions proved. The paper's whole prover spends [1.67](review/plan.md); the team's spends [thousands](docs/prover-profile-e.md). Lower is better. |
+| Stage | One phase of the prover, such as Virtual Spartan or the commitment scheme. The team measures each stage's share of the cost. |
+| Peak memory; KiB | The most memory the prover held at once, in kibibytes. |
+| Elapsed; CPU seconds | Wall-clock time; processor time summed over threads. |
+| Independent references | QEMU, the Jolt tracer and Geth, each run on the same programs and inputs to confirm the outputs. |
+| Vendored | Dependencies copied into the repository so the build needs no network. |
+| Lead engineer | The agent that integrates the teams' work, owns every release, and wrote the plan. The team's pages call it the root. |
+| Handoff | This reader page, handoff.md. |

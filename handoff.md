@@ -1,61 +1,99 @@
-# Magnetar Rust: continue as a research prototype
+# Magnetar Rust: stay a prototype, retake the outside check
 
-**Keep Magnetar as a research prototype. Before adopting it, require the missing security arguments, proof checks covering all allowed program behavior and an independent correctness pass.** In parallel, measure the current proof generator stage by stage and rebuild its most expensive stages using the paper’s methods. [Plan and owners](review/plan.md).
+**Recommendation: keep Magnetar a research prototype. Let the team retake the outside check and keep closing security gaps; do not adopt or build on it yet.** [Plan](review/plan.md).
 
-**Confidence is high in this recommendation; eventual success remains uncertain.** Working examples and checks that reject changed proofs support continued engineering. The team still needs to justify a mathematical limit on accepting an invalid proof across the complete system. It records [0 established security bits against a target of 120](magnetar.json.md). The bit count expresses the strength of a justified security guarantee. Zero reports missing assurance; the intended limit remains unproved. [Current assessment](docs/SOUNDNESS-CURRENT.md).
+Magnetar is the team's Rust build of a 2026 paper by Srinath Setty. A prover writes a proof that a program ran correctly; a verifier checks the proof against a small fingerprint of the program, never running it. The outside check is a test script the team cannot see: it proves fifteen test programs and tries to fool the verifier.
 
-**Reconsider adoption when** all required execution and proof-method checks pass; the complete security argument is established; the exact delivered build passes independent correctness checks; and its measured proving cost, proof size, verification time and memory suit your workloads and machine. Two required programs still exceed the fixed [4,096-instruction budget](gaps.json.md). Current measurements for long executions after the latest changes to the proof generator remain **UNKNOWN**. [Acceptance and measurement requirements](review/plan.md).
+**How sure: confident about the recommendation, cautious about the next verdict.** The last release failed on one line: each test program must finish within [4,096 instructions](review/plan.md), and the prover refused longer runs. Two programs, both standard hashes, need more in the bare-bones instruction set: [4,712](review/plan.md) and [32,651](review/plan.md). The lead engineer restored the last passing release's behaviour: the prover proves the whole run however long, and the proof records the count asked for, so the verifier can check it. Both now prove and verify this way on the team's sandbox (lead engineer's word, 2026-11-02; unpublished). The check's hidden tests and independent auditor have not seen this build, so a pass is a forecast, not a result.
 
-Magnetar aims to let someone check a program’s execution from a compact proof and a small key identifying the program, without receiving or rerunning the program. The missing guarantees currently prevent relying on that result. [Construction and limits](docs/SOUNDNESS-CURRENT.md).
+**Security is the open question.** The paper promises 120-bit security, meaning forging a proof is beyond realistic computation. The team has proved only parts, so it records the proven level as [0 of 120](magnetar.json.md): zero means unproven, not broken. [12 of 14 declared gaps](gaps.json.md) touch claims the check requires, each assigned to a team.
 
-Next, the proving team measures and rebuilds the expensive proof stages. The proof-size team accounts for every proof byte and repairs the proof check for a program’s output length. The verifier team measures checking costs as executions grow and repairs the over-budget programs. The lead engineer repairs checks for all allowed memory locations, completes the mathematical security argument and integrates independently checked changes. The plan calls for these teams to work concurrently; actual staffing requires a separate count. [Responsibilities](review/plan.md).
+**Speed is far off.** The prover spends [2,789 microseconds of processor time per instruction proved](docs/prover-profile-e.md) on the team's sandbox; the paper's prover spends [1.67 microseconds](review/plan.md). Three teams are rebuilding the costliest stages as the paper describes: prover speed, proof size, and how verification cost grows with longer runs.
 
-The latest retained independent correctness result is a **failure**: a required program did not finish within the allowed instruction count. It supplies no performance result. Delivery acceptance and paper performance targets remain open. [Retained verdict and scope](docs/SOUNDNESS-CURRENT.md).
+**What would change the answer:**
 
-For the next engineering decision, require completed measurements tied to the exact source, compiled program, input and machine. Use programs with long executions when measuring large proofs. Earlier measurements help choose what to rebuild; their costs belong to their recorded version. Each integrated change needs fresh valid-proof and changed-proof checks before its results can support adoption. [Measurement and integration rules](review/plan.md).
+- The next verdict fails on something other than the instruction limit; then the team's explanation is wrong and the plan changes.
+- An outside referee rejects the team's objection to the [4,096 limit](review/plan.md) for the two hash programs. Then they need smaller versions that compute the same thing, which nobody has produced.
+- The check passes, the auditor accepts the whole security argument, and the speed fits your workload. Then revisit adoption.
 
-The continuation started from source `c69deb1`; the current memory and ECALL component construction is integrated as `8158e5b`, with its exact main-build profile. Measurement rows below name their own earlier source and host; they supply diagnostics for the next rebuild. [Continuation plan](review/plan.md).
+**Next:** the coming release carries the restored behaviour and the objection; measurements go to [the lead engineer's page](docs/cycles-floor.md). 
 
-| Required repair | Evidence so far and what remains |
+## What changed on 2026-11-02
+
+Each row is the lead engineer's statement of 2026-11-02. Rows marked pending will trace to [docs/cycles-floor.md](docs/cycles-floor.md) once it is recorded; until then they rest on that statement alone.
+
+| Change | Detail | Evidence |
+|---|---|---|
+| Why the last check failed | The prover enforced a strict ceiling on the requested instruction count. In plain RV64I, Keccak retires [4,712 instructions](docs/keccak4712-d.md) and the SHA-256 Merkle path [32,651](review/plan.md), against a request of [4,096](review/plan.md). | [Plan](review/plan.md), [Keccak guest](docs/keccak4712-d.md) |
+| What was restored | The floor rule of the lineage that passed before (the [record of 2026-10-27](RECORDS.md)): the prover proves the whole execution at the next power of two above the halt, with the requested count stamped into the proof. The verifier accepts only at that request. Both say on stderr when an execution overran the request. | [Plan](review/plan.md); pending |
+| Keccak at the [4,096 request](review/plan.md) | [15 s](docs/cycles-floor.md "the lead engineer's statement of 2026-11-02; page pending") to prove on the lead engineer's [eight-core sandbox](docs/prover-profile-e.md), [1,084,924](docs/cycles-floor.md "the lead engineer's statement of 2026-11-02; page pending") proof bytes, [51 ms](docs/cycles-floor.md "the lead engineer's statement of 2026-11-02; page pending") to verify. | pending |
+| SHA-256 Merkle path at the [4,096 request](review/plan.md) | [53 s](docs/cycles-floor.md "the lead engineer's statement of 2026-11-02; page pending") to prove, [1,191,724](docs/cycles-floor.md "the lead engineer's statement of 2026-11-02; page pending") proof bytes. | pending |
+| Objection (referee dispute) | The team's objection to the 4,096-instruction limit carries the instruction counts of the two hash programs to an outside referee. The recorded [CHECK-DISPUTE.md](CHECK-DISPUTE.md) still holds an older objection about verifier scaling; its update is pending. | [Plan](review/plan.md); pending |
+| Security parameters | Whole-system proven security stays [0 against a target of 120](magnetar.json.md). The per-level parameter bound is [123.68 bits](review/plan.md), from [149 queries at rate 1/8](magnetar.json.md). | [Manifest](magnetar.json.md), [plan](review/plan.md) |
+| Teams | Prover speed, proof size and verifier growth rebuild the stages that exceed the paper's [1.67 microseconds of processor time per instruction](review/plan.md) (core-microseconds per cycle) and close the declared gaps. The whole prover costs about [1,716](docs/cycles-floor.md "the lead engineer's statement of 2026-11-02, measured by the operator on drew-gtr-pro; page pending") on the operator's machine. | [Plan](review/plan.md); pending |
+
+## The answer so far
+
+| Question you would ask | Answer today | Evidence |
+|---|---|---|
+| Does it prove the fifteen programs? | Yes, on the team's machines. Honest proofs verify; a proof with a flipped byte, a changed output, a wrong key or a changed request is rejected. The outside check last failed only on the instruction ceiling. | [Latest release page](release/rc8.md), [profile](docs/prover-profile-e.md), [soundness](docs/SOUNDNESS-CURRENT.md) |
+| Is a forged proof provably out of reach? | Not yet for the whole system. The parameters alone give [123.68 bits per level](review/plan.md). The argument that joins every component has [12 open gaps](gaps.json.md) on required claims. | [Manifest](magnetar.json.md), [gaps](gaps.json.md), [soundness](docs/SOUNDNESS-CURRENT.md) |
+| Does the verifier avoid rerunning the program? | Yes, by construction. It receives a [155-byte](docs/prover-profile-e.md) verifying key and never the program. Verifying a [1,048,576-row proof took 72.9 ms](docs/prover-profile-d-repaired.md) on an older build. | [Profile](docs/prover-profile-d-repaired.md), [architecture](docs/ARCHITECTURE.md) |
+| How big is a proof? | [1,010,164 bytes at 65,536 rows](docs/prover-profile-e.md) on the current build. The paper reports [about 599 KiB at 4,194,304 cycles](review/plan.md). The last passing record was [777,476 bytes](RECORDS.md). | [Profile](docs/prover-profile-e.md), [records](RECORDS.md) |
+| How fast? | [2,789 microseconds of processor time per row at 65,536 rows](docs/prover-profile-e.md) on the team's Intel sandbox, against the paper's [1.67](review/plan.md). The last passing record ran at [2,552 cycles per second](RECORDS.md) against the paper's [7.2 million](review/plan.md). | [Profile](docs/prover-profile-e.md), [records](RECORDS.md), [plan](review/plan.md) |
+| How much memory? | [1,970,080 KiB peak at 65,536 rows](docs/prover-profile-e.md) on the current build; [6,842,108 KiB at 1,048,576 rows](docs/prover-profile-d-repaired.md) on an older build. The paper reports [about 6 GiB at 4,194,304 cycles](gaps.json.md), and the team's own finding is that the current representation cannot reach it. | [Profiles](docs/prover-profile-e.md), [gap](gaps.json.md) |
+| Do independent tools agree on the outputs? | Yes on every recorded case: QEMU, Jolt's tracer and Geth agree with the delivered programs. The outside auditor's acceptance is pending. | [Gaps](gaps.json.md), [EVM reference](docs/reference-evm-j.md), [Jolt reference](docs/reference-jolt-j.md) |
+| Long runs on the current build? | Unknown. The [million-row and four-million-row measurements](docs/SOUNDNESS-CURRENT.md) of the current build have not completed. | [Soundness](docs/SOUNDNESS-CURRENT.md) |
+
+## Why this matters
+
+Magnetar aims to let anyone check that a program ran correctly from a small proof and a small fingerprint of the program, without receiving or rerunning the program. Its security is meant to rest on SHA-256 alone, with no trusted setup, no elliptic curves and no lattices, so it would stay safe against quantum computers. The delivered code follows that design: every challenge and every commitment uses SHA-256. The missing piece is the proof that the whole system delivers the promised security. [Architecture](docs/ARCHITECTURE.md), [soundness](docs/SOUNDNESS-CURRENT.md).
+
+## The open gaps on required claims
+
+Twelve declared gaps touch claims the check requires. The plan assigns each as a construction repair with a measured before and after. [Gaps](gaps.json.md), [plan step 3](review/plan.md).
+
+| Gap, in plain words | Team | Evidence |
+|---|---|---|
+| Intermediate values are committed instead of being checked by the arguments that produce them, as the paper requires. | Prover speed (Virtual Spartan) | [Gaps](gaps.json.md), [soundness](docs/SOUNDNESS-CURRENT.md) |
+| The commitment scheme needs one evaluation argument and a final value bound before the last queries, with an independent review of how the pieces compose. | Prover speed (commitment scheme) | [Gaps](gaps.json.md), [terminal repair](docs/noninteractive-security-d.md) |
+| Memory rules are not all proved: which cell was accessed, aligned loads and stores, no writes into instruction memory, and the [full address range](gaps.json.md). | Prover speed (memory); the lead engineer reviews | [Gaps](gaps.json.md), [memory construction](docs/memory-construction-e.md) |
+| The instruction-table lookup must select exactly one entry; the argument is conditional on other checks. | Proof size | [Gaps](gaps.json.md) |
+| The field and error ledger does not yet account for every active reduction. | Proof size | [Gaps](gaps.json.md) |
+| The third register read of an output call is filled from a shadow copy; a component proof is integrated, and the gap entry is still declared. | Proof size | [Gaps](gaps.json.md), [output-call proof](docs/ecall-authentication-e.md) |
+| Keccak and the SHA-256 Merkle path exceed the [4,096-instruction limit](review/plan.md). | Lead engineer, through the restored behaviour and the objection | [Gaps](gaps.json.md), [plan](review/plan.md) |
+| Independent execution references exist; the outside auditor's acceptance is pending. | Verifier growth | [Gaps](gaps.json.md) |
+| The theorem that turns the interactive protocol into a hash-based proof, with every loss counted, is not established. | Lead engineer with a security specialist | [Gaps](gaps.json.md), [compiler audit](docs/noninteractive-security-c.md) |
+
+## Measurements on record
+
+Each row names its own build and host. Compare numbers only within a row; the team credits no speedup across machines. [Release rules](review/plan.md).
+
+| Build and host | Result |
 |---|---|
-| Virtual Spartan | Current proofs commit intermediate virtual segments. The paper requires checking those values through the arguments that produce them, without those commitments. That construction remains open. [Assessment](docs/SOUNDNESS-CURRENT.md). |
-| MosaicPCS and Ligerito | The final proof value is now checked against previously fixed data. Witness, program and initial-memory checks share one authenticated fold and one terminal proof. The extension still needs a complete extraction and composition argument. [Terminal repair](docs/noninteractive-security-d.md), [joint construction](docs/jointpcs-profile-d.md). |
-| Full execution rules | The full-width ECALL a1 read and exact output lengths 1..8 now have an integrated component proof. Full-width architectural memory-address consumers and sparse initialization now pass component/native controls. Architectural fault coverage and complete composition remain open. [Memory construction](docs/memory-construction-e.md). [Repair and checks](docs/ecall-authentication-e.md). [Declared gaps](gaps.json.md). |
-| Complete security | Active arithmetic, every reduction’s error, binding, extraction and Fiat–Shamir losses must fit one justified guarantee. Component calculations leave this unresolved. [Compiler premises](docs/noninteractive-security-c.md). |
-| Required guests | Keccak and SHA-256 Merkle-path need faithful implementations within the unchanged instruction ceiling. Existing over-budget runs establish a gap, without establishing impossibility. [Guest evidence](gaps.json.md). |
+| Current build, [Intel Core i7-8700 sandbox with eight CPUs and 16 GiB](docs/prover-profile-e.md) | [65,536 rows, 46,057 retired instructions; 72.79 s elapsed, 182.76 CPU s, 1,970,080 KiB peak, 1,010,164-byte proof, 155-byte key](docs/memory-construction-e.md). All controls pass. |
+| Previous build, [same sandbox](docs/prover-profile-e.md) | [65,536 rows, 46,057 retired; 47.56 s elapsed, 149.47 CPU s, 1,592,336 KiB peak, 957,404-byte proof](docs/prover-profile-e.md). The memory repair since then costs time and bytes. |
+| Older build, [AMD EPYC sandbox with eight CPUs and 16 GiB](docs/prover-profile-d-repaired.md) | [1,048,576 rows, 732,652 retired; 521.62 s elapsed, 2,074.36 CPU s, 6,842,108 KiB peak, 1,111,412-byte proof](docs/prover-profile-d-repaired.md). |
+| Verifying that proof | [72.9 ms median, 16,864 KiB](docs/prover-profile-d-repaired.md), process start and parsing included. |
+| Last passing record, [2026-10-27](RECORDS.md) | [2,552 cycles per second, 777,476-byte proof, 38.9 ms verify, 2,614,184 KiB](RECORDS.md). |
+| Current build at a million rows and beyond | [Unknown](docs/SOUNDNESS-CURRENT.md). |
 
-The integrated memory construction now links register/RAM address checks to exact execution components and supports the full word-address range through sparse initialization. Its independent source-value checks and native controls pass. Alignment and instruction-memory fault coverage remain under source review. [Construction, limits and byte costs](docs/memory-construction-e.md).
+The current build's biggest costs are Virtual Spartan, the instruction lookup, the commitment scheme and the memory checks. Each alone exceeds the paper's whole budget, and so do [twelve stages in all](docs/prover-profile-e.md). The plan starts the rebuild with [two measured but unmerged gains](review/plan.md), one on Virtual Spartan and one on the commitment scheme, to be remeasured on one host.
 
-The intended RV64I machine uses public immutable instructions and separate mutable data memory. Virtual expansion is fixed by the program. BinaryRouter covers shifts, word variants and subword stores. BinaryTwist checks register/memory consistency; BinaryShout checks instruction lookup. The remaining gaps limit the full-machine claim. [Source assessment](docs/SOUNDNESS-CURRENT.md), [terms](glossary.md).
+## Build and rerun
 
-All proving challenges and Merkle commitments use SHA-256; the source introduces no trusted setup, curve, lattice or algebraic digest. Actual proximity parameters are [149 queries at rate 1/8](magnetar.json.md). Their conditional calculation yields [123.681 bits per level and 120.359 bits after a ten-level union](review/plan.md). Those numbers depend on protocol premises still being proved; they supply no complete-system certificate. [Security audit](docs/noninteractive-security-c.md).
-
-| Reproducible diagnostic | Exact scope and result |
-|---|---|
-| Pre-A1 baseline, root build `8447f9c` | [65,536 rows, 46,057 retired instructions; 47.555136 s elapsed, 149.472938 CPU s, 1,592,336 KiB kernel peak RSS, 957,404-byte proof and 155-byte key](docs/prover-profile-e.md). Production crates match `c69deb1`; [Rust 1.90.0](docs/prover-profile-e.md). Root Sandbox `sandbox-75873d473fb4`, Intel Core i7-8700, [eight-CPU quota and 16 GiB limit](docs/prover-profile-e.md). Separate host/build from the earlier AMD measurements and the [lead’s Rust 1.93 experiment](docs/prover-profile-e.md); no timing gain is credited across them. |
-| Earlier A1 build `fd909ff` | [65,536 rows, 46,057 retired; 63.212517 s elapsed, 153.268296 CPU s, 1,594,112 KiB peak RSS, 960,668-byte proof and 155-byte key](docs/prover-profile-e.md). Same root machine, compiler, ELF and seed as the baseline; one observation each, no causal speed claim. |
-| Current memory build `8158e5b` | [65,536 rows, 46,057 retired; 72.794832 s elapsed, 182.762298 CPU s, 1,970,080 KiB peak RSS, 1,010,164-byte proof and 155-byte key](docs/memory-construction-e.md). Same root machine, compiler, ELF and seed; all controls pass. The construction increases cost and proof bytes; no paper parity is claimed. |
-| Packed Spartan, source `2b2a9087` | [65,536 rows, 46,057 retired instructions; 53.913059 s elapsed, 99.347700 CPU s, 1,592,208 KiB peak RSS, 957,404-byte proof and 155-byte key](docs/packed-spartan-root-d.md). Host `947a2fce6346`, AMD EPYC-Genoa, eight-CPU quota, [16 GiB limit](docs/packed-spartan-root-d.md). One run; scheduling varied substantially. |
-| Tape contraction, source `61bb34e1` | [One serial pair using the same executable, guest and input: tape sampled CPU 15.74 → 0.57 s, identical 957,404-byte proof](docs/tape-construction-root-d.md). Same root host and quota as above. This supports a local construction reduction, with no paper-scale speed claim. |
-| Earlier terminal repair, source `3b2c937` | [1,048,576 rows, 732,652 retired instructions; 521.621353 s elapsed, 2,074.361523 CPU s, 6,842,108 KiB peak RSS and 1,111,412-byte proof](docs/prover-profile-d-repaired.md). Proving host `a7dfd162253e`, AMD EPYC-Genoa, eight-CPU quota, [16 GiB limit](docs/prover-profile-d-repaired.md). Predates the joint and packed constructions. |
-| Verification of that earlier proof | [72.878 ms median elapsed, 72.603 ms median CPU, 16,864 KiB maximum RSS](docs/prover-profile-d-repaired.md), measured separately on root host `947a2fce6346`, with one warmup and three trials. Includes process startup and parsing; an access-denial canary excludes the guest program. |
-| Current long-execution costs | [Proving rate, proof bytes, verification time and peak memory at 2^20 and 2^22 rows remain UNKNOWN for the latest construction](docs/SOUNDNESS-CURRENT.md). Prior versions retain their own measurements. |
-
-The current root build passes [595 workspace tests, the native release controls, the 31-address guest and all-length ECALL checks](docs/memory-construction-e.md). Independent accounting conserves every proof byte. These checks preserve working behavior while the complete security argument remains open. The exact root build’s [2^20 and 2^22 measurements remain UNKNOWN](docs/prover-profile-e.md).
-
-Its largest sampled core costs are Virtual Spartan, instruction lookup, PCS, RAM, preparation, registers and shifts. Each exceeds the paper’s entire prover budget. Total cost is [2,280.776 core microseconds per row against a 1.667-microsecond whole-prover budget](docs/prover-profile-e.md). Use the [full stage table](docs/prover-profile-e.md) to choose construction repairs. Stage CPU and RSS are sampled; lifetime CPU and peak RSS use kernel counters. These are diagnostic costs on the named machine, with security premises still open.
-
-The packed source passed [588 workspace tests and fresh native build, honest-proof, changed-statement and hash-output controls](docs/packed-spartan-root-d.md). Its complete proof matches its predecessor byte for byte on the measured workload. These checks preserve useful working behavior while the required premises remain open. The terminal and joint repairs increased proof size in their own matched controls. [Terminal cost](docs/prover-profile-d-repaired.md), [joint cost](docs/jointpcs-profile-d.md).
-
-Keccak’s latest documented guest retires [4,712 instructions, 616 above the ceiling](docs/keccak4712-d.md). Its rebuilt bytes, reference outputs and larger-budget proof controls agree. The earlier Merkle-path guest retires [32,651–32,653 instructions](gaps.json.md). Passing output comparisons at a larger budget leaves the required strict-budget fit open.
-
-The paper target remains [7.2 million cycles/s and about 599 KiB, on 12 M4 Max performance cores](review/plan.md). Its whole-prover CPU budget is [12 / 7.2 million = 1.667 microseconds per cycle](review/plan.md). The plan requires a fresh source-bound stage profile before choosing the next rebuild. Different hardware, halted padding and unfinished security premises prevent claiming paper parity from these diagnostics. Count executed instructions separately from trace rows; raising a short program’s limit adds padding. [Measurement limits](docs/prover-profile-d-repaired.md).
-
-Dependencies are vendored for offline builds. The [library ledger](docs/library-choices.md) records RustCrypto SHA-256 and Rayon, custom field/PCS/transcript choices, alternatives and licence caveats. Independent [Geth](docs/reference-evm-j.md) and [Jolt](docs/reference-jolt-j.md) comparisons support their recorded output cases. Native ARM measurements remain open in the [platform account](docs/handoff-before-20261031h.md).
+Dependencies are vendored, so the build runs offline. The [library ledger](docs/library-choices.md) names each library, the alternatives rejected and the licence caveats. Native ARM measurements remain open. [Platform account](docs/handoff-before-20261031h.md).
 
 ```sh
 cargo build --release --offline --locked
 python3 scripts/check-release-baseline.py --out artifacts/recheck-baseline
 ```
 
-Reproduce with each receipt’s source, binary, guest, input and host bindings. New integration requires fresh controls and independent acceptance. [Release rules](review/plan.md).
+## Questions still open, by page
+
+- Lead engineer: record docs/cycles-floor.md, so the measurements of 2026-11-02 rest on a page rather than on a statement.
+- Lead engineer, [CHECK-DISPUTE.md](CHECK-DISPUTE.md): the recorded page holds the older verifier-scaling objection. When the new objection is recorded, does the older one stay open beside it?
+- Lead engineer, [gaps.json](gaps.json.md): the third-register gap is still declared while the [output-call proof](docs/ecall-authentication-e.md) is integrated. Is it closed, or what remains?
+- Prover-speed team, [prover profile](docs/prover-profile-e.md): will the stage table be remeasured on the restored-behaviour build, and on which host?
+
+Terms are explained in the [glossary](glossary.md).
