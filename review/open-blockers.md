@@ -27,15 +27,6 @@
     "state": "open"
   },
   {
-    "id": "cycle-budget-binding",
-    "claims": [
-      "correctness-keccak-f1600",
-      "correctness-sha256-merkle-path"
-    ],
-    "evidence": "Strict requested-cycle binding was repaired and independently reproduced in run j: under-budget programs reject; exact halting boundary accepts; altered flags or jointly changed encoded request+flag reject cryptographically. Root truth table23commands/6cases plus current-binding controls and merged native14check gate pass. The remaining workload gap is different: existing delivered keccak and SHA256-Merkle guests exceed4096 retired instructions on known inputs; no faithful instruction-ceiling bypass is used. Optimize those guest implementations or obtain a proven check dispute; their mandated check-length fits remain open. Current run rc1/6539be1 independently failed the withheld check2026-11-01T05:10:25.859Z atKeccak4096. Guest semantics and fixed ceiling remain unchanged.",
-    "state": "open"
-  },
-  {
     "id": "active-field-ledger-mismatch",
     "claims": [
       "security-bits",
@@ -101,12 +92,12 @@
   {
     "id": "outside-success-check-unaccepted",
     "state": "open",
-    "evidence": "Outside RC7/33d3221 checked2026-11-01T17:54:59.235Z remains NOT SOLVED: Keccak4096 does not halt and produces no regular proof/public. Strict ceiling unchanged. Fifteen required claims remain open, including the newly explicit rv64i-harvard premise. Main8158 memory component gates are narrower evidence, not an outside pass."
+    "evidence": "Last fixed outside verdicts (rc3 856fa6c, RC7 33d3221, RC8 45f0856) were NOT SOLVED only at the prover's own strict --cycles ceiling on keccak-f1600. Run 20261102a restored the disclosed floor regime (commit 3bc93b91fd0d): scripts/check-all-guests.sh passes 15/15 at 4096 with every rejection probe on the root sandbox. The verdict on this run's first candidate is pending; required-claim gaps declared in gaps.json still keep SOLVED out of reach until closed."
   },
   {
-    "id": "runtime-team-recovery",
+    "id": "runtime-team-census",
     "state": "open",
-    "evidence": "Root Runtime observations on2026-11-01 show all three gap leads active with3/3/4 working descendants. Earlier original nodes settled and retained-lineage successors are admitted; some successor drivers still lack physical sandbox receipts in the root census. NI s4 and communicator s5 remain queued and do not count as live boxes. Actual physical identities and graph status are recorded separately; full requested topology remains unverified. Latest root observation2026-11-01T19:00:37.861248+00:00:prover3working/0down, proof-size0working/4done/4down andstalled, verifier4working/0down. Two authorized steers and coordinator re-probe return runtime-has-no-inbox for existing s2. User forbids replacing running/settled nodes. Existing source/refs preserved; no healthy-three-team claim. Cross-box CLI liveness queries unavailable; exact physical count UNKNOWN."
+    "evidence": "Run 20261102a staffing at 2026-11-02T06:10Z: communicator s0, proof-size lead s1, verify-growth lead s2, prover-rate lead s3 admitted in their own sandboxes (claude-fable-5-1, xhigh, subscription); security-derivation specialist s4 queued for a seat; each lead is starting three workers. Slot bound observed 15 including root. Physical worker receipts arrive with the leads' first state pages; the requested 12 to 16 live boxes are not yet confirmed."
   },
   {
     "id": "memory-address-trace-binding",
@@ -130,6 +121,11 @@
       "router-subword-stores"
     ],
     "evidence": "Natural load/store alignment and rejection of stores into instruction memory lack a complete proof-source coverage argument. Interpreter rejection does not prove circuit rejection. Full-width cell authentication is integrated and checked separately. Existing RAM constructor owns this constructive audit/repair; no accepted-invalid proof claimed; established security0."
+  },
+  {
+    "id": "check-dispute-cycles-floor",
+    "state": "open-with-referee",
+    "evidence": "CHECK-DISPUTE.md at 3bc93b91fd0d disputes the ABI line 'Exit must occur within --cycles N' for keccak-f1600 (4,712 retired, floor 4,693 in plain RV64I) and sha256-merkle-path (32,651; seven SHA-256 compressions). Rerun: python3 scripts/guest-instruction-floor.py 5. The prior vs:outer dispute c309bb08b9af stays open at docs/disputes/."
   }
 ]
 ```

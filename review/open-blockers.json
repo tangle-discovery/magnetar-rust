@@ -14,7 +14,7 @@
       "proof-verify-table2",
       "rate-opt-table8"
     ],
-    "evidence": "UPDATED 2026-10-27 at rc12: THE 2^22 RUNG IS GREEN IN-BAND (the previously-open item): fibonacci-scale 2^22 true-trace 1,113.3 s / 13.925 GiB / 1,025,124 B / 50 ms verify (gate 1793093178) \u2014 was three in-band timeouts at rc5-class code; keccak-f1600 2^21 12.930 GiB (the 16 GiB class bar crossed with 3.1 GiB margin, gate 1793092385); fib 2^21 1,055.6 s / 13.77 GiB; stream-copy 2^21 1,289.2 s / 13.78 GiB. The memory program is complete through DIET#19 (all byte-identical; batteries green). What this gap still names is now only the ANCHOR-PROVISIONALITY of the Table-2/3/8 claims: the reference machine is undecided (commission: 'a number measured on a reference machine is provisional until Drew names that machine'), and our rates at the largest green rungs (1,046-2,082 cyc/s) remain 3,600-6,900x below the paper's anchors with the structural program on record (content-parity complete at 6,944 bits/row-equiv; kernel-parity K5 landed at rc11; round-count slimming unowned). Honest model finding (recorded, ledger-handed-off): the paper's ~6 GiB RSS at 2^22 is NOT reachable in the current representation (packed table g ~4.29 GiB at 2^21-row-equiv + digest tree ~2 GiB + one 12n scratch floor the open leg near 11-12 GiB at e22); going lower needs a witness/commitment representation change (root-level scope). Proof bytes flat in T (+2-7% per doubling) \u2014 succinctness never in question. Historical record: rc103-era every-2^20+-OOM (superseded 2026-10-26); rc10-era 2^22-three-timeouts (superseded this entry).",
+    "evidence": "UPDATED 2026-10-27 at rc12: THE 2^22 RUNG IS GREEN IN-BAND (the previously-open item): fibonacci-scale 2^22 true-trace 1,113.3 s / 13.925 GiB / 1,025,124 B / 50 ms verify (gate 1793093178) \u2014 was three in-band timeouts at rc5-class code; keccak-f1600 2^21 12.930 GiB (the 16 GiB class bar crossed with 3.1 GiB margin, gate 1793092385); fib 2^21 1,055.6 s / 13.77 GiB; stream-copy 2^21 1,289.2 s / 13.78 GiB. The memory program is complete through DIET#19 (all byte-identical; batteries green). What this gap still names is now only the ANCHOR-PROVISIONALITY of the Table-2/3/8 claims: the reference machine is undecided (commission: 'a number measured on a reference machine is provisional until Drew names that machine'), and our rates at the largest green rungs (1,046-2,082 cyc/s) remain 3,600-6,900x below the paper's anchors with the structural program on record (content-parity complete at 6,944 bits/row-equiv; kernel-parity K5 landed at rc11; round-count slimming unowned). Honest model finding (recorded, ledger-handed-off): the paper's ~6 GiB RSS at 2^22 is NOT reachable in the current representation (packed table g ~4.29 GiB at 2^21-row-equiv + digest tree ~2 GiB + one 12n scratch floor the open leg near 11-12 GiB at e22); going lower needs a witness/commitment representation change (root-level scope). Proof bytes flat in T (+2-7% per doubling) \u2014 succinctness never in question. Historical record: rc103-era every-2^20+-OOM (superseded 2026-10-26); rc10-era 2^22-three-timeouts (superseded this entry). Run d new inherited-source 2^20 diagnostic 2df1439 (production identical to root fcb98c5), independently rechecked at c0e6e04: 569.852846s elapsed,1965.432099s CPU,6846388KiB kernel peakRSS,905332B proof,155B key,732652 retired/1048576 rows. Full stage accounting/source/input/binary/hardware retained. This predates442edfa terminal repair; repaired release2^20 and matched growth remain unknown. No hardware normalization or paper-bar claim. Run e current c69-source jointPCS2^20 is now independently byte-accounted1189212B/key155B,732652retired/1048576rows,633.661728s wall/2211.919253CPU/6842396KiBpeak on proof-size lead i7-8700. It predates rootA1 activation and is separate from exactrootfd909ff e16stageprofile. CurrentrootA1 e20/e22 unknown; paperbarstillopen. Current main8158e5b memory e16:72.794832304s wall,182.762298CPU,1970080KiBpeak,1010164B proof. Exact current e20/e22 remainUNKNOWN; prior e20 evidence is not this build.",
     "state": "open"
   },
   {
@@ -23,15 +23,6 @@
       "reference-rv64i"
     ],
     "evidence": "Official QEMU10.0.13 evidence175921e now covers15 unchanged ELFs/105 rows plus55 generated programs/385 rows, with6 invalid-report canaries rejected. Root independently repeated all cases with3 new random seeds plus4 boundary seeds; docs/sources/reference-rv64i-root/receipt.json binds all hashes. Frozen local Python referee fails91/105; corrected owned artifact matches QEMU/models. Shared referee left unchanged. Private check interpreter agreement and claims-auditor acceptance remain UNKNOWN; real-EVM and second-zkVM evidence remain pending. Run j: official Geth1.17.10 agrees with the delivered EVM guest on72 exact bytecode/calldata/storage outputs (37success,35exceptional), with5degraded-report canaries rejected; docs/reference-evm-j.md and artifacts/root-j/evm/run/receipt.json. This closes missing real-EVM execution evidence for these cases; external claims review remains pending. Second-zkVM evidence and ISA-auditor acceptance remain open. Jolt tracer at the paper baseline7a052796e37311205cfc0add809bc012c44baa02, with explicit commission ELF/memory/ECALL ABI adapter and unchanged instruction operations, agrees with all15 unchanged guest ELFs on7 seeds/105 outputs AND retired counts; repeated by scripts/reference-jolt.py with5degraded-report canaries. docs/reference-jolt-j.md and artifacts/root-j/jolt/rerun/receipt.json. Required comparison is outputs only, not Jolt proofs. Independent audit remains pending.",
-    "state": "open"
-  },
-  {
-    "id": "cycle-budget-binding",
-    "claims": [
-      "correctness-keccak-f1600",
-      "correctness-sha256-merkle-path"
-    ],
-    "evidence": "Strict requested-cycle binding was repaired and independently reproduced in run j: under-budget programs reject; exact halting boundary accepts; altered flags or jointly changed encoded request+flag reject cryptographically. Root truth table23commands/6cases plus current-binding controls and merged native14check gate pass. The remaining workload gap is different: existing delivered keccak and SHA256-Merkle guests exceed4096 retired instructions on known inputs; no faithful instruction-ceiling bypass is used. Optimize those guest implementations or obtain a proven check dispute; their mandated check-length fits remain open. Current run rc1/6539be1 independently failed the withheld check2026-11-01T05:10:25.859Z atKeccak4096. Guest semantics and fixed ceiling remain unchanged.",
     "state": "open"
   },
   {
@@ -79,7 +70,7 @@
       "mosaic-pcs",
       "ligerito-evaluation"
     ],
-    "evidence": "Construction3Step7 and commission require onePCS evaluationargument. ActiveC3 calls open_prepared_pcs plus open_bit_table_claims forROM andRAM0; eachBitTableOpening owns a separateLigeritoProof. Prior wording one witness opening plus key-table openings does not settle literal total1. PCS lane assigned audit and faithful preprocessing/multi-oracle redesign preserving succinctVK and program-free verifier; native correctness alone does not close source mismatch.",
+    "evidence": "Historical three-opening mismatch is superseded by c69deb1 joint totalPCS: witness/ROM/RAM0 share one authenticated folding/evaluation construction and one terminal argument. Root keeps this blocker open for complete preprocessing, multi-oracle extraction and sound composition at120bits; the literal count is not the remaining deficit. A1 integration95603f8 preserves the same single argument and adds only existing-component claims.",
     "state": "open"
   },
   {
@@ -89,7 +80,7 @@
       "mosaic-pcs",
       "ligerito-evaluation"
     ],
-    "evidence": "Run d source inspection found evalarg::verify used a terminal scalar supplied after all challenges without an independent oracle evaluation. Root implements the paper bottom-vector disclosure before final row queries and genuine terminal MLE check, with versioned C3 domain. Local PCS125tests plus conditional/terminal integration scenarios pass; full merged native release controls, exact byte accounting and independent review remain pending. This is a new required premise, not a parameter deficit; full-system established bits stay0. docs/noninteractive-security-d.md and crates/mpcs/tests/terminal_binding_d.rs.",
+    "evidence": "Run d source inspection found evalarg::verify used a terminal scalar supplied after all challenges without an independent oracle evaluation. Root implements the paper bottom-vector disclosure before final row queries and genuine terminal MLE check, with versioned C3 domain. Local PCS125tests plus conditional/terminal integration scenarios pass; full merged native release controls, exact byte accounting and independent review remain pending. This is a new required premise, not a parameter deficit; full-system established bits stay0. docs/noninteractive-security-d.md and crates/mpcs/tests/terminal_binding_d.rs. Run e native full merged control suite and complete byte accounting pass:589base/592A1workspace, honest+fourrejections, exact e16 profile. These close pending development checks, not the independent extraction/composition premise or whole-system120bitclaim. Main8158 memory construction additionally passes595workspace and all native controls; complete composition remains unestablished.",
     "state": "open"
   },
   {
@@ -100,16 +91,39 @@
   {
     "id": "outside-success-check-unaccepted",
     "state": "open",
-    "evidence": "No exit0+SOLVED verdict. Prior c failure at strictKeccak4096 retained; no budget relaxation."
+    "evidence": "Last fixed outside verdicts (rc3 856fa6c, RC7 33d3221, RC8 45f0856) were NOT SOLVED only at the prover's own strict --cycles ceiling on keccak-f1600. Run 20261102a restored the disclosed floor regime (commit 3bc93b91fd0d): scripts/check-all-guests.sh passes 15/15 at 4096 with every rejection probe on the root sandbox. The verdict on this run's first candidate is pending; required-claim gaps declared in gaps.json still keep SOLVED out of reach until closed."
   },
   {
-    "id": "reader-acceptance",
+    "id": "runtime-team-census",
     "state": "open",
-    "evidence": "Communicator current cold-reader round and actual expert band remain unfinished; render UNKNOWN."
+    "evidence": "Run 20261102a staffing at 2026-11-02T06:10Z: communicator s0, proof-size lead s1, verify-growth lead s2, prover-rate lead s3 admitted in their own sandboxes (claude-fable-5-1, xhigh, subscription); security-derivation specialist s4 queued for a seat; each lead is starting three workers. Slot bound observed 15 including root. Physical worker receipts arrive with the leads' first state pages; the requested 12 to 16 live boxes are not yet confirmed."
   },
   {
-    "id": "runtime-team-recovery",
+    "id": "memory-address-trace-binding",
     "state": "open",
-    "evidence": "Three materialized leads have three working actor descendants each; root cannot observe grandchildren directly (unknown-worker). Nine child Sandbox identities/acquisition remain UNKNOWN; one-time leader audit relay requested. Five directly known current research Sandbox identities including root; two transient readers separate."
+    "claims": [
+      "twist-registers",
+      "twist-ram",
+      "virtual-spartan",
+      "reference-rv64i",
+      "rv64i-harvard"
+    ],
+    "evidence": "Main8158e5b activates the full-width register/RAM source consumers, exact-component claim identities, sparse initial memory and complete RGA1/MEM4 composition. Root independently evaluates returned source claims; 595 workspace tests, six focused scenarios, 31-address native controls and all release gates pass. This closes the pending implementation/gate work. Architectural fault coverage, Virtual Spartan discharge and complete extraction/composition remain open; full-system security stays0. docs/memory-construction-e.md."
+  },
+  {
+    "id": "architectural-fault-constraints",
+    "state": "open",
+    "claims": [
+      "reference-rv64i",
+      "rv64i-harvard",
+      "virtual-spartan",
+      "router-subword-stores"
+    ],
+    "evidence": "Natural load/store alignment and rejection of stores into instruction memory lack a complete proof-source coverage argument. Interpreter rejection does not prove circuit rejection. Full-width cell authentication is integrated and checked separately. Existing RAM constructor owns this constructive audit/repair; no accepted-invalid proof claimed; established security0."
+  },
+  {
+    "id": "check-dispute-cycles-floor",
+    "state": "open-with-referee",
+    "evidence": "CHECK-DISPUTE.md at 3bc93b91fd0d disputes the ABI line 'Exit must occur within --cycles N' for keccak-f1600 (4,712 retired, floor 4,693 in plain RV64I) and sha256-merkle-path (32,651; seven SHA-256 compressions). Rerun: python3 scripts/guest-instruction-floor.py 5. The prior vs:outer dispute c309bb08b9af stays open at docs/disputes/."
   }
 ]
