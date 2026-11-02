@@ -49,6 +49,29 @@ fn transcript() -> Transcript {
 }
 
 #[test]
+fn local_conditional_budget_uses_actual_clamped_source_queries() {
+    let inputs = inputs();
+    let statements: Vec<_> = inputs.iter().map(|x| x.statement.clone()).collect();
+    let budget = conditional_field_budget(&statements).unwrap();
+    let (layout, _) = geometry(&statements).unwrap();
+    let mut powers = 0;
+    for (statement, row) in statements.iter().zip(&budget.top_rows) {
+        let (mu, _) = statement.params.dims[0];
+        let n = 1u64 << (mu + statement.params.log_inv_rate);
+        assert_eq!(row.domain_rows, n);
+        assert_eq!(row.queries, n.min(statement.params.queries as u64));
+        assert_eq!(row.minimum_distance, n - (1u64 << mu) + 1);
+        powers += (row.queries - 1) as u128;
+    }
+    assert_eq!(budget.source_power_isolation, powers);
+    assert_eq!(budget.source_claim_isolation, 3);
+    assert_eq!(budget.independent_source_mixing, 1);
+    assert_eq!(budget.joint_sumcheck, 2*layout.l() as u128);
+    println!("TOTALPCS_LOCAL_FIELD_BUDGET_ONLY power={} lambda={} gamma={} joint_sc={}",
+        powers, budget.source_claim_isolation, budget.independent_source_mixing, budget.joint_sumcheck);
+}
+
+#[test]
 fn mixed_bases_sizes_joint_roundtrip_and_rejections() {
     let inp = inputs();
     let statements: Vec<_> = inp.iter().map(|x| x.statement.clone()).collect();
