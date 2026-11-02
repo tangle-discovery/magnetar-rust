@@ -50,3 +50,27 @@ Coordination server: unreachable since about 06:08Z (HTTP 502, then endpoint not
 Cold readers, round 4 (harness subagents; prompt sha256 1102445e6a73c245d80987aa15ba3e2e03422995a5624ac9fb5fe8fa325a2b14): stuck 10 / 9 / 7, all three answered all three questions and stated the recommendation, confidence and reversal triggers; the practitioner memo's readers scored 20 / 16 / 23 on the same day, so the pass line holds on this screen. Replies in readers/round-4-reply-{1,2,3}.txt, score in readers/round-4-score.json. Remaining shared snags: "the proof carries the 4,096 the check asked for, which the verifier confirms" (3 of 3, and two readers asked whether that misreports a 32,651-step run); "limited instruction set allowed" (3); the team list read as goals rather than stages (3); "11 on claims the check must see proved, each assigned" (3); "fingerprint of the program" (2); "120-bit security" (2).
 
 Rewrite after round 4, because the first snag is a trust question the words must settle: the sentence now reads "the prover proves the whole run however long, and the proof also records that 4,096 was asked for, so the verifier knows the request, and both programs report an overrun"; the instruction-set clause left the first screen (the reason, no rotate instruction, stays in the body); the teams are named by what they work on and rebuild "the prover's costliest stages"; the gap sentence reads "11 block claims the check requires, each with an owning team". Round 5 confirms this screen.
+
+Cold readers, round 5 (harness subagents; prompt sha256 30f7aeb50c15f380b93046a6e0549ec43ade1e72dc65ae1666ea2ba1f6eba9d1): stuck 8 / 12 / 13 by the scorer (the third reader also quoted "binary fields" from its own brief), all three answered all three questions and stated the recommendation, confidence and reversal triggers. Replies in readers/round-5-reply-{1,2,3}.txt, score in readers/round-5-score.json. Shared snags: "hash programs" (3 of 3); the overrun sentence, with "both who?" (3); "public steps" against "hidden tests" (3); "0 of 120" (2); "no honest version of them fits" (2); "fingerprint of the program" (2); "Two hash programs need 4,712 and 32,651 and cannot" (1, "cannot what?").
+
+Rewrite for round 6: "and cannot" became "instructions"; "both report the overrun" became "the prover and verifier both report the overrun"; the teams sit in a parenthesis; "owning team" became "owner". The counts have levelled at 7 to 13 across rounds 3 to 5 while the practitioner memo scores 16 to 23, and the words left are the subject's own (hash, fingerprint, 120-bit, hidden tests), each defined in glossary.md.
+
+Cold readers, round 6, on the final text of this round (prompt sha256 e4c3302343b9988d27d161803f9afe079bee89bca58ae8bcd2ad7e46627166b3): stuck 11 / 8 / 12, all three answered all three questions and stated the recommendation, its confidence and its reversal triggers. Replies in readers/round-6-reply-{1,2,3}.txt, score in readers/round-6-score.json. Words left: "hash programs" (3 of 3), the overrun sentence (3), "public steps" against "hidden tests" (3), "0 of 120" (2), "fingerprint of the program" (2), "claims the check requires" (2). Each has a glossary entry. Next release: try a two-sentence version of the overrun sentence and a one-clause gloss of "claim".
+
+Final numbers for this round (prose.mjs on handoff.md and glossary.md; audit.mjs exit 2, no HTML page, render UNKNOWN):
+
+| Check | handoff.md | glossary.md |
+|---|---:|---:|
+| Words | 1,928 | 1,112 |
+| Sentences about itself | 0 of 112 | 0 of 73 |
+| Negations per 100 words | 0.7 (13) | 0.4 (4) |
+| Jargon uses / without glossary entry | 4 / 0 | 6 / 0 |
+| Percent signs and percentiles | 0 | 0 |
+| Slop | 0 | 0 |
+| Author debris | 0 | 0 |
+| Numbers traced | 100 of 103 (the three untraced are the operator's 1,716 figure, twice, stated as a statement no page carries, and one byte range already linked in its neighbour) | 9 of 9 |
+| Cold readers, stuck per reader | 16/16/20, 17/11/14, 11/7/8, 10/9/7, 8/12/13, 11/8/12 across rounds 1 to 6 | practitioner memo 20/16/23 |
+
+COLD READER PASSED: all three fresh readers said to keep Magnetar a research prototype, not adopt or build on it yet, and let the team retake the outside check while closing security gaps; confident in that recommendation and cautious about the next verdict because the hidden tests have not seen the build; the answer changes if the next verdict fails on something other than the instruction limit, if the referee rejects the objection to the 4,096 limit, or if the check passes and the auditor accepts the security argument and the speed fits the workload. Stuck 11/8/12 against a practitioner memo at 20/16/23 with the same readers. Readers were the harness's own subagents (claude-fable-5-1, no tools, only the prompt), because the three spawn_worker readers with metadata.role cold-reader settled with null artifacts and the coordination server has been unreachable since 06:08Z; those three are recorded as null, not scored.
+
+Knowledge recording of the final handoff.md, glossary.md and this log waits for the coordination server; the round-1 versions were recorded at 06:04Z. The final files are committed on the communicator branch (refs/disco/magnetar-rust-sandbox-20261102a/sandbox-06a70caa80af).
