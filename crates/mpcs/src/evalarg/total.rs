@@ -141,6 +141,33 @@ pub fn terminal_params(statements: &[Statement]) -> Result<LigeritoParams, Strin
     Ok(geometry(statements)?.1)
 }
 
+/// Local public-coin field charges, in units of 1/|F256|. This excludes
+/// proximity/folding, original batching/ring switching, terminal Ligerito,
+/// Merkle extraction and the noninteractive compiler. Fixed recovered oracles
+/// and the shared terminal's genuine evaluation are required premises.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ConditionalFieldBudget {
+    pub source_power_isolation: u128,
+    pub source_claim_isolation: u128,
+    pub independent_source_mixing: u128,
+    pub joint_sumcheck: u128,
+    pub top_rows: Vec<crate::proximity::RowGeometry>,
+}
+
+pub fn conditional_field_budget(statements: &[Statement]) -> Result<ConditionalFieldBudget, String> {
+    let (ml, _) = geometry(statements)?;
+    let top_rows: Vec<_> = statements.iter()
+        .map(|s| crate::proximity::RowGeometry::for_level(&s.params, 0))
+        .collect::<Result<_, _>>()?;
+    Ok(ConditionalFieldBudget {
+        source_power_isolation: top_rows.iter().map(|g| (g.queries - 1) as u128).sum(),
+        source_claim_isolation: statements.len() as u128,
+        independent_source_mixing: 1,
+        joint_sumcheck: 2 * ml.l() as u128,
+        top_rows,
+    })
+}
+
 fn absorb_statements(tr: &mut Transcript, statements: &[Statement]) {
     tr.absorb_bytes(dom::PCS, VERSION);
     tr.absorb_u32(dom::PCS, statements.len() as u32);
@@ -285,7 +312,8 @@ pub fn open(mut inputs: Vec<ProverInput>, tr: &mut Transcript) -> Result<TotalPr
         for x in &mut gi {
             *x = lambda.mul(*x);
         }
-        add_lagrange_terms(&mut gi, &level.xs, level.alpha, F256::ONE, level.basis);
+        add_query_terms(&mut gi, &queries[i], s.params.log_inv_rate,
+            level.alpha, F256::ONE, level.basis);
         let start = ml.block_start(i);
         for (j, x) in gi.iter().enumerate() {
             gtable[start + j] = gamma.mul(*x);
