@@ -46,6 +46,9 @@ use mpoly::{eq_points256, eq_table256};
 
 use crate::ringswitch::poly2_eval;
 
+mod packed_prefix;
+use packed_prefix::{PackedPrefix, WORD_VARIABLES};
+
 /// Suffix-registry layout over one l-variable cube.
 #[derive(Clone, Debug)]
 pub struct MosaicLayout {
@@ -580,7 +583,12 @@ fn blockwise_batch(
     // XOR of eq(p, chals[0..k]) over set source bits (x<<k)|p) — same sums
     // as the tab path in a different order, char-2 addition, byte-identical
     // round messages. k_mat == 2 reproduces the old eager behavior.
-    let k_mat = 2usize.max(l.saturating_sub(tab_cap_log)).min(l);
+    // Preserve native-word Boolean fibers through their first seven variables
+    // before lifting the remaining table to E. Early expansion after two/four
+    // binds would store 32 bytes per scalar while the source fiber still fits
+    // in a packed K word. This construction boundary reduces dense state by
+    // up to 32x; the transcript and all round polynomials are unchanged.
+    let k_mat = WORD_VARIABLES.max(l.saturating_sub(tab_cap_log)).min(l);
     assert!(k_mat <= 22, "eq-side table 2^k_mat too large (l={l})");
 
     // Pair-range parallel splitter: scoped threads over ceil(n/thr) chunks
@@ -1302,33 +1310,42 @@ fn blockwise_batch(
                     // whole component (~8 s of e16 wall on this one loop).
                     let b = base(i);
                     let n = 1usize << (li - k_mat);
-                    let eqm = eq_table256(&chals[..k_mat]);
-                    let kp = 1usize << k_mat;
                     let mut tab = vec![F256::ZERO; n];
-                    crate::commit::for_each_chunk_mut_parallel(&mut tab, |start, end, out| {
-                        let y_lo = b + (start << k_mat);
-                        let y_hi = b + (end << k_mat);
-                        let wi0 = y_lo >> 7;
-                        let wi1 = y_hi.div_ceil(128);
-                        for wi in wi0..wi1 {
-                            let mut word = g[wi].0;
-                            if word == 0 {
-                                continue;
+                    if k_mat == WORD_VARIABLES {
+                        let prefix = PackedPrefix::new(&chals[..k_mat]);
+                        crate::commit::for_each_chunk_mut_parallel(&mut tab, |start, _end, out| {
+                            for (position, value) in (start..).zip(out) {
+                                *value = prefix.evaluate(g, b + (position << k_mat));
                             }
-                            let wbase = (wi << 7) as usize;
-                            while word != 0 {
-                                let bit = word.trailing_zeros() as usize;
-                                word &= word - 1;
-                                let y = wbase + bit;
-                                if y < y_lo || y >= y_hi {
+                        });
+                    } else {
+                        let eqm = eq_table256(&chals[..k_mat]);
+                        let kp = 1usize << k_mat;
+                        crate::commit::for_each_chunk_mut_parallel(&mut tab, |start, end, out| {
+                            let y_lo = b + (start << k_mat);
+                            let y_hi = b + (end << k_mat);
+                            let wi0 = y_lo >> 7;
+                            let wi1 = y_hi.div_ceil(128);
+                            for wi in wi0..wi1 {
+                                let mut word = g[wi].0;
+                                if word == 0 {
                                     continue;
                                 }
-                                let w = (y - b) >> k_mat;
-                                let slot = &mut out[w - start];
-                                *slot = slot.add(eqm[(y - b) & (kp - 1)]);
+                                let wbase = (wi << 7) as usize;
+                                while word != 0 {
+                                    let bit = word.trailing_zeros() as usize;
+                                    word &= word - 1;
+                                    let y = wbase + bit;
+                                    if y < y_lo || y >= y_hi {
+                                        continue;
+                                    }
+                                    let w = (y - b) >> k_mat;
+                                    let slot = &mut out[w - start];
+                                    *slot = slot.add(eqm[(y - b) & (kp - 1)]);
+                                }
                             }
-                        }
-                    });
+                        });
+                    }
                     tabs[i] = Some(tab);
                 } else if k + 1 > k_mat {
                     // out-of-place bind into a fresh half-size Vec (parallel)
