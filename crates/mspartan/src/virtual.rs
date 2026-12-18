@@ -4,11 +4,11 @@
 
 use crate::r1cs::MATS;
 use crate::simd::SimdR1cs;
-use crate::zbits::{fold_segment_w, materialize_z_rows, WitnessBits};
+use crate::zbits::{materialize_z_rows, WitnessBits};
 use crate::{dom, ChallengeSource, ScBridge, SegmentLayout, SpartanError, VirtualClaim};
 use mfield::tower256::F256;
 use mfield::K;
-use mpoly::{embed_table, eq_points256, eq_table256, fold_table256};
+use mpoly::{embed_table, eq_points256, fold_table256};
 use msumcheck::{R1csEqCheck, SumcheckBuilder, SumcheckVerifier};
 
 /// The two relations. Bin = F2-coefficient relation over witness bits;
@@ -333,43 +333,20 @@ pub fn virtual_spartan_prove<S: ChallengeSource>(
     // vW = W_MLE(rinst, rcol) from the pre-extracted w part of z_fold.
     let v_w = fold_table256(&w_fold, rcol);
     crate::vs_tmark("vs:vw");
-    // Step 6: per-segment values v_i = W_i_MLE(rinst, r_i), streamed from
-    // the bit-packed witness (each segment's columns are one contiguous
-    // bit window per instance; masked-XOR eq folds — deterministic).
-    let q = 1usize << s;
+    // Step 6: restriction commutes with the already-completed instance
+    // fold. Reuse its exact F256 values instead of scanning the original
+    // packed witness a second time (one full T*columns pass per proof).
+    // The fixed suffix and local low-coordinate order are unchanged.
     let mut v_seg = vec![F256::ZERO; layout.segments.len()];
-    {
-        // segments are independent — parallel over segments (disjoint
-        // outputs; each v_seg[i] is a pure function of the witness bits)
-        let segs: Vec<(usize, &crate::Segment)> = layout
-            .segments
-            .iter()
-            .enumerate()
-            .filter(|(_, seg)| !seg.padding)
-            .collect();
-        let eqw = eq_table256(&rinst);
-        debug_assert_eq!(eqw.len(), q);
-        let threads = crate::engine_threads().min(segs.len().max(1));
-        let clen = segs.len().div_ceil(threads).max(1);
-        let v_out = std::sync::Mutex::new(&mut v_seg);
-        std::thread::scope(|sc| {
-            let mut handles = Vec::new();
-            for chunk in segs.chunks(clen) {
-                let v_out = &v_out;
-                let eqw = &eqw;
-                handles.push(sc.spawn(move || {
-                    for (i, seg) in chunk {
-                        let col0 = layout.column(*i, 0);
-                        let seg_fold = fold_segment_w(w, eqw, seg.log_len, col0);
-                        let v = fold_table256(&seg_fold, &rcol[..seg.log_len]);
-                        v_out.lock().unwrap()[*i] = v;
-                    }
-                }));
-            }
-            for h in handles {
-                let _ = h.join();
-            }
-        });
+    for (i, seg) in layout.segments.iter().enumerate() {
+        if !seg.padding {
+            let col0 = layout.column(i, 0);
+            let end = col0
+                .checked_add(1usize << seg.log_len)
+                .ok_or(SpartanError::BadLayout)?;
+            let values = w_fold.get(col0..end).ok_or(SpartanError::BadLayout)?;
+            v_seg[i] = fold_table256(values, &rcol[..seg.log_len]);
+        }
     }
     crate::vs_tmark("vs:segs");
     Ok(VirtualProof {

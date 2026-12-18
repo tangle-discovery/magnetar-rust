@@ -256,6 +256,53 @@ impl<'a> ZLazy<'a> {
         self.w.bit(u, j)
     }
 
+    /// Original binary window in the native K bit basis, width1..128.
+    /// Reads at most two stored u128 words; no field-valued cube is built.
+    pub(crate) fn word_bits(&self, u: usize, column: usize, width: usize) -> u128 {
+        debug_assert!((1..=128).contains(&width) && column + width <= self.w.w_vars);
+        let word = u * self.w.row_words + column / 128;
+        let shift = column % 128;
+        let mut value = self.w.words[word] >> shift;
+        if shift != 0 && width > 128 - shift {
+            value |= self.w.words[word + 1] << (128 - shift);
+        }
+        if width < 128 {
+            value &= (1u128 << width) - 1;
+        }
+        value
+    }
+    pub(crate) fn same_source_and_point(&self, other: &Self) -> bool {
+        std::ptr::eq(self.w, other.w)
+            && self.log_q == other.log_q
+            && self.suffix == other.suffix
+            && self.challenges == other.challenges
+    }
+
+    /// Transpose at most128 original binary instances into one u128 per
+    /// witness column. This bounded binary matrix is never lifted to an
+    /// instances*columns F256 cube. Lane0 is the first instance. Public
+    /// suffix columns are supplied separately by the outer engine.
+    pub(crate) fn packed_columns128(&self, first: usize) -> (Vec<u128>, usize) {
+        let count = (self.w.rows - first).min(128);
+        let mut columns = vec![0u128; self.w.w_vars];
+        for lane in 0..count {
+            let row = (first + lane) * self.w.row_words;
+            for wi in 0..self.w.row_words {
+                let mut bits = self.w.words[row + wi];
+                let start = wi * 128;
+                if self.w.w_vars - start < 128 {
+                    bits &= (1u128 << (self.w.w_vars - start)) - 1;
+                }
+                while bits != 0 {
+                    let column = start + bits.trailing_zeros() as usize;
+                    columns[column] |= 1u128 << lane;
+                    bits &= bits - 1;
+                }
+            }
+        }
+        (columns, count)
+    }
+
     /// XOR the eq-weighted bits of instance `u` into `row`
     /// (row[j] ^= weight where bit(u, j) == 1): one instance's
     /// contribution to a block fold. Zero words skip whole stretches.
@@ -409,6 +456,7 @@ impl<'a> ZLazy<'a> {
 /// segment's contiguous bit window per instance (masked XOR accumulation,
 /// chunk-free: the accumulator is one segment row). Parallel over
 /// segments (disjoint outputs; pure XOR — deterministic).
+#[cfg(test)]
 pub(crate) fn fold_segment_w(
     w: &WitnessBits,
     eqw: &[F256],
@@ -659,6 +707,84 @@ mod tests {
                     }
                 }
                 assert_eq!(got[l], acc, "log_len={log_len} col0={col0} l={l}");
+            }
+        }
+    }
+    #[test]
+    fn packed128_columns_match_logical_bits_with_poisoned_tail() {
+        let mut rng = XorShift::new(0x128c01);
+        for (log_q, width) in [(3usize, 17usize), (8, 129), (9, 256)] {
+            let q = 1usize << log_q;
+            let rows: Vec<_> = (0..q).map(|_| rand_bits(&mut rng, width)).collect();
+            let original = WitnessBits::from_bits(&rows, width);
+            let mut words = original.words.clone();
+            if width % 128 != 0 {
+                for row in 0..q {
+                    words[row * original.row_words + original.row_words - 1] |=
+                        u128::MAX << (width % 128);
+                }
+            }
+            let bits = WitnessBits::from_packed(words, original.row_words, q, width);
+            let view = ZLazy::new(&bits, vec![K::ZERO; width], log_q);
+            for first in [0, q.saturating_sub(4), if q > 128 { 128 } else { 0 }] {
+                let (columns, count) = view.packed_columns128(first);
+                assert_eq!(count, (q - first).min(128));
+                assert_eq!(columns.len(), width);
+                for col in 0..width {
+                    for lane in 0..128 {
+                        let expected = if lane < count {
+                            rows[first + lane][col]
+                        } else {
+                            0
+                        };
+                        assert_eq!(((columns[col] >> lane) & 1) as u8, expected);
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn full_field_instance_fold_restriction_equals_every_segment_refold() {
+        let mut rng = XorShift::new(0x5e6f01d);
+        let rows: Vec<_> = (0..256).map(|_| rand_bits(&mut rng, 256)).collect();
+        let w = WitnessBits::from_bits(&rows, 256);
+        let mut view = ZLazy::new(&w, vec![K::ZERO; 256], 8);
+        for _ in 0..8 {
+            view.bind(F256 {
+                lo: K(rng.next_u64() as u128),
+                hi: K(rng.next_u64() as u128 | 1),
+            });
+        }
+        let eqw = view.eq_weights();
+        let folded = view.fold_all_w();
+        for log_len in 0..=8 {
+            for start in (0..256).step_by(1 << log_len) {
+                assert_eq!(
+                    &folded[start..start + (1 << log_len)],
+                    fold_segment_w(&w, &eqw, log_len, start)
+                );
+            }
+        }
+    }
+    #[test]
+    fn binary_word_windows_match_bits_for_cross_word_and_128_bit_slices() {
+        let mut rng = XorShift::new(0x7712);
+        let rows: Vec<_> = (0..8).map(|_| rand_bits(&mut rng, 300)).collect();
+        let witness = WitnessBits::from_bits(&rows, 300);
+        let view = ZLazy::new(&witness, vec![K::ZERO; 300], 3);
+        for row in 0..8 {
+            for first in [0, 1, 63, 64, 127, 128, 171] {
+                for width in [1, 2, 63, 64, 65, 127, 128] {
+                    if first + width > 300 {
+                        continue;
+                    }
+                    let mut expected = 0u128;
+                    for bit in 0..width {
+                        expected |= (rows[row][first + bit] as u128) << bit;
+                    }
+                    assert_eq!(view.word_bits(row, first, width), expected);
+                }
             }
         }
     }

@@ -28,6 +28,7 @@
 //! the Flat engine on the same witnesses; pinned by
 //! `sparse_outer_lazy_matches_flat`).
 
+use crate::packed_linear::PackedLinearRows;
 use crate::r1cs::R1cs;
 use crate::zbits::{WitnessBits, ZLazy};
 use mfield::tower256::F256;
@@ -322,6 +323,31 @@ fn fused_pair_level0(
     );
 }
 
+fn compiled_pair(
+    out: &mut [F256],
+    forms: &PackedLinearRows,
+    view: &ZLazy<'_>,
+    eqw: &[F256],
+    pair: usize,
+    erho: &[F256],
+    eu: &[F256],
+) {
+    let first = 2 * pair * eqw.len();
+    let second = first + eqw.len();
+    let (mut g0, mut g1, mut g2) = (F256::ZERO, F256::ZERO, F256::ZERO);
+    for (row, form) in &forms.rows {
+        let [a0, b0, c0] = std::array::from_fn(|i| form[i].fold(view, first, eqw));
+        let [a1, b1, c1] = std::array::from_fn(|i| form[i].fold(view, second, eqw));
+        let p0 = a0.mul(b0);
+        let p1 = a1.mul(b1);
+        let cross = a0.add(a1).mul(b0.add(b1));
+        g0 = g0.add(erho[*row].mul(p0.add(c0)));
+        g1 = g1.add(erho[*row].mul(cross.add(p0).add(p1).add(c0).add(c1)));
+        g2 = g2.add(erho[*row].mul(cross));
+    }
+    pair_scaled_from_g(out, eu[2 * pair], eu[2 * pair + 1], g0, g1, g2);
+}
+
 /// [attack-sumcheck W2] FUSED level>=1 pair contribution for ONE engine
 /// over the SHARED materialized rows ra/rb: 6 `lin_row_f` walks +
 /// Karatsuba + erho scaling per union row — the same values as the
@@ -493,6 +519,7 @@ pub struct SparseOuter<'a> {
     /// the lazy instance rounds iterate exactly these rows (all others
     /// contribute exact zeros to every round message).
     union_rows: Vec<u32>,
+    early_forms: Option<PackedLinearRows>,
 }
 
 impl<'a> SparseOuter<'a> {
@@ -570,7 +597,20 @@ impl<'a> SparseOuter<'a> {
                 union_rows.len(),
             );
         }
+        let early_forms = match &src {
+            Src::Lazy(view) => {
+                PackedLinearRows::compile(base, &row_start, &union_rows, &bool_mats, view.suffix())
+            }
+            _ => None,
+        };
+        if vsr_enabled() {
+            if let Some(forms) = &early_forms {
+                let (rows, coefficients, dynamic) = forms.public_work_shape();
+                eprintln!("[vsr] packed-K plan rows={rows} scalar_coefficients={coefficients} dynamic_field_forms={dynamic}");
+            }
+        }
         SparseOuter {
+            early_forms,
             base: base.clone(),
             src,
             row: None,
@@ -614,6 +654,152 @@ impl<'a> SparseOuter<'a> {
         self.z_fold_cache.take()
     }
 
+    fn packed128_eligible(&self) -> bool {
+        matches!(&self.src,Src::Lazy(v) if v.level()==0 && v.blocks()>1
+            && v.suffix().iter().all(|x| x.0<=1))
+            && self.bool_mats.iter().all(|&b| b)
+    }
+
+    /// First binary outer round,128 instances at a time. Sparse matrix
+    /// products become XORs of128-bit column vectors; quadratic residuals
+    /// become AND/XOR masks on64 pairs. Public eq weights remain F256.
+    /// Accumulate rho weights into each selected pair BEFORE its instance
+    /// weighting, so no new per-row F256 multiplication is introduced.
+    /// Invalid assignments are handled identically: h0,h1,h2 are computed,
+    /// never assumed zero. Scratch is O(witness_columns+128), independent T.
+    fn instance_round_packed128(&self) -> [F256; 4] {
+        let view = match &self.src {
+            Src::Lazy(v) => v,
+            _ => unreachable!(),
+        };
+        let q = view.blocks();
+        let uk = q.trailing_zeros() as usize;
+        let erho = self.eq_rho_table(uk, self.base.m());
+        let eu = mpoly::eq_table256(&self.tau[..uk]);
+        let blocks = q.div_ceil(128);
+        let threads = self.threads.min(blocks.max(1));
+        let chunk = blocks.div_ceil(threads);
+        let mats = [
+            &self.base.a.entries,
+            &self.base.b.entries,
+            &self.base.c.entries,
+        ];
+        let mut partials = vec![[F256::ZERO; 4]; threads];
+        std::thread::scope(|scope| {
+            for (worker, result) in partials.iter_mut().enumerate() {
+                let erho = &erho;
+                let eu = &eu;
+                let mats = &mats;
+                scope.spawn(move || {
+                    for block in worker * chunk..((worker + 1) * chunk).min(blocks) {
+                        let first = block * 128;
+                        let (columns, count) = view.packed_columns128(first);
+                        let active = if count == 128 {
+                            u128::MAX
+                        } else {
+                            (1u128 << count) - 1
+                        };
+                        let mut sums = [[F256::ZERO; 3]; 64];
+                        for &rho in &self.union_rows {
+                            let row = rho as usize;
+                            let mut images = [0u128; 3];
+                            for mi in 0..3 {
+                                for &(_, col, value) in &mats[mi][self.row_start[mi][row] as usize
+                                    ..self.row_start[mi][row + 1] as usize]
+                                {
+                                    if value == K::ONE {
+                                        images[mi] ^= if col & 1 == 0 {
+                                            columns[(col >> 1) as usize]
+                                        } else if view.suffix()[(col >> 1) as usize] == K::ONE {
+                                            active
+                                        } else {
+                                            0
+                                        };
+                                    }
+                                }
+                            }
+                            const EVEN: u128 = 0x55555555555555555555555555555555;
+                            let [a, b, c] = images;
+                            let (a0, a1) = (a & EVEN, (a >> 1) & EVEN);
+                            let (b0, b1) = (b & EVEN, (b >> 1) & EVEN);
+                            let (c0, c1) = (c & EVEN, (c >> 1) & EVEN);
+                            let cross = (a0 ^ a1) & (b0 ^ b1);
+                            let h = [
+                                (a0 & b0) ^ c0,
+                                cross ^ (a0 & b0) ^ (a1 & b1) ^ c0 ^ c1,
+                                cross,
+                            ];
+                            for (i, mut mask) in h.into_iter().enumerate() {
+                                while mask != 0 {
+                                    let pair = mask.trailing_zeros() as usize / 2;
+                                    sums[pair][i] = sums[pair][i].add(erho[row]);
+                                    mask &= mask - 1;
+                                }
+                            }
+                        }
+                        for pair in 0..count / 2 {
+                            let [g0, g1, g2] = sums[pair];
+                            pair_scaled_from_g(
+                                result,
+                                eu[first + 2 * pair],
+                                eu[first + 2 * pair + 1],
+                                g0,
+                                g1,
+                                g2,
+                            );
+                        }
+                    }
+                });
+            }
+        });
+        let mut result = [F256::ZERO; 4];
+        for partial in partials {
+            for i in 0..4 {
+                result[i] = result[i].add(partial[i]);
+            }
+        }
+        result
+    }
+
+    fn early_forms_eligible(&self) -> bool {
+        matches!(&self.src,Src::Lazy(v) if self.early_forms.as_ref().is_some_and(|f|f.use_at_level(v.level())) && v.blocks()>1)
+    }
+    fn instance_round_early_forms(&self) -> [F256; 4] {
+        let view = match &self.src {
+            Src::Lazy(v) => v,
+            _ => unreachable!(),
+        };
+        let q = view.blocks();
+        let uk = q.trailing_zeros() as usize;
+        let erho = self.eq_rho_table(uk, self.base.m());
+        let eu = mpoly::eq_table256(&self.tau[..uk]);
+        let eqw = view.eq_weights();
+        let forms = self.early_forms.as_ref().unwrap();
+        let pairs = q / 2;
+        let threads = self.threads.min(pairs.max(1));
+        let chunk = pairs.div_ceil(threads);
+        let mut partials = vec![[F256::ZERO; 4]; threads];
+        std::thread::scope(|scope| {
+            for (worker, out) in partials.iter_mut().enumerate() {
+                let erho = &erho;
+                let eu = &eu;
+                let eqw = &eqw;
+                scope.spawn(move || {
+                    for pair in worker * chunk..((worker + 1) * chunk).min(pairs) {
+                        compiled_pair(out, forms, view, eqw, pair, erho, eu);
+                    }
+                });
+            }
+        });
+        let mut out = [F256::ZERO; 4];
+        for part in partials {
+            for i in 0..4 {
+                out[i] = out[i].add(part[i]);
+            }
+        }
+        out
+    }
+
     /// Degree-3 round polynomial `[c0..c3]`.
     pub fn round_polynomial(&mut self) -> Vec<F256> {
         let len = self.cur_len();
@@ -635,6 +821,8 @@ impl<'a> SparseOuter<'a> {
             debug_assert!(self.row.is_none(), "row tables exist in instance phase");
             let r = match &self.src {
                 Src::Flat { .. } => self.instance_round(len / m, m),
+                Src::Lazy(_) if self.packed128_eligible() => self.instance_round_packed128(),
+                Src::Lazy(_) if self.early_forms_eligible() => self.instance_round_early_forms(),
                 Src::Lazy(_) => self.instance_round_lazy(len / m, m),
             };
             if vsr_enabled() {
@@ -678,17 +866,37 @@ impl<'a> SparseOuter<'a> {
     pub fn round_polynomial_pair(&mut self, other: &mut SparseOuter<'_>) -> (Vec<F256>, Vec<F256>) {
         let len = self.cur_len();
         let m = self.base.m();
+        let same_view = matches!((&self.src,&other.src),(Src::Lazy(a),Src::Lazy(b)) if a.same_source_and_point(b));
+        if len == m
+            && other.cur_len() == m
+            && other.base.m() == m
+            && self.row.is_none()
+            && other.row.is_none()
+            && same_view
+        {
+            let z = self.boundary_z();
+            let (a, b, c) = matvec_f(&z, &self.base, &self.bool_mats);
+            self.row = Some([a, b, c]);
+            self.z_fold_cache = Some(z.clone());
+            let (a, b, c) = matvec_f(&z, &other.base, &other.bool_mats);
+            other.row = Some([a, b, c]);
+            other.z_fold_cache = Some(z);
+        }
         let fusable = len > m
             && self.row.is_none()
             && other.row.is_none()
             && other.cur_len() == len
             && other.base.m() == m
-            && matches!(&self.src, Src::Lazy(_))
-            && matches!(&other.src, Src::Lazy(_));
+            && same_view;
         if !fusable {
             let a = self.round_polynomial();
             let b = other.round_polynomial();
             return (a, b);
+        }
+        // Level0 binary matvecs can use128 lanes instead of pair-at-a-time
+        // bit reads. There are no folded rows to share in this first round.
+        if self.packed128_eligible() || other.packed128_eligible() {
+            return (self.round_polynomial(), other.round_polynomial());
         }
         let t0 = std::time::Instant::now();
         let view = match &self.src {
@@ -752,6 +960,8 @@ impl<'a> SparseOuter<'a> {
             erho: &erho_b,
             eu: &eu_b,
         };
+        let ca = self.early_forms.as_ref().filter(|f| f.use_at_level(level));
+        let cb = other.early_forms.as_ref().filter(|f| f.use_at_level(level));
         let mut partials = vec![F256::ZERO; 4 * threads * 2];
         let clen = pairs.div_ceil(threads).max(1);
         {
@@ -775,17 +985,27 @@ impl<'a> SparseOuter<'a> {
                                 fused_pair_level0(ha, &pa, 2 * u2, 2 * u2 + 1, view, suffix_k);
                                 fused_pair_level0(hb, &pb, 2 * u2, 2 * u2 + 1, view, suffix_k);
                             } else {
-                                accum_blocks(
-                                    view,
-                                    &eqw,
-                                    level,
-                                    2 * u2,
-                                    2 * u2 + 1,
-                                    &mut ra,
-                                    &mut rb,
-                                );
-                                fused_pair_rows(ha, &pa, &ra, &rb, suffix_f, u2);
-                                fused_pair_rows(hb, &pb, &ra, &rb, suffix_f, u2);
+                                if ca.is_none() || cb.is_none() {
+                                    accum_blocks(
+                                        view,
+                                        &eqw,
+                                        level,
+                                        2 * u2,
+                                        2 * u2 + 1,
+                                        &mut ra,
+                                        &mut rb,
+                                    );
+                                }
+                                if let Some(forms) = ca {
+                                    compiled_pair(ha, forms, view, &eqw, u2, pa.erho, pa.eu);
+                                } else {
+                                    fused_pair_rows(ha, &pa, &ra, &rb, suffix_f, u2);
+                                }
+                                if let Some(forms) = cb {
+                                    compiled_pair(hb, forms, view, &eqw, u2, pb.erho, pb.eu);
+                                } else {
+                                    fused_pair_rows(hb, &pb, &ra, &rb, suffix_f, u2);
+                                }
                             }
                         }
                     }));
@@ -1975,6 +2195,197 @@ mod tests {
             assert_eq!(flat.eq_scalar(), lazy.eq_scalar(), "eq scalar");
             assert_eq!(flat.finish(), lazy.finish(), "terminals");
             assert_eq!(flat.take_folded_z(), lazy.take_folded_z(), "folded z");
+        }
+    }
+    #[test]
+    fn packed128_first_round_matches_scalar_and_dense_across_blocks() {
+        let mut seed = 0x128b17u64;
+        for (log_q, log_m) in [(1usize, 4usize), (7, 6), (8, 6), (9, 7)] {
+            let (q, m) = (1usize << log_q, 1usize << log_m);
+            let width = m / 2;
+            let make = |offset: u32| {
+                let mut entries = Vec::new();
+                for row in 0..m as u32 {
+                    for k in 0..4u32 {
+                        if (row + k + offset) % 3 != 0 {
+                            entries.push((row, (row * 7 + k + offset) % m as u32, K::ONE));
+                        }
+                    }
+                }
+                entries.sort_by_key(|&(r, c, _)| (r, c));
+                SparseMat::from_entries(m, m, entries)
+            };
+            let base = R1cs::new(make(0), make(7), make(13), width, width - 1).unwrap();
+            let rows: Vec<Vec<K>> = (0..q)
+                .map(|_| {
+                    (0..width)
+                        .map(|_| K(splitmix(&mut seed) as u128 & 1))
+                        .collect()
+                })
+                .collect();
+            let suffix: Vec<K> = (0..width)
+                .map(|_| K(splitmix(&mut seed) as u128 & 1))
+                .collect();
+            let w = WitnessBits::from_k_rows(&rows, width);
+            let tau: Vec<_> = (0..log_q + log_m).map(|_| rand_f256(&mut seed)).collect();
+            let mut packed = SparseOuter::new_lazy(&w, suffix.clone(), &base, log_q, tau.clone())
+                .with_threads(3);
+            assert!(packed.packed128_eligible());
+            let scalar = packed.instance_round_lazy(q, m);
+            let wide = packed.instance_round_packed128();
+            assert_eq!(wide, scalar, "q={q}");
+            let single = SparseOuter::new_lazy(&w, suffix.clone(), &base, log_q, tau.clone())
+                .with_threads(1);
+            assert_eq!(single.instance_round_packed128(), wide);
+            let flat: Vec<_> = (0..q)
+                .flat_map(|u| {
+                    (0..m).map({
+                        let rows = &rows;
+                        let suffix = &suffix;
+                        move |y| {
+                            if y % 2 == 0 {
+                                rows[u][y / 2]
+                            } else {
+                                suffix[y / 2]
+                            }
+                        }
+                    })
+                })
+                .collect();
+            let mut reference = SparseOuter::new(flat, &base, log_q, tau.clone()).with_threads(2);
+            assert_eq!(vandermonde_pub(&wide), reference.round_polynomial());
+            // General coefficients must stay on the exact field path.
+            let mut general = base.clone();
+            general.a.entries[0].2 = K(2);
+            let fallback = SparseOuter::new_lazy(&w, suffix, &general, log_q, tau);
+            assert!(!fallback.packed128_eligible());
+        }
+    }
+    #[test]
+    fn compiled_early_images_match_dense_for_structured_k_rows_every_round() {
+        let mut seed = 0xc0ffee781u64;
+        let (log_q, log_m) = (8usize, 9usize);
+        let (q, m) = (1usize << log_q, 1usize << log_m);
+        let width = m / 2;
+        let matrix = |start: usize, bits: usize, shift: usize| {
+            let mut entries = Vec::new();
+            for row in 0..9u32 {
+                for bit in 0..bits {
+                    entries.push((row, (2 * (start + bit)) as u32, K(1u128 << (shift + bit))));
+                }
+                entries.push((row, 2 * row + 1, K(0xabc0011223344556677)));
+            }
+            entries.sort_by_key(|&(r, c, _)| (r, c));
+            SparseMat::from_entries(m, m, entries)
+        };
+        let base = R1cs::new(
+            matrix(0, 64, 0),
+            matrix(96, 128, 0),
+            matrix(32, 64, 64),
+            width,
+            width - 1,
+        )
+        .unwrap();
+        let rows: Vec<Vec<K>> = (0..q)
+            .map(|_| {
+                (0..width)
+                    .map(|_| K(splitmix(&mut seed) as u128 & 1))
+                    .collect()
+            })
+            .collect();
+        let suffix: Vec<_> = (0..width)
+            .map(|_| K(splitmix(&mut seed) as u128 & 1))
+            .collect();
+        let witness = WitnessBits::from_k_rows(&rows, width);
+        let tau: Vec<_> = (0..log_q + log_m).map(|_| rand_f256(&mut seed)).collect();
+        let flat: Vec<_> = (0..q)
+            .flat_map(|u| {
+                (0..m).map({
+                    let rows = &rows;
+                    let suffix = &suffix;
+                    move |c| {
+                        if c % 2 == 0 {
+                            rows[u][c / 2]
+                        } else {
+                            suffix[c / 2]
+                        }
+                    }
+                })
+            })
+            .collect();
+        let mut reference = SparseOuter::new(flat, &base, log_q, tau.clone()).with_threads(2);
+        let mut packed = SparseOuter::new_lazy(&witness, suffix, &base, log_q, tau).with_threads(3);
+        assert!(packed.early_forms.is_some());
+        let mut used = 0;
+        for round in 0..log_q + log_m {
+            used += usize::from(packed.early_forms_eligible());
+            assert_eq!(
+                reference.round_polynomial(),
+                packed.round_polynomial(),
+                "round{round}"
+            );
+            let challenge = rand_f256(&mut seed);
+            reference.bind(challenge);
+            packed.bind(challenge);
+        }
+        assert!(used >= 4);
+        assert_eq!(reference.finish(), packed.finish());
+    }
+
+    #[test]
+    fn fused_reuse_requires_same_witness_suffix_and_full_field_point() {
+        let m = 32;
+        let width = m / 2;
+        let log_q = 3;
+        let q = 1 << log_q;
+        let mut seed = 0xb01d701u64;
+        let matrix = SparseMat::from_entries(m, m, (0..m as u32).map(|r| (r, r, K::ONE)).collect());
+        let base = R1cs::new(matrix.clone(), matrix.clone(), matrix, width, width - 1).unwrap();
+        let rows: Vec<Vec<K>> = (0..q)
+            .map(|_| {
+                (0..width)
+                    .map(|_| K(splitmix(&mut seed) as u128 & 1))
+                    .collect()
+            })
+            .collect();
+        let w1 = WitnessBits::from_k_rows(&rows, width);
+        let mut other = rows.clone();
+        other[0][0] = other[0][0] + K::ONE;
+        let w2 = WitnessBits::from_k_rows(&other, width);
+        let suffix = vec![K::ONE; width];
+        let tau: Vec<_> = (0..log_q + base.log_m)
+            .map(|_| rand_f256(&mut seed))
+            .collect();
+        for scenario in 0..3 {
+            let second = if scenario == 0 { &w2 } else { &w1 };
+            let mut second_suffix = suffix.clone();
+            if scenario == 2 {
+                second_suffix[0] = second_suffix[0] + K::ONE;
+            }
+            let mut sa = SparseOuter::new_lazy(&w1, suffix.clone(), &base, log_q, tau.clone());
+            let mut sb =
+                SparseOuter::new_lazy(second, second_suffix.clone(), &base, log_q, tau.clone());
+            let mut fa = SparseOuter::new_lazy(&w1, suffix.clone(), &base, log_q, tau.clone());
+            let mut fb =
+                SparseOuter::new_lazy(second, second_suffix.clone(), &base, log_q, tau.clone());
+            for round in 0..log_q + base.log_m {
+                let (a, b) = (sa.round_polynomial(), sb.round_polynomial());
+                let (c, d) = fa.round_polynomial_pair(&mut fb);
+                assert_eq!((a, b), (c, d));
+                let ra = rand_f256(&mut seed);
+                let rb = if scenario == 1 && round == 0 {
+                    ra + F256 {
+                        lo: K::ZERO,
+                        hi: K::ONE,
+                    }
+                } else {
+                    ra
+                };
+                sa.bind(ra);
+                fa.bind(ra);
+                sb.bind(rb);
+                fb.bind(rb);
+            }
         }
     }
 }
