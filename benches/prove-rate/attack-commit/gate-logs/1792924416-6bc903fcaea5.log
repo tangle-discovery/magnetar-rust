@@ -1,6 +1,6 @@
 beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-31k1qitt/frontend.json
 beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-31k1qitt/frontend.json
-ssh: connect to host 100.98.195.7 port 22: Connection timed out
+ssh: connect to host <gate-host> port 22: Connection timed out
 beelink-gate: beelink1 did not reserve a checkout place; auto places only on the other beelink
 beelink-gate: normal FIFO place reserved on beelink2 only
 beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
@@ -56,7 +56,7 @@ beelink-gate receipt: sha=c934a282f6fffe53f266b555c01241fb03d75b25 install=no-in
 beelink-gate timing: {"admission_wait": {"active_stage": null, "began_at": "2026-10-25T10:35:54.111735+00:00", "boundary": "lock_slot_admitted", "class": "normal", "clock_scope": "one native placement CLOCK_MONOTONIC; UTC is selection context only", "coverage": "complete", "early_remote_s": 0.814704, "exit": 75, "gate_id": "beelink2-e32ca2b701479f18e417bcb47c45215e", "host": "beelink2", "legacy_local_window_s": 10.982181, "observed_s": 11.796885, "outcome": "admitted", "placed_wait_s": 3, "reason": "", "remote_start_to_lock_slot_admitted_s": 11.796885, "repo": "github.com/tangle-discovery/magnetar-rust", "scope": "elapsed sequential stages include checks/probe and instrumentation overhead; not exclusive causal CPU attribution; carried launcher wait is unattributed", "sha": "c934a282f6fffe53f266b555c01241fb03d75b25", "source": "native_admission_monotonic", "stages_s": {"capacity_lock": 7.561941, "capacity_writer": 0.0, "checkout_lock": 0.0, "checks": 4.234944, "fifo": 0.0, "host_psi": 0.0, "host_slot": 0.0, "unknown": 0.0}, "tainted": false, "terminal_outcome": "admitted", "terminal_reason": "", "unknown_tail": false, "updated_at": "2026-10-25T10:37:19.087939+00:00"}, "cache_lock_wait_ms": {"cleanup": 0, "precheck": 0}, "cache_prune_work_ms": {"cleanup": 11374, "precheck": 47641}, "cache_size_scans": {"cleanup": 1, "precheck": 1}, "canonical_typecheck_s": null, "capacity_claim_wait_ms": 9726, "cleanup_s": 17, "command_s": null, "fetch_s": 1, "install_s": null, "pre_command_s": null, "prerequisite_build_s": null, "tests_s": null, "turbo_cache": {"location_source": "gate_environment", "requested_dir": null, "runs": [], "source": "turbo_run_summary", "unreadable": 0}, "typecheck_s": null}
 beelink-gate: --retry 60: attempt 1 got TEMPFAIL; attempt 2 starts at 2026-10-25T10:52:02Z (window ends 2026-10-25T11:33:46Z)
 beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-31k1qitt/frontend.json
-ssh: connect to host 100.98.195.7 port 22: Connection timed out
+ssh: connect to host <gate-host> port 22: Connection timed out
 beelink-gate: beelink1 did not reserve a checkout place; auto places only on the other beelink
 beelink-gate: normal FIFO place reserved on beelink2 only
 beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
@@ -68,7 +68,7 @@ beelink-gate: no beelink can start this gate (beelink1: unreachable; beelink2: h
 beelink-gate: TEMPFAIL next_allowed=2026-10-25T11:09:29Z no beelink can start this gate
 beelink-gate: --retry 60: attempt 2 got TEMPFAIL; attempt 3 starts at 2026-10-25T11:09:29Z (window ends 2026-10-25T11:33:46Z)
 beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-31k1qitt/frontend.json
-ssh: connect to host 100.98.195.7 port 22: Connection timed out
+ssh: connect to host <gate-host> port 22: Connection timed out
 beelink-gate: beelink1 did not reserve a checkout place; auto places only on the other beelink
 beelink-gate: normal FIFO place reserved on beelink2 only
 beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown

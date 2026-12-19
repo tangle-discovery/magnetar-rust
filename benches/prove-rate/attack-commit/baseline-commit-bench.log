@@ -1,6 +1,6 @@
 beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-ah6ckrpz/frontend.json
 beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-ah6ckrpz/frontend.json
-ssh: connect to host 100.98.195.7 port 22: Connection timed out
+ssh: connect to host <gate-host> port 22: Connection timed out
 beelink-gate: beelink1 did not reserve a checkout place; auto places only on the other beelink
 beelink-gate: normal FIFO place reserved on beelink2 only
 beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
@@ -61,7 +61,7 @@ beelink-gate: no beelink can start this gate (beelink1: unreachable; beelink2: h
 beelink-gate: TEMPFAIL next_allowed=2026-10-25T10:08:20Z no beelink can start this gate
 beelink-gate: --retry 60: attempt 1 got TEMPFAIL; attempt 2 starts at 2026-10-25T10:08:20Z (window ends 2026-10-25T10:48:41Z)
 beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-ah6ckrpz/frontend.json
-ssh: connect to host 100.98.195.7 port 22: Connection timed out
+ssh: connect to host <gate-host> port 22: Connection timed out
 beelink-gate: beelink1 did not reserve a checkout place; auto places only on the other beelink
 beelink-gate: normal FIFO place reserved on beelink2 only
 beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
@@ -70,7 +70,7 @@ beelink-gate: no beelink can start this gate (beelink1: unreachable; beelink2: h
 beelink-gate: TEMPFAIL next_allowed=2026-10-25T10:25:24Z no beelink can start this gate
 beelink-gate: --retry 60: attempt 2 got TEMPFAIL; attempt 3 starts at 2026-10-25T10:25:24Z (window ends 2026-10-25T10:48:41Z)
 beelink-gate: frontend_observation=/home/drew/.local/state/beelink-gate/requests/request-ah6ckrpz/frontend.json
-ssh: connect to host 100.98.195.7 port 22: Connection timed out
+ssh: connect to host <gate-host> port 22: Connection timed out
 beelink-gate: beelink1 did not reserve a checkout place; auto places only on the other beelink
 beelink-gate: normal FIFO place reserved on beelink2 only
 beelink-gate: probe diagnostic host=beelink2 attempt=1 phase=windows_policy_ssh result=command_zero exit=0 nested_phase=none nested_exit=unknown stderr=discarded cause=unknown
